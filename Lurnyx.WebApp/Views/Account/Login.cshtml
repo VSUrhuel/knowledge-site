@@ -57,7 +57,7 @@
                 <div class="mb-6">
                     <label class="block text-[#022B3A] text-sm font-medium tracking-wider mb-2">Email</label>
                     <div class="relative">
-                        <input type="email" asp-for="UserId" value="joandelscruz123@gmail.com"
+                        <input type="email" asp-for="UserId"
                                class="w-full h-10 border border-[#144557] rounded-md pl-4 text-[#1F7A8C] text-sm font-medium tracking-wider"
                                placeholder="Enter your email">
                         <span asp-validation-for="UserId" class="text-danger absolute -bottom-5 left-0"></span>
@@ -68,7 +68,7 @@
                 <div class="mb-2">
                     <label class="block text-[#022B3A] text-sm font-medium tracking-wider mb-2">Password</label>
                     <div class="relative">
-                        <input type="password" asp-for="Password" value="********"
+                        <input type="password" asp-for="Password"
                                class="w-full h-10 border border-[#144557] rounded-md pl-4 text-[#1F7A8C] text-sm font-semibold tracking-wider"
                                placeholder="Enter your password">
                         <button type="button" class="absolute right-3 top-2.5 toggle-password">
@@ -100,12 +100,31 @@
         </div>
 
         <!-- Right Side: Illustration -->
-        <div class="w-1/2 bg-[#022B3A] relative">
-            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[549px] h-[712px] bg-[#2d4f5b] rounded-3xl"></div>
-            <div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex space-x-4">
-                <div class="w-2 h-2 bg-[#488e9d] rounded-full"></div>
-                <div class="w-2 h-2 bg-white rounded-full"></div>
-                <div class="w-2 h-2 bg-white rounded-full"></div>
+        <div class="w-1/2 bg-[#022B3A] relative overflow-hidden">
+            <!-- Image Carousel Container -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[549px] h-[712px] bg-[#2d4f5b] rounded-3xl overflow-hidden">
+                <!-- Carousel Slides -->
+                <div class="flex h-full transition-transform duration-500 ease-in-out" id="carousel-slides">
+                    <!-- Slide 1 -->
+                    <div class="min-w-full h-full flex items-center justify-center">
+                        <img src="~/img/LiveIT.png" class="h-full w-full object-cover" alt="Slide 1">
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="min-w-full h-full flex items-center justify-center">
+                        <img src="~/img/slide2.jpg" class="h-full w-full object-cover" alt="Slide 2">
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="min-w-full h-full flex items-center justify-center">
+                        <img src="~/img/slide3.jpg" class="h-full w-full object-cover" alt="Slide 3">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Indicators -->
+            <div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex space-x-4" id="carousel-indicators">
+                <div class="w-2 h-2 bg-[#488e9d] rounded-full cursor-pointer indicator-dot" data-index="0"></div>
+                <div class="w-2 h-2 bg-white rounded-full cursor-pointer indicator-dot" data-index="1"></div>
+                <div class="w-2 h-2 bg-white rounded-full cursor-pointer indicator-dot" data-index="2"></div>
             </div>
         </div>
     </div>
@@ -114,26 +133,28 @@
 @section scripts {
     <script>
         // Password visibility toggle
-        document.querySelectorAll('.toggle-password').forEach(button => {
-            button.addEventListener('click', function () {
-                const input = this.closest('.relative').querySelector('input');
-                if (input.type === 'password') {
-                    input.type = 'text';
-                    this.innerHTML = `
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M3 3l3.59 3.59" />
-                        </svg>
-                    `;
-                } else {
-                    input.type = 'password';
-                    this.innerHTML = `
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                        </svg>
-                    `;
-                }
-            });
+        document.querySelectorAll('.relative button').forEach(button => {
+            if (button.parentElement.querySelector('input[type="password"]')) {
+                button.addEventListener('click', function() {
+                    const input = this.parentElement.querySelector('input');
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        this.innerHTML = `
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                            </svg>
+                        `;
+                    } else {
+                        input.type = 'password';
+                        this.innerHTML = `
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        `;
+                    }
+                });
+            }
         });
 
         // Toastr error display
@@ -141,5 +162,46 @@
         if (errorMessage) {
             toastr.error(errorMessage);
         }
+
+                // Carousel functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const carousel = document.getElementById('carousel-slides');
+            const indicators = document.querySelectorAll('.indicator-dot');
+            let currentIndex = 0;
+            const totalSlides = 3;
+            let interval;
+
+            function updateCarousel() {
+                carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+                // Update indicators
+                indicators.forEach((dot, index) => {
+                    dot.style.backgroundColor = index === currentIndex ? '#488e9d' : 'white';
+                });
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateCarousel();
+            }
+
+            // Auto-rotate every 5 seconds
+            function startCarousel() {
+                interval = setInterval(nextSlide, 3000);
+            }
+
+            // Manual navigation with indicators
+            indicators.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    clearInterval(interval);
+                    currentIndex = parseInt(this.getAttribute('data-index'));
+                    updateCarousel();
+                    startCarousel();
+                });
+            });
+
+            // Start the carousel
+            startCarousel();
+        });
     </script>
 }
