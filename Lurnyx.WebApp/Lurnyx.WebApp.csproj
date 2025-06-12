@@ -35,8 +35,4 @@
     <ProjectReference Include="..\Lurnyx.Resources\Lurnyx.Resources.csproj" />
     <ProjectReference Include="..\Lurnyx.Services\Lurnyx.Services.csproj" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="wwwroot\img\" />
-  </ItemGroup>
 </Project>

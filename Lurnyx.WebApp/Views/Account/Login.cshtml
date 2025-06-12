@@ -2,61 +2,110 @@
 @using static Lurnyx.Resources.Views.Screen
 @section styles {
     <link rel="stylesheet" href="~/css/login.css" />
-} 
+}
 @{
-    ViewBag.LoginView = true;
     ViewData["Title"] = "Login Page";
 }
+
 <div>
     @Html.AntiForgeryToken()
 </div>
-@* Jai Task - Login frontend 
-Tailwind is Working Here
-Run First: npm install tailwindcss @tailwindcss/cli --save-dev
-Run this: npx tailwindcss -i Lurnyx.WebApp/wwwroot/css/input.css -o Lurnyx.WebApp/wwwroot/css/output.css --watch *@
-<div class="container py-5" style="display:flex; align-content:center;height:calc(100vh - 64px)">
-    <div class="row d-flex justify-content-center align-items-center h-100">
-        <div class="col-xl-10">
-            <div class="card rounded-3 text-black">
-                <div class="row g-0 w-1000px">
-                    <div class="col-lg-6">
-                        <div class="card-body p-md-5 mx-md-4">
-                            <div class="text-center">
-                                <img src="~/img/asi-logo-invert.svg"
-                                     style="width: 185px;" alt="logo">
-                            </div>
-                            <form method="post" action="/Account/Login" id="loginForm">
-                                <div class="form-outline mb-4">
-                                    <label class="form-label" for="form2Example11">@UserId</label>
-                                    <input type="text" id="form2Example11" class="form-control"
-                                           asp-for="UserId" placeholder="Enter userid" />
-                                    <span asp-validation-for="UserId" class="text-danger"></span>
-                                </div>
-                                <div class="form-outline mb-4">
-                                    <label class="form-label" for="form2Example22">@Password</label>
-                                    <input type="password" id="form2Example22" class="form-control"
-                                           asp-for="Password" placeholder="Enter password" />
-                                    <span asp-validation-for="Password" class="text-danger"></span>
-                                </div>
-                                <div class="text-center pt-1 mb-5 pb-1 d-flex flex-column align-items-center">
-                                    <button class="btn btn-primary btn-block login-btn gradient-custom-2 mb-3" type="submit">
-                                        @Login
-                                    </button>
-                                    <div>
-                                        <a class="text-muted" href="#!">@ForgotPass</a>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-center pb-4">
-                                    <p class="mb-0 me-2 mr-1">@DontHaveAcc</p>
-                                    <a asp-controller="Account" asp-action="Register" class="btn btn-outline-danger">@CreateNew</a>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 d-flex">
-                        <img style="width:400px"src="~/img/LiveIT.png" />
+
+<!-- Centered Logo + Login Container -->
+<div class="flex flex-col items-center justify-center min-h-screen bg-white px-4">
+    <!-- Logo -->
+    <div class="mb-8 w-full max-w-[112px]">
+        <img src="~/img/LurnyxLogo1Square.svg" class="h-28 w-full object-contain" alt="logo">
+    </div>
+
+    <!-- Login Container -->
+    <div class="flex border border-[rgba(2,43,58,0.54)] rounded-lg overflow-hidden shadow-lg w-full max-w-[1164px] h-auto min-h-[777px]">
+        <!-- Left Side: Login Form -->
+        <div class="w-1/2 p-12 flex flex-col justify-center">
+            <h1 class="text-[#022B3A] text-3xl font-semibold mb-2">Welcome back</h1>
+            <p class="text-[#022B3A] text-base font-medium tracking-wider mb-8">Choose your preferred sign in method</p>
+
+            <!-- Google Button -->
+            <div class="mb-4">
+                <button type="button" class="w-full h-10 border border-[#144557] rounded-md flex items-center justify-center relative hover:bg-gray-50 transition-colors">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" class="w-5 h-5 absolute left-4">
+                    <span class="text-[#144557] text-sm font-medium tracking-wider">Continue with Google</span>
+                </button>
+            </div>
+
+            <!-- GitHub Button -->
+            <div class="mb-8">
+                <button type="button" class="w-full h-10 border border-[#144557] rounded-md flex items-center justify-center relative hover:bg-gray-50 transition-colors">
+                    <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub" class="w-5 h-5 absolute left-4">
+                    <span class="text-[#144557] text-sm font-medium tracking-wider">Continue with Github</span>
+                </button>
+            </div>
+
+            <!-- Divider -->
+            <div class="relative mb-8">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-[#E1E5F2]"></div>
+                </div>
+                <div class="relative flex justify-center">
+                    <span class="bg-white px-4 text-[#144557] text-xs font-medium tracking-widest">OR CONTINUE WITH</span>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <form method="post" action="/Account/Login" id="loginForm">
+                <!-- Email -->
+                <div class="mb-6">
+                    <label class="block text-[#022B3A] text-sm font-medium tracking-wider mb-2">Email</label>
+                    <div class="relative">
+                        <input type="email" asp-for="UserId" value="joandelscruz123@gmail.com"
+                               class="w-full h-10 border border-[#144557] rounded-md pl-4 text-[#1F7A8C] text-sm font-medium tracking-wider"
+                               placeholder="Enter your email">
+                        <span asp-validation-for="UserId" class="text-danger absolute -bottom-5 left-0"></span>
                     </div>
                 </div>
+
+                <!-- Password -->
+                <div class="mb-2">
+                    <label class="block text-[#022B3A] text-sm font-medium tracking-wider mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" asp-for="Password" value="********"
+                               class="w-full h-10 border border-[#144557] rounded-md pl-4 text-[#1F7A8C] text-sm font-semibold tracking-wider"
+                               placeholder="Enter your password">
+                        <button type="button" class="absolute right-3 top-2.5 toggle-password">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                        <span asp-validation-for="Password" class="text-danger absolute -bottom-5 left-0"></span>
+                    </div>
+                </div>
+
+                <!-- Forgot Password -->
+                <div class="mb-8">
+                    <a href="#" class="text-[#144557] text-sm font-medium tracking-wider hover:underline">Forgot password?</a>
+                </div>
+
+                <!-- Sign In -->
+                <button type="submit" class="w-full h-10 bg-[#022B3A] rounded-md shadow-md text-white text-base font-semibold mb-6 hover:bg-[#03435a] transition-colors">
+                    Sign In
+                </button>
+
+                <!-- Sign Up Link -->
+                <div class="text-center">
+                    <span class="text-[#144557] text-sm font-medium tracking-wider">Don't have an account?</span>
+                    <a asp-controller="Account" asp-action="Register" class="text-[#056588] text-sm font-medium tracking-wider ml-1 hover:underline">Sign up</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Side: Illustration -->
+        <div class="w-1/2 bg-[#022B3A] relative">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[549px] h-[712px] bg-[#2d4f5b] rounded-3xl"></div>
+            <div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex space-x-4">
+                <div class="w-2 h-2 bg-[#488e9d] rounded-full"></div>
+                <div class="w-2 h-2 bg-white rounded-full"></div>
+                <div class="w-2 h-2 bg-white rounded-full"></div>
             </div>
         </div>
     </div>
@@ -64,7 +113,30 @@ Run this: npx tailwindcss -i Lurnyx.WebApp/wwwroot/css/input.css -o Lurnyx.WebAp
 
 @section scripts {
     <script>
-        // Check for error message and display Toastr notification
+        // Password visibility toggle
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function () {
+                const input = this.closest('.relative').querySelector('input');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M3 3l3.59 3.59" />
+                        </svg>
+                    `;
+                } else {
+                    input.type = 'password';
+                    this.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    `;
+                }
+            });
+        });
+
+        // Toastr error display
         var errorMessage = '@TempData["ErrorMessage"]';
         if (errorMessage) {
             toastr.error(errorMessage);
