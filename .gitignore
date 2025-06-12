@@ -197,3 +197,6 @@ $RECYCLE.BIN/
 node_modules
 */src/*/Scripts/**/*.js
 */src/*/Scripts/**/*.js.map
+
+# Ignore the setup/root directory created at runtime
+setup/
