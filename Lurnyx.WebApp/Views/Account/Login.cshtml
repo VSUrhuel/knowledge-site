@@ -21,12 +21,14 @@
     <!-- Login Container -->
     <div class="flex border border-[rgba(2,43,58,0.54)] rounded-lg overflow-hidden shadow-lg w-full max-w-[1164px] h-auto min-h-[777px]">
         <!-- Left Side: Login Form -->
-        <div class="w-1/2 p-12 flex flex-col justify-center">
-            <h1 class="text-[#022B3A] text-3xl font-semibold mb-2">Welcome back</h1>
-            <p class="text-[#022B3A] text-base font-medium tracking-wider mb-8">Choose your preferred sign in method</p>
+        <div class="w-1/2 p-12 flex flex-col justify-center gap-6">
+            <div class="mb-8">
+                <h1 class="text-[#022B3A] text-3xl font-semibold">Welcome back</h1>
+                <p class="text-[#022B3A] text-base font-medium tracking-wider">Choose your preferred sign in method</p>
+            </div>
 
             <!-- Google Button -->
-            <div class="mb-4">
+            <div class="mb-2">
                 <button type="button" class="w-full h-10 border border-[#144557] rounded-md flex gap-4 items-center justify-center relative hover:bg-gray-50 transition-colors cursor-pointer">
                     <img src="~/img/Google.svg" alt="Google" class="w-7 h-7">
                     <span class="text-[#144557] text-sm font-medium tracking-wider">Continue with Google</span>
@@ -65,7 +67,7 @@
                 </div>
 
                 <!-- Password -->
-                <div class="mb-2">
+                <div class="mb-8">
                     <label class="block text-[#022B3A] text-sm font-medium tracking-wider mb-2">Password</label>
                     <div class="relative">
                         <input type="password" asp-for="Password"
