@@ -1,8 +1,8 @@
 ﻿@model LoginViewModel
 @using static Lurnyx.Resources.Views.Screen
-@* @section styles {
+@section styles {
     <link rel="stylesheet" href="~/css/login.css" />
-} *@
+} 
 @{
     ViewBag.LoginView = true;
     ViewData["Title"] = "Login Page";
@@ -10,6 +10,10 @@
 <div>
     @Html.AntiForgeryToken()
 </div>
+@* Jai Task - Login frontend 
+Tailwind is Working Here
+Run First: npm install tailwindcss @tailwindcss/cli --save-dev
+Run this: npx tailwindcss -i Lurnyx.WebApp/wwwroot/css/input.css -o Lurnyx.WebApp/wwwroot/css/output.css --watch *@
 <div class="container py-5" style="display:flex; align-content:center;height:calc(100vh - 64px)">
     <div class="row d-flex justify-content-center align-items-center h-100">
         <div class="col-xl-10">
