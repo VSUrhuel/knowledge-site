@@ -27,16 +27,16 @@
 
             <!-- Google Button -->
             <div class="mb-4">
-                <button type="button" class="w-full h-10 border border-[#144557] rounded-md flex items-center justify-center relative hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" class="w-5 h-5 absolute left-4">
+                <button type="button" class="w-full h-10 border border-[#144557] rounded-md flex gap-4 items-center justify-center relative hover:bg-gray-50 transition-colors cursor-pointer">
+                    <img src="~/img/Google.svg" alt="Google" class="w-7 h-7">
                     <span class="text-[#144557] text-sm font-medium tracking-wider">Continue with Google</span>
                 </button>
             </div>
 
             <!-- GitHub Button -->
             <div class="mb-8">
-                <button type="button" class="w-full h-10 border border-[#144557] rounded-md flex items-center justify-center relative hover:bg-gray-50 transition-colors">
-                    <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub" class="w-5 h-5 absolute left-4">
+                <button type="button" class="w-full h-10 border border-[#144557] rounded-md flex gap-4 items-center justify-center relative hover:bg-gray-50 transition-colors cursor-pointer">
+                    <img src="~/img/GitHubLogo.svg" alt="GitHub" class="w-7 h-7">
                     <span class="text-[#144557] text-sm font-medium tracking-wider">Continue with Github</span>
                 </button>
             </div>
@@ -71,7 +71,7 @@
                         <input type="password" asp-for="Password"
                                class="w-full h-10 border border-[#144557] rounded-md pl-4 text-[#1F7A8C] text-sm font-semibold tracking-wider"
                                placeholder="Enter your password">
-                        <button type="button" class="absolute right-3 top-2.5 toggle-password">
+                        <button type="button" class="absolute right-3 top-2.5 toggle-password cursor-pointer">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -87,7 +87,7 @@
                 </div>
 
                 <!-- Sign In -->
-                <button type="submit" class="w-full h-10 bg-[#022B3A] rounded-md shadow-md text-white text-base font-semibold mb-6 hover:bg-[#03435a] transition-colors">
+                <button type="submit" class="w-full h-10 bg-[#022B3A] rounded-md shadow-md text-white text-base font-semibold mb-6 hover:bg-[#03435a] transition-colors cursor-pointer">
                     Sign In
                 </button>
 
@@ -174,7 +174,7 @@
             function updateCarousel() {
                 carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
 
-                // Update indicators
+                // Update indicator
                 indicators.forEach((dot, index) => {
                     dot.style.backgroundColor = index === currentIndex ? '#488e9d' : 'white';
                 });
