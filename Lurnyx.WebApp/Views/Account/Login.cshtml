@@ -57,11 +57,11 @@
             <form method="post" action="/Account/Login" id="loginForm">
                 <!-- Email -->
                 <div class="mb-6">
-                    <label class="block text-[#022B3A] text-sm font-medium tracking-wider mb-2">Email</label>
+                    <label class="block text-[#022B3A] text-sm font-medium tracking-wider mb-2">Username</label>
                     <div class="relative">
-                        <input type="email" asp-for="UserId"
+                        <input type="username" asp-for="UserId"
                                class="w-full h-10 border border-[#144557] rounded-md pl-4 text-[#1F7A8C] text-sm font-medium tracking-wider"
-                               placeholder="Enter your email">
+                               placeholder="Enter Username">
                         <span asp-validation-for="UserId" class="text-danger absolute -bottom-5 left-0"></span>
                     </div>
                 </div>
