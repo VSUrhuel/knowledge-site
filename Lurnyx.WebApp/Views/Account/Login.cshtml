@@ -14,7 +14,7 @@
 <!-- Centered Logo + Login Container -->
 <div class="flex flex-col items-center justify-center min-h-screen bg-white px-4">
     <!-- Logo -->
-    <div class="mb-8 w-full max-w-[112px]">
+    <div class="mb-8 w-full max-w-[112px]">.
         <img src="~/img/LurnyxLogo1Square.svg" class="h-28 w-full object-contain" alt="logo">
     </div>
 
@@ -57,14 +57,18 @@
             <form method="post" action="/Account/Login" id="loginForm">
                 <!-- Email -->
                 <div class="mb-6">
-                    <label class="block text-[#022B3A] text-sm font-medium tracking-wider mb-2">Username</label>
+                    @* Changed label from "Username" to "Email" *@
+                    <label class="block text-[#022B3A] text-sm font-medium tracking-wider mb-2">Email</label>
                     <div class="relative">
-                        <input type="username" asp-for="UserId"
+                        @* Changed type, asp-for, and placeholder *@
+                        <input type="email" asp-for="Email"
                                class="w-full h-10 border border-[#144557] rounded-md pl-4 text-[#1F7A8C] text-sm font-medium tracking-wider"
-                               placeholder="Enter Username">
-                        <span asp-validation-for="UserId" class="text-danger absolute -bottom-5 left-0"></span>
+                               placeholder="Enter your email">
+                        @* Changed asp-validation-for to "Email" *@
+                        <span asp-validation-for="Email" class="text-danger absolute -bottom-5 left-0"></span>
                     </div>
                 </div>
+
 
                 <!-- Password -->
                 <div class="mb-8">
