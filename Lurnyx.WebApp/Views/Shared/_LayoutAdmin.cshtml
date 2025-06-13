@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>@ViewData["Title"] - Admin</title>
+    <link rel="stylesheet" href="~/css/output.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    @RenderSection("styles", required: false)
+</head>
+
+<body class="flex h-screen bg-gray-100">
+    <!-- Sidebar -->
+    <div class="w-64 bg-white shadow">
+        @Html.Partial("_AdminSidebar")
+    </div>
+
+    <!-- Main content wrapper -->
+    <div class="flex-1 flex flex-col">
+        <!-- Header -->
+        <div class="h-16 bg-white shadow">
+            @Html.Partial("_AdminHeader")
+        </div>
+
+        <!-- Main content -->
+        <main class="flex-1 p-6 overflow-y-auto">
+            @RenderBody()
+        </main>
+    </div>
+</body>
+
+
+</html>
