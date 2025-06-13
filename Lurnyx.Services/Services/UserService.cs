@@ -4,9 +4,6 @@ using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.Manager;
 using Lurnyx.Services.ServiceModels;
 using AutoMapper;
-using System;
-using System.IO;
-using System.Linq;
 using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.Services.Services
@@ -14,42 +11,60 @@ namespace Lurnyx.Services.Services
     public class UserService : IUserService
     {
         private readonly IUserRepository _repository;
+        private readonly IUnitOfWork _unitOfWork; 
         private readonly IMapper _mapper;
 
-        public UserService(IUserRepository repository, IMapper mapper)
+        public UserService(IUserRepository repository, IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _mapper = mapper;
             _repository = repository;
+            _unitOfWork = unitOfWork; 
+            _mapper = mapper;
         }
 
-        public LoginResult AuthenticateUser(string userId, string password, ref User user)
+        public LoginResult AuthenticateUser(string email, string password, ref User user)
         {
-            user = new User();
-            var passwordKey = PasswordManager.EncryptPassword(password);
-            user = _repository.GetUsers().Where(x => x.UserId == userId &&
-                                                     x.Password == passwordKey).FirstOrDefault();
+            var userFromDb = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
 
-            return user != null ? LoginResult.Success : LoginResult.Failed;
+            if (userFromDb != null)
+            {
+                if (PasswordManager.VerifyPassword(password, userFromDb.Password))
+                {
+                    user = userFromDb;
+                    return LoginResult.Success;
+                }
+            }
+
+            return LoginResult.Failed;
         }
 
-        public void AddUser(UserViewModel model)
+        public void RegisterUser(UserViewModel model)
         {
-            var user = new User();
-            if (!_repository.UserExists(model.UserId))
+            if (_repository.UserExists(model.Email)) 
             {
-                _mapper.Map(model, user);
-                user.Password = PasswordManager.EncryptPassword(model.Password);
-                user.CreatedTime = DateTime.Now;
-                user.UpdatedTime = DateTime.Now;
-                user.CreatedBy = System.Environment.UserName;
-                user.UpdatedBy = System.Environment.UserName;
+                // Using the specific error message from the resource file
+                throw new InvalidDataException(Resources.Messages.Errors.UserExists); 
+            }
 
-                _repository.AddUser(user);
-            }
-            else
-            {
-                throw new InvalidDataException(Resources.Messages.Errors.UserExists);
-            }
+            var user = _mapper.Map<User>(model);
+            
+            user.Password = PasswordManager.HashPassword(model.Password); 
+
+            user.CreatedAt = DateTime.Now;
+            user.UpdatedAt = DateTime.Now;
+
+            // 1. Add the user to the context (this does NOT save to the DB yet)
+            _repository.AddUser(user);
+
+            // 2. Save changes for the first time.
+            // After this line executes, EF Core populates our 'user' object with the ID from the database.
+            _unitOfWork.SaveChanges();
+
+            // 3. Now that user.Id has a value, set the audit fields.
+            user.CreatedBy = user.Id;
+            user.UpdatedBy = user.Id;
+
+            // 4. Save changes a second time to persist the updated audit fields.
+            _unitOfWork.SaveChanges();
         }
     }
 }

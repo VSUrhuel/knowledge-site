@@ -1,6 +1,4 @@
-﻿using System.IO;
-
-namespace Lurnyx.Data
+﻿namespace Lurnyx.Data
 {
     /// <summary>
     /// Path Manager
@@ -10,7 +8,7 @@ namespace Lurnyx.Data
         /// <summary>
         /// Gets or sets the setup root directory.
         /// </summary>
-        public static string SetupRootDirectory { get; set; }
+        public static string SetupRootDirectory { get; set; } = string.Empty;
 
         /// <summary>
         /// Setups the specified setup root directory.
