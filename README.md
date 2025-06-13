@@ -133,7 +133,7 @@ This project uses Tailwind CSS for styling. You'll need to install the npm packa
 
 ---
 
-## Code Structure
+## Code Structure (From Alliance Software Inc. Base Code)
 
 The solution is divided into four main projects, promoting a clean separation of concerns.
 
