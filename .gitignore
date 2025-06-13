@@ -202,3 +202,6 @@ node_modules
 
 # Ignore the setup/root directory created at runtime
 setup/
+
+# Configuration files containing secrets
+**/appsettings.json
