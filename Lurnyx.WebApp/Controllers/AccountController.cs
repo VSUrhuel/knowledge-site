@@ -97,7 +97,7 @@ namespace Lurnyx.WebApp.Controllers
                 this._session.SetString("UserFirstName", user.FirstName);
                 this._session.SetString("UserLastName", user.LastName);
                 this._session.SetString("UserRole", user.Role.ToString());
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Dashboard", "Home"); //Direct to User Dashboard
             }
             else
             {
