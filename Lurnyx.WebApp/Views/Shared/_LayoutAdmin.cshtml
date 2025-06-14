@@ -4,6 +4,7 @@
 <head>
     <title>@ViewData["Title"] - Admin</title>
     <link rel="stylesheet" href="~/css/output.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     @RenderSection("styles", required: false)
 </head>
@@ -22,7 +23,7 @@
         </div>
 
         <!-- Main content -->
-        <main class="flex-1 p-6 overflow-y-auto">
+        <main class="flex-1 p-6 overflow-y-auto bg-white">
             @RenderBody()
         </main>
     </div>

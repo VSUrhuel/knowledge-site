@@ -7,8 +7,9 @@ using Microsoft.Extensions.Logging;
 
 namespace Lurnyx.WebApp.Controllers.Admin.User
 {
-
-    public class UserController :ControllerBase<HomeController>
+    
+    
+    public class UserController : ControllerBase<HomeController>
     {
         /// <summary>
         /// Constructor
@@ -22,17 +23,17 @@ namespace Lurnyx.WebApp.Controllers.Admin.User
                               ILoggerFactory loggerFactory,
                               IConfiguration configuration,
                               IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
-    {
+        {
 
-    }
-    // GET: UserController
-    public ActionResult Index()
+        }
+        // GET: UserController
+        public IActionResult Index()
         {
             return View();
         }
 
         // GET: UserController/Details/5
-        public ActionResult Details(int id)
+        public IActionResult Details(int id)
         {
             return View();
         }
@@ -46,7 +47,7 @@ namespace Lurnyx.WebApp.Controllers.Admin.User
         // POST: UserController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public IActionResult Create(IFormCollection collection)
         {
             try
             {
@@ -59,7 +60,7 @@ namespace Lurnyx.WebApp.Controllers.Admin.User
         }
 
         // GET: UserController/Edit/5
-        public ActionResult Edit(int id)
+        public IActionResult Edit(int id)
         {
             return View();
         }
@@ -67,7 +68,7 @@ namespace Lurnyx.WebApp.Controllers.Admin.User
         // POST: UserController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public IActionResult Edit(int id, IFormCollection collection)
         {
             try
             {
@@ -80,7 +81,7 @@ namespace Lurnyx.WebApp.Controllers.Admin.User
         }
 
         // GET: UserController/Delete/5
-        public ActionResult Delete(int id)
+        public IActionResult Delete(int id)
         {
             return View();
         }
@@ -88,7 +89,7 @@ namespace Lurnyx.WebApp.Controllers.Admin.User
         // POST: UserController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
+        public IActionResult Delete(int id, IFormCollection collection)
         {
             try
             {

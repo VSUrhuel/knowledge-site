@@ -1,50 +1,205 @@
 ﻿@{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
-
-
+    string role = "Admin"; // Assuming Admin by role
 }
 
-<div class="container mx-auto px-4 py-8">
+
+<!-- Backdrop Blur Overlay -->
+<div id="modal-backdrop" class="hidden fixed inset-0   backdrop-blur-xs z-40"></div>
+
+<!-- Delete Confirmation Modal -->
+<div id="popup-modal" tabindex="-1" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="relative w-full max-w-lg">
+        <div class="relative bg-white rounded-xl shadow-xl p-6">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between mb-4">
+                <h1 class="text-2xl font-bold text-gray-800">Delete User</h1>
+                <button type="button" onclick="hideModal()"
+                    class="text-gray-400 hover:text-gray-500 rounded-full p-1 hover:bg-gray-100 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="space-y-4">
+                <div class="flex flex-col items-center text-center">
+                    <div class="p-3 bg-red-100 rounded-full mb-3">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-medium text-gray-800">Are you sure?</h3>
+                    <br />
+                    <p class="text-gray-600 text-lg">You are about to delete the user "<span id="userToDelete"
+                            class="font-bold text-gray-800"></span>". This action cannot be undone.</p>
+                </div>
+
+                <!-- User Details Card -->
+                <div class="border border-gray-200 rounded-lg p-4 space-y-3 bg-gray-50">
+                    <div class="flex justify-between">
+                        <span class="text-sm font-medium text-gray-600">User ID:</span>
+                        <span id="userIdDisplay" class="text-sm font-semibold text-gray-800">USER-09</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-sm font-medium text-gray-600">Email:</span>
+                        <span id="userEmailDisplay" class="text-sm font-semibold text-gray-800">johndoe@gmail.com</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-sm font-medium text-gray-600">Role:</span>
+                        <span id="userRoleDisplay" class="text-sm font-semibold text-gray-800">Admin</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <form id="deleteForm" method="POST" action="@Url.Action("Delete", "User")" class="flex gap-3 mt-6">
+                    <input type="hidden" id="userId" name="id" value="" />
+                    <button type="button" onclick="hideModal()"
+                        class="flex-1 py-2.5 px-4 text-sm font-medium text-gray-700 bg-white rounded-lg border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="flex-1 py-2.5 px-4 text-sm font-medium text-white bg-red-600 rounded-lg border border-transparent hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-all">
+                        Delete User
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Need list of Users data to be displayed in the table *@
+<div class="container px-4 py-8 max-w-7xl">
     <!-- Page Heading -->
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold text-gray-800">User Management</h1>
-        <a href="@Url.Action("Create", "Users")" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-            <i class="fas fa-plus mr-2"></i>Add User
-        </a>
-    </div>
 
-    <!-- Users Table -->
-    <div class="bg-white shadow rounded-lg overflow-hidden">
-        <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-gray-50">
-                <tr>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Email
-                    </th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Actions
-                    </th>
-                </tr>
-            </thead>
-            <tbody class="bg-white divide-y divide-gray-200">
-
-                <tr>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">d</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Name</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Email</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Role</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                        <a href="@Url.Action("Edit", "Users", new { })"
-                           class="text-blue-600 hover:text-blue-900 mr-3">Edit</a>
-                        <a href="@Url.Action("Delete", "Users", new { })"
-                           class="text-red-600 hover:text-red-900">Delete</a>
-                    </td>
-                </tr>
-
-            </tbody>
-        </table>
+        <div class="flex justify-end items-end mt-5"></div>
+        <button id="userMenuButton"
+            class="group flex items-center focus:outline-none transition-transform hover:scale-105">
+            <a href="@Url.Action("Create", "User")"
+                class="flex items-center bg-[#1F7A8C] text-white px-5 py-2.5 rounded-lg shadow-md hover:bg-[#195b69] transition-all duration-300 hover:shadow-lg font-bold">
+                <i class="fas fa-plus mr-2"></i>
+                Add User
+            </a>
+        </button>
     </div>
 </div>
+
+<!-- Users Table -->
+<div class="bg-white shadow rounded-lg w-full max-w-7xl">
+    <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+            <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">First
+                    Name</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Name
+                </th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email
+                </th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Modified
+                    Date</th>
+
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions
+                </th>
+
+            </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200 overflow-visible z-0">
+            <tr class="overflow-visible">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">USER-09</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">John</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Doe</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">john.doe@gmail.com</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="@(role == "Admin" ? "badge-admin" : "badge-user")">
+                        @role
+                    </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">06/06/2025</td>
+
+                <td class="px-6 py-4 overflow-visible z-0">
+                    <div class="relative inline-block text-left obverflow-visible z-0">
+                        <div>
+                            <button type="button" onclick="toggleDropdown(this)"
+                                class="inline-flex items-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                Actions
+                                <svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"
+                                    aria-hidden="true">
+                                    <path fill-rule="evenodd"
+                                        d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Dropdown menu (positioned outside the table cell) -->
+                        <div id="dropdown-menu"
+                            class="hidden absolute right-0 z-50 mt-2 w-auto origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+                            <div class="py-1" role="none">
+                                <a href="@Url.Action("Details")"
+                                    class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-eye mr-3 text-gray-500 w-4 text-center"></i> View
+                                </a>
+                                <a href="@Url.Action("Edit")"
+                                    class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-edit mr-3 text-blue-500 w-4 text-center"></i> Edit
+                                </a>
+                                <button type="button" onclick="showDeleteModal('USER-09', 'John Doe')"
+                                    class="flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
+                                    <i class="fas fa-trash-alt mr-3 w-4 text-center"></i> Delete
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </td>
+
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+</div>
+
+<script>
+    function toggleDropdown(button) {
+        const menu = button.closest('.relative').querySelector('#dropdown-menu');
+        menu.classList.toggle('hidden');
+    }
+
+    // Close when clicking outside
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.relative')) {
+            document.querySelectorAll('#dropdown-menu').forEach(menu => {
+                menu.classList.add('hidden');
+                document.getElementById('modal-backdrop').classList.add('hidden');
+            });
+        }
+    });
+
+    function showDeleteModal(userId, fullName) {
+        document.getElementById('userToDelete').textContent = fullName;
+        document.getElementById('userId').value = userId;
+        document.getElementById('popup-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function hideModal() {
+        document.getElementById('popup-modal').classList.add('hidden');
+        document.getElementById('modal-backdrop').classList.add('hidden');
+        document.body.style.overflow = ''; // Restore background scrolling
+    }
+
+    document.getElementById('popup-modal').addEventListener('click', function (event) {
+        if (event.target === this) {
+            hideModal();
+        }
+    });
+</script>
