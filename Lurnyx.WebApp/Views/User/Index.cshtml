@@ -104,11 +104,10 @@
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Modified
                     Date</th>
-                @if (role == "Admin")
-                {
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions
-                    </th>
-                }
+
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions
+                </th>
+
             </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200 overflow-visible z-0">
@@ -118,8 +117,7 @@
                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Doe</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">john.doe@gmail.com</td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                    <span
-                        class="px-2 py-1 text-xs font-semibold rounded-full @(role == "Admin" ? "bg-blue-100 text-blue-800" : "bg-green-100 text-green-800")">
+                    <span class="@(role == "Admin" ? "badge-admin" : "badge-user")">
                         @role
                     </span>
                 </td>

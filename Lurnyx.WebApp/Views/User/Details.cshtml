@@ -18,7 +18,6 @@
         </a>
     </div>
     <div class="w-full  bg-white rounded-lg shadow-sm overflow-hidden">
-        <!-- Header with avatar -->
 
         <div class="grid items-center justify-center ">
             <div class="grid w-auto h-28 rounded-full border-4 border-white bg-gray-100 overflow-hidden">
@@ -66,6 +65,7 @@
                     <i class="fa-solid fa-user-shield text-xl text-gray-600 mr-3 mt-1"></i>
                     <div>
                         <h2 class="text-xs font-medium text-gray-600 uppercase">Role</h2>
+                        @* CSS Style in site.css will be applied here depending on the role *@
                         <span
                             class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-blue-100 text-blue-800">
                             Admin
@@ -104,26 +104,3 @@
 
         </div>
     </div>
-
-    <!-- Role Badge Styles (add to your CSS) -->
-    <style>
-        .badge-admin {
-            background-color: #DBEAFE;
-            color: #1E40AF;
-        }
-
-        .badge-user {
-            background-color: #D1FAE5;
-            color: #065F46;
-        }
-
-        .badge-guest {
-            background-color: #F3F4F6;
-            color: #4B5563;
-        }
-
-        .badge-inactive {
-            background-color: #FEE2E2;
-            color: #B91C1C;
-        }
-    </style>
