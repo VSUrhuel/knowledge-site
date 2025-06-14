@@ -1,3 +1,5 @@
+@using static Lurnyx.Resources.Constants.Enums
+@model Lurnyx.WebApp.Models.UserAccountViewModel
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
 }
@@ -24,7 +26,8 @@
                 <img class="w-full h-28 object-cover" src="~/img/avatar.png" alt="User Avatar">
 
             </div>
-            <span class="text-xs font-mono text-gray-500">ID: USR-2023-0042</span>
+            <span class="text-xs font-mono text-center text-gray-500 items-center justify-center">ID:
+                USER-@Model.Id</span>
         </div>
 
 
@@ -33,7 +36,7 @@
             <!-- User ID and Actions -->
 
             <div class="flex space-x-2 mb-4 justify-end">
-                <a href="@Url.Action("Edit")" class="text-gray-500 hover:text-gray-700 p-1">
+                <a href="@Url.Action("Edit", new { id = Model.Id })">
                     <i class="fa-solid fa-pen-to-square text-lg"></i>
                 </a>
 
@@ -47,7 +50,7 @@
                     <i class="fa-solid fa-user text-2xl text-gray-600 mr-3 mt-1"></i>
                     <div>
                         <h2 class="text-xs font-medium text-gray-600 uppercase">Full Name</h2>
-                        <p class="text-lg font-bold text-[#022B3A]">John Doe</p>
+                        <p class="text-lg font-bold text-[#022B3A]">@Model.FirstName @Model.LastName</p>
                     </div>
                 </div>
 
@@ -56,7 +59,7 @@
                     <i class="fa-solid fa-envelope text-lg text-gray-600 mr-3 mt-1"></i>
                     <div>
                         <h2 class="text-xs font-medium text-gray-600 uppercase">Email</h2>
-                        <p class="text-lg font-medium text-[#1F7A8C]">john.doe@example.com</p>
+                        <p class="text-lg font-medium text-[#1F7A8C]">@Model.Email</p>
                     </div>
                 </div>
 
@@ -65,10 +68,9 @@
                     <i class="fa-solid fa-user-shield text-xl text-gray-600 mr-3 mt-1"></i>
                     <div>
                         <h2 class="text-xs font-medium text-gray-600 uppercase">Role</h2>
-                        @* CSS Style in site.css will be applied here depending on the role *@
                         <span
-                            class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-blue-100 text-blue-800">
-                            Admin
+                            class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold @(Model.Role == UserRole.SUPER_ADMIN ? "badge-super-admin" : (@Model.Role == UserRole.ADMIN ? "badge-admin" : "badge-user"))">
+                            @Model.Role.ToString().Replace("_", " ").ToLower()
                         </span>
                     </div>
                 </div>
@@ -78,7 +80,7 @@
                     <i class="fa-solid fa-calendar-plus text-xl text-gray-600 mr-3 mt-1"></i>
                     <div>
                         <h2 class="text-xs font-medium text-gray-600 uppercase">Created</h2>
-                        <p class="text-base text-gray-800">06/06/2025</p>
+                        <p class="text-base text-gray-800">@Model.UpdatedAt.ToString("MM/dd/yyyy")</p>
                     </div>
                 </div>
 
@@ -87,7 +89,7 @@
                     <i class="fa-solid fa-calendar-check text-xl text-gray-600 mr-3 mt-1"></i>
                     <div>
                         <h2 class="text-xs font-medium text-gray-600 uppercase">Last Modified</h2>
-                        <p class="text-base text-gray-800">06/06/2025</p>
+                        <p class="text-base text-gray-800">@Model.CreatedAt.ToString("MM/dd/yyyy")</p>
                     </div>
                 </div>
 
@@ -96,7 +98,7 @@
                     <i class="fa-solid fa-circle-check text-xl text-gray-600 mr-3 mt-1"></i>
                     <div>
                         <h2 class="text-xs font-medium text-gray-600 uppercase">Created by</h2>
-                        <p class="text-base text-gray-800">Adminxx</p>
+                        <p class="text-base text-gray-800">@Model.CreatedBy.ToString()</p>
                     </div>
                 </div>
             </div>

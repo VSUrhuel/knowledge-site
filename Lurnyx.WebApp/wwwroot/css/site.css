@@ -105,3 +105,14 @@ body {
   padding: 0.25rem 0.5rem;
   border-radius: 9999px;
 }
+
+.badge-super-admin {
+  background-color: #f5f3ff; /* bg-purple-100 */
+  color: #5b21b6; /* text-purple-800 */
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid #c4b5fd; /* border-purple-300 */
+  letter-spacing: 0.05em;
+}

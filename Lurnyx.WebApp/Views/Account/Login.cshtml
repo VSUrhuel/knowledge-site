@@ -19,7 +19,8 @@
     </div>
 
     <!-- Login Container -->
-    <div class="flex border border-[rgba(2,43,58,0.54)] rounded-lg overflow-hidden shadow-lg w-full max-w-[1164px] h-auto min-h-[777px]">
+    <div
+        class="flex border border-[rgba(2,43,58,0.54)] rounded-lg overflow-hidden shadow-lg w-full max-w-[1164px] h-auto min-h-[777px]">
         <!-- Left Side: Login Form -->
         <div class="w-1/2 p-12 flex flex-col justify-center gap-6">
             <div class="mb-8">
@@ -29,7 +30,8 @@
 
             <!-- Google Button -->
             <div class="mb-2">
-                <button type="button" class="w-full h-10 border border-[#144557] rounded-md flex gap-4 items-center justify-center relative hover:bg-gray-50 transition-colors cursor-pointer">
+                <button type="button"
+                    class="w-full h-10 border border-[#144557] rounded-md flex gap-4 items-center justify-center relative hover:bg-gray-50 transition-colors cursor-pointer">
                     <img src="~/img/Google.svg" alt="Google" class="w-7 h-7">
                     <span class="text-[#144557] text-sm font-medium tracking-wider">Continue with Google</span>
                 </button>
@@ -37,7 +39,8 @@
 
             <!-- GitHub Button -->
             <div class="mb-8">
-                <button type="button" class="w-full h-10 border border-[#144557] rounded-md flex gap-4 items-center justify-center relative hover:bg-gray-50 transition-colors cursor-pointer">
+                <button type="button"
+                    class="w-full h-10 border border-[#144557] rounded-md flex gap-4 items-center justify-center relative hover:bg-gray-50 transition-colors cursor-pointer">
                     <img src="~/img/GitHubLogo.svg" alt="GitHub" class="w-7 h-7">
                     <span class="text-[#144557] text-sm font-medium tracking-wider">Continue with Github</span>
                 </button>
@@ -49,7 +52,8 @@
                     <div class="w-full border-t border-[#E1E5F2]"></div>
                 </div>
                 <div class="relative flex justify-center">
-                    <span class="bg-white px-4 text-[#144557] text-xs font-medium tracking-widest">OR CONTINUE WITH</span>
+                    <span class="bg-white px-4 text-[#144557] text-xs font-medium tracking-widest">OR CONTINUE
+                        WITH</span>
                 </div>
             </div>
 
@@ -62,8 +66,8 @@
                     <div class="relative">
                         @* Changed type, asp-for, and placeholder *@
                         <input type="email" asp-for="Email"
-                               class="w-full h-10 border border-[#144557] rounded-md pl-4 text-[#1F7A8C] text-sm font-medium tracking-wider"
-                               placeholder="Enter your email">
+                            class="w-full h-10 border border-[#144557] rounded-md pl-4 text-[#1F7A8C] text-sm font-medium tracking-wider"
+                            placeholder="Enter your email">
                         @* Changed asp-validation-for to "Email" *@
                         <span asp-validation-for="Email" class="text-danger absolute -bottom-5 left-0"></span>
                     </div>
@@ -75,12 +79,15 @@
                     <label class="block text-[#022B3A] text-sm font-medium tracking-wider mb-2">Password</label>
                     <div class="relative">
                         <input type="password" asp-for="Password"
-                               class="w-full h-10 border border-[#144557] rounded-md pl-4 text-[#1F7A8C] text-sm font-semibold tracking-wider"
-                               placeholder="Enter your password">
+                            class="w-full h-10 border border-[#144557] rounded-md pl-4 text-[#1F7A8C] text-sm font-semibold tracking-wider"
+                            placeholder="Enter your password">
                         <button type="button" class="absolute right-3 top-2.5 toggle-password cursor-pointer">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                             </svg>
                         </button>
                         <span asp-validation-for="Password" class="text-danger absolute -bottom-5 left-0"></span>
@@ -89,18 +96,21 @@
 
                 <!-- Forgot Password -->
                 <div class="mb-8">
-                    <a href="#" class="text-[#144557] text-sm font-medium tracking-wider hover:underline">Forgot password?</a>
+                    <a href="#" class="text-[#144557] text-sm font-medium tracking-wider hover:underline">Forgot
+                        password?</a>
                 </div>
 
                 <!-- Sign In -->
-                <button type="submit" class="w-full h-10 bg-[#022B3A] rounded-md shadow-md text-white text-base font-semibold mb-6 hover:bg-[#03435a] transition-colors cursor-pointer">
+                <button type="submit"
+                    class="w-full h-10 bg-[#022B3A] rounded-md shadow-md text-white text-base font-semibold mb-6 hover:bg-[#03435a] transition-colors cursor-pointer">
                     Sign In
                 </button>
 
                 <!-- Sign Up Link -->
                 <div class="text-center">
                     <span class="text-[#144557] text-sm font-medium tracking-wider">Don't have an account?</span>
-                    <a asp-controller="Account" asp-action="Register" class="text-[#056588] text-sm font-medium tracking-wider ml-1 hover:underline">Sign up</a>
+                    <a asp-controller="Account" asp-action="Register"
+                        class="text-[#056588] text-sm font-medium tracking-wider ml-1 hover:underline">Sign up</a>
                 </div>
             </form>
         </div>
@@ -108,7 +118,8 @@
         <!-- Right Side: Illustration -->
         <div class="w-1/2 bg-[#022B3A] relative overflow-hidden">
             <!-- Image Carousel Container -->
-            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[549px] h-[712px] bg-[#2d4f5b] rounded-3xl overflow-hidden">
+            <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[549px] h-[712px] bg-[#2d4f5b] rounded-3xl overflow-hidden">
                 <!-- Carousel Slides -->
                 <div class="flex h-full transition-transform duration-500 ease-in-out" id="carousel-slides">
                     <!-- Slide 1 -->
@@ -141,23 +152,23 @@
         // Password visibility toggle
         document.querySelectorAll('.relative button').forEach(button => {
             if (button.parentElement.querySelector('input[type="password"]')) {
-                button.addEventListener('click', function() {
+                button.addEventListener('click', function () {
                     const input = this.parentElement.querySelector('input');
                     if (input.type === 'password') {
                         input.type = 'text';
                         this.innerHTML = `
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                            </svg>
-                        `;
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                                </svg>
+                            `;
                     } else {
                         input.type = 'password';
                         this.innerHTML = `
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                            </svg>
-                        `;
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#144557]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            `;
                     }
                 });
             }
@@ -169,8 +180,8 @@
             toastr.error(errorMessage);
         }
 
-                // Carousel functionality
-        document.addEventListener('DOMContentLoaded', function() {
+        // Carousel functionality
+        document.addEventListener('DOMContentLoaded', function () {
             const carousel = document.getElementById('carousel-slides');
             const indicators = document.querySelectorAll('.indicator-dot');
             let currentIndex = 0;
@@ -198,7 +209,7 @@
 
             // Manual navigation with indicators
             indicators.forEach(dot => {
-                dot.addEventListener('click', function() {
+                dot.addEventListener('click', function () {
                     clearInterval(interval);
                     currentIndex = parseInt(this.getAttribute('data-index'));
                     updateCarousel();
