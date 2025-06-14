@@ -262,17 +262,11 @@
   .top-2\.5 {
     top: calc(var(--spacing) * 2.5);
   }
-  .top-6 {
-    top: calc(var(--spacing) * 6);
-  }
   .right-0 {
     right: calc(var(--spacing) * 0);
   }
   .right-3 {
     right: calc(var(--spacing) * 3);
-  }
-  .right-6 {
-    right: calc(var(--spacing) * 6);
   }
   .-bottom-5 {
     bottom: calc(var(--spacing) * -5);
@@ -288,9 +282,6 @@
   }
   .left-1\/2 {
     left: calc(1/2 * 100%);
-  }
-  .-z-10 {
-    z-index: calc(10 * -1);
   }
   .z-1 {
     z-index: 1;
@@ -913,9 +904,6 @@
   .p-2 {
     padding: calc(var(--spacing) * 2);
   }
-  .p-2\.5 {
-    padding: calc(var(--spacing) * 2.5);
-  }
   .p-3 {
     padding: calc(var(--spacing) * 3);
   }
@@ -1280,13 +1268,6 @@
       }
     }
   }
-  .hover\:bg-gray-200 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-gray-200);
-      }
-    }
-  }
   .hover\:text-blue-600 {
     &:hover {
       @media (hover: hover) {
@@ -1377,39 +1358,9 @@
       }
     }
   }
-  .dark\:bg-\[\#0A081C\] {
-    @media (prefers-color-scheme: dark) {
-      background-color: #0A081C;
-    }
-  }
-  .dark\:bg-\[\#0E1B2E\] {
-    @media (prefers-color-scheme: dark) {
-      background-color: #0E1B2E;
-    }
-  }
-  .dark\:bg-\[\#0E192CS\] {
-    @media (prefers-color-scheme: dark) {
-      background-color: #0E192CS;
-    }
-  }
-  .dark\:bg-\[\#0E192C\] {
-    @media (prefers-color-scheme: dark) {
-      background-color: #0E192C;
-    }
-  }
   .dark\:bg-\[\#0F1B2E\] {
     @media (prefers-color-scheme: dark) {
       background-color: #0F1B2E;
-    }
-  }
-  .dark\:bg-\[\#0F1B2Es\] {
-    @media (prefers-color-scheme: dark) {
-      background-color: #0F1B2Es;
-    }
-  }
-  .dark\:bg-\[\#0F1C2E\] {
-    @media (prefers-color-scheme: dark) {
-      background-color: #0F1C2E;
     }
   }
   .dark\:bg-\[\#2d92a6\] {
@@ -1420,21 +1371,6 @@
   .dark\:bg-\[\#022b3a\] {
     @media (prefers-color-scheme: dark) {
       background-color: #022b3a;
-    }
-  }
-  .dark\:bg-\[\#101D30\] {
-    @media (prefers-color-scheme: dark) {
-      background-color: #101D30;
-    }
-  }
-  .dark\:bg-\[\#101E31\] {
-    @media (prefers-color-scheme: dark) {
-      background-color: #101E31;
-    }
-  }
-  .dark\:bg-\[\#102033\] {
-    @media (prefers-color-scheme: dark) {
-      background-color: #102033;
     }
   }
   .dark\:bg-\[\#163743\] {
@@ -1475,11 +1411,6 @@
       color: #feffff;
     }
   }
-  .dark\:text-gray-300 {
-    @media (prefers-color-scheme: dark) {
-      color: var(--color-gray-300);
-    }
-  }
   .dark\:text-red-300 {
     @media (prefers-color-scheme: dark) {
       color: var(--color-red-300);
@@ -1502,12 +1433,6 @@
       opacity: 100%;
     }
   }
-  .dark\:invert {
-    @media (prefers-color-scheme: dark) {
-      --tw-invert: invert(100%);
-      filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
-    }
-  }
   .dark\:backdrop-blur {
     @media (prefers-color-scheme: dark) {
       --tw-backdrop-blur: blur(8px);
@@ -1520,15 +1445,6 @@
       &:hover {
         @media (hover: hover) {
           background-color: #3aa5c0;
-        }
-      }
-    }
-  }
-  .dark\:hover\:bg-gray-700 {
-    @media (prefers-color-scheme: dark) {
-      &:hover {
-        @media (hover: hover) {
-          background-color: var(--color-gray-700);
         }
       }
     }
