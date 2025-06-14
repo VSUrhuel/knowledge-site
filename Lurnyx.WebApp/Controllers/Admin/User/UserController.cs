@@ -39,7 +39,7 @@ namespace Lurnyx.WebApp.Controllers.Admin.User
         }
 
         // GET: UserController/Create
-        public ActionResult Create()
+        public IActionResult Create()
         {
             return View();
         }
