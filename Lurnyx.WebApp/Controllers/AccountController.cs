@@ -9,8 +9,6 @@ using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using static Lurnyx.Resources.Constants.Enums;
-using UserViewModel = Lurnyx.Services.ServiceModels.UserViewModel;
-
 namespace Lurnyx.WebApp.Controllers
 {
     public class AccountController : ControllerBase<AccountController>
