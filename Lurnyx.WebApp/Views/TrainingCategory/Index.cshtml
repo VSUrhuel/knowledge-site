@@ -184,7 +184,7 @@
             const dropdownMenu = document.getElementById(dropdownId);
 
             // Close all other dropdowns first
-            document.querySelectorAll('#dropdownMenu').forEach(dropDown => {
+            document.querySelectorAll('[id^="dropdownMenu"]').forEach(dropDown => {
                 if (!dropDown.classList.contains('hidden')) {
                     dropDown.classList.add('hidden');
                 }
