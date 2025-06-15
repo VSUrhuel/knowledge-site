@@ -30,6 +30,7 @@
 
     <!-- Login Container -->
     <div
+
         class="flex border border-[rgba(2,43,58,0.54)] dark:border-[rgba(255,255,255,0.2)] rounded-lg overflow-hidden shadow-lg w-full max-w-[1164px] h-auto min-h-[777px]">
         <!-- Left Side: Login Form -->
         <div class="w-1/2 p-12 flex flex-col justify-center gap-6 dark:bg-white/10 dark:backdrop-blur">
@@ -83,6 +84,7 @@
                         class="block text-[#022B3A] dark:text-[#feffff] text-sm font-medium tracking-wider mb-2">Email</label>
                     <div class="relative">
                         <input type="email" asp-for="Email"
+
                             class="w-full h-10 border border-[#144557] dark:border-white rounded-md pl-4 text-[#1F7A8C] dark:text-[#f4fdff] dark:bg-transparent text-sm font-medium tracking-wider placeholder-[#1F7A8C]/50 dark:placeholder-[#f4fdff]/70"
                             placeholder="Enter your email">
                         <span asp-validation-for="Email"
@@ -107,6 +109,7 @@
                                     d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+
                             </svg>
                             <svg id="hidePasswordIcon" xmlns="http://www.w3.org/2000/svg"
                                 class="h-5 w-5 text-[#144557] dark:text-white hidden" fill="none" viewBox="0 0 24 24"
@@ -129,12 +132,14 @@
 
                 <!-- Sign In -->
                 <button type="submit"
+
                     class="w-full h-10 bg-[#022B3A] dark:bg-[#2d92a6] rounded-md shadow-md text-white text-base font-semibold mb-6 hover:bg-[#03435a] dark:hover:bg-[#3aa5c0] transition-colors cursor-pointer">
                     Sign In
                 </button>
 
                 <!-- Sign Up Link -->
                 <div class="text-center">
+
                     <span class="text-[#144557] dark:text-white text-sm font-medium tracking-wider">Don't have an
                         account?</span>
                     <a asp-controller="Account" asp-action="Register"
@@ -196,6 +201,7 @@
                     hideIcon.classList.add('hidden');
                 }
             });
+
         });
 
         // Toastr error display
