@@ -1,7 +1,7 @@
 ﻿@{
     bool isUserRoute = Context.Request.Path.Value?.Contains("/User") ?? false;
     bool isTrainingCatRoute = Context.Request.Path.Value?.Contains("/TrainingCategory") ?? false;
-    bool isTrainingRoute = Context.Request.Path.Value?.Contains("/Training") ?? false;
+    bool isTrainingRoute = Context.Request.Path.Value?.Contains("/Training/") ?? false;
     bool isTopicRoute = Context.Request.Path.Value?.Contains("/Topic") ?? false;
 }
 <div class="flex min-h-screen bg-gray-50">
