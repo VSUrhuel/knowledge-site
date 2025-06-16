@@ -13,13 +13,13 @@
                 <img src="~/img/HeaderLogoLightMode.svg"
                      alt="Lurnyx Logo"
                      class="h-[74px] w-[194px] cursor-pointer object-contain"
-                     onclick="window.location.href = '@Url.Action("Index", "Home")'" />
+                     onclick="window.location.href = '@Url.Action("Dashboard", "Home")'" />
             </div>
 
             <!-- Navigation - Perfectly Centered -->
             <nav class="absolute left-1/2 transform -translate-x-1/2 flex items-center space-x-10">
-                <a asp-action="Index" asp-controller="Home"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "Index" ? "text-teal-500 border-b-2 border-teal-500" : "text-white hover:text-teal-300") font-medium text-base transition-colors duration-200">
+                <a asp-action="Dashboard" asp-controller="Home"
+                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "Dashboard" ? "text-teal-500 border-b-2 border-teal-500" : "text-white hover:text-teal-300") font-medium text-base transition-colors duration-200">
                     Dashboard
                 </a>
                 <a asp-action="BrowseTrainings" asp-controller="Home"
@@ -37,11 +37,8 @@
             </nav>
 
             <!-- User Profile - Far Right -->
-            <div class="flex-shrink-0 flex items-center space-x-3" id="profileDropdown">
-                <span class="text-white font-medium text-base">
-                    @User.Identity?.Name
-                </span>
-                <div class="cursor-pointer relative">
+            <div class="flex-shrink-0 flex items-center space-x-3">
+                <div class="cursor-pointer relative" id="profileDropdown">
                     <img src="~/img/profile-logo.png"
                          alt="Profile"
                          class="w-10 h-10 rounded-full object-cover border-2 border-white hover:border-teal-300 transition-colors duration-200" />
@@ -58,6 +55,9 @@
                         </div>
                     </div>
                 </div>
+                <span class="text-white font-medium text-base">
+                    @User.Identity?.Name
+                </span>
             </div>
         </div>
     </div>
