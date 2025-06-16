@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 using System.Threading.Tasks;
 using System.IO;
 
-namespace Lurnyx.WebApp.Controllers.Admin.User
+namespace Lurnyx.WebApp.Controllers.Admin
 {
 
     public class TrainingCategoryController : ControllerBase<HomeController>
