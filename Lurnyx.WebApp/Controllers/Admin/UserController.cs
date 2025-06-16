@@ -9,7 +9,7 @@ using Microsoft.Extensions.Logging;
 using static Lurnyx.Resources.Constants.Enums;
 using UserViewModel = Lurnyx.WebApp.Models.UserAccountViewModel;
 
-namespace Lurnyx.WebApp.Controllers.Admin.User
+namespace Lurnyx.WebApp.Controllers.Admin
 {
     
     
