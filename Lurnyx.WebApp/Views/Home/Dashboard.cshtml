@@ -3,7 +3,270 @@
     ViewData["Title"] = "User Dashboard";
 }
 
-<div class="container dark:text-white">
-    <h1>Welcome to Dashboard, @User.Identity.Name!</h1>
-    <!-- Add dashboard content here -->
+@section styles {
+    <link rel="stylesheet" href="~/css/dashboard.css" />
+    <link rel="stylesheet" href="~/css/output.css?v=1.0.0" />
+}
+
+
+<div class="container mx-auto px-6 py-8 dark:text-white">
+    <!-- Background Wave for Dark Mode -->
+    <img src="~/img/BackgroundWave2.svg"
+         class="absolute inset-0 w-full h-full object-cover opacity-0 dark:opacity-100 transition-opacity duration-300 -z-10 max-w-[2165px] min-h-[1218px]"
+         alt="background wave">
+
+    <!-- Welcome Section -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-normal text-[#022b3a] dark:text-white mb-2">Welcome back, @User.Identity?.Name!</h1>
+        <p class="text-xl text-[#4b5563] dark:text-gray-300">Here's what's happening with your learning journey today.</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <!-- Total Trainings Downloaded -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg border border-[#f3f4f6] dark:border-gray-700 p-6 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+                <div class="bg-[#bfdbf7] dark:bg-blue-900 rounded-lg w-11 h-14 flex items-center justify-center">
+                    <img src="~/img/dashboard_img/download.svg" alt="Download" class="w-5 h-5" />
+                </div>
+                <span class="text-sm text-[#6b7280] dark:text-gray-400">+12% this month</span>
+            </div>
+            <h3 class="text-2xl font-normal text-[#022b3a] dark:text-white mb-1">247</h3>
+            <p class="text-base text-[#4b5563] dark:text-gray-300">Total Trainings Downloaded</p>
+        </div>
+
+        <!-- Trainings Rated -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg border border-[#f3f4f6] dark:border-gray-700 p-6 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+                <div class="bg-[#bfdbf7] dark:bg-blue-900 rounded-lg w-12 h-14 flex items-center justify-center">
+                    <img src="~/img/dashboard_img/star.svg" alt="Rate" class="w-6 h-5" />
+                </div>
+                <span class="text-sm text-[#6b7280] dark:text-gray-400">+8% this month</span>
+            </div>
+            <h3 class="text-2xl font-normal text-[#022b3a] dark:text-white mb-1">89</h3>
+            <p class="text-base text-[#4b5563] dark:text-gray-300">Trainings Rated</p>
+        </div>
+
+        <!-- Most Viewed Training -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg border border-[#f3f4f6] dark:border-gray-700 p-6 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+                <div class="bg-[#bfdbf7] dark:bg-blue-900 rounded-lg w-12 h-14 flex items-center justify-center">
+                    <img src="~/img/dashboard_img/view.svg" alt="Views" class="w-6 h-5" />
+                </div>
+                <span class="text-sm text-[#6b7280] dark:text-gray-400">1,247 views</span>
+            </div>
+            <h3 class="text-lg font-normal text-[#022b3a] dark:text-white mb-1">Advance React Development</h3>
+            <p class="text-base text-[#4b5563] dark:text-gray-300">Most Viewed Training</p>
+        </div>
+    </div>
+
+    <!-- Recent Activity and Learning Progress -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Recent Activity -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg border border-[#f3f4f6] dark:border-gray-700 p-6 shadow-sm">
+            <h2 class="text-xl font-normal text-[#022b3a] dark:text-white mb-6">Recent Activity</h2>
+            
+            <div class="space-y-6">
+                <!-- Activity Item 1 -->
+                <div class="flex items-start">
+                    <div class="bg-[#1f7a8c] dark:bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center mt-1 mr-4">
+                        <img src="~/img/dashboard_img/downloadwhite.svg" alt="Download" class="w-3 h-4" />
+                    </div>
+                    <div>
+                        <p class="text-base text-[#022b3a] dark:text-white">Downloaded "Advanced JavaScript"</p>
+                        <p class="text-sm text-[#6b7280] dark:text-gray-400">2 hours ago</p>
+                    </div>
+                </div>
+                
+                <!-- Activity Item 2 -->
+                <div class="flex items-start">
+                    <div class="bg-[#1f7a8c] dark:bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center mt-1 mr-4">
+                        <img src="~/img/dashboard_img/starwhite.svg" alt="Rate" class="w-4 h-3" />
+                    </div>
+                    <div>
+                        <p class="text-base text-[#022b3a] dark:text-white">Rated "Python Basics" - 5 stars</p>
+                        <p class="text-sm text-[#6b7280] dark:text-gray-400">1 day ago</p>
+                    </div>
+                </div>
+                
+                <!-- Activity Item 3 -->
+                <div class="flex items-start">
+                    <div class="bg-[#1f7a8c] dark:bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center mt-1 mr-4">
+                        <img src="~/img/dashboard_img/play.svg" alt="Start" class="w-3 h-4" />
+                    </div>
+                    <div>
+                        <p class="text-base text-[#022b3a] dark:text-white">Started "Machine Learning Intro"</p>
+                        <p class="text-sm text-[#6b7280] dark:text-gray-400">3 days ago</p>
+                    </div>
+                </div>
+                
+                <!-- Activity Item 4 -->
+                <div class="flex items-start">
+                    <div class="bg-[#1f7a8c] dark:bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center mt-1 mr-4">
+                        <img src="~/img/dashboard_img/completecookie.svg" alt="Complete" class="w-3 h-4" />
+                    </div>
+                    <div>
+                        <p class="text-base text-[#022b3a] dark:text-white">Completed "CSS Grid Layout"</p>
+                        <p class="text-sm text-[#6b7280] dark:text-gray-400">1 week ago</p>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="#" class="inline-block text-[#1f7a8c] dark:text-blue-400 text-base font-normal mt-6">View activity</a>
+        </div>
+
+        <!-- Learning Progress -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg border border-[#f3f4f6] dark:border-gray-700 p-6 shadow-sm">
+            <h2 class="text-xl font-normal text-[#022b3a] dark:text-white mb-6">Learning Progress</h2>
+            
+            <div class="space-y-6">
+                <!-- Completion Rate -->
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-base text-[#022b3a] dark:text-white">Completion Rate</p>
+                        <p class="text-sm text-[#6b7280] dark:text-gray-400">This month</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xl text-[#1f7a8c] dark:text-blue-400">87%</p>
+                        <div class="w-full bg-[#f3f4f6] dark:bg-gray-700 rounded-full h-2 mt-2">
+                            <div class="bg-[#1f7a8c] dark:bg-blue-400 h-2 rounded-full" style="width: 87%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Study Streak -->
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-base text-[#022b3a] dark:text-white">Study Streak</p>
+                        <p class="text-sm text-[#6b7280] dark:text-gray-400">Consecutive days</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xl text-[#1f7a8c] dark:text-blue-400">12</p>
+                        <p class="text-sm text-[#6b7280] dark:text-gray-400">days</p>
+                    </div>
+                </div>
+                
+                <!-- Average Rating -->
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-base text-[#022b3a] dark:text-white">Average Rating</p>
+                        <p class="text-sm text-[#6b7280] dark:text-gray-400">Given by you</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xl text-[#1f7a8c] dark:text-blue-400">4.6</p>
+                        <div class="flex mt-1">
+                            @for (int i = 0; i < 5; i++)
+                            {
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Redirect to Browse Trainings -->
+    <div>
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-normal text-[#022b3a] dark:text-white">Featured Trainings</h2>
+            <a asp-action="BrowseTrainings" asp-controller="Home"
+               class="text-[#1f7a8c] dark:text-blue-400 text-base font-normal">
+                View all trainings
+            </a>
+        </div>
+        
+        <!-- Featured Trainings -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Training 1 -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg border border-[#f3f4f6] dark:border-gray-700 p-4 shadow-sm flex flex-col h-full">
+                <img src="~/img/placeholder_img/react-training.svg" alt="Advanced React Patterns" class="w-full h-32 object-cover rounded-lg mb-3" />
+                <h3 class="text-base font-semibold text-[#022b3a] dark:text-white mb-2">Advanced React Patterns</h3>
+                <div class="mb-4 relative">
+                    <p class="text-sm text-[#4b5563] dark:text-gray-300 description-text">Master advanced React concepts and design patterns for scalable applications including context API, hooks, and performance optimization techniques.</p>
+                    <button class="text-xs text-[#1f7a8c] dark:text-blue-400 mt-1 read-more-btn">Read more</button>
+                </div>
+                <div class="mt-auto flex justify-between items-center">
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 text-yellow-400 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <span class="text-sm text-[#4b5563] dark:text-gray-400">4.8 (234)</span>
+                    </div>
+                    <button class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-blue-600 text-white text-sm px-4 py-2 rounded-lg cursor-pointer">View</button>
+                </div>
+            </div>
+
+            <!-- Training 2 -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg border border-[#f3f4f6] dark:border-gray-700 p-4 shadow-sm flex flex-col h-full">
+                <img src="~/img/placeholder_img/python-training.svg" alt="Data Science with Python" class="w-full h-32 object-cover rounded-lg mb-3" />
+                <h3 class="text-base font-semibold text-[#022b3a] dark:text-white mb-2">Data Science with Python</h3>
+                <div class="mb-4 relative">
+                    <p class="text-sm text-[#4b5563] dark:text-gray-300 description-text">Complete guide to data analysis, visualization, and machine learning with Python including pandas, numpy, scikit-learn, matplotlib, seaborn, and TensorFlow for deep learning applications.</p>
+                    <button class="text-xs text-[#1f7a8c] dark:text-blue-400 mt-1 read-more-btn">Read more</button>
+                </div>
+                <div class="mt-auto flex justify-between items-center">
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 text-yellow-400 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <span class="text-sm text-[#4b5563] dark:text-gray-400">4.9 (189)</span>
+                    </div>
+                    <button class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-blue-600 text-white text-sm px-4 py-2 rounded-lg cursor-pointer">View</button>
+                </div>
+            </div>
+
+            <!-- Training 3 -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg border border-[#f3f4f6] dark:border-gray-700 p-4 shadow-sm flex flex-col h-full">
+                <img src="~/img/placeholder_img/flutter-training.svg" alt="Flutter Mobile Development" class="w-full h-32 object-cover rounded-lg mb-3" />
+                <h3 class="text-base font-semibold text-[#022b3a] dark:text-white mb-2">Flutter Mobile Development</h3>
+                <div class="mb-4 relative">
+                    <p class="text-sm text-[#4b5563] dark:text-gray-300 description-text">Build beautiful cross-platform mobile apps with Flutter and Dart including state management, animations, and platform-specific integrations.</p>
+                    <button class="text-xs text-[#1f7a8c] dark:text-blue-400 mt-1 read-more-btn">Read more</button>
+                </div>
+                <div class="mt-auto flex justify-between items-center">
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 text-yellow-400 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <span class="text-sm text-[#4b5563] dark:text-gray-400">4.7 (156)</span>
+                    </div>
+                    <button class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-blue-600 text-white text-sm px-4 py-2 rounded-lg cursor-pointer">View</button>
+                </div>
+            </div>
+
+            <!-- Training 4 -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg border border-[#f3f4f6] dark:border-gray-700 p-4 shadow-sm flex flex-col h-full">
+                <img src="~/img/placeholder_img/aws-training.svg" alt="AWS Cloud Fundamentals" class="w-full h-32 object-cover rounded-lg mb-3" />
+                <h3 class="text-base font-semibold text-[#022b3a] dark:text-white mb-2">AWS Cloud Fundamentals</h3>
+                <div class="mb-4 relative">
+                    <p class="text-sm text-[#4b5563] dark:text-gray-300 description-text">Learn cloud computing essentials with Amazon Web Services from scratch including EC2, S3, Lambda, RDS, VPC, IAM, and CloudFormation services with hands-on labs.</p>
+                    <button class="text-xs text-[#1f7a8c] dark:text-blue-400 mt-1 read-more-btn">Read more</button>
+                </div>
+                <div class="mt-auto flex justify-between items-center">
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 text-yellow-400 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <span class="text-sm text-[#4b5563] dark:text-gray-400">4.6 (203)</span>
+                    </div>
+                    <button class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-blue-600 text-white text-sm px-4 py-2 rounded-lg cursor-pointer">View</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+
+
+<script>
+    document.querySelectorAll('.read-more-btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const description = e.target.previousElementSibling;
+            description.classList.toggle('expanded');
+            e.target.textContent = description.classList.contains('expanded') ? 'Read less' : 'Read more';
+        });
+    });
+</script>
