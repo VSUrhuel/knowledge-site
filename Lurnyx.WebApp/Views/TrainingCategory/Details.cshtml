@@ -1,11 +1,13 @@
+@model Lurnyx.WebApp.Models.TrainingCategoryViewModel
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
 }
+
 <div class="max-w-7xl mx-auto p-6 bg-white rounded-2xl shadow-md">
     <!-- Header -->
-    <div class="flex justify-between items-center mb-6 w-full ">
-        <h1 class="text-3xl font-bold text-[#022b3a] mb-6">Programming Languages</h1>
-        <a href="@Url.Action("Index")"
+    <div class="flex justify-between items-center mb-6 w-full">
+        <h1 class="text-3xl font-bold text-[#022b3a] mb-6">@Model.Name</h1>
+        <a href="@Url.Action("Index", "TrainingCategory")"
             class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors flex items-center">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24"
                 stroke="currentColor">
@@ -14,14 +16,15 @@
             Back to List
         </a>
     </div>
+
     <!-- Hero Image -->
-    <img class="w-full h-60 object-cover rounded-xl mb-8" src="https://placehold.co/902x237"
-        alt="Programming Languages" />
+    <img class="w-full h-60 object-cover rounded-xl mb-8"
+        src="@(!string.IsNullOrEmpty(Model.CoverImage) ? Model.CoverImage : "https://placehold.co/902x237")"
+        alt="@Model.Name" />
 
     <!-- Description -->
     <p class="text-lg text-[#022b3a]/80 font-medium mb-10 text-center">
-        Lorem ipsum dolor sit amet consectetur. Commodo a in mauris neque consequat. Diam sollicitudin at senectus felis
-        commodo.
+        @Model.Description
     </p>
 
     <!-- Stats Cards -->
@@ -31,7 +34,7 @@
             <div class="w-full h-full rounded-lg mb-4 items-center flex justify-center">
                 <i class="fa-solid fa-book-open text-6xl text-[#022b3a]"></i>
             </div>
-            <span class="text-5xl font-bold text-[#022b3a] mb-2">4</span>
+            <span class="text-5xl font-bold text-[#022b3a] mb-2">@Model.TrainingCount</span>
             <span class="text-lg text-[#022b3a]/80 font-medium">TRAININGS</span>
         </div>
 
@@ -40,7 +43,7 @@
             <div class="w-full h-full rounded-lg mb-4 items-center flex justify-center">
                 <i class="fa-solid fa-file text-6xl text-[#022b3a]"></i>
             </div>
-            <span class="text-5xl font-bold text-[#022b3a] mb-2">9</span>
+            <span class="text-5xl font-bold text-[#022b3a] mb-2">@Model.TopicCount</span>
             <span class="text-lg text-[#022b3a] font-medium">TOPICS</span>
         </div>
     </div>
@@ -52,7 +55,7 @@
             <div class="w-8 h-8 border-2 border-gray-500 rounded-sm"></div>
             <div>
                 <p class="text-xs text-black/70 font-medium uppercase">CATEGORY ID</p>
-                <p class="text-lg text-black/70 font-bold">CAT-001</p>
+                <p class="text-lg text-black/70 font-bold">CAT-@Model.Id.ToString("D3")</p>
             </div>
         </div>
 
@@ -64,11 +67,11 @@
             <div class="flex-1 grid grid-cols-2">
                 <div>
                     <p class="text-xs text-black/70 font-medium uppercase">Created at:</p>
-                    <p class="text-lg text-black/70 font-bold">06/06/2025</p>
+                    <p class="text-lg text-black/70 font-bold">@Model.CreatedAt.ToString("MM/dd/yyyy")</p>
                 </div>
                 <div>
                     <p class="text-xs text-black/70 font-medium uppercase">Modified at:</p>
-                    <p class="text-lg text-black/70 font-bold">06/06/2025</p>
+                    <p class="text-lg text-black/70 font-bold">@Model.UpdatedAt.ToString("MM/dd/yyyy")</p>
                 </div>
             </div>
         </div>
