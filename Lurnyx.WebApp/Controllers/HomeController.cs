@@ -36,6 +36,12 @@ namespace Lurnyx.WebApp.Controllers
         }
 
         [Authorize]
+        public IActionResult Training()
+        {
+            return View();
+        }
+
+        [Authorize]
         public IActionResult Ratings()
         {
             return View();
