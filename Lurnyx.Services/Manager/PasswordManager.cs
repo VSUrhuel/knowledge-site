@@ -1,98 +1,44 @@
 ﻿using Microsoft.Extensions.Configuration;
-using System;
-using System.IO;
-using System.Security.Cryptography;
-using System.Text;
 
 namespace Lurnyx.Services.Manager
 {
     /// <summary>
-    /// Password Manager
+    /// Manages password hashing and verification using BCrypt.
     /// </summary>
-    public class PasswordManager
+    public static class PasswordManager
     {
-        /// <summary>
-        /// Gets or sets the secret key.
-        /// </summary>
-        public static string secretKey { get; set; }
+        private static int _workFactor = 15;
 
         /// <summary>
-        /// Sets up.
+        /// Configures the PasswordManager with settings from IConfiguration.
         /// </summary>
-        /// <param name="tokenAuthConfig">Token authentication configuration</param>
-        public static void SetUp(IConfigurationSection tokenAuthConfig)
+        /// <param name="configSection">The configuration section containing security settings.</param>
+        public static void SetUp(IConfigurationSection configSection)
         {
-            secretKey = tokenAuthConfig.GetValue<string>("SecretKey");
+            // Read the work factor from config, otherwise use the default.
+            _workFactor = configSection.GetValue<int?>("BcryptWorkFactor") ?? _workFactor;
         }
 
         /// <summary>
-        /// Encrypts the password.
+        /// Hashes a password with a randomly generated salt and a configured work factor.
         /// </summary>
-        /// <param name="password">The password.</param>
-        /// <returns></returns>
-        public static string EncryptPassword(string password)
+        /// <param name="password">The plaintext password to hash.</param>
+        /// <returns>The salted password hash.</returns>
+        public static string HashPassword(string password)
         {
-            byte[] iv = new byte[16];
-            byte[] aesKey = new byte[16];
-            byte[] array;
-
-            using (Aes aes = Aes.Create())
-            {
-                var keyBytes = Encoding.UTF8.GetBytes(secretKey);
-                Array.Copy(keyBytes, aesKey, Math.Min(keyBytes.Length, aesKey.Length));
-                aes.Key = aesKey;
-                aes.IV = iv;
-
-                ICryptoTransform encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
-
-                using (MemoryStream memoryStream = new MemoryStream())
-                {
-                    using (CryptoStream cryptoStream = new CryptoStream((Stream)memoryStream, encryptor, CryptoStreamMode.Write))
-                    {
-                        using (StreamWriter streamWriter = new StreamWriter((Stream)cryptoStream))
-                        {
-                            streamWriter.Write(password);
-                        }
-
-                        array = memoryStream.ToArray();
-                    }
-                }
-            }
-
-            return Convert.ToBase64String(array);
+            return BCrypt.Net.BCrypt.HashPassword(password, _workFactor);
         }
 
         /// <summary>
-        /// Decrypts the password.
+        /// Verifies that a plaintext password matches a stored hash.
         /// </summary>
-        /// <param name="encryptedPassword">The encrypted password.</param>
-        /// <returns></returns>
-        public static string DecryptPassword(string encryptedPassword)
+        /// <param name="password">The plaintext password to verify.</param>
+        /// <param name="storedHash">The hash stored in the database.</param>
+        /// <returns>True if the password matches the hash, otherwise false.</returns>
+        public static bool VerifyPassword(string password, string storedHash)
         {
-            byte[] iv = new byte[16];
-            byte[] aesKey = new byte[16];
-            byte[] buffer = Convert.FromBase64String(encryptedPassword);
-
-            using (Aes aes = Aes.Create())
-            {
-                var keyBytes = Encoding.UTF8.GetBytes(secretKey);
-                Array.Copy(keyBytes, aesKey, Math.Min(keyBytes.Length, aesKey.Length));
-                aes.Key = aesKey;
-                aes.IV = iv;
-                ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
-
-                using (MemoryStream memoryStream = new MemoryStream(buffer))
-                {
-                    using (CryptoStream cryptoStream = new CryptoStream((Stream)memoryStream, decryptor, CryptoStreamMode.Read))
-                    {
-                        using (StreamReader streamReader = new StreamReader((Stream)cryptoStream))
-                        {
-                            return streamReader.ReadToEnd();
-                        }
-                    }
-                }
-            }
+            // BCrypt.Verify automatically extracts the salt from the storedHash and compares.
+            return BCrypt.Net.BCrypt.Verify(password, storedHash);
         }
-
     }
 }

@@ -1,46 +1,50 @@
-﻿using Lurnyx.WebApp.Mvc;
-using AutoMapper;
-using Microsoft.AspNetCore.Http;
+﻿using AutoMapper;
+using Lurnyx.WebApp.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
 
 namespace Lurnyx.WebApp.Controllers
 {
-    /// <summary>
-    /// Home Controller
-    /// </summary>
     public class HomeController : ControllerBase<HomeController>
     {
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="httpContextAccessor"></param>
-        /// <param name="loggerFactory"></param>
-        /// <param name="configuration"></param>
-        /// <param name="localizer"></param>
-        /// <param name="mapper"></param>
         public HomeController(IHttpContextAccessor httpContextAccessor,
-                              ILoggerFactory loggerFactory,
-                              IConfiguration configuration,
-                              IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
+                             ILoggerFactory loggerFactory,
+                             IConfiguration configuration,
+                             IMapper mapper = null)
+            : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
-
         }
 
-        /// <summary>
-        /// Returns Home View.
-        /// </summary>
-        /// <returns> Home View </returns>
+        // Public landing page (future use)
+        [AllowAnonymous]
         public IActionResult Index()
         {
             return View();
         }
 
-        public IActionResult Create()
+        // ------ Protected Views (Require Login) ------
+        [Authorize]
+        public IActionResult Dashboard()
         {
             return View();
         }
 
+        [Authorize]
+        public IActionResult BrowseTrainings()
+        {
+            return View();
+        }
+
+        [Authorize]
+        public IActionResult Ratings()
+        {
+            return View();
+        }
+
+        [Authorize]
+        public IActionResult UserProfile()
+        {
+            return View();
+        }
     }
 }

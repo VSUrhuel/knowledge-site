@@ -28,11 +28,20 @@ configurer.ConfigureServices(appBuilder.Services);
 
 var app = appBuilder.Build();
 
+app.UseAuthentication();
+app.UseAuthorization();
+
 configurer.ConfigureApp(app, app.Environment);
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Account}/{action=Login}");
+
+app.MapControllerRoute(
+    name: "home-views",
+    pattern: "Home/{action}",
+    defaults: new { controller = "Home" });
+
 app.MapControllers();
 app.MapRazorPages();
 

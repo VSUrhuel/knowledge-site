@@ -9,6 +9,7 @@ This project is the primary codebase for the Lurnyx application, originally base
 Before you begin, ensure you have the following installed:
 
 - .NET 6.0 SDK
+- node or npm
 - Visual Studio 2022 or Visual Studio Code
 - Docker and Docker Compose (for non-Windows users)
 
@@ -22,7 +23,11 @@ Follow these steps in order to get the project running on your local machine.
 
 The first and most important step is to rename the solution from the generic `ASI.Basecode` template to `Lurnyx`. We have an automated script for this.
 
-> **Note for Linux/macOS users:** You may need to make the script executable first by running `chmod +x rename_project.sh`.
+> **Note for Linux/macOS users:** You may need to make the script executable first by running:
+
+```bash
+chmod +x rename_project.sh
+```
 
 From the root directory of the project, run the script:
 
@@ -48,11 +53,16 @@ Your local SQL Server Express (LocalDB) instance that comes with Visual Studio s
     ```
     This will download and start a SQL Server instance running in the background.
 
-### 3. Configure the Database Connection
+### 3. Configure App Secrets (appsettings.json)
 
-Open the file `Lurnyx.WebApp/appsettings.json` and modify the `DefaultConnection` string to point to your SQL server instance.
+The `appsettings.json` file contains secrets like your database connection string and is **not** included in source control. You must create this file locally by using the development template.
 
-**For Docker users, the connection string should look like this:**
+1.  Navigate to the `Lurnyx.WebApp` folder.
+2.  Create a new file named `appsettings.json`.
+3.  Copy the entire content from `appsettings.Development.json` and paste it into your new `appsettings.json` file.
+4.  In the new `appsettings.json`, modify the `DefaultConnection` string to point to your SQL server instance, replacing `"YOUR_STRONG_PASSWORD_HERE"` with the `SA_PASSWORD` you set in the `docker-compose.yml` file.
+
+**Example `DefaultConnection` for Docker users:**
 
 ```json
 "ConnectionStrings": {
@@ -60,7 +70,7 @@ Open the file `Lurnyx.WebApp/appsettings.json` and modify the `DefaultConnection
 }
 ```
 
-> **Important:** Replace `YOUR_STRONG_PASSWORD_HERE` with the `SA_PASSWORD` you set in the `docker-compose.yml` file.
+> **Important:** Replace `YOUR_STRONG_PASSWORD_HERE` with the `SA_PASSWORD` set in the `docker-compose.yml` file.
 
 ### 4. Apply Database Migrations
 
@@ -92,7 +102,20 @@ Open a terminal in the root directory and run the `dotnet restore` command. This
 dotnet restore
 ```
 
-### 6. Run the Application
+### 6. Frontend Asset Setup (Tailwind CSS)
+
+This project uses Tailwind CSS for styling. You'll need to install the npm packages and run the build script.
+
+1. Install Frontend Dependencies: From the root directory, run the following command. This will download all the necessary packages defined in package.json, including Tailwind CSS.
+   ```bash
+   npm install
+   ```
+2. Build and Watch CSS: This command will compile the input.css file into output.css and will continue watching for any changes you make to your view files or the input CSS. It's recommended to keep this running in a separate terminal while you are doing frontend development.
+   ```bash
+   npx tailwindcss -i Lurnyx.WebApp/wwwroot/css/input.css -o Lurnyx.WebApp/wwwroot/css/output.css --watch
+   ```
+
+### 7. Run the Application
 
 #### For Visual Studio Users
 
@@ -110,7 +133,7 @@ dotnet restore
 
 ---
 
-## Code Structure
+## Code Structure (From Alliance Software Inc. Base Code)
 
 The solution is divided into four main projects, promoting a clean separation of concerns.
 

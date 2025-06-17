@@ -4,18 +4,11 @@ using Lurnyx.Services.Manager;
 using Lurnyx.WebApp.Authentication;
 using Lurnyx.WebApp.Extensions.Configuration;
 using Lurnyx.WebApp.Models;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using System;
-using System.IO;
 using System.Text;
 
 namespace Lurnyx.WebApp
