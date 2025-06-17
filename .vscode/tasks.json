@@ -3,11 +3,7 @@
   "tasks": [
     {
       "label": "preLaunch",
-      "dependsOn": [
-        "Start Database Container",
-        "Run Tailwind CSS Watch",
-        "build"
-      ],
+      "dependsOn": ["Start Database Container", "Build Tailwind CSS", "build"],
       "dependsOrder": "sequence",
       "problemMatcher": []
     },
@@ -31,6 +27,21 @@
       "problemMatcher": []
     },
     {
+      "label": "Build Tailwind CSS",
+      "type": "shell",
+      "command": "npx",
+      "args": [
+        "tailwindcss",
+        "-i",
+        "Lurnyx.WebApp/wwwroot/css/input.css",
+        "-o",
+        "Lurnyx.WebApp/wwwroot/css/output.css"
+      ],
+      "problemMatcher": []
+    },
+    {
+      // This is the watch task. It is no longer part of the F5 launch sequence.
+      // You can now run this manually when you are actively working on the UI.
       "label": "Run Tailwind CSS Watch",
       "type": "shell",
       "command": "npx",
@@ -43,21 +54,7 @@
         "--watch"
       ],
       "isBackground": true,
-      "problemMatcher": {
-        "owner": "tailwindcss",
-        "pattern": {
-          "regexp": "Done in"
-        },
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": {
-            "regexp": "Rebuilding..."
-          },
-          "endsPattern": {
-            "regexp": "Done in"
-          }
-        }
-      }
+      "problemMatcher": []
     }
   ]
 }
