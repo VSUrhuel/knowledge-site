@@ -7,19 +7,28 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System.Threading.Tasks;
 using System.IO;
+using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
 
     public class TrainingCategoryController : ControllerBase<HomeController>
     {
+        private static List<TrainingViewModel> _trainings = new List<TrainingViewModel>
+        {
+            new TrainingViewModel { Id = 1, Title = "Introduction to Programming", Description = "Learn the basics of programming.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CategoryName = "Programming", AverageRating = 4.5f, Difficulty = TrainingDifficulty.BEGINNER},
+            new TrainingViewModel { Id = 2, Title = "Advanced Data Science", Description = "Deep dive into data science techniques.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CategoryName = "Data Science", AverageRating = 4.8f, Difficulty = TrainingDifficulty.ADVANCED},
+            new TrainingViewModel { Id = 3, Title = "Web Development Essentials", Description = "Build modern web applications.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CategoryName = "Web Development", AverageRating = 4.2f, Difficulty = TrainingDifficulty.INTERMEDIATE},
+            new TrainingViewModel { Id = 4, Title = "Mobile App Development", Description = "Create mobile applications for Android and iOS.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CategoryName = "Mobile Development", AverageRating = 4.6f, Difficulty = TrainingDifficulty.INTERMEDIATE},
+            new TrainingViewModel { Id = 5, Title = "Machine Learning Basics", Description = "Learn the fundamentals of machine learning.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now,  CategoryName = "Machine Learning", AverageRating = 4.7f, Difficulty = TrainingDifficulty.BEGINNER}
+        };
         private static List<TrainingCategoryViewModel> _trainingCategories = new List<TrainingCategoryViewModel>
         {
-            new TrainingCategoryViewModel { Id = 1, Name = "Programming", Description = "Learn programming languages", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, TrainingCount = 10, TopicCount = 5 },
-            new TrainingCategoryViewModel { Id = 2, Name = "Data Science", Description = "Explore data science concepts", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, TrainingCount = 8, TopicCount = 3 },
-            new TrainingCategoryViewModel { Id = 3, Name = "Web Development", Description = "Build modern web applications", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, TrainingCount = 12, TopicCount = 6 },
-            new TrainingCategoryViewModel { Id = 4, Name = "Mobile Development", Description = "Create mobile applications", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, TrainingCount = 6, TopicCount = 4 },
-            new TrainingCategoryViewModel { Id = 5, Name = "Machine Learning", Description = "Learn machine learning techniques", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, TrainingCount = 7, TopicCount = 2 },
+            new TrainingCategoryViewModel { Id = 1, Name = "Programming", Description = "Learn programming languages", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, TrainingCount = 10, TopicCount = 5, Trainings = _trainings.Where(t => t.CategoryName == "Programming").ToList() },
+            new TrainingCategoryViewModel { Id = 2, Name = "Data Science", Description = "Explore data science concepts", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, TrainingCount = 8, TopicCount = 3, Trainings = _trainings.Where(t => t.CategoryName == "Data Science").ToList() },
+            new TrainingCategoryViewModel { Id = 3, Name = "Web Development", Description = "Build modern web applications", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, TrainingCount = 12, TopicCount = 6, Trainings = _trainings.Where(t => t.CategoryName == "Data Science").ToList()  },
+            new TrainingCategoryViewModel { Id = 4, Name = "Mobile Development", Description = "Create mobile applications", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, TrainingCount = 6, TopicCount = 4 , Trainings = _trainings.Where(t => t.CategoryName == "Data Science").ToList()},
+            new TrainingCategoryViewModel { Id = 5, Name = "Machine Learning", Description = "Learn machine learning techniques", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, TrainingCount = 7, TopicCount = 2, Trainings = _trainings.Where(t => t.CategoryName == "Data Science").ToList() },
         };
 
         /// <summary>
