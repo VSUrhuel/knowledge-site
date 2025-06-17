@@ -84,6 +84,47 @@ namespace Lurnyx.Data.Migrations
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("ResourceMaterial", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            FileAccessUrl = "/downloads/setup-guide.pdf",
+                            FileSize = 1024,
+                            FileType = "PDF",
+                            Name = "Setup Guide",
+                            TopicId = 3,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            FileAccessUrl = "https://placehold.co/600x400/png",
+                            FileSize = 256,
+                            FileType = "PNG",
+                            Name = "MVC Diagram",
+                            TopicId = 4,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            FileAccessUrl = "/downloads/sample-project.zip",
+                            FileSize = 5120,
+                            FileType = "ZIP",
+                            Name = "Sample Project",
+                            TopicId = 5,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2
+                        });
                 });
 
             modelBuilder.Entity("Lurnyx.Data.Models.Topic", b =>
@@ -152,6 +193,78 @@ namespace Lurnyx.Data.Migrations
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("Topic", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "An overview of programming concepts.",
+                            DurationInMinutes = 25,
+                            Order = 1,
+                            Title = "What is Programming?",
+                            TrainingId = 1,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2,
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Understanding how to store information.",
+                            DurationInMinutes = 45,
+                            Order = 2,
+                            Title = "Variables and Data Types",
+                            TrainingId = 1,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2,
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Setting up your development environment.",
+                            DurationInMinutes = 30,
+                            Order = 1,
+                            Title = "Getting Started",
+                            TrainingId = 6,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2,
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "The Model-View-Controller pattern.",
+                            DurationInMinutes = 60,
+                            Order = 2,
+                            Title = "Understanding MVC",
+                            TrainingId = 6,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2,
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Using Entity Framework Core.",
+                            DurationInMinutes = 90,
+                            Order = 3,
+                            Title = "Working with Data",
+                            TrainingId = 6,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2,
+                            ViewCount = 0
+                        });
                 });
 
             modelBuilder.Entity("Lurnyx.Data.Models.Training", b =>
@@ -225,6 +338,97 @@ namespace Lurnyx.Data.Migrations
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("Training", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CoverImageUrl = "https://placehold.co/600x300/png",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Learn the basics of programming.",
+                            Difficulty = "BEGINNER",
+                            IsFeatured = true,
+                            Title = "Introduction to Programming",
+                            TrainingCategoryId = 1,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2,
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CoverImageUrl = "https://placehold.co/600x300/png",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Deep dive into data science techniques.",
+                            Difficulty = "ADVANCED",
+                            IsFeatured = true,
+                            Title = "Advanced Data Science",
+                            TrainingCategoryId = 2,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2,
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CoverImageUrl = "https://placehold.co/600x300/png",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Build modern web applications.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "Web Development Essentials",
+                            TrainingCategoryId = 3,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2,
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CoverImageUrl = "https://placehold.co/600x300/png",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Create mobile applications for Android and iOS.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = true,
+                            Title = "Mobile App Development",
+                            TrainingCategoryId = 4,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2,
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CoverImageUrl = "https://placehold.co/600x300/png",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Learn the fundamentals of machine learning.",
+                            Difficulty = "BEGINNER",
+                            IsFeatured = false,
+                            Title = "Machine Learning Basics",
+                            TrainingCategoryId = 5,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2,
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Build modern web apps with .NET.",
+                            Difficulty = "BEGINNER",
+                            IsFeatured = true,
+                            Title = "Introduction to ASP.NET Core",
+                            TrainingCategoryId = 3,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2,
+                            ViewCount = 0
+                        });
                 });
 
             modelBuilder.Entity("Lurnyx.Data.Models.TrainingCategory", b =>
@@ -277,6 +481,63 @@ namespace Lurnyx.Data.Migrations
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("TrainingCategory", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CoverImageUrl = "https://placehold.co/600x400/png",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Learn programming languages",
+                            Name = "Programming",
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CoverImageUrl = "https://placehold.co/600x400/png",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Explore data science concepts",
+                            Name = "Data Science",
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CoverImageUrl = "https://placehold.co/600x400/png",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Build modern web applications",
+                            Name = "Web Development",
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CoverImageUrl = "https://placehold.co/600x400/png",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Create mobile applications",
+                            Name = "Mobile Development",
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CoverImageUrl = "https://placehold.co/600x400/png",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Description = "Learn machine learning techniques",
+                            Name = "Machine Learning",
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2
+                        });
                 });
 
             modelBuilder.Entity("Lurnyx.Data.Models.TrainingRating", b =>
@@ -327,6 +588,52 @@ namespace Lurnyx.Data.Migrations
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("TrainingRating", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Comments = "Excellent course for beginners!",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 4,
+                            Rating = 5,
+                            TrainingId = 1,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 4
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Comments = "Good content, but could use more examples.",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 5,
+                            Rating = 4,
+                            TrainingId = 1,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 5
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Comments = "Very detailed and informative.",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 4,
+                            Rating = 5,
+                            TrainingId = 2,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 4
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Comments = "Great introduction to .NET!",
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 5,
+                            Rating = 5,
+                            TrainingId = 6,
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 5
+                        });
                 });
 
             modelBuilder.Entity("Lurnyx.Data.Models.User", b =>
@@ -394,6 +701,73 @@ namespace Lurnyx.Data.Migrations
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("User", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 1,
+                            Email = "superadmin@lurnyx.com",
+                            FirstName = "Super",
+                            LastName = "Admin",
+                            Password = "$2a$15$HE1QcaPGyjDQKmXyUrJWjuDX0fKoIka2i35x7pHY2UKiUEs0I9Q/u",
+                            Role = "SUPER_ADMIN",
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 2,
+                            Email = "admin@lurnyx.com",
+                            FirstName = "Admin",
+                            LastName = "User",
+                            Password = "$2a$15$wI.p3t2bh4fR54pvXjEwXu7GHtt5JIDY27VjxbGsAhLmnrMpIBGhO",
+                            Role = "ADMIN",
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 3,
+                            Email = "user@lurnyx.com",
+                            FirstName = "Generic",
+                            LastName = "User",
+                            Password = "$2a$15$cvwSHvFnhs1CLgc0JkjlluHqB4slWNO9IpHuE3sU.NhBJm7AGe6P.",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 1,
+                            Email = "john.doe@lurnyx.com",
+                            FirstName = "John",
+                            LastName = "Doe",
+                            Password = "$2a$15$E703lH1WB/tb4YSa4rtM7.B9wgOI9r35FBgyQnosmCn6WPckttOsy",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            CreatedBy = 1,
+                            Email = "jane.smith@lurnyx.com",
+                            FirstName = "Jane",
+                            LastName = "Smith",
+                            Password = "$2a$15$gXxVb36zpCVezSI5hV.voeJo/1ybp3DAHpuuzkwotiG.8e/G/k5kS",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 6, 17, 7, 48, 39, 917, DateTimeKind.Utc).AddTicks(1875),
+                            UpdatedBy = 1
+                        });
                 });
 
             modelBuilder.Entity("Lurnyx.Data.Models.UserResourceDownload", b =>

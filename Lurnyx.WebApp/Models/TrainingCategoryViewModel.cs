@@ -6,7 +6,7 @@ namespace Lurnyx.WebApp.Models
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public string CoverImage { get; set; } = null;
-        public IFormFile? ImageFile { get; set; }
+        public IFormFile ImageFile { get; set; }
         public DateTime CreatedAt { get; set; }
         public int TrainingCount { get; set; } = 0;
         public int TopicCount { get; set; } = 0;

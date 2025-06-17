@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "preLaunch",
+      "dependsOn": [
+        "Start Database Container",
+        "Run Tailwind CSS Watch",
+        "build"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "label": "build",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/Lurnyx.WebApp/Lurnyx.WebApp.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Start Database Container",
+      "type": "shell",
+      "command": "docker",
+      "args": ["compose", "up", "-d"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Tailwind CSS Watch",
+      "type": "shell",
+      "command": "npx",
+      "args": [
+        "tailwindcss",
+        "-i",
+        "Lurnyx.WebApp/wwwroot/css/input.css",
+        "-o",
+        "Lurnyx.WebApp/wwwroot/css/output.css",
+        "--watch"
+      ],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "tailwindcss",
+        "pattern": {
+          "regexp": "Done in"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "Rebuilding..."
+          },
+          "endsPattern": {
+            "regexp": "Done in"
+          }
+        }
+      }
+    }
+  ]
+}

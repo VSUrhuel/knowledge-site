@@ -237,6 +237,7 @@ namespace Lurnyx.Data
 
             #endregion
 
+            DataSeeder.Seed(modelBuilder);
             OnModelCreatingPartial(modelBuilder);
         }
     }
