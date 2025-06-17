@@ -945,6 +945,9 @@
   .justify-start {
     justify-content: flex-start;
   }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
   .gap-3 {
     gap: calc(var(--spacing) * 3);
   }
@@ -1187,6 +1190,12 @@
   .bg-\[\#bfdbf7\]\/90 {
     background-color: color-mix(in oklab, #bfdbf7 90%, transparent);
   }
+  .bg-\[\#bfe5f0\] {
+    background-color: #bfe5f0;
+  }
+  .bg-\[\#caffda\] {
+    background-color: #caffda;
+  }
   .bg-\[\#e1e5f2\] {
     background-color: #e1e5f2;
   }
@@ -1324,6 +1333,12 @@
   }
   .pr-5 {
     padding-right: calc(var(--spacing) * 5);
+  }
+  .pr-8 {
+    padding-right: calc(var(--spacing) * 8);
+  }
+  .pr-10 {
+    padding-right: calc(var(--spacing) * 10);
   }
   .pb-4 {
     padding-bottom: calc(var(--spacing) * 4);
@@ -1478,6 +1493,9 @@
   }
   .text-\[\#022b3a\]\/80 {
     color: color-mix(in oklab, #022b3a 80%, transparent);
+  }
+  .text-\[\#00551c\] {
+    color: #00551c;
   }
   .text-\[\#056588\] {
     color: #056588;
@@ -1986,6 +2004,16 @@
       }
     }
   }
+  .disabled\:cursor-not-allowed {
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+  .disabled\:opacity-50 {
+    &:disabled {
+      opacity: 50%;
+    }
+  }
   .sm\:mb-5 {
     @media (width >= 40rem) {
       margin-bottom: calc(var(--spacing) * 5);
@@ -2075,6 +2103,11 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
+  .md\:flex-row {
+    @media (width >= 48rem) {
+      flex-direction: row;
+    }
+  }
   .lg\:mb-7 {
     @media (width >= 64rem) {
       margin-bottom: calc(var(--spacing) * 7);
@@ -2125,6 +2158,11 @@
       border-color: rgba(255,255,255,0.2);
     }
   }
+  .dark\:border-gray-600 {
+    @media (prefers-color-scheme: dark) {
+      border-color: var(--color-gray-600);
+    }
+  }
   .dark\:border-white {
     @media (prefers-color-scheme: dark) {
       border-color: var(--color-white);
@@ -2164,6 +2202,16 @@
       background-color: #1C4858;
     }
   }
+  .dark\:bg-\[\#1F7A8C\] {
+    @media (prefers-color-scheme: dark) {
+      background-color: #1F7A8C;
+    }
+  }
+  .dark\:bg-\[\#2A8793\] {
+    @media (prefers-color-scheme: dark) {
+      background-color: #2A8793;
+    }
+  }
   .dark\:bg-\[\#2d92a6\] {
     @media (prefers-color-scheme: dark) {
       background-color: #2d92a6;
@@ -2177,6 +2225,16 @@
   .dark\:bg-\[\#022b3a\] {
     @media (prefers-color-scheme: dark) {
       background-color: #022b3a;
+    }
+  }
+  .dark\:bg-\[\#033F55\] {
+    @media (prefers-color-scheme: dark) {
+      background-color: #033F55;
+    }
+  }
+  .dark\:bg-\[\#02465E\] {
+    @media (prefers-color-scheme: dark) {
+      background-color: #02465E;
     }
   }
   .dark\:bg-\[\#163743\] {
@@ -2289,6 +2347,11 @@
       color: var(--color-gray-300);
     }
   }
+  .dark\:text-gray-400 {
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-gray-400);
+    }
+  }
   .dark\:text-red-300 {
     @media (prefers-color-scheme: dark) {
       color: var(--color-red-300);
@@ -2343,6 +2406,15 @@
       }
     }
   }
+  .dark\:hover\:bg-\[\#3BADBC\] {
+    @media (prefers-color-scheme: dark) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: #3BADBC;
+        }
+      }
+    }
+  }
   .dark\:hover\:bg-\[\#3aa5c0\] {
     @media (prefers-color-scheme: dark) {
       &:hover {
@@ -2352,11 +2424,32 @@
       }
     }
   }
+  .dark\:hover\:bg-\[\#054E68\] {
+    @media (prefers-color-scheme: dark) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: #054E68;
+        }
+      }
+    }
+  }
   .dark\:hover\:bg-\[\#255D72\] {
     @media (prefers-color-scheme: dark) {
       &:hover {
         @media (hover: hover) {
           background-color: #255D72;
+        }
+      }
+    }
+  }
+  .dark\:hover\:bg-gray-700\/50 {
+    @media (prefers-color-scheme: dark) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: color-mix(in srgb, oklch(37.3% 0.034 259.733) 50%, transparent);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab, var(--color-gray-700) 50%, transparent);
+          }
         }
       }
     }
