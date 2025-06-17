@@ -1,7 +1,6 @@
 using Lurnyx.Data.Models;
 using Microsoft.EntityFrameworkCore;
 using static Lurnyx.Resources.Constants.Enums;
-using BCrypt.Net;
 
 namespace Lurnyx.Data
 {
@@ -13,6 +12,7 @@ namespace Lurnyx.Data
         public static void Seed(ModelBuilder modelBuilder)
         {
             var now = DateTime.UtcNow;
+            int workFactor = 15;
 
             // 1. Seed Users
             var users = new List<User>
@@ -23,7 +23,7 @@ namespace Lurnyx.Data
                     FirstName = "Super",
                     LastName = "Admin",
                     Email = "superadmin@lurnyx.com",
-                    Password = BCrypt.Net.BCrypt.HashPassword("superadmin", 15),
+                    Password = BCrypt.Net.BCrypt.HashPassword("superadmin", workFactor),
                     Role = UserRole.SUPER_ADMIN,
                     CreatedAt = now,
                     UpdatedAt = now,
@@ -36,7 +36,7 @@ namespace Lurnyx.Data
                     FirstName = "Admin",
                     LastName = "User",
                     Email = "admin@lurnyx.com",
-                    Password = BCrypt.Net.BCrypt.HashPassword("admin", 15),
+                    Password = BCrypt.Net.BCrypt.HashPassword("admin", workFactor),
                     Role = UserRole.ADMIN,
                     CreatedAt = now,
                     UpdatedAt = now,
@@ -49,15 +49,15 @@ namespace Lurnyx.Data
                     FirstName = "Generic",
                     LastName = "User",
                     Email = "user@lurnyx.com",
-                    Password = BCrypt.Net.BCrypt.HashPassword("user", 15),
+                    Password = BCrypt.Net.BCrypt.HashPassword("user", workFactor),
                     Role = UserRole.USER,
                     CreatedAt = now,
                     UpdatedAt = now,
                     CreatedBy = 3, 
                     UpdatedBy = 3  
                 },
-                new User { Id = 4, FirstName = "John", LastName = "Doe", Email = "john.doe@lurnyx.com", Password = BCrypt.Net.BCrypt.HashPassword("johndoe", 15), Role = UserRole.USER, CreatedAt = now, UpdatedAt = now, CreatedBy = 1, UpdatedBy = 1 },
-                new User { Id = 5, FirstName = "Jane", LastName = "Smith", Email = "jane.smith@lurnyx.com", Password = BCrypt.Net.BCrypt.HashPassword("janesmith", 15), Role = UserRole.USER, CreatedAt = now, UpdatedAt = now, CreatedBy = 1, UpdatedBy = 1 }
+                new User { Id = 4, FirstName = "John", LastName = "Doe", Email = "john.doe@lurnyx.com", Password = BCrypt.Net.BCrypt.HashPassword("johndoe", workFactor), Role = UserRole.USER, CreatedAt = now, UpdatedAt = now, CreatedBy = 1, UpdatedBy = 1 },
+                new User { Id = 5, FirstName = "Jane", LastName = "Smith", Email = "jane.smith@lurnyx.com", Password = BCrypt.Net.BCrypt.HashPassword("janesmith", workFactor), Role = UserRole.USER, CreatedAt = now, UpdatedAt = now, CreatedBy = 1, UpdatedBy = 1 }
             };
             modelBuilder.Entity<User>().HasData(users);
 
