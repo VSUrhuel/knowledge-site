@@ -11,6 +11,7 @@ namespace Lurnyx.WebApp.Models
         public int TrainingCount { get; set; } = 0;
         public int TopicCount { get; set; } = 0;
         public DateTime UpdatedAt { get; set; }
+        public List<TrainingViewModel> Trainings { get; set; } = new List<TrainingViewModel>();
         public int CreatedBy { get; set; } = 1;
         public int UpdatedBy { get; set; } = 1;
     }

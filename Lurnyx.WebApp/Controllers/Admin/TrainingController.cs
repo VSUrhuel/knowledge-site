@@ -48,8 +48,71 @@ namespace Lurnyx.WebApp.Controllers.Admin
         // GET: UserController/Details/5
         public IActionResult Details(int id)
         {
-            // Placeholder for details logic
-            return View();
+            var training = _trainings.FirstOrDefault(t => t.Id == id);
+            if (training == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            return View(training);
+        }
+
+        public IActionResult Create()
+        {
+            return View(new TrainingViewModel());
+        }
+
+        [HttpPost]
+        public IActionResult Create(TrainingViewModel training)
+        {
+            if(ModelState.IsValid)
+            {
+                training.Id = _trainings.Count+1;
+                training.CreatedAt = DateTime.Now;
+                training.UpdatedAt = DateTime.Now;
+                _trainings.Add(training);
+                return RedirectToAction("Index");
+            }
+            return View(training);
+        }
+        public IActionResult Edit(int id)
+        {
+            var training = _trainings.FirstOrDefault(t => t.Id == id);
+            if (training == null)
+            {
+                return NotFound();
+            }
+            return View(training);
+        }
+
+        // Saving of Image was not yet implemented for the meantime
+        [HttpPost]
+        public IActionResult Edit(int id, TrainingViewModel training)
+        {
+            if(ModelState.IsValid)
+            {
+                var existingTraining = _trainings.FirstOrDefault(t => t.Id == id);
+                if(existingTraining != null)
+                {
+                    existingTraining.Title = training.Title;
+                    existingTraining.Description = training.Description;
+                    existingTraining.UpdatedAt = DateTime.Now;
+                    // Logic for saving the image is here
+                    return RedirectToAction("Index");
+                }
+                
+            }
+            return View(training);
+        }
+
+        [HttpPost]
+        public IActionResult Delete(int id, TrainingViewModel training)
+        {
+            var existingTraining = _trainings.FirstOrDefault(t => t.Id == id);
+            if(existingTraining != null)
+            {
+                _trainings.Remove(existingTraining);
+            }
+            return RedirectToAction("Index");
         }
     }
 
