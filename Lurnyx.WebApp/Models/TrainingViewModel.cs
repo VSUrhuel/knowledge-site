@@ -1,4 +1,3 @@
-using Humanizer;
 using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.WebApp.Models
@@ -8,8 +7,8 @@ namespace Lurnyx.WebApp.Models
         public int Id { get; set; }
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
-        public string CoverImage { get; set; } = null;
-        public IFormFile? ImageFile { get; set; }
+        public string CoverImage { get; set; } = string.Empty;
+        public IFormFile ImageFile { get; set; }
         public TrainingDifficulty Difficulty { get; set; }
         public string CategoryName { get; set; } = string.Empty;
         public float AverageRating { get; set; } = 0.0f;
