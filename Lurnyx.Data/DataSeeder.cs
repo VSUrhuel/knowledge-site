@@ -9,7 +9,7 @@ namespace Lurnyx.Data {
   public static class DataSeeder {
     public static void Seed(ModelBuilder modelBuilder) {
       var now = DateTime.UtcNow;
-      int workFactor = 15;
+      int workFactor = 12;
 
       // 1. Seed Users
       var users = new List < User > {
