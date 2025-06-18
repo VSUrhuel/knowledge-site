@@ -1,5 +1,10 @@
 ﻿@using Microsoft.AspNetCore.Http
 @inject IHttpContextAccessor HttpContextAccessor
+@{
+    var profileImageUrl = User.Claims.FirstOrDefault(c => c.Type == "profile_image_url")?.Value;
+    var finalImageUrl = string.IsNullOrEmpty(profileImageUrl) ? Url.Content("~/img/profile-logo.png") : Url.Content(profileImageUrl);
+}
+
 
 @section styles {
     <link rel="stylesheet" href="~/css/output.css?v=1.0.0" />
@@ -44,8 +49,8 @@
             <!-- User Profile - Far Right -->
             <div class="flex-shrink-0 flex items-center space-x-3">
                 <div class="cursor-pointer relative" id="profileDropdown">
-                    <img src="~/img/profile-logo.png"
-                         alt="Profile"
+                    <img src="@finalImageUrl"
+                         alt="Profile Photo"
                          class="w-10 h-10 rounded-full object-cover border-2 border-white dark:border-[#bfdbf7] hover:border-teal-300 dark:hover:border-[#bfdbf7] transition-colors duration-200" />
 
                     <!-- Dropdown Menu -->
