@@ -84,6 +84,11 @@ namespace Lurnyx.WebApp.Authentication
                 new Claim(ClaimTypes.Role, user.Role.ToString(), ClaimValueTypes.String, Const.Issuer)
 
             };
+
+            if (!string.IsNullOrEmpty(user.ProfileImageUrl))
+            {
+                claims.Add(new Claim("profile_image_url", user.ProfileImageUrl, ClaimValueTypes.String, Const.Issuer));
+            }
             return new ClaimsIdentity(claims, Const.AuthenticationScheme);
         }
 
