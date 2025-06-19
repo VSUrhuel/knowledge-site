@@ -16,17 +16,19 @@
 </div>
 
 <div class="min-h-screen p-8 dark:text-gray-100">
-    <!-- Back button -->
-    <div class="mb-8">
-        <a href="@Url.Action("Training", "Home")" class="text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white">
-            <img src="~/img/backbutton.svg" alt="Back Button" class="h-[33px] w-[27px] dark:hidden" />
-            <img src="~/img/backbuttondark.svg" alt="Back Button" class="h-[33px] w-[27px] hidden dark:block" />
-        </a>
-    </div>
 
     <!-- Main container -->
     <div class="max-w-7xl mx-auto bg-white dark:bg-gray-800/30 rounded-xl border border-gray-200 dark:border-white/20 shadow-sm backdrop-blur-sm p-8">
-        <h1 class="text-5xl font-bold text-gray-900 dark:text-white">Training Materials</h1>
+
+        <div class="flex justify-between items-center">
+
+            <h1 class="text-5xl font-bold text-gray-900 dark:text-white">Training Materials</h1>
+
+            <a href="@Url.Action("Training", "Home")" class="text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white">
+                <img src="~/img/backbutton.svg" alt="Back Button" class="h-[33px] w-[27px] dark:hidden" />
+                <img src="~/img/backbuttondark.svg" alt="Back Button" class="h-[33px] w-[27px] hidden dark:block" />
+            </a>
+        </div>
         </br>
         <!-- Topic 1 -->
         <div class="mb-16">
