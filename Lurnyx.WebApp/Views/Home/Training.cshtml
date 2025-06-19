@@ -1,11 +1,21 @@
 ﻿@{
     ViewBag.LoginView = true;
     ViewData["Title"] = "Lurnyx Training";
-    // Get the previous page URL from the referrer header or default to Dashboard
+
+    // Get the previous page URL from the referrer header
     string previousPageUrl = Context.Request.Headers["Referer"].ToString();
-    if (string.IsNullOrEmpty(previousPageUrl))
+
+    // Default to Dashboard
+    string defaultBackUrl = Url.Action("Dashboard", "Home");
+
+    // Check if the referrer contains "BrowseTrainings" (case insensitive)
+    if (!string.IsNullOrEmpty(previousPageUrl))
     {
-        previousPageUrl = Url.Action("Index", "Dashboard");
+        // If coming from Browse Trainings, keep that as the back URL
+        if (previousPageUrl.IndexOf("BrowseTrainings", StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            defaultBackUrl = previousPageUrl;
+        }
     }
 }
 
@@ -25,7 +35,7 @@
     <div class="max-w-7xl mx-auto bg-white dark:bg-gray-800/30 rounded-xl border border-gray-200 dark:border-white/20 shadow-sm backdrop-blur-sm">
         <!-- Back button -->
         <div class="flex justify-end p-6">
-            <a href="@previousPageUrl" class="text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white">
+            <a href="@defaultBackUrl" class="text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white">
                 <img src="~/img/backbutton.svg" alt="Back Button" class="h-[33px] w-[27px] dark:hidden" />
                 <img src="~/img/backbuttondark.svg" alt="Back Button" class="h-[33px] w-[27px] hidden dark:block" />
             </a>
