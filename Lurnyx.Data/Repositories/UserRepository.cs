@@ -1,5 +1,7 @@
 ﻿using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Models;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace Lurnyx.Data.Repositories
 {
@@ -32,6 +34,19 @@ namespace Lurnyx.Data.Repositories
         {
             return this.GetDbSet<User>();
         }
+
+        public void UpdateUser(User user)
+        {
+            var existingUser = GetDbSet<User>().Local.FirstOrDefault(x => x.Id == user.Id);
+
+            this.GetDbSet<User>().Update(user);
+        }
+
+        public void DeleteUser(User user)
+        {
+            // Soft Delte logic here
+        }
+
 
     }
 }

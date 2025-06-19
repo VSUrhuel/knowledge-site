@@ -9,5 +9,9 @@ namespace Lurnyx.Services.Interfaces
         LoginResult AuthenticateUser(string email, string password, ref User user);
         void RegisterUser(UserViewModel model);
         // Add other methods as needed, e.g., GetUserProfile, UpdateUserProfile, etc.
+        List<UserViewModel> GetAllUsers();
+        UserViewModel GetUserById(int id);
+        void AddNewUser(UserViewModel user);
+        void UpdateUser(UserViewModel user);
     }
 }
