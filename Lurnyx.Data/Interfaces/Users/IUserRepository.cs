@@ -9,6 +9,6 @@ namespace Lurnyx.Data.Interfaces
         bool UserExists(string email);
         void AddUser(User user);
         void UpdateUser(User user);
-        void DeleteUser(User user);
+        void DeleteUser(User user, int userId);
     }
 }

@@ -13,5 +13,6 @@ namespace Lurnyx.Services.Interfaces
         UserViewModel GetUserById(int id);
         void AddNewUser(UserViewModel user);
         void UpdateUser(UserViewModel user);
+        void DeleteUser(int id);
     }
 }

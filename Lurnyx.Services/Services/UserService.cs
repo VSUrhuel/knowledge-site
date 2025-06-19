@@ -5,7 +5,7 @@ using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.Manager;
 using Lurnyx.Services.ServiceModels;
 using static Lurnyx.Resources.Constants.Enums;
-
+using Microsoft.AspNetCore.Http;
 
 namespace Lurnyx.Services.Services
 {
@@ -14,12 +14,14 @@ namespace Lurnyx.Services.Services
         private readonly IUserRepository _repository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UserService(IUserRepository repository, IUnitOfWork unitOfWork, IMapper mapper)
+        public UserService(IUserRepository repository, IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
             _repository = repository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public LoginResult AuthenticateUser(string email, string password, ref User user)
@@ -74,8 +76,12 @@ namespace Lurnyx.Services.Services
             List<UserViewModel> usersViewModels = new List<UserViewModel>();
             foreach (var user in users)
             {
+                if(user.DeletedAt != null)
+                {
+                    continue;
+                }
                 var userViewModel = _mapper.Map<UserViewModel>(user);
-               
+
                 usersViewModels.Add(userViewModel);
             }
             return usersViewModels;
@@ -85,7 +91,7 @@ namespace Lurnyx.Services.Services
         {
             var user = _repository.GetUserById(id);
             return _mapper.Map<UserViewModel>(user);
-            
+
         }
 
         public void AddNewUser(UserViewModel model)
@@ -107,8 +113,9 @@ namespace Lurnyx.Services.Services
 
             _unitOfWork.SaveChanges();
 
-            user.CreatedBy = user.Id;
-            user.UpdatedBy = user.Id;
+            var currentUserId = GetCurrentUserId();
+            user.CreatedBy = currentUserId;
+            user.UpdatedBy = currentUserId;
 
             _unitOfWork.SaveChanges();
 
@@ -126,11 +133,39 @@ namespace Lurnyx.Services.Services
             user.LastName = model.LastName;
             user.Role = model.Role;
             user.UpdatedAt = DateTime.UtcNow;
-            // Logic for getting the current user ID here
+
+            // Get current user ID from claims
+            var currentUserId = GetCurrentUserId();
+            user.UpdatedBy = currentUserId;
 
             _repository.UpdateUser(user);
             _unitOfWork.SaveChanges();
+        }
+        
+        public void DeleteUser(int id)
+        {
+            var user = _repository.GetUserById(id);
+            if (user == null)
+            {
+                throw new KeyNotFoundException("User not found.");
+            }
 
+            var currentUserId = GetCurrentUserId();
+            _repository.DeleteUser(user, currentUserId);
+            _unitOfWork.SaveChanges();
+        }
+
+        private int GetCurrentUserId()
+        {
+            var userIdClaim = _httpContextAccessor.HttpContext?.User?
+                .FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
+
+            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
+            {
+                throw new UnauthorizedAccessException("User is not authenticated");
+            }
+
+            return currentUserId;
         }
     }
 

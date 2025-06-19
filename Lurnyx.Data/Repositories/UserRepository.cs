@@ -42,9 +42,16 @@ namespace Lurnyx.Data.Repositories
             this.GetDbSet<User>().Update(user);
         }
 
-        public void DeleteUser(User user)
+        public void DeleteUser(User user, int currentUserId)
         {
-            // Soft Delte logic here
+            var existingUser = GetDbSet<User>().Local.FirstOrDefault(x => x.Id == user.Id);
+            var currentUser = GetUserById(currentUserId);
+            if (existingUser != null)
+            {
+                existingUser.DeletedAt = DateTime.Now;
+                existingUser.DeletedBy = currentUserId;
+                existingUser.DeletedByUser = currentUser;
+            }
         }
 
 
