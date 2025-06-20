@@ -36,6 +36,18 @@ namespace Lurnyx.WebApp.Controllers
         }
 
         [Authorize(Roles = "SUPER_ADMIN,USER")]
+        public IActionResult Training()
+        {
+            return View();
+        }
+
+        [Authorize(Roles = "SUPER_ADMIN,USER")]
+        public IActionResult TrainingMaterials()
+        {
+            return View();
+        }
+
+        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult Ratings()
         {
             return View();
