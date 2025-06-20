@@ -22,14 +22,14 @@ namespace Lurnyx.WebApp.Controllers
             return View();
         }
 
-        // ------ Protected Views (Require Login) ------
-        [Authorize]
+        // Protected Views (Require Login)
+        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult Dashboard()
         {
             return View();
         }
 
-        [Authorize]
+        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult BrowseTrainings()
         {
             return View();
@@ -47,13 +47,13 @@ namespace Lurnyx.WebApp.Controllers
             return View();
         }
 
-        [Authorize]
+        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult Ratings()
         {
             return View();
         }
 
-        [Authorize]
+        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult UserProfile()
         {
             return View();

@@ -1,0 +1,450 @@
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container px-4 py-8 mx-auto">
+    <!-- Page Heading -->
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-2xl font-bold text-gray-800">Add New Topic</h1>
+        <a href="@Url.Action("Index")"
+            class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+            Back to List
+        </a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="w-full bg-white rounded-lg shadow-sm p-6">
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Left Column -->
+            <div class="space-y-6">
+                <!-- Topic Title -->
+                <div>
+                    <label class="block text-lg font-medium text-gray-700 mb-2">Topic Title</label>
+                    <input name="Title"
+                        class="block w-full rounded-lg bg-white py-3 px-4 text-base text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20"
+                        placeholder="Enter training title">
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label class="block text-lg font-medium text-gray-700 mb-2">Description</label>
+                    <textarea name="Description" rows="4"
+                        class="block w-full rounded-lg bg-white py-3 px-4 text-base text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20"
+                        placeholder="Enter topic description"></textarea>
+                </div>
+
+                <!-- Training Selection -->
+                <div>
+                    <label class="block text-lg font-medium text-gray-700 mb-2">Training</label>
+                    <div class="relative">
+                        <select name="TrainingId"
+                            class="block w-full rounded-lg bg-white py-3 px-4 text-base text-gray-900 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20 appearance-none">
+                            <option value="">Select training</option>
+                            <!-- Options would be populated here -->
+                        </select>
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Size/Length Fields Container -->
+                <h1 class="text-lg font-medium text-gray-700 mb-2">Resources Meta Data</h1>
+                <div id="sizeFieldsContainer" class="mt-4 space-y-4">
+                    <!-- Size fields will be added here dynamically -->
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-6">
+                <!-- Topic Cover Image -->
+                <div>
+                    <label class="block text-lg font-medium text-gray-700 mb-4">Topic Cover Image</label>
+
+                    <!-- Image Preview Container -->
+                    <div id="imagePreviewContainer" class="hidden mb-4">
+                        <img id="imagePreview" class="w-full h-56 object-cover rounded-xl" src="" alt="Topic preview">
+                        <button type="button" onclick="clearImage()"
+                            class="mt-2 text-sm text-red-600 hover:text-red-800">
+                            Remove Image
+                        </button>
+                    </div>
+
+                    <div id="uploadArea">
+                        <div
+                            class="flex flex-col h-56 items-center justify-center rounded-md border-2 border-dashed border-gray-300 px-6 py-8 focus-within:border-[#022B3A] focus-within:outline-none hover:border-gray-400 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-3" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <div class="flex items-center">
+                                <label for="ImageFile" class="cursor-pointer">
+                                    <span
+                                        class="px-4 py-2 border border-[#022B3A] text-[#022B3A] font-semibold rounded-lg hover:bg-[#022B3A]/10 transition-colors">
+                                        Upload Cover Image
+                                    </span>
+                                    <input type="file" id="ImageFile" name="CoverImage" class="sr-only"
+                                        accept="image/png, image/jpeg" onchange="previewImage(this)">
+                                </label>
+                            </div>
+                            <p class="mt-2 text-xs text-gray-500">PNG, JPG up to 10MB</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources Section -->
+                <div>
+                    <label class="block text-lg font-medium text-gray-700 mb-2">Resources</label>
+                    <div class="flex items-center space-x-4 bg-gray-100 p-2 rounded-lg mb-4">
+                        <button type="button" onclick="changeResourceType('image')"
+                            class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors"
+                            data-type="image">
+                            <i class="fa-regular fa-image text-md mr-3"></i>
+                            Images
+                        </button>
+                        <button type="button" onclick="changeResourceType('document')"
+                            class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors"
+                            data-type="document">
+                            <i class="fa-solid fa-file text-md mr-3"></i> Documents
+                        </button>
+                        <button type="button" onclick="changeResourceType('video')"
+                            class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors"
+                            data-type="video">
+                            <i class="fa-solid fa-video text-md mr-3"></i> Videos
+                        </button>
+                        <button type="button" onclick="changeResourceType('other')"
+                            class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors"
+                            data-type="other">
+                            <i class="fa-solid fa-file-zipper text-md mr-3"></i> Others
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Resource Upload Areas -->
+                    <div id="resourceUploadContainer">
+                        <!-- This will be populated dynamically based on resource type -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-8 flex justify-end">
+            <button type="submit"
+                class="px-6 py-3 bg-[#022B3A] text-white font-medium rounded-lg hover:bg-[#022B3A]/90 transition-colors">
+                Create Topic
+            </button>
+        </div>
+    </form>
+</div>
+<script>
+    // Configuration for each resource type
+    const RESOURCE_TYPES = {
+        image: {
+            accept: 'image/png, image/jpeg, image/gif',
+            description: 'PNG, JPG, GIF up to 10MB',
+            uploadText: 'Upload Image',
+            icon: '<i class="fa-regular fa-image text-2xl mb-3"></i>',
+            previewIcon: '<i class="fa-regular fa-image text-[#6634ef] text-xl"></i>',
+            bgPreviewIcon: 'bg-[#6634ef]/10',
+            sizeLabel: 'Size (MB)'
+        },
+        document: {
+            accept: '.pdf,.doc,.docx,.txt',
+            description: 'PDF, DOC, DOCX, TXT up to 25MB',
+            uploadText: 'Upload Document',
+            icon: '<i class="fa-solid fa-file text-2xl mb-3"></i>',
+            previewIcon: '<i class="fa-solid fa-file text-[#fb4a4d]  top-1 right-0 text-xl"></i>',
+            bgPreviewIcon: 'bg-[#fb4a4d]/10',
+            sizeLabel: 'Page Count'
+        },
+        video: {
+            accept: 'video/mp4, video/quicktime',
+            description: 'MP4, MOV up to 100MB',
+            uploadText: 'Upload Video',
+            icon: '<i class="fa-solid fa-video text-2xl mb-3"></i>',
+            previewIcon: ' <i class="fa-solid fa-video text-xl text-[#7370ff]"></i>',
+            bgPreviewIcon: 'bg-[#7370ff]/10',
+            sizeLabel: 'Duration (minutes)'
+        },
+        other: {
+            accept: '*',
+            description: 'Any file type up to 50MB',
+            uploadText: 'Upload File',
+            icon: '<i class="fa-solid fa-file-zipper text-2xl mb-3"></i>',
+            previewIcon: ' <i class="fa-solid fa-file-zipper text-xl text-black/80"></i>',
+            bgPreviewIcon: 'bg-black/10',
+            sizeLabel: 'Size (MB)'
+        }
+    };
+
+    const uploadedFiles = {
+        image: [],
+        video: [],
+        document: [],
+        other: []
+    };
+
+    // Track resource counts and current type
+    let currentType = 'image';
+    const resourceCounts = {
+        image: 0,
+        video: 0,
+        document: 0,
+        other: 0
+    };
+    const MAX_RESOURCES = 5;
+
+    // Change the current resource type
+    function setResourceType(type) {
+        currentType = type;
+        updateTypeButtons();
+        updateUploadAreas();
+    }
+
+    // Update active/inactive state of type buttons
+    function updateTypeButtons() {
+        document.querySelectorAll('.resource-type-btn').forEach(btn => {
+            const isActive = btn.dataset.type === currentType;
+            btn.classList.toggle('bg-white', isActive);
+            btn.classList.toggle('text-black', isActive);
+            btn.classList.toggle('text-black/50', !isActive);
+        });
+    }
+
+    function changeResourceType(type) {
+        setResourceType(type);
+        updateUploadAreas();
+    }
+
+    // Add a new resource upload area
+    function addResource() {
+        if (resourceCounts[currentType] >= MAX_RESOURCES) return;
+
+        resourceCounts[currentType]++;
+        updateUploadAreas();
+        addSizeInput(resourceCounts[currentType]);
+    }
+
+    // Remove a resource upload area
+    function removeResource(index) {
+        resourceCounts[currentType]--;
+        document.getElementById(`sizeField_${currentType}_${index}`)?.remove();
+        document.getElementById(`previewContainer_${index}`)?.remove();
+
+        // Remove the file from uploadedFiles array
+        if (uploadedFiles[currentType] && uploadedFiles[currentType][index - 1]) {
+            uploadedFiles[currentType].splice(index - 1, 1);
+        }
+
+        updateUploadAreas();
+    }
+
+    // Update all upload areas for current type
+    function updateUploadAreas() {
+        const container = document.getElementById('resourceUploadContainer');
+        if (!container) return;
+
+        const config = RESOURCE_TYPES[currentType];
+
+        container.innerHTML = '';
+
+        // Clear the container
+
+
+        // Create upload areas for each resource of current type
+        for (let i = 1; i <= resourceCounts[currentType]; i++) {
+            // Restore preview if it exists for this type and index
+            console.log(uploadedFiles[currentType]);
+            console.log(uploadedFiles[currentType][i - 1]);
+
+            const areaHTML = createUploadAreaHTML(config, i);
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = areaHTML;
+            container.appendChild(tempDiv);
+
+            if (uploadedFiles[currentType] && uploadedFiles[currentType][i - 1]) {
+                const uploadArea = document.getElementById(`uploadArea-${currentType}-${i}`);
+                const previewContainer = document.getElementById(`previewContainer_${i}`);
+                console.log(uploadArea);
+                console.log(previewContainer);
+                if (uploadArea && previewContainer) {
+                    console.log(uploadedFiles[currentType][i]);
+                    console.log("previewContainer", previewContainer);
+                    uploadArea.classList.add('hidden');
+                    previewFile({
+                        name: uploadedFiles[currentType][i - 1].name,
+                        size: uploadedFiles[currentType][i - 1].size
+                    }, i);
+                    previewContainer.classList.remove('hidden');
+                }
+            }
+
+
+        }
+
+        // Add "Add Another" button if we haven't reached max
+        let sumCurrentResourceCount = 0;
+        for (const type in resourceCounts) {
+            sumCurrentResourceCount += resourceCounts[type];
+        }
+
+        if (sumCurrentResourceCount < MAX_RESOURCES) {
+            const addButtonHTML = createAddButtonHTML();
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = addButtonHTML;
+            container.appendChild(tempDiv);
+        }
+    }
+
+    // Create HTML for an upload area
+    function createUploadAreaHTML(config, index) {
+        return `
+            <div id="generalArea-${currentType}-${index}" class="resource-upload-area border border-gray-300 rounded-lg p-4 mb-4" data-resource-index="${index}">
+                <div id="uploadArea-${currentType}-${index}" class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6">
+                    ${config.icon}
+                    <div class="flex items-center">
+                        <label for="ResourceFile_${index}" class="cursor-pointer">
+                            <span class="px-4 py-2 border border-[#022B3A] text-[#022B3A] font-semibold rounded-lg hover:bg-[#022B3A]/10 transition-colors">
+                                ${config.uploadText} #${index}
+                            </span>
+                            <input type="file" id="ResourceFile_${index}" name="ResourceFiles" class="sr-only" 
+                                   accept="${config.accept}" onchange="previewFile(this, ${index})">
+                        </label>
+                    </div>
+                    <p class="mt-2 text-xs text-gray-500">${config.description}</p>
+                    
+                    <button type="button" onclick="removeResource(${index})" 
+                            class="mt-2 text-sm text-red-600 hover:text-red-800">
+                        Remove
+                    </button>
+                </div>
+                <div id="previewContainer_${index}" class="hidden w-full mt-4"></div>
+            </div>
+        `;
+    }
+
+    // Create HTML for "Add Another" button
+    function createAddButtonHTML() {
+        const typeName = currentType.charAt(0).toUpperCase() + currentType.slice(1);
+        return `
+            <button type="button" onclick="addResource()" class="w-full py-2 text-[#022B3A] font-medium hover:bg-[#022B3A]/10 rounded-lg transition-colors add-another-button">
+                + Add Another ${typeName}
+            </button>
+        `;
+    }
+
+    // Add size input field for a resource
+    function addSizeInput(index) {
+        const container = document.getElementById('sizeFieldsContainer');
+        const config = RESOURCE_TYPES[currentType];
+        const newDiv = document.createElement('div');
+        newDiv.id = `sizeField_${currentType}_${index}`;
+        console.log(container);
+        newDiv.innerHTML = `
+            <div id="sizeField_${currentType}_${index}" class="flex items-center space-x-4">
+                <div class="flex-1">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                        ${currentType.charAt(0).toUpperCase() + currentType.substring(1, currentType.length)} Resource #${index} ${config.sizeLabel}
+                    </label>
+                    <input type="number" name="resource_sizes[]"
+                        class="block w-full rounded-lg bg-white py-2 px-3 text-base text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20"
+                        placeholder="Enter ${config.sizeLabel.toLowerCase()}">
+                </div>
+            </div>
+        `;
+        container.appendChild(newDiv);
+    }
+
+    // Preview uploaded file
+    function previewFile(source, index) {
+        // Determine if source is a file input or direct file info
+        const isFileInput = source instanceof HTMLInputElement;
+        const file = isFileInput ? source.files[0] : null;
+        const name = isFileInput ? file.name : source.name;
+        const size = isFileInput ? (file.size / (1024 * 1024)).toFixed(1) : source.size;
+
+        if (!name) return;
+
+        const uploadArea = document.getElementById(`uploadArea-${currentType}-${index}`);
+        const previewContainer = document.getElementById(`previewContainer_${index}`);
+
+        if (!previewContainer) return;
+
+        // Hide upload area if it exists
+        if (uploadArea) {
+            uploadArea.classList.add('hidden');
+        }
+
+        // Create preview HTML
+        previewContainer.classList = 'flex items-center border border-gray-200 rounded-lg p-3';
+        previewContainer.innerHTML = `
+        <div id=previewContainer-${currentType}-${index}previewContainer-${currentType}-${index} class="w-10 h-12 ${RESOURCE_TYPES[currentType].bgPreviewIcon} rounded flex items-center justify-center mr-3 my-auto">
+            ${RESOURCE_TYPES[currentType].previewIcon}
+        </div>
+        <div class="flex-1">
+            <p class="text-sm font-medium">${name}</p>
+            <p class="text-xs text-gray-500">${size} MB</p>
+        </div>
+        <div class="flex gap-2">
+            <button type="button" class="text-gray-500 hover:text-gray-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+            </button>
+            <button type="button" class="text-gray-500 hover:text-gray-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+            </button>
+            <button class="text-gray-500 hover:text-gray-700" onclick="removeResource(${index})">
+                <i class="fa-solid fa-xmark w-4 h-4"></i>
+            </button>
+        </div>
+    `;
+
+        previewContainer.classList.remove('hidden');
+
+        // Store in uploadedFiles if it's a new file upload
+        if (isFileInput && file) {
+            console.log("File uploaded:", file);
+            uploadedFiles[currentType].push({
+                name: name,
+                size: size
+            });
+        }
+    }
+
+
+    // Preview cover image
+    function previewImage(input) {
+        const file = input.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('imagePreview').src = e.target.result;
+                document.getElementById('imagePreviewContainer').classList.remove('hidden');
+                document.getElementById('uploadArea').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Clear cover image
+    function clearImage() {
+        document.getElementById('ImageFile').value = '';
+        document.getElementById('imagePreviewContainer').classList.add('hidden');
+        document.getElementById('uploadArea').classList.remove('hidden');
+    }
+</script>

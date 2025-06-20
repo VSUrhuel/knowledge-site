@@ -1,0 +1,285 @@
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="w-full max-w-7xl bg-white rounded-xl shadow-sm overflow-hidden">
+    <!-- Header -->
+    <div class="flex justify-between items-center">
+        <div class="p-6">
+            <h1 class="text-2xl font-bold text-[#022b3a]">Topic Details</h1>
+        </div>
+        <a href="@Url.Action("Index")"
+            class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+            Back to List
+        </a>
+    </div>
+    <!-- Hero Image with Gradient Overlay -->
+    <div class="relative">
+        <img class="w-full h-72 object-cover" src="https://placehold.co/939x291" alt="Arrays and Functions" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#161515]/50 to-[#8c8c8c]/0 rounded-t-lg"></div>
+
+        <!-- Title and Tags -->
+        <div class="absolute bottom-6 left-6 space-y-4">
+            <div class="flex flex-wrap gap-2">
+                <div class="flex items-center bg-[#bfdbf7]/90 rounded-md px-3 py-1">
+                    <i class="fa-solid fa-layer-group w-5 text-center mr-3 "></i>
+                    <span class="text-sm font-medium text-[#022b3a]">C Programming</span>
+                </div>
+                <div class="flex items-center bg-[#1f7a8c]/90 rounded-md px-5 py-3">
+                    <i class="fa-solid fa-chalkboard-user w-5 text-center mr-3 text-white"></i>
+                    <span class="text-sm font-medium text-white">Programming Languages</span>
+                </div>
+            </div>
+            <h2 class="text-3xl font-bold text-white">Arrays and Functions</h2>
+        </div>
+    </div>
+
+    <!-- Author Info -->
+    <div class="flex items-center p-6 gap-4 border-b">
+        <div class="w-14 h-14 bg-gray-200 rounded-full"></div>
+        <div>
+            <p class="text-base font-medium text-gray-900">John Doe</p>
+            <p class="text-sm font-light text-gray-600">Created: 06/06/2025</p>
+        </div>
+        <div class="ml-auto flex items-center text-gray-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <span class="text-sm">5 Attachments</span>
+        </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="flex border-b">
+        <button id="overviewTab"
+            class="flex-1 py-4 font-semibold text-center text-gray-500 hover:text-gray-700 transition-colors">
+            Overview
+        </button>
+        <button id="resourcesTab" class="flex-1 py-4 font-semibold text-center text-black border-b-2 border-[#022b3a]">
+            Resources
+        </button>
+    </div>
+
+    <!-- Tab Content -->
+    <div id="overviewContent" class="hidden p-6">
+        <h3 class="text-xl font-bold text-[#022b3a] mb-4">Description</h3>
+        <p class="text-gray-700">
+            Lorem ipsum dolor sit amet consectetur. Suscipit vitae egestas sit ornare ultricies. Ut malesuada ultricies
+            risus integer imperdiet egestas. Auctor eget magna diam vel scelerisque amet sed posuere cursus. At ipsum
+            massa commodo eget id purus. Vitae et rhoncus elementum bibendum facilisis. Habitant ac fermentum et massa
+            mauris adipiscing sagittis. Eget quam pulvinar amet sed nunc vitae mauris. Elit nec vulputat sem blandit
+            cras vivamus odio. Quam enam est purus porta eros risque odio et.
+        </p>
+    </div>
+
+    <div id="resourcesContent" class="p-6">
+        <!-- Images Section -->
+        <div class="mb-8">
+            <div class="flex items-center mb-4">
+                <i class="fa-regular fa-image text-[#6634ef] text-lg mr-2"></i>
+                <h3 class="text-lg font-bold text-[#022b3a]">Images (1)</h3>
+            </div>
+
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <img class="w-full h-32 object-cover" src="https://placehold.co/211x104" alt="Array Visualization" />
+                <div class="p-3 flex justify-between items-center">
+                    <div>
+                        <p class="text-sm font-medium">Array_and_Visualization.jpg</p>
+                        <p class="text-xs text-gray-500">1.1 MB</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                        <button class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documents Section -->
+        <div class="mb-8">
+            <div class="flex items-center mb-4">
+                <div class="w-6 h-6 mr-2 relative">
+
+                    <i class="fa-solid fa-file text-[#fb4a4d] absolute top-1 right-0 text-lg"></i>
+
+                </div>
+                <h3 class="text-lg font-bold text-[#022b3a]">Documents (2)</h3>
+            </div>
+
+            <div class="space-y-3">
+                <!-- Document 1 -->
+                <div class="flex items-center border border-gray-200 rounded-lg p-3">
+                    <div class="w-10 h-12 bg-[#fc4b4d]/10 rounded flex items-center justify-center mr-3">
+
+                        <i class="fa-solid fa-file text-[#fb4a4d]  top-1 right-0 text-xl"></i>
+
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium">Intro to Arrays.pdf</p>
+                        <p class="text-xs text-gray-500">3.4 MB</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                        <button class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Document 2 -->
+                <div class="flex items-center border border-gray-200 rounded-lg p-3">
+                    <div class="w-10 h-12 bg-[#fc4b4d]/10 rounded flex items-center justify-center mr-3">
+
+                        <i class="fa-solid fa-file text-[#fb4a4d]  top-1 right-0 text-xl"></i>
+
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium">Advanced Arrays.pdf</p>
+                        <p class="text-xs text-gray-500">3.4 MB</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                        <button class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Videos Section -->
+        <div class="mb-8">
+            <div class="flex items-center mb-4">
+                <div class="w-6 h-6 mr-2 flex items-center justify-center">
+                    <i class="fa-solid fa-video text-lg text-[#7370ff]"></i>
+                </div>
+                <h3 class="text-lg font-bold text-[#022b3a]">Videos (1)</h3>
+            </div>
+
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <img class="w-full h-32 object-cover" src="https://placehold.co/332x122" alt="Video Thumbnail" />
+                <div class="p-3 flex justify-between items-center">
+                    <div>
+                        <p class="text-sm font-medium">Arrays_in_action.mp4</p>
+                        <p class="text-xs text-gray-500">1.51 MB</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </button>
+                        <button class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other Files Section -->
+        <div class="mb-6">
+            <div class="flex items-center mb-4">
+                <div class="w-6 h-6 mr-2 flex items-center justify-center">
+                    <i class="fa-solid fa-file-zipper text-lg text-black/80"></i>
+
+                </div>
+                <h3 class="text-lg font-bold text-[#022b3a]">Other Files (1)</h3>
+            </div>
+
+            <div class="flex items-center border border-gray-200 rounded-lg p-3">
+                <div class="w-10 h-12 bg-gray-100 rounded flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-file-zipper text-lg text-black/80"></i>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium">Code_sample.zip</p>
+                    <p class="text-xs text-gray-500">5.4 MB</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </button>
+                    <button class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Tab switching functionality
+    document.getElementById('overviewTab').addEventListener('click', function () {
+        document.getElementById('overviewTab').classList.add('text-black', 'border-b-2', 'border-[#022b3a]');
+        document.getElementById('overviewTab').classList.remove('text-gray-500');
+        document.getElementById('resourcesTab').classList.add('text-gray-500');
+        document.getElementById('resourcesTab').classList.remove('text-black', 'border-b-2', 'border-[#022b3a]');
+
+        document.getElementById('overviewContent').classList.remove('hidden');
+        document.getElementById('resourcesContent').classList.add('hidden');
+    });
+
+    document.getElementById('resourcesTab').addEventListener('click', function () {
+        document.getElementById('resourcesTab').classList.add('text-black', 'border-b-2', 'border-[#022b3a]');
+        document.getElementById('resourcesTab').classList.remove('text-gray-500');
+        document.getElementById('overviewTab').classList.add('text-gray-500');
+        document.getElementById('overviewTab').classList.remove('text-black', 'border-b-2', 'border-[#022b3a]');
+
+        document.getElementById('resourcesContent').classList.remove('hidden');
+        document.getElementById('overviewContent').classList.add('hidden');
+    });
+</script>

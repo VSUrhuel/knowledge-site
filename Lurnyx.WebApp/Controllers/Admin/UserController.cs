@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
@@ -7,22 +8,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using static Lurnyx.Resources.Constants.Enums;
-using UserViewModel = Lurnyx.WebApp.Models.UserAccountViewModel;
-
+using UserViewModel = Lurnyx.Services.ServiceModels.UserViewModel;
 namespace Lurnyx.WebApp.Controllers.Admin
 {
-    
-    
     public class UserController : ControllerBase<HomeController>
     {
-        private static  List<UserViewModel> _users =  new List<UserViewModel>
-            {
-                new UserViewModel { Id = 1, Email = "admin@example.com", FirstName = "John", LastName = "Doe", UpdatedAt = DateTime.Now.AddDays(-5), Role = UserRole.ADMIN, CreatedAt = DateTime.Now.AddDays(-10) },
-                new UserViewModel { Id = 2, Email = "super.admin@example.com", FirstName = "Jane", LastName = "Smith", UpdatedAt = DateTime.Now.AddDays(-2), Role = UserRole.SUPER_ADMIN, CreatedAt = DateTime.Now.AddDays(-15) },
-                new UserViewModel { Id = 3, Email = "user1@example.com", FirstName = "Michael", LastName = "Johnson", UpdatedAt = DateTime.Now.AddDays(-1), Role = UserRole.USER, CreatedAt = DateTime.Now.AddDays(-20) },
-                new UserViewModel { Id = 4, Email = "user2@example.com", FirstName = "Emily", LastName = "Williams", UpdatedAt = DateTime.Now.AddHours(-12), Role = UserRole.USER, CreatedAt = DateTime.Now.AddDays(-25) },
-                new UserViewModel { Id = 5, Email = "manager@example.com", FirstName = "Robert", LastName = "Brown", UpdatedAt = DateTime.Now.AddHours(-6), Role = UserRole.ADMIN, CreatedAt = DateTime.Now.AddDays(-30) }
-            };
+        private readonly IUserService _userService;
         /// <summary>
         /// Constructor
         /// </summary>
@@ -34,22 +25,23 @@ namespace Lurnyx.WebApp.Controllers.Admin
         public UserController(IHttpContextAccessor httpContextAccessor,
                               ILoggerFactory loggerFactory,
                               IConfiguration configuration,
+                              IUserService userService,
                               IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
-            
-
-           
+            _userService = userService;
         }
+
         // GET: UserController
-      public IActionResult Index()
+        public IActionResult Index()
         {   
-            return View(_users);
+            var users = _userService.GetAllUsers();
+            return View(users);
         }
 
         // GET: UserController/Details/5
         public IActionResult Details(int id)
         {
-            var user = _users.FirstOrDefault(u => u.Id == id);
+            var user = _userService.GetUserById(id);
             if (user == null)
             {
                 return RedirectToAction(nameof(Index));
@@ -65,43 +57,25 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
         // POST: UserController/Create
         [HttpPost]
-        public IActionResult Create(UserViewModel userViewModel)
+        public IActionResult Create(UserViewModel model)
         {
-            if (!ModelState.IsValid)
-            {
-                return View(userViewModel);
-            }
-
-            // Create a new user
-            var newUser = new UserViewModel
-            {
-                Id = _users.Count + 1, 
-                Email = userViewModel.Email,
-                FirstName = userViewModel.FirstName,
-                LastName = userViewModel.LastName,
-                Role = userViewModel.Role,
-                CreatedAt = DateTime.Now,
-                UpdatedAt = DateTime.Now
-            };
-           
-            _users.Add(newUser);
-
+            _userService.AddNewUser(model);
+            
             try
             {
                 return RedirectToAction(nameof(Index));
             }
             catch
             {
-                return View(userViewModel);
+                return View(model);
             }
-
         }
 
         // GET: UserController/Edit/5
         [HttpGet]
         public IActionResult Edit(int id)
         {
-            var user = _users.FirstOrDefault(u => u.Id == id);
+            var user = _userService.GetUserById(id);
             if (user == null)
             {
                 return RedirectToAction(nameof(Index)); 
@@ -113,35 +87,16 @@ namespace Lurnyx.WebApp.Controllers.Admin
         [HttpPost]
         public IActionResult Edit(int id, UserViewModel userViewModel)
         {
-            if (!ModelState.IsValid)
-            {
-                return View(userViewModel);
-            }
-
-            var user = _users.FirstOrDefault(u => u.Id == id);
-            if (user == null)
-            {
-                return NotFound();
-            }
-
-            // Update user properties
-            user.Email = userViewModel.Email;
-            user.FirstName = userViewModel.FirstName;
-            user.LastName = userViewModel.LastName;
-            user.Role = userViewModel.Role; 
-            user.UpdatedAt = DateTime.Now;
-
             try
             {
+                _userService.UpdateUser(userViewModel);
                 return RedirectToAction(nameof(Details), new { id }); 
             }
             catch
             {
                 return View(userViewModel);
             }
-        }
-                        
-
+        }  
 
         // POST: UserController/Delete/5
         [HttpPost]
@@ -149,13 +104,13 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                var user = _users.FirstOrDefault(u => u.Id == id);
+                var user = _userService.GetUserById(id);
                 if (user == null)
                 {
                     return NotFound();
                 }
-                _users.Remove(user);
-                
+                _userService.DeleteUser(id);
+
                 return RedirectToAction(nameof(Index));
             }
             catch

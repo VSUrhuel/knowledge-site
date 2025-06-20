@@ -7,7 +7,7 @@ namespace Lurnyx.Services.Manager
     /// </summary>
     public static class PasswordManager
     {
-        private static int _workFactor = 15;
+        private static int _workFactor = 12;
 
         /// <summary>
         /// Configures the PasswordManager with settings from IConfiguration.
