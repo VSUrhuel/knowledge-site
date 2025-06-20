@@ -1,4 +1,4 @@
-@model Lurnyx.WebApp.Models.TrainingCategoryViewModel
+@model Lurnyx.Services.ServiceModels.TrainingCategoryViewModel
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
 }
@@ -19,7 +19,7 @@
 
     <!-- Hero Image -->
     <img class="w-full h-60 object-cover rounded-xl mb-8"
-        src="@(!string.IsNullOrEmpty(Model.CoverImage) ? Model.CoverImage : "https://placehold.co/902x237")"
+        src="@(!string.IsNullOrEmpty(Model.CoverImageUrl) ? Model.CoverImageUrl : "https://placehold.co/902x237")"
         alt="@Model.Name" />
 
     <!-- Description -->
@@ -77,8 +77,7 @@
         </div>
     </div>
 
-    <!-- Topics Section -->
-    <div class="mt-8">
+    @* <div class="mt-8">
         <h3 class="text-2xl font-bold text-[#022b3a] mb-4">Trainings in this Category</h3>
 
         <div class="space-y-3">
@@ -95,9 +94,7 @@
                             <h4 class="text-lg font-semibold text-[#022b3a]">@training.Title</h4>
                             <p class="text-sm text-[#022b3a]/70">@training.Description</p>
                         </div>
-                        @* <div class="text-sm text-[#1f7a8c] font-medium">
-                            @topic.Duration minutes
-                        </div> *@
+                       
                     </div>
                 }
             }
@@ -108,5 +105,5 @@
                 </div>
             }
         </div>
-    </div>
+    </div> *@
 </div>

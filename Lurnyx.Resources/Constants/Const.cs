@@ -20,6 +20,11 @@
         /// </summary>
         public const string System = "sys";
 
+         /// <summary>
+        /// System
+        /// </summary>
+        public const int PageSize = 10;
+
         /// <summary>
         /// Api Key Header Name
         /// </summary>

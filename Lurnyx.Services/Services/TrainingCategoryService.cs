@@ -13,14 +13,14 @@ using System.Threading.Tasks;
 
 namespace Lurnyx.Services.Services
 {
-    internal class TrainingCategoryServices : ITrainingCategoryService
+    public class TrainingCategoryService : ITrainingCategoryService
     {
         private readonly ITrainingCategoryRepository _repository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public TrainingCategoryServices(ITrainingCategoryRepository repository, IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor) 
+        public TrainingCategoryService(ITrainingCategoryRepository repository, IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor) 
         {
             _repository = repository;
             _unitOfWork = unitOfWork;
