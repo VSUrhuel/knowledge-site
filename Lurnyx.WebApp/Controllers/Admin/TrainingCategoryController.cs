@@ -9,6 +9,8 @@ using System.IO;
 using static Lurnyx.Resources.Constants.Enums;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
+using Lurnyx.Resources.Constants;
+using Lurnyx.WebApp.Models;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
@@ -33,17 +35,26 @@ namespace Lurnyx.WebApp.Controllers.Admin
             _trainingCategoryService = trainingCategoryService;
         }
         // GET: UserController
-        public IActionResult Index()
+        public IActionResult Index(int page = 1)
         {
             var trainingCategories = _trainingCategoryService.GetAllTrainingCategories();
-            return View(trainingCategories);
+            var paginatedTrainingCategories = trainingCategories.Skip((page - 1) * Const.CardsPageSize).Take(Const.CardsPageSize).ToList();
+
+            var model = new PaginationModel<TrainingCategoryViewModel>
+            {
+                Items = paginatedTrainingCategories,
+                CurrentPage = page,
+                PageSize = Const.CardsPageSize,
+                TotalCount = trainingCategories.Count()
+            };
+            return View(model);
         }
 
         // GET: UserController/Details/5
         public IActionResult Details(int id)
         {
             var trainingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
-            if (trainingCategory == null)
+            if (trainingCategory == null )
             {
                 return RedirectToAction(nameof(Index));
             }

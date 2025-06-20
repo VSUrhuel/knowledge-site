@@ -25,6 +25,11 @@
         /// </summary>
         public const int PageSize = 10;
 
+         /// <summary>
+        /// System
+        /// </summary>
+        public const int CardsPageSize = 6;
+
         /// <summary>
         /// Api Key Header Name
         /// </summary>
