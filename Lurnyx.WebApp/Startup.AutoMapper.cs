@@ -26,6 +26,11 @@ namespace Lurnyx.WebApp
             public AutoMapperProfileConfiguration()
             {
                 CreateMap<UserViewModel, User>();
+                CreateMap<User, UserViewModel>()
+                    .ForMember(dest => dest.Password, opt => opt.Ignore())
+                    .ForMember(dest => dest.ConfirmPassword, opt => opt.Ignore()); 
+                    
+
             }
         }
     }
