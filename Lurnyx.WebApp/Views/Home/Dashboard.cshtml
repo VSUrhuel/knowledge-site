@@ -20,7 +20,7 @@
     <!-- Welcome Section -->
     <div class="mb-8">
         <h1 class="text-3xl font-normal text-[#022b3a] dark:text-white mb-2">Welcome back, @User.Identity?.Name!</h1>
-        <p class="text-xl text-[#4b5563] dark:text-gray-300">Here's what's happening with your learning journey today.</p>
+        <p class="text-xl text-[#4b5563] dark:text-gray-100">Here's what's happening with your learning journey today.</p>
     </div>
 
     <!-- Stats Cards -->
@@ -133,7 +133,7 @@
                     </div>
                     <div class="text-right flex-1">
                         <p class="text-xl text-[#1f7a8c] dark:text-[#BFDBF7]">87%</p>
-                        <div class="w-full bg-[#f3f4f6] dark:bg-gray-700/50 rounded-full h-2 mt-2">
+                        <div class="w-full bg-[#f3f4f6] dark:bg-white rounded-full h-2 mt-2">
                             <div class="bg-[#1f7a8c] dark:bg-[#BFDBF7] h-2 rounded-full" style="width: 87%"></div>
                         </div>
                     </div>
@@ -146,8 +146,8 @@
                         <p class="text-sm text-[#6b7280] dark:text-blue-200">Consecutive days</p>
                     </div>
                     <div class="text-right">
-                        <p class="text-xl text-[#1f7a8c] dark:text-blue-400">12</p>
-                        <p class="text-sm text-[#6b7280] dark:text-blue-200">days</p>
+                        <p class="text-xl text-[#1f7a8c] dark:text-[#BFDBF7]">12</p>
+                        <p class="text-sm text-[#6b7280] dark:text-[#BFDBF7]">days</p>
                     </div>
                 </div>
 
@@ -158,7 +158,7 @@
                         <p class="text-sm text-[#6b7280] dark:text-blue-200">Given by you</p>
                     </div>
                     <div class="text-right">
-                        <p class="text-xl text-[#1f7a8c] dark:text-blue-400">4.6</p>
+                        <p class="text-xl text-[#1f7a8c] dark:text-[#BFDBF7]">4.6</p>
                         <div class="flex mt-1">
                             @for (int i = 0; i < 5; i++)
                             {
@@ -200,7 +200,9 @@
                         </svg>
                         <span class="text-sm text-[#4b5563] dark:text-blue-200">4.8 (324)</span>
                     </div>
-                    <button class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#1C4858] dark:hover:bg-[#255D72] text-white text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors">View</button>
+                    <a asp-action="Training" asp-controller="Home" class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#1C4858] dark:hover:bg-[#255D72] text-white text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors">
+                        View
+                    </a>
                 </div>
             </div>
 
@@ -219,7 +221,9 @@
                         </svg>
                         <span class="text-sm text-[#4b5563] dark:text-blue-200">4.9 (189)</span>
                     </div>
-                    <button class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#1C4858] dark:hover:bg-[#255D72] text-white text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors">View</button>
+                    <a asp-action="Training" asp-controller="Home" class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#1C4858] dark:hover:bg-[#255D72] text-white text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors">
+                        View
+                    </a>
                 </div>
             </div>
 
@@ -238,7 +242,9 @@
                         </svg>
                         <span class="text-sm text-[#4b5563] dark:text-blue-200">4.7 (156)</span>
                     </div>
-                    <button class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#1C4858] dark:hover:bg-[#255D72] text-white text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors">View</button>
+                    <a asp-action="Training" asp-controller="Home" class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#1C4858] dark:hover:bg-[#255D72] text-white text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors">
+                        View
+                    </a>
                 </div>
             </div>
 
@@ -257,7 +263,9 @@
                         </svg>
                         <span class="text-sm text-[#4b5563] dark:text-blue-200">4.6 (203)</span>
                     </div>
-                    <button class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#1C4858] dark:hover:bg-[#255D72] text-white text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors">View</button>
+                    <a asp-action="Training" asp-controller="Home" class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#1C4858] dark:hover:bg-[#255D72] text-white text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors">
+                        View
+                    </a>
                 </div>
             </div>
         </div>
