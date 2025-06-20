@@ -36,8 +36,8 @@ namespace Lurnyx.Services.Services
             }
 
             var trainingCategory = _mapper.Map<TrainingCategory>(model);
-            trainingCategory.CreatedAt = DateTime.Now;
-            trainingCategory.UpdatedAt = DateTime.Now;
+            trainingCategory.CreatedAt = DateTime.UtcNow;
+            trainingCategory.UpdatedAt = DateTime.UtcNow;
             trainingCategory.CreatedBy = GetCurrentUserId();
             trainingCategory.UpdatedBy = GetCurrentUserId();
 
@@ -50,15 +50,10 @@ namespace Lurnyx.Services.Services
             var trainingCategories = _repository.GetTrainingCategories().ToList();
             List<TrainingCategoryViewModel> trainingCategoryViewModels = new List<TrainingCategoryViewModel>();
             foreach(var trainingCategory in trainingCategories)
-            {
-                if(trainingCategory.DeletedAt != null)
-                {
-                    continue; 
-                }   
+            {  
                 var trainingCategoryViewModel = _mapper.Map<TrainingCategoryViewModel>(trainingCategory);
                 trainingCategoryViewModels.Add(trainingCategoryViewModel);
             }
-
             return trainingCategoryViewModels;
         }
 
@@ -79,14 +74,13 @@ namespace Lurnyx.Services.Services
             {
                 throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
             }
-
             if (_repository.TrainingCategoryExists(model.Name))
             {
-               return;
+                throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryExist);
             }
             trainingCategory.Name = model.Name;
             trainingCategory.Description = model.Description;
-            trainingCategory.UpdatedAt = DateTime.Now;
+            trainingCategory.UpdatedAt = DateTime.UtcNow;
             trainingCategory.UpdatedBy = GetCurrentUserId();
             _repository.UpdateTrainingCategory(trainingCategory);
             _unitOfWork.SaveChanges();
@@ -94,12 +88,7 @@ namespace Lurnyx.Services.Services
 
         public void DeleteTrainingCategory(int id)
         {
-            var trainingCategory = _repository.GetTrainingCategoryById(id);
-            if (trainingCategory.DeletedAt != null)
-            {
-                throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
-            }
-            _repository.DeleteTrainingCategory(trainingCategory, GetCurrentUserId());
+            _repository.DeleteTrainingCategory(id, GetCurrentUserId());
             _unitOfWork.SaveChanges();
         }
 

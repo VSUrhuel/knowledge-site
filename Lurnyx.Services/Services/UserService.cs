@@ -52,8 +52,8 @@ namespace Lurnyx.Services.Services
 
             user.Password = PasswordManager.HashPassword(model.Password);
 
-            user.CreatedAt = DateTime.Now;
-            user.UpdatedAt = DateTime.Now;
+            user.CreatedAt = DateTime.UtcNow;
+            user.UpdatedAt = DateTime.UtcNow;
 
             // 1. Add the user to the context (this does NOT save to the DB yet)
             _repository.AddUser(user);
@@ -106,8 +106,8 @@ namespace Lurnyx.Services.Services
 
             user.Password = PasswordManager.HashPassword("defaultpass");
 
-            user.CreatedAt = DateTime.Now;
-            user.UpdatedAt = DateTime.Now;
+            user.CreatedAt = DateTime.UtcNow;
+            user.UpdatedAt = DateTime.UtcNow;
 
 
             var currentUserId = GetCurrentUserId();

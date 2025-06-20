@@ -14,6 +14,6 @@ namespace Lurnyx.Data.Interfaces.Training
         void AddTrainingCategory(TrainingCategory trainingCategory);
         bool TrainingCategoryExists(string name);
         void UpdateTrainingCategory(TrainingCategory trainingCategory);
-        void DeleteTrainingCategory(TrainingCategory trainingCategory, int currentUserId);
+        void DeleteTrainingCategory(int trainingCategoryId, int currentUserId);
     }
 }

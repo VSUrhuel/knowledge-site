@@ -17,12 +17,14 @@ namespace Lurnyx.Data.Repositories
 
         public IQueryable<TrainingCategory> GetTrainingCategories()
         {
-            return this.GetDbSet<TrainingCategory>();
+            var trainingCategories = this.GetDbSet<TrainingCategory>();
+            return trainingCategories.Where(tc => tc.DeletedAt == null);
         }
 
         public TrainingCategory GetTrainingCategoryById(int id)
         {
-            return this.GetDbSet<TrainingCategory>().FirstOrDefault(tc => tc.Id == id) ?? new TrainingCategory();
+            var trainingCategory = this.GetDbSet<TrainingCategory>().FirstOrDefault(tc => tc.Id == id) ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
+            return trainingCategory;
         }
 
         public void AddTrainingCategory(TrainingCategory trainingCategory)
@@ -48,13 +50,13 @@ namespace Lurnyx.Data.Repositories
             }
         }
 
-        public void DeleteTrainingCategory(TrainingCategory trainingCategory, int currentUserId)
+        public void DeleteTrainingCategory(int trainingCategoryId, int currentUserId)
         {
-            var existingCategory = GetTrainingCategoryById(trainingCategory.Id);
+            var existingCategory = GetTrainingCategoryById(trainingCategoryId);
             var userDeletedBy = this.GetDbSet<User>().FirstOrDefault(u => u.Id == currentUserId);
             if (existingCategory != null)
             {
-                existingCategory.DeletedAt = DateTime.Now;
+                existingCategory.DeletedAt = DateTime.UtcNow;
                 existingCategory.DeletedBy = currentUserId;
                 existingCategory.DeletedByUser = userDeletedBy;
             }
