@@ -104,7 +104,7 @@ namespace Lurnyx.Services.Services
 
             var user = _mapper.Map<User>(model);
 
-            user.Password = "defaultpass";
+            user.Password = PasswordManager.HashPassword("defaultpass");
 
             user.CreatedAt = DateTime.Now;
             user.UpdatedAt = DateTime.Now;
