@@ -109,14 +109,13 @@ namespace Lurnyx.Services.Services
             user.CreatedAt = DateTime.Now;
             user.UpdatedAt = DateTime.Now;
 
-            _repository.AddUser(user);
-
-            _unitOfWork.SaveChanges();
 
             var currentUserId = GetCurrentUserId();
             user.CreatedBy = currentUserId;
             user.UpdatedBy = currentUserId;
 
+
+            _repository.AddUser(user);
             _unitOfWork.SaveChanges();
 
         }
