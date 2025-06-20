@@ -35,13 +35,13 @@ namespace Lurnyx.WebApp.Controllers
             return View();
         }
 
-        [Authorize]
+        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult Training()
         {
             return View();
         }
 
-        [Authorize]
+        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult TrainingMaterials()
         {
             return View();
