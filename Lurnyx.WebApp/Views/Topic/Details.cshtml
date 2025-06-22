@@ -81,17 +81,21 @@
     <div id="resourcesContent" class="p-6">
         <!-- Images Section -->
         <div class="mb-8">
-            <div class="flex items-center mb-4">
-                <i class="fa-regular fa-image text-[#6634ef] text-lg mr-2"></i>
-                <h3 class="text-lg font-bold text-[#022b3a]">Images (1)</h3>
+            <div class="flex items-center mb-4 space-x-2">
+                <img src="~/img/trainingmaterials_img/ppt-icon.svg" alt="PPT" class="h-5 w-5" />
+                <h3 class="text-lg font-bold text-[#022b3a] ">Presentation (1)</h3>
             </div>
 
-            <div class="border border-gray-200 rounded-lg overflow-hidden">
-                <img class="w-full h-32 object-cover" src="https://placehold.co/211x104" alt="Array Visualization" />
-                <div class="p-3 flex justify-between items-center">
-                    <div>
-                        <p class="text-sm font-medium">Array_and_Visualization.jpg</p>
-                        <p class="text-xs text-gray-500">1.1 MB</p>
+            <div class="space-y-3">
+                <div class="flex items-center border border-gray-200 rounded-lg p-3">
+                    <div class="w-10 h-12 bg-[#fc4b4d]/10 rounded flex items-center justify-center mr-3">
+
+                        <img src="~/img/trainingmaterials_img/ppt-icon.svg" alt="PPT" class="h-5 w-5 top-1 right-0" />
+
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium">Intro to Arrays.pptx</p>
+                        <p class="text-xs text-gray-500">3.4 MB</p>
                     </div>
                     <div class="flex gap-2">
                         <button class="text-gray-500 hover:text-gray-700">
@@ -110,6 +114,7 @@
                         </button>
                     </div>
                 </div>
+
             </div>
         </div>
 
@@ -118,10 +123,11 @@
             <div class="flex items-center mb-4">
                 <div class="w-6 h-6 mr-2 relative">
 
-                    <i class="fa-solid fa-file text-[#fb4a4d] absolute top-1 right-0 text-lg"></i>
+                    <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF"
+                        class="h-5 w-5 absolute top-1 right-0" />
 
                 </div>
-                <h3 class="text-lg font-bold text-[#022b3a]">Documents (2)</h3>
+                <h3 class="text-lg font-bold text-[#022b3a]">PDF Document (2)</h3>
             </div>
 
             <div class="space-y-3">
@@ -129,11 +135,11 @@
                 <div class="flex items-center border border-gray-200 rounded-lg p-3">
                     <div class="w-10 h-12 bg-[#fc4b4d]/10 rounded flex items-center justify-center mr-3">
 
-                        <i class="fa-solid fa-file text-[#fb4a4d]  top-1 right-0 text-xl"></i>
+                        <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-5 w-5" />
 
                     </div>
                     <div class="flex-1">
-                        <p class="text-sm font-medium">Intro to Arrays.pdf</p>
+                        <p class="text-sm font-medium">Intro to Programming.pdf</p>
                         <p class="text-xs text-gray-500">3.4 MB</p>
                     </div>
                     <div class="flex gap-2">
@@ -158,7 +164,7 @@
                 <div class="flex items-center border border-gray-200 rounded-lg p-3">
                     <div class="w-10 h-12 bg-[#fc4b4d]/10 rounded flex items-center justify-center mr-3">
 
-                        <i class="fa-solid fa-file text-[#fb4a4d]  top-1 right-0 text-xl"></i>
+                        <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-5 w-5" />
 
                     </div>
                     <div class="flex-1">
@@ -189,9 +195,9 @@
         <div class="mb-8">
             <div class="flex items-center mb-4">
                 <div class="w-6 h-6 mr-2 flex items-center justify-center">
-                    <i class="fa-solid fa-video text-lg text-[#7370ff]"></i>
+                    <img src="~/img/trainingmaterials_img/video-link-icon.svg" alt="Video" class="h-5 w-5 " />
                 </div>
-                <h3 class="text-lg font-bold text-[#022b3a]">Videos (1)</h3>
+                <h3 class="text-lg font-bold text-[#022b3a]">Youtube Videos (1)</h3>
             </div>
 
             <div class="border border-gray-200 rounded-lg overflow-hidden">
@@ -221,39 +227,39 @@
             </div>
         </div>
 
-        <!-- Other Files Section -->
+        <!-- Other Videos -->
         <div class="mb-6">
             <div class="flex items-center mb-4">
                 <div class="w-6 h-6 mr-2 flex items-center justify-center">
-                    <i class="fa-solid fa-file-zipper text-lg text-black/80"></i>
+                    <i class="fa-solid fa-video" class="text-lg absolute top-1 righ-0"></i>
 
                 </div>
-                <h3 class="text-lg font-bold text-[#022b3a]">Other Files (1)</h3>
+                <h3 class="text-lg font-bold text-[#022b3a]">Short Videos (1)</h3>
             </div>
 
-            <div class="flex items-center border border-gray-200 rounded-lg p-3">
-                <div class="w-10 h-12 bg-gray-100 rounded flex items-center justify-center mr-3">
-                    <i class="fa-solid fa-file-zipper text-lg text-black/80"></i>
-                </div>
-                <div class="flex-1">
-                    <p class="text-sm font-medium">Code_sample.zip</p>
-                    <p class="text-xs text-gray-500">5.4 MB</p>
-                </div>
-                <div class="flex gap-2">
-                    <button class="text-gray-500 hover:text-gray-700">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                        </svg>
-                    </button>
-                    <button class="text-gray-500 hover:text-gray-700">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                        </svg>
-                    </button>
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <img class="w-full h-32 object-cover" src="https://placehold.co/332x122" alt="Video Thumbnail" />
+                <div class="p-3 flex justify-between items-center">
+                    <div>
+                        <p class="text-sm font-medium">Arrays_in_action.mp4</p>
+                        <p class="text-xs text-gray-500">1.51 MB</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </button>
+                        <button class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
