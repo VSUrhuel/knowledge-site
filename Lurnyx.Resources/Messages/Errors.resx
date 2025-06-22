@@ -120,6 +120,12 @@
   <data name="ServerError" xml:space="preserve">
     <value>Server error occured!</value>
   </data>
+  <data name="TrainingCategoryDoesNotExist" xml:space="preserve">
+    <value>Training category not found. It may have been deleted or is no longer in the system.</value>
+  </data>
+  <data name="TrainingCategoryExist" xml:space="preserve">
+    <value>Training name already exists!</value>
+  </data>
   <data name="UserExists" xml:space="preserve">
     <value>UserId already exists!</value>
   </data>

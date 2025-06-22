@@ -70,6 +70,24 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Training category not found. It may have been deleted or is no longer in the system..
+        /// </summary>
+        public static string TrainingCategoryDoesNotExist {
+            get {
+                return ResourceManager.GetString("TrainingCategoryDoesNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Training name already exists!.
+        /// </summary>
+        public static string TrainingCategoryExist {
+            get {
+                return ResourceManager.GetString("TrainingCategoryExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to UserId already exists!.
         /// </summary>
         public static string UserExists {

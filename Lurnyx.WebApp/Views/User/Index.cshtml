@@ -1,5 +1,6 @@
-﻿@model List<Lurnyx.Services.ServiceModels.UserViewModel>
+﻿@model PaginationModel<Lurnyx.Services.ServiceModels.UserViewModel>
 @using static Lurnyx.Resources.Constants.Enums
+@using Lurnyx.WebApp.Models
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
 }
@@ -105,9 +106,9 @@
             </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200 overflow-visible z-0">
-            @if (Model != null && Model.Any())
+            @if (Model != null && Model.Items != null && Model.Items.Any())
             {
-                @foreach (var user in Model)
+                @foreach (var user in Model.Items)
                 {
                     <tr class="overflow-visible">
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">USER-@user.Id.ToString("00")</td>
@@ -169,6 +170,16 @@
             }
         </tbody>
     </table>
+    @{
+        var paginationInfo = new PaginationInfo
+        {
+            CurrentPage = Model.CurrentPage,
+            PageSize = Model.PageSize,
+            TotalCount = Model.TotalCount,
+        };
+    }
+
+    <partial name="_Pagination" model="paginationInfo" />
 </div>
 
 <script>

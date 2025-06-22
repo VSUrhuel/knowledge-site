@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using static Lurnyx.Resources.Constants.Enums;
+using Lurnyx.Resources.Constants;
 using UserViewModel = Lurnyx.Services.ServiceModels.UserViewModel;
 namespace Lurnyx.WebApp.Controllers.Admin
 {
@@ -32,10 +33,23 @@ namespace Lurnyx.WebApp.Controllers.Admin
         }
 
         // GET: UserController
-        public IActionResult Index()
+        public IActionResult Index(int page = 1)
         {   
             var users = _userService.GetAllUsers();
-            return View(users);
+
+            var paginatedUsers = users
+            .Skip((page - 1) * Const.PageSize)
+            .Take(Const.PageSize)
+            .ToList();
+
+            var model = new PaginationModel<UserViewModel>
+            {
+                Items = paginatedUsers,
+                CurrentPage = page,
+                PageSize = Const.PageSize,
+                TotalCount = users.Count()
+            };
+            return View(model);
         }
 
         // GET: UserController/Details/5

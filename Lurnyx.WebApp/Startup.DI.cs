@@ -1,5 +1,6 @@
 ﻿using Lurnyx.Data;
 using Lurnyx.Data.Interfaces;
+using Lurnyx.Data.Interfaces.Training;
 using Lurnyx.Data.Repositories;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
@@ -35,10 +36,12 @@ namespace Lurnyx.WebApp
             // Services
             this._services.TryAddSingleton<TokenValidationParametersFactory>();
             this._services.AddScoped<IUserService, UserService>();
+            this._services.AddScoped<ITrainingCategoryService, TrainingCategoryService>();
           
 
             // Repositories
             this._services.AddScoped<IUserRepository, UserRepository>();
+            this._services.AddScoped<ITrainingCategoryRepository, TrainingCategoryRepository>();
 
             // Manager Class
             this._services.AddScoped<SignInManager>();

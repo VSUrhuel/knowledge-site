@@ -147,7 +147,7 @@
                             class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                             <i class="fas fa-edit mr-2 text-green-500"></i>Edit
                         </a>
-                        <a onclick="showModal('@training.Title', '@training.CategoryName', '@training.Description', '@training.Id')"
+                        <a onclick="showModal('@training.Title', '', '@training.Description', '@training.Id')"
                             class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
                             <i class="fas fa-trash-alt mr-2"></i>Delete
                         </a>
@@ -159,7 +159,7 @@
                     <!-- Category Tag -->
                     <div class="mb-3">
                         <span class="inline-block bg-[#bfdbf7]/90 text-gray-800 text-xs px-2 py-1 rounded-md">
-                            @training.CategoryName
+                            @training.Title
                         </span>
                     </div>
 
@@ -170,7 +170,7 @@
                     <div class="flex justify-start space-x-5 mb-3">
                         <div class="text-center">
                             <p class="text-xl font-bold text-gray-800">4.8</p>
-                            <p class="text-xs text-gray-500">Rating (<span>@training.ReviewCount</span>)</p>
+                            <p class="text-xs text-gray-500">Rating (<span>5</span>)</p>
                         </div>
                         <div class="text-center">
                             <p class="text-xl font-bold text-gray-800">@training.Topics.Count</p>
