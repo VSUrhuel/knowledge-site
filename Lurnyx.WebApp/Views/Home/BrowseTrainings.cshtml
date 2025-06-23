@@ -1,0 +1,317 @@
+﻿@{
+    ViewBag.LoginView = true;
+    ViewData["Title"] = "User Browse Trainings";
+}
+
+@section styles {
+    <link rel="stylesheet" href="~/css/dashboard.css" />
+    <link rel="stylesheet" href="~/css/output.css?v=1.0.0" />
+}
+
+<div>
+    <!-- Background Wave for Dark Mode -->
+    <img src="~/img/BackgroundWave2.svg"
+         class="fixed inset-0 w-screen h-screen object-cover opacity-0 dark:opacity-100 transition-opacity duration-300 -z-10 pointer-events-none"
+         alt="background wave">
+</div>
+
+<div class="container mx-auto px-6 py-8 dark:text-gray-100">
+    <!-- Search and Filter Section -->
+    <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm mb-8">
+        <div class="flex flex-col md:flex-row gap-4 items-center">
+            <!-- Search Input -->
+            <div class="relative flex-grow">
+                <input type="text" placeholder="Search training..."
+                       class="w-full h-12 px-4 pr-10 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
+                <div class="absolute right-3 top-3">
+                    <svg class="w-6 h-6 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Filter by Ratings -->
+            <div class="relative">
+                <select class="h-12 px-4 pr-8 rounded-lg border border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
+                    <option value="">Filter by Ratings</option>
+                    <option value="5">5 Stars</option>
+                    <option value="4">4+ Stars</option>
+                    <option value="3">3+ Stars</option>
+                </select>
+                <div class="absolute right-3 top-3 pointer-events-none">
+                    <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Filter by Categories -->
+            <div class="relative">
+                <select class="h-12 px-4 pr-8 rounded-lg border border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
+                    <option value="">Filter by Categories</option>
+                    <option value="web">Web Development</option>
+                    <option value="data">Data Science</option>
+                    <option value="design">Design</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="cloud">Cloud Computing</option>
+                    <option value="cyber">Cybersecurity</option>
+                </select>
+                <div class="absolute right-3 top-3 pointer-events-none">
+                    <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Search Button -->
+            <button class="h-12 px-6 bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#2A8793] dark:hover:bg-[#3BADBC] text-white rounded-lg transition-colors cursor-pointer">
+                Search
+            </button>
+        </div>
+    </div>
+
+    <!-- Training Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Card 1 -->
+        <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 shadow-sm overflow-hidden backdrop-blur-sm">
+            <img src="~/img/placeholder_img/react-training-2.svg" alt="Advanced React Development" class="w-full h-48 object-cover">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-[#bfe5f0] dark:bg-[#1F7A8C] text-[#022b3a] dark:text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Web Development
+                    </span>
+                    <span class="bg-[#caffda] text-[#00551c] px-3 py-1 rounded-full text-sm font-medium">
+                        On Going
+                    </span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Advanced React Development</h3>
+                <p class="text-gray-600 dark:text-blue-200 mb-4">By John Smith</p>
+                <button onclick="window.location.href='@Url.Action("Training", "Home")'"
+                        class="w-full bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#033F55] dark:hover:bg-[#255D72] text-white py-2 rounded-lg transition-colors cursor-pointer">
+                    View Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 shadow-sm overflow-hidden backdrop-blur-sm">
+            <img src="~/img/placeholder_img/python-training.svg" alt="Machine Learning Fundamentals" class="w-full h-48 object-cover">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-[#bfe5f0] dark:bg-[#1F7A8C] text-[#022b3a] dark:text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Data Science
+                    </span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Machine Learning Fundamentals</h3>
+                <p class="text-gray-600 dark:text-blue-200 mb-4">By Sarah Johnson</p>
+                <button onclick="window.location.href='@Url.Action("Training", "Home")'"
+                        class="w-full bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#033F55] dark:hover:bg-[#255D72] text-white py-2 rounded-lg transition-colors cursor-pointer">
+                    View Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 shadow-sm overflow-hidden backdrop-blur-sm">
+            <img src="~/img/placeholder_img/ui-ux-training.svg" alt="UX/UI Design Mastery" class="w-full h-48 object-cover">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-[#bfe5f0] dark:bg-[#1F7A8C] text-[#022b3a] dark:text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Design
+                    </span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">UX/UI Design Mastery</h3>
+                <p class="text-gray-600 dark:text-blue-200 mb-4">By Mike Davis</p>
+                <button onclick="window.location.href='@Url.Action("Training", "Home")'"
+                        class="w-full bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#033F55] dark:hover:bg-[#255D72] text-white py-2 rounded-lg transition-colors cursor-pointer">
+                    View Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 shadow-sm overflow-hidden backdrop-blur-sm">
+            <img src="~/img/placeholder_img/marketing-training.svg" alt="Digital Marketing Strategy" class="w-full h-48 object-cover">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-[#bfe5f0] dark:bg-[#1F7A8C] text-[#022b3a] dark:text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Marketing
+                    </span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Digital Marketing Strategy</h3>
+                <p class="text-gray-600 dark:text-blue-200 mb-4">By Emily Chen</p>
+                <button onclick="window.location.href='@Url.Action("Training", "Home")'"
+                        class="w-full bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#033F55] dark:hover:bg-[#255D72] text-white py-2 rounded-lg transition-colors cursor-pointer">
+                    View Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 shadow-sm overflow-hidden backdrop-blur-sm">
+            <img src="~/img/placeholder_img/aws-cloud-training.svg" alt="AWS Cloud Architecture" class="w-full h-48 object-cover">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-[#bfe5f0] dark:bg-[#1F7A8C] text-[#022b3a] dark:text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Cloud Computing
+                    </span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">AWS Cloud Architecture</h3>
+                <p class="text-gray-600 dark:text-blue-200 mb-4">By David Wilson</p>
+                <button onclick="window.location.href='@Url.Action("Training", "Home")'"
+                        class="w-full bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#033F55] dark:hover:bg-[#255D72] text-white py-2 rounded-lg transition-colors cursor-pointer">
+                    View Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 shadow-sm overflow-hidden backdrop-blur-sm">
+            <img src="~/img/placeholder_img/cybersecurity-training.svg" alt="Ethical Hacking Basics" class="w-full h-48 object-cover">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-[#bfe5f0] dark:bg-[#1F7A8C] text-[#022b3a] dark:text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Cybersecurity
+                    </span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Ethical Hacking Basics</h3>
+                <p class="text-gray-600 dark:text-blue-200 mb-4">By Alex Rodriguez</p>
+                <button onclick="window.location.href='@Url.Action("Training", "Home")'"
+                        class="w-full bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#033F55] dark:hover:bg-[#255D72] text-white py-2 rounded-lg transition-colors cursor-pointer">
+                    View Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex justify-center items-center gap-2 mb-8">
+        <!-- Previous Button -->
+        <button id="prevPage"
+                class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled>
+            <svg class="w-5 h-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+        </button>
+
+        <!-- Page 1 (Always visible) -->
+        <button data-page="1"
+                class="page-btn w-10 h-10 flex items-center justify-center rounded-lg transition-colors bg-[#1f7a8c] dark:bg-[#02465E] text-white">
+            1
+        </button>
+
+        <!-- Dynamic Page Numbers -->
+        <div id="pageNumbers" class="flex items-center gap-2">
+            <!-- Pages will be inserted here by JavaScript -->
+        </div>
+
+        <!-- Last Page (Always visible) -->
+        <button data-page="10"
+                class="page-btn w-10 h-10 flex items-center justify-center text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors">
+            10
+        </button>
+
+        <!-- Next Button -->
+        <button id="nextPage"
+                class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors">
+            <svg class="w-5 h-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+    </div>
+</div>
+
+<script>
+    // Current page state
+    let currentPage = 1;
+    const totalPages = 10;
+    const pageNumbersContainer = document.getElementById('pageNumbers');
+    const prevButton = document.getElementById('prevButton');
+    const nextButton = document.getElementById('nextButton');
+
+    // Function to update pagination UI
+    function updatePagination() {
+        const pageButtons = document.querySelectorAll('.page-btn');
+
+        // Update active state for all buttons
+        pageButtons.forEach(btn => {
+            const pageNum = parseInt(btn.dataset.page);
+            if (pageNum === currentPage) {
+                btn.classList.add('bg-[#1f7a8c]', 'dark:bg-[#02465E]', 'text-white');
+                btn.classList.remove('text-gray-700', 'dark:text-gray-300', 'hover:bg-gray-100', 'dark:hover:bg-gray-700/50');
+            } else {
+                btn.classList.remove('bg-[#1f7a8c]', 'dark:bg-[#02465E]', 'text-white');
+                btn.classList.add('text-gray-700', 'dark:text-gray-300', 'hover:bg-gray-100', 'dark:hover:bg-gray-700/50');
+            }
+        });
+
+        // Update prev/next button states
+        document.getElementById('prevPage').disabled = currentPage === 1;
+        document.getElementById('nextPage').disabled = currentPage === totalPages;
+
+        // Generate dynamic page numbers
+        updateDynamicPageNumbers();
+    }
+
+    // Function to generate dynamic page numbers around current page
+    function updateDynamicPageNumbers() {
+        pageNumbersContainer.innerHTML = '';
+
+        // Always show current page and adjacent pages
+        const startPage = Math.max(2, currentPage - 1);
+        const endPage = Math.min(totalPages - 1, currentPage + 1);
+
+        // Show ellipsis if needed
+        if (startPage > 2) {
+            pageNumbersContainer.innerHTML += `<span class="text-gray-500 dark:text-gray-400">...</span>`;
+        }
+
+        // Add page numbers
+        for (let i = startPage; i <= endPage; i++) {
+            pageNumbersContainer.innerHTML += `
+                <button data-page="${i}"
+                        class="page-btn w-10 h-10 flex items-center justify-center rounded-lg transition-colors ${i === currentPage ?
+                            'bg-[#1f7a8c] dark:bg-[#02465E] text-white' :
+                            'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50'}">
+                    ${i}
+                </button>
+            `;
+        }
+
+        // Show ellipsis if needed
+        if (endPage < totalPages - 1) {
+            pageNumbersContainer.innerHTML += `<span class="text-gray-500 dark:text-gray-400">...</span>`;
+        }
+    }
+
+    // Event delegation for page buttons
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.page-btn')) {
+            const pageNum = parseInt(e.target.closest('.page-btn').dataset.page);
+            if (!isNaN(pageNum)) {
+                currentPage = pageNum;
+                updatePagination();
+                // Here you would call your backend API
+                // fetchTrainings(currentPage);
+            }
+        }
+
+        // Previous button
+        if (e.target.closest('#prevPage') && currentPage > 1) {
+            currentPage--;
+            updatePagination();
+            // fetchTrainings(currentPage);
+        }
+
+        // Next button
+        if (e.target.closest('#nextPage') && currentPage < totalPages) {
+            currentPage++;
+            updatePagination();
+            // fetchTrainings(currentPage);
+        }
+    });
+
+    // Initialize pagination
+    updatePagination();
+</script>

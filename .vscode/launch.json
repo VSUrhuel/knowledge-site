@@ -8,7 +8,7 @@
       "name": "Lurnyx: Launch Web App",
       "type": "coreclr",
       "request": "launch",
-      "preLaunchTask": "build",
+      "preLaunchTask": "preLaunch",
       "program": "${workspaceFolder}/Lurnyx.WebApp/bin/Debug/net6.0/Lurnyx.WebApp.dll",
       "args": [],
       "cwd": "${workspaceFolder}/Lurnyx.WebApp",

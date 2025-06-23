@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
     <TypeScriptToolsVersion>4.4</TypeScriptToolsVersion>
     <UserSecretsId>872bac6a-ed64-4226-a559-064bd37b166e</UserSecretsId>
   </PropertyGroup>

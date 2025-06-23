@@ -1,16 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using System.Security.Principal;
-using System.Threading.Tasks;
 using Lurnyx.WebApp.Extensions.Configuration;
 using Lurnyx.WebApp.Models;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Data.Models;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Configuration;
 using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.WebApp.Authentication
@@ -79,16 +73,22 @@ namespace Lurnyx.WebApp.Authentication
         /// <returns>Instance of ClaimsIdentity</returns>
         public ClaimsIdentity CreateClaimsIdentity(User user)
         {
-            var token = _configuration.GetTokenAuthentication();
-            //TODO
+            // The list of "claims" is the user's identity card.
+            // It contains all the key facts about them.
+
             var claims = new List<Claim>()
             {
-                new Claim(ClaimTypes.NameIdentifier, user.UserId, ClaimValueTypes.String, Const.Issuer),
-                new Claim(ClaimTypes.Name, user.Name, ClaimValueTypes.String, Const.Issuer),
+                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString(), ClaimValueTypes.String, Const.Issuer),
+                new Claim(ClaimTypes.Name, user.FirstName + " " + user.LastName, ClaimValueTypes.String, Const.Issuer),
+                new Claim(ClaimTypes.Email, user.Email, ClaimValueTypes.String, Const.Issuer),
+                new Claim(ClaimTypes.Role, user.Role.ToString(), ClaimValueTypes.String, Const.Issuer)
 
-                new Claim("UserId", user.UserId, ClaimValueTypes.String, Const.Issuer),
-                new Claim("UserName", user.Name, ClaimValueTypes.String, Const.Issuer),
             };
+
+            if (!string.IsNullOrEmpty(user.ProfileImageUrl))
+            {
+                claims.Add(new Claim("profile_image_url", user.ProfileImageUrl, ClaimValueTypes.String, Const.Issuer));
+            }
             return new ClaimsIdentity(claims, Const.AuthenticationScheme);
         }
 

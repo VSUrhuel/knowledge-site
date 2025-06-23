@@ -1,0 +1,205 @@
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container px-4 py-8 mx-auto max-w-6xl">
+    <!-- Page Heading -->
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold text-teal-950">Edit Topic</h1>
+        <a href="@Url.Action("Index")"
+            class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+            Back to List
+        </a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="w-full bg-white rounded-lg shadow-sm p-6">
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Left Column -->
+            <div class="space-y-6">
+                <!-- Topic Title -->
+                <div>
+                    <label class="block text-lg font-medium text-gray-700 mb-2">Topic Title</label>
+                    <input name="Title" value="Arrays and Functions"
+                        class="block w-full rounded-lg bg-white py-3 px-4 text-base text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-teal-950 focus:ring-2 focus:ring-teal-950/20"
+                        placeholder="Enter topic title">
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label class="block text-lg font-medium text-gray-700 mb-2">Description</label>
+                    <textarea name="Description" rows="6"
+                        class="block w-full rounded-lg bg-white py-3 px-4 text-base text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-teal-950 focus:ring-2 focus:ring-teal-950/20"
+                        placeholder="Enter topic description">Lorem ipsum dolor sit amet consectetur. Suscipit vitae egestas sit ornare ultricies. Ut malesuada ultricies risus integer imperdiet egestas. Auctor eget magna diam vel scelerisque amet sed posuere cursus. At ipsum massa commodo eget id purus.</textarea>
+                </div>
+
+                <!-- Training Selection -->
+                <div>
+                    <label class="block text-lg font-medium text-gray-700 mb-2">Training</label>
+                    <div class="relative">
+                        <select name="TrainingId"
+                            class="block w-full rounded-lg bg-white py-3 px-4 text-base text-gray-900 border border-gray-300 focus:border-teal-950 focus:ring-2 focus:ring-teal-950/20 appearance-none">
+                            <option value="">Select training</option>
+                            <option value="1" selected>Programming Languages</option>
+                            <option value="2">Web Development</option>
+                            <option value="3">Data Science</option>
+                        </select>
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Size/Length Fields Container -->
+                <h1 class="text-lg font-medium text-gray-700 mb-2">Resources Meta Data</h1>
+                <div id="sizeLabel" class="mt-4 space-y-4">
+                    <!-- Size fields will be added here dynamically -->
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-6">
+                <!-- Topic Cover Image -->
+                <div>
+                    <label class="block text-lg font-medium text-gray-700 mb-4">Topic Cover Image</label>
+
+                    <!-- Image Preview Container -->
+                    <div id="imagePreviewContainer" class="mb-4">
+                        <img id="imagePreview" class="w-full h-56 object-cover rounded-xl"
+                            src="https://placehold.co/471x111" alt="Topic preview">
+                        <button type="button" onclick="clearImage()"
+                            class="mt-2 text-sm text-red-600 hover:text-red-800">
+                            Remove Image
+                        </button>
+                    </div>
+
+                    <div id="uploadArea" class="hidden">
+                        <div
+                            class="flex flex-col h-56 items-center justify-center rounded-md border-2 border-dashed border-gray-300 px-6 py-8 focus-within:border-teal-950 focus-within:outline-none hover:border-gray-400 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-3" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <div class="flex items-center">
+                                <label for="ImageFile" class="cursor-pointer">
+                                    <span
+                                        class="px-4 py-2 border border-teal-950 text-teal-950 font-semibold rounded-lg hover:bg-teal-950/10 transition-colors">
+                                        Change Cover Image
+                                    </span>
+                                    <input type="file" id="ImageFile" name="CoverImage" class="sr-only"
+                                        accept="image/png, image/jpeg" onchange="previewImage(this)">
+                                </label>
+                            </div>
+                            <p class="mt-2 text-xs text-gray-500">PNG, JPG up to 10MB</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources Section -->
+                <div>
+                    <label class="block text-lg font-medium text-gray-700 mb-2">Resources</label>
+                    <div class="flex items-center space-x-4 bg-gray-100 p-2 rounded-lg mb-4">
+                        <button type="button" onclick="resourceManager.setResourceType('presentation')"
+                            class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors bg-white text-black"
+                            data-type="presentation">
+                            <img src="~/img/trainingmaterials_img/ppt-icon.svg" alt="PPT" class="h-4 w-4 mr-2" />
+                            Presentations
+                        </button>
+                        <button type="button" onclick="resourceManager.setResourceType('pdf')"
+                            class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors text-black/50"
+                            data-type="pdf">
+                            <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-4 w-4 mr-2" />
+                            PDFs
+                        </button>
+                        <button type="button" onclick="resourceManager.setResourceType('youtube')"
+                            class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors text-black/50"
+                            data-type="youtube">
+                            <img src="~/img/trainingmaterials_img/video-link-icon.svg" alt="YouTube"
+                                class="h-4 w-4 mr-2" />
+                            YouTube
+                        </button>
+                        <button type="button" onclick="resourceManager.setResourceType('video')"
+                            class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors text-black/50"
+                            data-type="video">
+                            <i class="fa-solid fa-video text-md mr-2"></i>
+                            Videos
+                        </button>
+                    </div>
+
+                    <!-- Upload New Resource -->
+                    <div id="resourceUploadContainer" class="mb-6">
+                        <!-- This will be populated dynamically based on resource type -->
+                    </div>
+
+                    <!-- Uploaded Resources List -->
+                    <div>
+                        <label class="block text-lg font-medium text-gray-700 mb-2">Uploaded Resources</label>
+                        <div id="uploadedResourcesList" class="space-y-3">
+                            <!-- Resources will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-8 flex justify-end">
+            <button type="submit"
+                class="px-6 py-3 bg-teal-950 text-white font-medium rounded-lg hover:bg-teal-950/90 transition-colors">
+                Update Topic
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <!-- Include Resource Manager -->
+    <script src="~/js/resourceManager.js"></script>
+
+    <!-- Initialize with existing resources -->
+    <script>
+        // Preview cover image
+        function previewImage(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('imagePreview').src = e.target.result;
+                    document.getElementById('imagePreviewContainer').classList.remove('hidden');
+                    document.getElementById('uploadArea').classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Clear cover image
+        function clearImage() {
+            document.getElementById('ImageFile').value = '';
+            document.getElementById('imagePreviewContainer').classList.add('hidden');
+            document.getElementById('uploadArea').classList.remove('hidden');
+        }
+
+        // Initialize with existing resources when page loads. This wil be coming from database
+        document.addEventListener('DOMContentLoaded', function () {
+            const existingResources = [
+                { type: 'presentation', name: 'Intro to Arrays.pptx', size: '3.4 MB' },
+                { type: 'pdf', name: 'Advanced Arrays.pdf', size: '5.2 MB' },
+                { type: 'youtube', name: 'Arrays Tutorial', url: 'https://youtu.be/dQw4w9WgXcQ', size: 'N/A' },
+                { type: 'video', name: 'Arrays Explained.mp4', size: '10.1 MB' }
+            ];
+
+            // Add to resource manager and display
+            for (let i = 0; i < existingResources.length; i++) {
+                resourceManager.previewExistingFileFile({ name: existingResources[i].name, size: existingResources[i].size, type: existingResources[i].type }, i + 1);
+            }
+        });
+    </script>
+}

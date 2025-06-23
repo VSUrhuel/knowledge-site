@@ -1,7 +1,5 @@
-﻿using Lurnyx.Data;
-using Lurnyx.Data.Interfaces;
+﻿using Lurnyx.Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using System;
 
 namespace Lurnyx.Data.Repositories
 {

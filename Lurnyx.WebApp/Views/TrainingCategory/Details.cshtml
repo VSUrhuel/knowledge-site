@@ -1,0 +1,109 @@
+@model Lurnyx.Services.ServiceModels.TrainingCategoryViewModel
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="max-w-7xl mx-auto p-6 bg-white rounded-2xl shadow-md">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6 w-full">
+        <h1 class="text-3xl font-bold text-[#022b3a] mb-6">@Model.Name</h1>
+        <a href="@Url.Action("Index", "TrainingCategory")"
+            class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+            Back to List
+        </a>
+    </div>
+
+    <!-- Hero Image -->
+    <img class="w-full h-60 object-cover rounded-xl mb-8"
+        src="@(!string.IsNullOrEmpty(Model.CoverImageUrl) ? Model.CoverImageUrl : "https://placehold.co/902x237")"
+        alt="@Model.Name" />
+
+    <!-- Description -->
+    <p class="text-lg text-[#022b3a]/80 font-medium mb-10 text-center">
+        @Model.Description
+    </p>
+
+    <!-- Stats Cards -->
+    <div class="flex justify-center gap-8 mb-10">
+        <!-- Trainings Card -->
+        <div class="w-64 h-48 bg-[#e1e5f2] rounded-xl p-6 flex flex-col items-center justify-center relative">
+            <div class="w-full h-full rounded-lg mb-4 items-center flex justify-center">
+                <i class="fa-solid fa-book-open text-6xl text-[#022b3a]"></i>
+            </div>
+            <span class="text-5xl font-bold text-[#022b3a] mb-2">@Model.TrainingCount</span>
+            <span class="text-lg text-[#022b3a]/80 font-medium">TRAININGS</span>
+        </div>
+
+        <!-- Topics Card -->
+        <div class="w-64 h-48 bg-[#e1e5f2] rounded-xl p-6 flex flex-col items-center justify-center relative">
+            <div class="w-full h-full rounded-lg mb-4 items-center flex justify-center">
+                <i class="fa-solid fa-file text-6xl text-[#022b3a]"></i>
+            </div>
+            <span class="text-5xl font-bold text-[#022b3a] mb-2">@Model.TopicCount</span>
+            <span class="text-lg text-[#022b3a] font-medium">TOPICS</span>
+        </div>
+    </div>
+
+    <!-- Info Sections -->
+    <div class="space-y-4">
+        <!-- Category ID -->
+        <div class="bg-white/90 rounded-xl border border-[#bfdbf7] p-5 flex items-center gap-4">
+            <div class="w-8 h-8 border-2 border-gray-500 rounded-sm"></div>
+            <div>
+                <p class="text-xs text-black/70 font-medium uppercase">CATEGORY ID</p>
+                <p class="text-lg text-black/70 font-bold">CAT-@Model.Id.ToString("D3")</p>
+            </div>
+        </div>
+
+        <!-- Dates -->
+        <div class="bg-white/90 rounded-xl border border-[#bfdbf7] p-5 flex items-center gap-4">
+            <div class="w-8 h-8 rounded-sm items-center flex justify-center">
+                <i class="fa-regular fa-calendar text-gray-500 text-3xl"></i>
+            </div>
+            <div class="flex-1 grid grid-cols-2">
+                <div>
+                    <p class="text-xs text-black/70 font-medium uppercase">Created at:</p>
+                    <p class="text-lg text-black/70 font-bold">@Model.CreatedAt.ToString("MM/dd/yyyy")</p>
+                </div>
+                <div>
+                    <p class="text-xs text-black/70 font-medium uppercase">Modified at:</p>
+                    <p class="text-lg text-black/70 font-bold">@Model.UpdatedAt.ToString("MM/dd/yyyy")</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* <div class="mt-8">
+        <h3 class="text-2xl font-bold text-[#022b3a] mb-4">Trainings in this Category</h3>
+
+        <div class="space-y-3">
+            @if (Model.Trainings != null && Model.Trainings.Any())
+            {
+                foreach (var training in Model.Trainings)
+                {
+                    <div
+                        class="bg-white/90 rounded-xl border border-[#bfdbf7] p-4 flex items-center gap-4 hover:bg-[#f5f8ff] transition-colors">
+                        <div class="w-8 h-8 bg-[#e1e5f2] rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-file text-[#022b3a]"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-[#022b3a]">@training.Title</h4>
+                            <p class="text-sm text-[#022b3a]/70">@training.Description</p>
+                        </div>
+                       
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="bg-white/90 rounded-xl border border-[#bfdbf7] p-6 text-center">
+                    <p class="text-[#022b3a]/70">No trainings available for this topic yet.</p>
+                </div>
+            }
+        </div>
+    </div> *@
+</div>

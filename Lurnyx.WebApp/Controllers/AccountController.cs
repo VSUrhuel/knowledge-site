@@ -7,15 +7,8 @@ using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using System;
-using System.IO;
-using System.Threading.Tasks;
 using static Lurnyx.Resources.Constants.Enums;
-
 namespace Lurnyx.WebApp.Controllers
 {
     public class AccountController : ControllerBase<AccountController>
@@ -85,24 +78,26 @@ namespace Lurnyx.WebApp.Controllers
 
             // Fake user login
             // User user = new() { Id = 0, UserId = "0", Name = "Name", Password = "Password" };
-
+            
             // await this._signInManager.SignInAsync(user);
             // this._session.SetString("UserName", model.UserId);
-
             // return RedirectToAction("Index", "Home");
-
             // return View();
 
 
             // This variable will hold the user from the database if authentication is successful.
             User user = null;
 
-            var loginResult = _userService.AuthenticateUser(model.UserId, model.Password, ref user);
+            var loginResult = _userService.AuthenticateUser(model.Email, model.Password, ref user);
             if (loginResult == LoginResult.Success)
             {
                 await this._signInManager.SignInAsync(user);
-                this._session.SetString("UserName", user.Name);
-                return RedirectToAction("Index", "Home");
+                this._session.SetString("UserId", user.Id.ToString());
+                this._session.SetString("UserFirstName", user.FirstName);
+                this._session.SetString("UserLastName", user.LastName);
+                this._session.SetString("UserRole", user.Role.ToString());
+                // All Users will be redirected to Home/Dashboard
+                return RedirectToAction("Dashboard", "Home"); 
             }
             else
             {
@@ -124,7 +119,7 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                _userService.AddUser(model);
+                _userService.RegisterUser(model);
                 return RedirectToAction("Login", "Account");
             }
             catch(InvalidDataException ex)

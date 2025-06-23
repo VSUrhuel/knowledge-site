@@ -1,11 +1,7 @@
 ﻿using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Models;
-using Lurnyx.Data.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace Lurnyx.Data.Repositories
 {
@@ -13,24 +9,51 @@ namespace Lurnyx.Data.Repositories
     {
         public UserRepository(IUnitOfWork unitOfWork) : base(unitOfWork) 
         {
-
         }
 
+        // CREATE
+        public void AddUser(User user)
+        {
+            this.GetDbSet<User>().Add(user);
+
+            // REMOVED: UnitOfWork.SaveChanges();
+            // The service layer (e.g., UserService) is now responsible for calling SaveChanges().
+            // This gives it control over the transaction.
+        }
+
+        // READ
+        public User GetUserById(int id)
+        {
+            return this.GetDbSet<User>().FirstOrDefault(x => x.Id == id) ?? new User();
+        }
+        public bool UserExists(string email)
+        {
+            return this.GetDbSet<User>().Any(x => x.Email == email);
+        }
         public IQueryable<User> GetUsers()
         {
             return this.GetDbSet<User>();
         }
 
-        public bool UserExists(string userId)
+        public void UpdateUser(User user)
         {
-            return this.GetDbSet<User>().Any(x => x.UserId == userId);
+            var existingUser = GetDbSet<User>().Local.FirstOrDefault(x => x.Id == user.Id);
+
+            this.GetDbSet<User>().Update(user);
         }
 
-        public void AddUser(User user)
+        public void DeleteUser(User user, int currentUserId)
         {
-            this.GetDbSet<User>().Add(user);
-            UnitOfWork.SaveChanges();
+            var existingUser = GetDbSet<User>().Local.FirstOrDefault(x => x.Id == user.Id);
+            var currentUser = GetUserById(currentUserId);
+            if (existingUser != null)
+            {
+                existingUser.DeletedAt = DateTime.Now;
+                existingUser.DeletedBy = currentUserId;
+                existingUser.DeletedByUser = currentUser;
+            }
         }
+
 
     }
 }
