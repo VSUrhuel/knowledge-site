@@ -1,7 +1,7 @@
 ﻿<!-- Admin Header -->
 <header class="sticky top-0 z-10 bg-white border-b border-gray-200 max-w-7xl">
     <div class="flex items-center justify-between px-6 py-3">
-        <!-- Search Bar -->
+        @* <!-- Search Bar -->
         <div class="flex-1 max-w-md mr-4">
             <div class="relative">
                 <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -11,6 +11,26 @@
                     class="w-full py-2 pl-10 pr-4 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
                     placeholder="Search...">
             </div>
+        </div> *@
+
+        <!-- Left Side - Logo and Title -->
+        <div class="flex items-center space-x-4">
+            <a href="@Url.Action("Index", "User")"
+                class="group flex items-center space-x-3 transition-all duration-200 hover:scale-[1.02]">
+                <img src="~/img/LurnyxLogo1Square.svg" alt="Lurnyx Logo"
+                    class="h-12 w-12 object-cover transition-all duration-300 group-hover:opacity-90">
+
+                <!-- Text with animated underline -->
+                <div class="relative">
+                    <span
+                        class="text-xl font-bold bg-gradient-to-r from-[#022B3A] to-[#1F7A8C] bg-clip-text text-transparent">
+                        ADMIN
+                    </span>
+                    <div
+                        class="absolute -bottom-1 left-0 h-0.5 w-0 bg-[#1F7A8C] transition-all duration-300 group-hover:w-full">
+                    </div>
+                </div>
+            </a>
         </div>
 
         <!-- Right Side - Date/Time + User Dropdown -->

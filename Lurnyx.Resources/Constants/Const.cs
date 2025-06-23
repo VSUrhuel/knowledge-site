@@ -20,12 +20,12 @@
         /// </summary>
         public const string System = "sys";
 
-         /// <summary>
+        /// <summary>
         /// System
         /// </summary>
         public const int PageSize = 10;
 
-         /// <summary>
+        /// <summary>
         /// System
         /// </summary>
         public const int CardsPageSize = 6;
@@ -44,5 +44,6 @@
         /// authentication Issuer
         /// </summary>
         public const string Issuer = "lurnyx";
+
     }
 }

@@ -34,7 +34,7 @@ namespace Lurnyx.Services.ServiceModels
         [Range(0, int.MaxValue, ErrorMessage = "Training count cannot be a negative number.")]
         public int TrainingCount { get; set; } = 0;
 
-        
+
 
         [Display(Name = "Topic Count")]
         [Range(0, int.MaxValue, ErrorMessage = "Topic count cannot be a negative number.")]

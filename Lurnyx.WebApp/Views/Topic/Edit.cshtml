@@ -59,7 +59,7 @@
 
                 <!-- Size/Length Fields Container -->
                 <h1 class="text-lg font-medium text-gray-700 mb-2">Resources Meta Data</h1>
-                <div id="sizeFieldsContainer" class="mt-4 space-y-4">
+                <div id="sizeLabel" class="mt-4 space-y-4">
                     <!-- Size fields will be added here dynamically -->
                 </div>
             </div>
@@ -107,26 +107,30 @@
                 <div>
                     <label class="block text-lg font-medium text-gray-700 mb-2">Resources</label>
                     <div class="flex items-center space-x-4 bg-gray-100 p-2 rounded-lg mb-4">
-                        <button type="button" onclick="changeResourceType('image')"
+                        <button type="button" onclick="resourceManager.setResourceType('presentation')"
                             class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors bg-white text-black"
-                            data-type="image">
-                            <i class="fa-regular fa-image text-md mr-3"></i>
-                            Images
+                            data-type="presentation">
+                            <img src="~/img/trainingmaterials_img/ppt-icon.svg" alt="PPT" class="h-4 w-4 mr-2" />
+                            Presentations
                         </button>
-                        <button type="button" onclick="changeResourceType('document')"
+                        <button type="button" onclick="resourceManager.setResourceType('pdf')"
                             class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors text-black/50"
-                            data-type="document">
-                            <i class="fa-solid fa-file text-md mr-3"></i> Documents
+                            data-type="pdf">
+                            <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-4 w-4 mr-2" />
+                            PDFs
                         </button>
-                        <button type="button" onclick="changeResourceType('video')"
+                        <button type="button" onclick="resourceManager.setResourceType('youtube')"
+                            class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors text-black/50"
+                            data-type="youtube">
+                            <img src="~/img/trainingmaterials_img/video-link-icon.svg" alt="YouTube"
+                                class="h-4 w-4 mr-2" />
+                            YouTube
+                        </button>
+                        <button type="button" onclick="resourceManager.setResourceType('video')"
                             class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors text-black/50"
                             data-type="video">
-                            <i class="fa-solid fa-video text-md mr-3"></i> Videos
-                        </button>
-                        <button type="button" onclick="changeResourceType('other')"
-                            class="resource-type-btn px-4 py-2 rounded-sm text-sm font-semibold flex items-center transition-colors text-black/50"
-                            data-type="other">
-                            <i class="fa-solid fa-file-zipper text-md mr-3"></i> Others
+                            <i class="fa-solid fa-video text-md mr-2"></i>
+                            Videos
                         </button>
                     </div>
 
@@ -137,48 +141,9 @@
 
                     <!-- Uploaded Resources List -->
                     <div>
-                        <label class="block text-lg font-medium text-gray-700 mb-2">Uploaded Resources (3)</label>
-                        <div class="space-y-3">
-                            <!-- Image Resource -->
-                            <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-10 h-12 bg-violet-600/10 rounded flex items-center justify-center">
-                                        <i class="fa-regular fa-image text-violet-600 text-xl"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-medium">Array-Image.jpg</p>
-                                        <p class="text-xs text-gray-500">1.3 MB</p>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                            <!-- Document Resource -->
-                            <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-10 h-12 bg-red-500/10 rounded flex items-center justify-center">
-                                        <i class="fa-solid fa-file text-red-500 text-xl"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-medium">Advanced_arrays.pdf</p>
-                                        <p class="text-xs text-gray-500">3.8 MB</p>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                            <!-- Video Resource -->
-                            <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-10 h-12 bg-indigo-500/10 rounded flex items-center justify-center">
-                                        <i class="fa-solid fa-video text-indigo-500 text-xl"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-medium">Functions-in-Action.mp4</p>
-                                        <p class="text-xs text-gray-500">10 MB</p>
-                                    </div>
-                                </div>
-                            </div>
+                        <label class="block text-lg font-medium text-gray-700 mb-2">Uploaded Resources</label>
+                        <div id="uploadedResourcesList" class="space-y-3">
+                            <!-- Resources will be displayed here -->
                         </div>
                     </div>
                 </div>
@@ -195,298 +160,46 @@
     </form>
 </div>
 
-<script>
-    // Configuration for each resource type
-    const RESOURCE_TYPES = {
-        image: {
-            accept: 'image/png, image/jpeg, image/gif',
-            description: 'PNG, JPG, GIF up to 10MB',
-            uploadText: 'Upload Image',
-            icon: '<i class="fa-regular fa-image text-2xl mb-3"></i>',
-            previewIcon: '<i class="fa-regular fa-image text-violet-600 text-xl"></i>',
-            bgPreviewIcon: 'bg-violet-600/10',
-            sizeLabel: 'Size (MB)'
-        },
-        document: {
-            accept: '.pdf,.doc,.docx,.txt',
-            description: 'PDF, DOC, DOCX, TXT up to 25MB',
-            uploadText: 'Upload Document',
-            icon: '<i class="fa-solid fa-file text-2xl mb-3"></i>',
-            previewIcon: '<i class="fa-solid fa-file text-red-500 text-xl"></i>',
-            bgPreviewIcon: 'bg-red-500/10',
-            sizeLabel: 'Page Count'
-        },
-        video: {
-            accept: 'video/mp4, video/quicktime',
-            description: 'MP4, MOV up to 100MB',
-            uploadText: 'Upload Video',
-            icon: '<i class="fa-solid fa-video text-2xl mb-3"></i>',
-            previewIcon: '<i class="fa-solid fa-video text-xl text-indigo-500"></i>',
-            bgPreviewIcon: 'bg-indigo-500/10',
-            sizeLabel: 'Duration (minutes)'
-        },
-        other: {
-            accept: '*',
-            description: 'Any file type up to 50MB',
-            uploadText: 'Upload File',
-            icon: '<i class="fa-solid fa-file-zipper text-2xl mb-3"></i>',
-            previewIcon: '<i class="fa-solid fa-file-zipper text-xl text-black/80"></i>',
-            bgPreviewIcon: 'bg-black/10',
-            sizeLabel: 'Size (MB)'
+@section Scripts {
+    <!-- Include Resource Manager -->
+    <script src="~/js/resourceManager.js"></script>
+
+    <!-- Initialize with existing resources -->
+    <script>
+        // Preview cover image
+        function previewImage(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('imagePreview').src = e.target.result;
+                    document.getElementById('imagePreviewContainer').classList.remove('hidden');
+                    document.getElementById('uploadArea').classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
         }
-    };
 
-    let uploadedFiles = {
-        image: [],
-        video: [],
-        document: [],
-        other: []
-    };
+        // Clear cover image
+        function clearImage() {
+            document.getElementById('ImageFile').value = '';
+            document.getElementById('imagePreviewContainer').classList.add('hidden');
+            document.getElementById('uploadArea').classList.remove('hidden');
+        }
 
-    // Track resource counts and current type
-    let currentType = 'image';
-    const resourceCounts = {
-        image: 0,
-        video: 0,
-        document: 0,
-        other: 0
-    };
-    const MAX_RESOURCES = 5;
+        // Initialize with existing resources when page loads. This wil be coming from database
+        document.addEventListener('DOMContentLoaded', function () {
+            const existingResources = [
+                { type: 'presentation', name: 'Intro to Arrays.pptx', size: '3.4 MB' },
+                { type: 'pdf', name: 'Advanced Arrays.pdf', size: '5.2 MB' },
+                { type: 'youtube', name: 'Arrays Tutorial', url: 'https://youtu.be/dQw4w9WgXcQ', size: 'N/A' },
+                { type: 'video', name: 'Arrays Explained.mp4', size: '10.1 MB' }
+            ];
 
-    // Initialize the form
-    document.addEventListener('DOMContentLoaded', function () {
-        updateTypeButtons();
-        updateUploadAreas();
-    });
-
-    // Change the current resource type
-    function setResourceType(type) {
-        currentType = type;
-        updateTypeButtons();
-        updateUploadAreas();
-    }
-
-    // Update active/inactive state of type buttons
-    function updateTypeButtons() {
-        document.querySelectorAll('.resource-type-btn').forEach(btn => {
-            const isActive = btn.dataset.type === currentType;
-            btn.classList.toggle('bg-white', isActive);
-            btn.classList.toggle('text-black', isActive);
-            btn.classList.toggle('text-black/50', !isActive);
+            // Add to resource manager and display
+            for (let i = 0; i < existingResources.length; i++) {
+                resourceManager.previewExistingFileFile({ name: existingResources[i].name, size: existingResources[i].size, type: existingResources[i].type }, i + 1);
+            }
         });
-    }
-
-    function changeResourceType(type) {
-        setResourceType(type);
-        updateUploadAreas();
-    }
-
-    // Add a new resource upload area
-    function addResource() {
-        if (resourceCounts[currentType] >= MAX_RESOURCES) return;
-
-        resourceCounts[currentType]++;
-        updateUploadAreas();
-        addSizeInput(resourceCounts[currentType]);
-    }
-
-    // Remove a resource upload area
-    function removeResource(index) {
-        resourceCounts[currentType]--;
-        document.getElementById(`sizeField_${currentType}_${index}`)?.remove();
-        document.getElementById(`previewContainer_${index}`)?.remove();
-
-        // Remove the file from uploadedFiles array
-        if (uploadedFiles[currentType] && uploadedFiles[currentType][index - 1]) {
-            uploadedFiles[currentType].splice(index - 1, 1);
-        }
-
-        updateUploadAreas();
-    }
-
-    // Update all upload areas for current type
-    function updateUploadAreas() {
-        const container = document.getElementById('resourceUploadContainer');
-        if (!container) return;
-
-        const config = RESOURCE_TYPES[currentType];
-
-        container.innerHTML = '';
-
-        // Create upload areas for each resource of current type
-        for (let i = 1; i <= resourceCounts[currentType]; i++) {
-            const areaHTML = createUploadAreaHTML(config, i);
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = areaHTML;
-            container.appendChild(tempDiv);
-
-            if (uploadedFiles[currentType] && uploadedFiles[currentType][i - 1]) {
-                const uploadArea = document.getElementById(`uploadArea-${currentType}-${i}`);
-                const previewContainer = document.getElementById(`previewContainer_${i}`);
-                if (uploadArea && previewContainer) {
-                    uploadArea.classList.add('hidden');
-                    previewFile({
-                        name: uploadedFiles[currentType][i - 1].name,
-                        size: uploadedFiles[currentType][i - 1].size
-                    }, i);
-                    previewContainer.classList.remove('hidden');
-                }
-            }
-        }
-
-        // Add "Add Another" button if we haven't reached max
-        let sumCurrentResourceCount = 0;
-        for (const type in resourceCounts) {
-            sumCurrentResourceCount += resourceCounts[type];
-        }
-
-        if (sumCurrentResourceCount < MAX_RESOURCES) {
-            const addButtonHTML = createAddButtonHTML();
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = addButtonHTML;
-            container.appendChild(tempDiv);
-        }
-    }
-
-    // Create HTML for an upload area
-    function createUploadAreaHTML(config, index) {
-        return `
-            <div id="generalArea-${currentType}-${index}" class="resource-upload-area border border-gray-300 rounded-lg p-4 mb-4" data-resource-index="${index}">
-                <div id="uploadArea-${currentType}-${index}" class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6">
-                    ${config.icon}
-                    <div class="flex items-center">
-                        <label for="ResourceFile_${index}" class="cursor-pointer">
-                            <span class="px-4 py-2 border border-teal-950 text-teal-950 font-semibold rounded-lg hover:bg-teal-950/10 transition-colors">
-                                ${config.uploadText} #${index}
-                            </span>
-                            <input type="file" id="ResourceFile_${index}" name="ResourceFiles" class="sr-only" 
-                                   accept="${config.accept}" onchange="previewFile(this, ${index})">
-                        </label>
-                    </div>
-                    <p class="mt-2 text-xs text-gray-500">${config.description}</p>
-                    
-                    <button type="button" onclick="removeResource(${index})" 
-                            class="mt-2 text-sm text-red-600 hover:text-red-800">
-                        Remove
-                    </button>
-                </div>
-                <div id="previewContainer_${index}" class="hidden w-full mt-4"></div>
-            </div>
-        `;
-    }
-
-    // Create HTML for "Add Another" button
-    function createAddButtonHTML() {
-        const typeName = currentType.charAt(0).toUpperCase() + currentType.slice(1);
-        return `
-            <button type="button" onclick="addResource()" class="w-full py-2 text-teal-950 font-medium hover:bg-teal-950/10 rounded-lg transition-colors add-another-button">
-                + Add Another ${typeName}
-            </button>
-        `;
-    }
-
-    // Add size input field for a resource
-    function addSizeInput(index) {
-        const container = document.getElementById('sizeFieldsContainer');
-        const config = RESOURCE_TYPES[currentType];
-
-        container.innerHTML += `
-            <div id="sizeField_${currentType}_${index}" class="flex items-center space-x-4">
-                <div class="flex-1">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">
-                        ${currentType.charAt(0).toUpperCase() + currentType.substring(1, currentType.length)} Resource #${index} ${config.sizeLabel}
-                    </label>
-                    <input type="number" name="resource_sizes[]"
-                        class="block w-full rounded-lg bg-white py-2 px-3 text-base text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-teal-950 focus:ring-2 focus:ring-teal-950/20"
-                        placeholder="Enter ${config.sizeLabel.toLowerCase()}">
-                </div>
-            </div>
-        `;
-    }
-
-    // Preview uploaded file
-    function previewFile(source, index) {
-        // Determine if source is a file input or direct file info
-        const isFileInput = source instanceof HTMLInputElement;
-        const file = isFileInput ? source.files[0] : null;
-        const name = isFileInput ? file.name : source.name;
-        const size = isFileInput ? (file.size / (1024 * 1024)).toFixed(1) : source.size;
-
-        if (!name) return;
-
-        const uploadArea = document.getElementById(`uploadArea-${currentType}-${index}`);
-        const previewContainer = document.getElementById(`previewContainer_${index}`);
-
-        if (!previewContainer) return;
-
-        // Hide upload area if it exists
-        if (uploadArea) {
-            uploadArea.classList.add('hidden');
-        }
-
-        // Create preview HTML
-        previewContainer.classList = 'flex items-center border border-gray-200 rounded-lg p-3';
-        previewContainer.innerHTML = `
-            <div class="w-10 h-12 ${RESOURCE_TYPES[currentType].bgPreviewIcon} rounded flex items-center justify-center mr-3 my-auto">
-                ${RESOURCE_TYPES[currentType].previewIcon}
-            </div>
-            <div class="flex-1">
-                <p class="text-sm font-medium">${name}</p>
-                <p class="text-xs text-gray-500">${size} MB</p>
-            </div>
-            <div class="flex gap-2">
-                <button type="button" class="text-gray-500 hover:text-gray-700">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
-                </button>
-                <button type="button" class="text-gray-500 hover:text-gray-700">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                    </svg>
-                </button>
-                <button class="text-gray-500 hover:text-gray-700" onclick="removeResource(${index})">
-                    <i class="fa-solid fa-xmark w-4 h-4"></i>
-                </button>
-            </div>
-        `;
-
-        previewContainer.classList.remove('hidden');
-
-        // Store in uploadedFiles if it's a new file upload
-        if (isFileInput && file) {
-            if (!uploadedFiles[currentType]) {
-                uploadedFiles[currentType] = [];
-            }
-            uploadedFiles[currentType][index - 1] = {
-                name: name,
-                size: size
-            };
-        }
-    }
-
-    // Preview cover image
-    function previewImage(input) {
-        const file = input.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                document.getElementById('imagePreview').src = e.target.result;
-                document.getElementById('imagePreviewContainer').classList.remove('hidden');
-                document.getElementById('uploadArea').classList.add('hidden');
-            };
-            reader.readAsDataURL(file);
-        }
-    }
-
-    // Clear cover image
-    function clearImage() {
-        document.getElementById('ImageFile').value = '';
-        document.getElementById('imagePreviewContainer').classList.add('hidden');
-        document.getElementById('uploadArea').classList.remove('hidden');
-    }
-</script>
+    </script>
+}
