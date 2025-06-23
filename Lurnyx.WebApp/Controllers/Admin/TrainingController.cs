@@ -1,5 +1,4 @@
 using AutoMapper;
-using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -8,20 +7,17 @@ using Microsoft.Extensions.Logging;
 using System.Threading.Tasks;
 using System.IO;
 using static Lurnyx.Resources.Constants.Enums;
+using Lurnyx.Services.Interfaces;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Services.ServiceModels;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
     public class TrainingController : ControllerBase<HomeController>
     {
 
-        private static List<TrainingViewModel> _trainings = new List<TrainingViewModel>
-        {
-            new TrainingViewModel { Id = 1, Title = "Introduction to Programming", Description = "Learn the basics of programming.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CategoryName = "Programming", AverageRating = 4.5f, Difficulty = TrainingDifficulty.BEGINNER},
-            new TrainingViewModel { Id = 2, Title = "Advanced Data Science", Description = "Deep dive into data science techniques.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CategoryName = "Data Science", AverageRating = 4.8f, Difficulty = TrainingDifficulty.ADVANCED},
-            new TrainingViewModel { Id = 3, Title = "Web Development Essentials", Description = "Build modern web applications.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CategoryName = "Web Development", AverageRating = 4.2f, Difficulty = TrainingDifficulty.INTERMEDIATE},
-            new TrainingViewModel { Id = 4, Title = "Mobile App Development", Description = "Create mobile applications for Android and iOS.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CategoryName = "Mobile Development", AverageRating = 4.6f, Difficulty = TrainingDifficulty.INTERMEDIATE},
-            new TrainingViewModel { Id = 5, Title = "Machine Learning Basics", Description = "Learn the fundamentals of machine learning.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now,  CategoryName = "Machine Learning", AverageRating = 4.7f, Difficulty = TrainingDifficulty.BEGINNER}
-        };
+        private readonly ITrainingService _trainingService;
+
 
         /// <summary>
         /// Constructor
@@ -34,85 +30,132 @@ namespace Lurnyx.WebApp.Controllers.Admin
         public TrainingController(IHttpContextAccessor httpContextAccessor,
                               ILoggerFactory loggerFactory,
                               IConfiguration configuration,
+                              ITrainingService trainingService,
                               IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
-
+            _trainingService = trainingService;
         }
-        // GET: UserController
-        public IActionResult Index()
+
+        public IActionResult Index(int page = 1)
         {
-
-            return View(_trainings);
+            try
+            {
+                var trainings = _trainingService.GetAllTrainings();
+                var paginatedTrainings = trainings.Skip((page - 1) * Const.CardsPageSize).Take(Const.CardsPageSize).ToList();
+                var model = new Lurnyx.WebApp.Models.PaginationModel<TrainingViewModel>
+                {
+                    Items = paginatedTrainings,
+                    CurrentPage = page,
+                    PageSize = Const.CardsPageSize,
+                    TotalCount = trainings.Count
+                };
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
-        // GET: UserController/Details/5
         public IActionResult Details(int id)
         {
-            var training = _trainings.FirstOrDefault(t => t.Id == id);
-            if (training == null)
+            try
             {
-                return RedirectToAction(nameof(Index));
+                var training = _trainingService.GetTrainingById(id);
+                return View(training);
             }
-            return View(training);
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
         public IActionResult Create()
         {
-            return View(new TrainingViewModel());
+            try
+            {
+                return View(new TrainingViewModel());
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
         [HttpPost]
         public IActionResult Create(TrainingViewModel training)
         {
-            if(ModelState.IsValid)
+            try
             {
-                training.Id = _trainings.Count+1;
-                training.CreatedAt = DateTime.Now;
-                training.UpdatedAt = DateTime.Now;
-                _trainings.Add(training);
+                _trainingService.AddTraining(training);
                 return RedirectToAction("Index");
             }
-            return View(training);
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return View(training);
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
         public IActionResult Edit(int id)
         {
-            var training = _trainings.FirstOrDefault(t => t.Id == id);
-            if (training == null)
+            try
             {
-                return NotFound();
+                var training = _trainingService.GetTrainingById(id);
+                return View(training);
             }
-            return View(training);
-        }
-
-        // Saving of Image was not yet implemented for the meantime
-        [HttpPost]
-        public IActionResult Edit(int id, TrainingViewModel training)
-        {
-            if(ModelState.IsValid)
+            catch (Exception ex)
             {
-                var existingTraining = _trainings.FirstOrDefault(t => t.Id == id);
-                if(existingTraining != null)
-                {
-                    existingTraining.Title = training.Title;
-                    existingTraining.Description = training.Description;
-                    existingTraining.UpdatedAt = DateTime.Now;
-                    // Logic for saving the image is here
-                    return RedirectToAction("Index");
-                }
-                
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
             }
-            return View(training);
         }
 
         [HttpPost]
-        public IActionResult Delete(int id, TrainingViewModel training)
+        public IActionResult Edit(TrainingViewModel training)
         {
-            var existingTraining = _trainings.FirstOrDefault(t => t.Id == id);
-            if(existingTraining != null)
+            try
             {
-                _trainings.Remove(existingTraining);
+                _trainingService.UpdateTraining(training);
+                return RedirectToAction("Index");
             }
-            return RedirectToAction("Index");
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return View(training);
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
+        }
+
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            try
+            {
+                _trainingService.DeleteTraining(id);
+                return RedirectToAction("Index");
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
     }
 

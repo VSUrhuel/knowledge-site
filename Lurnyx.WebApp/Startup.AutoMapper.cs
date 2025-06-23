@@ -31,7 +31,8 @@ namespace Lurnyx.WebApp
                     .ForMember(dest => dest.ConfirmPassword, opt => opt.Ignore());
                 CreateMap<TrainingCategory, TrainingCategoryViewModel>();
                 CreateMap<TrainingCategoryViewModel, TrainingCategory>();
-
+                CreateMap<Training, TrainingViewModel>();
+                CreateMap<TrainingViewModel, Training>();
 
             }
         }

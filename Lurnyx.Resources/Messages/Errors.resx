@@ -126,7 +126,16 @@
   <data name="TrainingCategoryExist" xml:space="preserve">
     <value>Training name already exists!</value>
   </data>
+  <data name="TrainingDoesExist" xml:space="preserve">
+    <value>"Training with this title already exists.</value>
+  </data>
+  <data name="TrainingDoesNotExist" xml:space="preserve">
+    <value>Training does not exist</value>
+  </data>
   <data name="UserExists" xml:space="preserve">
     <value>UserId already exists!</value>
+  </data>
+  <data name="UserNotAuth" xml:space="preserve">
+    <value>User is not authenticated</value>
   </data>
 </root>

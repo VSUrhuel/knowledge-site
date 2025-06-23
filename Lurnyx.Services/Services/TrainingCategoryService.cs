@@ -16,13 +16,15 @@ namespace Lurnyx.Services.Services
     public class TrainingCategoryService : ITrainingCategoryService
     {
         private readonly ITrainingCategoryRepository _repository;
+        private readonly ITrainingRepository _trainingRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public TrainingCategoryService(ITrainingCategoryRepository repository, IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor) 
+        public TrainingCategoryService(ITrainingCategoryRepository repository, ITrainingRepository trainingRepository,IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor) 
         {
             _repository = repository;
+            _trainingRepository = trainingRepository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
@@ -52,6 +54,11 @@ namespace Lurnyx.Services.Services
             foreach(var trainingCategory in trainingCategories)
             {  
                 var trainingCategoryViewModel = _mapper.Map<TrainingCategoryViewModel>(trainingCategory);
+                var trainings = _trainingRepository.GetTrainings()
+                .Where(t => t.TrainingCategoryId == trainingCategoryViewModel.Id)
+                .ToList();
+                trainingCategoryViewModel.Trainings = _mapper.Map<List<TrainingViewModel>>(trainings);
+                trainingCategoryViewModel.TrainingCount = trainingCategoryViewModel.Trainings.Count;
                 trainingCategoryViewModels.Add(trainingCategoryViewModel);
             }
             return trainingCategoryViewModels;
@@ -64,7 +71,13 @@ namespace Lurnyx.Services.Services
             {
                 throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
             }
-            return _mapper.Map<TrainingCategoryViewModel>(trainingCategory);
+            var trainingCategoryViewModel = _mapper.Map<TrainingCategoryViewModel>(trainingCategory);
+            var trainings = _trainingRepository.GetTrainings()
+                .Where(t => t.TrainingCategoryId == trainingCategoryViewModel.Id)
+                .ToList();
+            trainingCategoryViewModel.Trainings = _mapper.Map<List<TrainingViewModel>>(trainings);
+            trainingCategoryViewModel.TrainingCount = trainingCategoryViewModel.Trainings.Count;
+            return trainingCategoryViewModel;
         }
 
         public void UpdateTrainingCategory(TrainingCategoryViewModel model)
@@ -73,10 +86,6 @@ namespace Lurnyx.Services.Services
             if (trainingCategory.DeletedAt != null)
             {
                 throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
-            }
-            if (_repository.TrainingCategoryExists(model.Name))
-            {
-                throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryExist);
             }
             trainingCategory.Name = model.Name;
             trainingCategory.Description = model.Description;
