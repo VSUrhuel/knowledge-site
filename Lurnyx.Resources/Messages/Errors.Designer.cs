@@ -70,7 +70,7 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Training category not found. It may have been deleted or is no longer in the system..
+        ///   Looks up a localized string similar to Training category does not exist..
         /// </summary>
         public static string TrainingCategoryDoesNotExist {
             get {
@@ -88,7 +88,7 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &quot;Training with this title already exists..
+        ///   Looks up a localized string similar to Training with this title already exists..
         /// </summary>
         public static string TrainingDoesExist {
             get {

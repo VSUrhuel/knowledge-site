@@ -121,13 +121,13 @@
     <value>Server error occured!</value>
   </data>
   <data name="TrainingCategoryDoesNotExist" xml:space="preserve">
-    <value>Training category not found. It may have been deleted or is no longer in the system.</value>
+    <value>Training category does not exist.</value>
   </data>
   <data name="TrainingCategoryExist" xml:space="preserve">
     <value>Training name already exists!</value>
   </data>
   <data name="TrainingDoesExist" xml:space="preserve">
-    <value>"Training with this title already exists.</value>
+    <value>Training with this title already exists.</value>
   </data>
   <data name="TrainingDoesNotExist" xml:space="preserve">
     <value>Training does not exist</value>

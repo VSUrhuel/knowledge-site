@@ -34,77 +34,140 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             _trainingCategoryService = trainingCategoryService;
         }
-        // GET: UserController
+
         public IActionResult Index(int page = 1)
         {
-            var trainingCategories = _trainingCategoryService.GetAllTrainingCategories();
-            var paginatedTrainingCategories = trainingCategories.Skip((page - 1) * Const.CardsPageSize).Take(Const.CardsPageSize).ToList();
-
-            var model = new PaginationModel<TrainingCategoryViewModel>
+            try
             {
-                Items = paginatedTrainingCategories,
-                CurrentPage = page,
-                PageSize = Const.CardsPageSize,
-                TotalCount = trainingCategories.Count()
-            };
-            return View(model);
+                var trainingCategories = _trainingCategoryService.GetAllTrainingCategories();
+                var paginatedTrainingCategories = trainingCategories.Skip((page - 1) * Const.CardsPageSize).Take(Const.CardsPageSize).ToList();
+
+                var model = new PaginationModel<TrainingCategoryViewModel>
+                {
+                    Items = paginatedTrainingCategories,
+                    CurrentPage = page,
+                    PageSize = Const.CardsPageSize,
+                    TotalCount = trainingCategories.Count()
+                };
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
-        // GET: UserController/Details/5
         public IActionResult Details(int id)
         {
-            var trainingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
-            if (trainingCategory == null )
+            try
             {
+                var trainingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
+                return View(trainingCategory);
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
                 return RedirectToAction(nameof(Index));
             }
-            return View(trainingCategory);
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }   
         }
 
-        // GET: UserController/Create
         public IActionResult Create()
         {
-            var trainingCat = new TrainingCategoryViewModel();
-            return View(trainingCat);
-        }
-
-         // POST: UserController/Create
-        [HttpPost]
-
-        public IActionResult Create(TrainingCategoryViewModel trainingCategory)
-        {
-            _trainingCategoryService.AddTrainingCategory(trainingCategory);
-            return RedirectToAction(nameof(Index));
-        }
-
-         // GET: UserController/Edit/5
-        public IActionResult Edit(int id)
-        {
-            var trainingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
-            if (trainingCategory == null)
+            try
             {
+                var trainingCat = new TrainingCategoryViewModel();
+                return View(trainingCat);
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
                 return RedirectToAction(nameof(Index));
             }
-            return View(trainingCategory);
+        }
+
+        [HttpPost]
+        public IActionResult Create(TrainingCategoryViewModel trainingCategory)
+        {
+            try
+            {
+                _trainingCategoryService.AddTrainingCategory(trainingCategory);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        public IActionResult Edit(int id)
+        {
+            try
+            {
+                var trainingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
+                return View(trainingCategory);
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
         }
 
         [HttpPost]
         public IActionResult Edit(TrainingCategoryViewModel trainingCategory)
         {
-            _trainingCategoryService.UpdateTrainingCategory(trainingCategory);
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                _trainingCategoryService.UpdateTrainingCategory(trainingCategory);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
         }
 
-        // POST: UserController/Delete/5
         [HttpPost]
         public IActionResult Delete(int id)
         {
-            var existingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
-            if (existingCategory != null)
+            try
             {
-                _trainingCategoryService.DeleteTrainingCategory(id);
+                var existingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
+                return RedirectToAction(nameof(Index));
             }
-            return RedirectToAction(nameof(Index));
-        }    
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
+        }
     }
 }
