@@ -14,9 +14,6 @@ namespace Lurnyx.Data.Interfaces
         /// The database.
         /// </value>
         DbContext Database { get; }
-
-        object GetDbSet<T>();
-
         /// <summary>
         /// Saves the changes to database
         /// </summary>

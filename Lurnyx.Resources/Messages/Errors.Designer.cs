@@ -106,6 +106,15 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to User does not exists!.
+        /// </summary>
+        public static string UserDoesNotExist {
+            get {
+                return ResourceManager.GetString("UserDoesNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to UserId already exists!.
         /// </summary>
         public static string UserExists {

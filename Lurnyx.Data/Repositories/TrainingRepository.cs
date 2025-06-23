@@ -23,7 +23,7 @@ namespace Lurnyx.Data.Repositories
 
         public Training GetTrainingById(int id)
         {
-            return this.GetDbSet<Training>().FirstOrDefault(t => (t.Id == id && t.DeletedAt == null)) ?? throw new InvalidOperationException(Resources.Messages.Errors.TrainingDoesNotExist);
+            return this.GetDbSet<Training>().FirstOrDefault(t => (t.Id == id && t.DeletedAt == null)) ?? throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
         }
 
         public void AddTraining(Training training)

@@ -23,7 +23,7 @@ namespace Lurnyx.Data.Repositories
 
         public TrainingCategory GetTrainingCategoryById(int id)
         {
-            return this.GetDbSet<TrainingCategory>().FirstOrDefault(tc => (tc.Id == id && tc.DeletedAt == null)) ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
+            return this.GetDbSet<TrainingCategory>().FirstOrDefault(tc => (tc.Id == id && tc.DeletedAt == null)) ?? throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
         }
 
         public void AddTrainingCategory(TrainingCategory trainingCategory)

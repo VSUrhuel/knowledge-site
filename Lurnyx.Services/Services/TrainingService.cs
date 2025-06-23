@@ -22,6 +22,7 @@ namespace Lurnyx.Services.Services
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly int _currentUserId;
+        private readonly User _currentUser;
 
         public TrainingService(
             ITrainingRepository repository, 
@@ -38,6 +39,7 @@ namespace Lurnyx.Services.Services
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
             _currentUserId = GetCurrentUserId();
+            _currentUser = GetCurrentUser();
         }
 
         public void AddTraining(TrainingViewModel model)
@@ -53,7 +55,7 @@ namespace Lurnyx.Services.Services
             training.UpdatedAt = DateTime.UtcNow;
             training.CreatedBy = _currentUserId;
             training.UpdatedBy = _currentUserId;
-            training.UpdatedByUser = _userRepository.GetUserById(_currentUserId);
+            training.UpdatedByUser = _currentUser;
             training.TrainingCategoryId = _trainingCategoryRepository.GetTrainingCategories()
                 .FirstOrDefault(c => c.Name == model.CategoryName)?.Id 
                 ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
@@ -113,7 +115,7 @@ namespace Lurnyx.Services.Services
             training.Description = model.Description;
             training.UpdatedAt = DateTime.UtcNow;
             training.UpdatedBy = _currentUserId;
-            training.UpdatedByUser = _userRepository.GetUserById(_currentUserId);
+            training.UpdatedByUser = _currentUser;
             training.TrainingCategoryId = _trainingCategoryRepository.GetTrainingCategories()
                 .FirstOrDefault(c => c.Name == model.CategoryName)?.Id 
                 ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
@@ -158,5 +160,12 @@ namespace Lurnyx.Services.Services
             }
             return $"{user.LastName}, {user.FirstName}";
         }
-    }
+
+        private User GetCurrentUser()
+        {
+            var currentUserId = GetCurrentUserId();
+            return _userRepository.GetUserById(_currentUserId)
+                ?? throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
+        }
+      }
 }
