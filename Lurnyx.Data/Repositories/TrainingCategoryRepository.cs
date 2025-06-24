@@ -14,7 +14,7 @@ namespace Lurnyx.Data.Repositories
         public TrainingCategoryRepository(IUnitOfWork unitOfWork) : base(unitOfWork)
         {
         }
-
+        // All defensive logic and error handling are implemented in the service layer, not here.
         public IQueryable<TrainingCategory> GetTrainingCategories()
         {
             var trainingCategories = this.GetDbSet<TrainingCategory>();
@@ -23,8 +23,7 @@ namespace Lurnyx.Data.Repositories
 
         public TrainingCategory GetTrainingCategoryById(int id)
         {
-            var trainingCategory = this.GetDbSet<TrainingCategory>().FirstOrDefault(tc => tc.Id == id) ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
-            return trainingCategory;
+            return this.GetDbSet<TrainingCategory>().FirstOrDefault(tc => (tc.Id == id && tc.DeletedAt == null)) ?? throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
         }
 
         public void AddTrainingCategory(TrainingCategory trainingCategory)
@@ -39,27 +38,18 @@ namespace Lurnyx.Data.Repositories
 
         public void UpdateTrainingCategory(TrainingCategory trainingCategory)
         {
-            var existingCategory = this.GetDbSet<TrainingCategory>().FirstOrDefault(tc => tc.Id == trainingCategory.Id);
-            if (existingCategory != null)
-            {
-                this.GetDbSet<TrainingCategory>().Update(trainingCategory);
-            }
-            else
-            {
-                throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
-            }
+            this.GetDbSet<TrainingCategory>().Update(trainingCategory);
         }
 
         public void DeleteTrainingCategory(int trainingCategoryId, int currentUserId)
         {
             var existingCategory = GetTrainingCategoryById(trainingCategoryId);
             var userDeletedBy = this.GetDbSet<User>().FirstOrDefault(u => u.Id == currentUserId);
-            if (existingCategory != null)
-            {
-                existingCategory.DeletedAt = DateTime.UtcNow;
-                existingCategory.DeletedBy = currentUserId;
-                existingCategory.DeletedByUser = userDeletedBy;
-            }
+            existingCategory.DeletedAt = DateTime.UtcNow;
+            existingCategory.DeletedBy = currentUserId;
+            existingCategory.DeletedByUser = userDeletedBy;
+            existingCategory.UpdatedByUser = userDeletedBy;
+            existingCategory.UpdatedAt = DateTime.UtcNow;
         }
     }
 }

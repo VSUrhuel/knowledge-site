@@ -1,4 +1,4 @@
-@model Lurnyx.WebApp.Models.TrainingViewModel
+@model Lurnyx.Services.ServiceModels.TrainingViewModel
 
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
@@ -20,7 +20,7 @@
 
     <!-- Hero Image -->
     <img class="w-full h-60 object-cover rounded-xl mb-6"
-        src="@(!string.IsNullOrEmpty(Model.CoverImage) ? Model.CoverImage : "https://placehold.co/902x237")"
+        src="@(!string.IsNullOrEmpty(Model.CoverImageUrl) ? Model.CoverImageUrl : "https://placehold.co/902x237")"
         alt="@Model.Title" />
 
     <!-- Title and Category -->
@@ -48,7 +48,7 @@
                 <i class="fas fa-star @(i < Model.AverageRating ? "text-yellow-400" : "text-gray-600")"></i>
             }
         </div>
-        <span class="text-sm text-gray-600">(@Model.ReviewCount reviews)</span>
+        <span class="text-sm text-gray-600">(@Model.RatingCount reviews)</span>
     </div>
 
     <!-- Description Section -->
@@ -68,7 +68,7 @@
             </div>
             <div>
                 <p class="text-sm text-black/70 font-medium uppercase">Author</p>
-                <p class="text-xl text-[#0d0a0a] font-semibold">@Model.CreatedBy</p>
+                <p class="text-xl text-[#0d0a0a] font-semibold">@Model.Author</p>
             </div>
         </div>
 
@@ -117,7 +117,7 @@
         <h3 class="text-2xl font-bold text-[#022b3a] mb-4">Topics in This Training</h3>
 
         <div class="space-y-3">
-            @if (Model.Topics != null && Model.Topics.Any())
+            @* @if (Model.Topics != null && Model.Topics.Any())
             {
                 foreach (var topic in Model.Topics)
                 {
@@ -132,7 +132,7 @@
                         </div>
                         @* <div class="text-sm text-[#1f7a8c] font-medium">
                             @topic.Duration minutes
-                        </div> *@
+                        </div> 
                     </div>
                 }
             }
@@ -141,7 +141,14 @@
                 <div class="bg-white/90 rounded-xl border border-[#bfdbf7] p-6 text-center">
                     <p class="text-[#022b3a]/70">No topics available for this training yet.</p>
                 </div>
-            }
+            } *@
         </div>
     </div>
 </div>
+
+<script>
+    @section Scripts {
+                <partial name="_ValidationScriptsPartial" />
+                <partial name="_ToastError" />
+    }
+</script>

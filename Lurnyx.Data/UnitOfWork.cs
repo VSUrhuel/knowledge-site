@@ -39,5 +39,6 @@ namespace Lurnyx.Data
         {
             Database.Dispose();
         }
+
     }
 }

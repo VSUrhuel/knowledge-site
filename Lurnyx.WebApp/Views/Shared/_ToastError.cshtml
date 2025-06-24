@@ -1,0 +1,20 @@
+﻿<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+<script>  
+    toastr.options = {
+            positionClass: "toast-top-center",
+            timeOut: 3000,
+            closeButton: true,
+            progressBar: true
+        };
+    @if (TempData["ToastError"] != null)  
+    {  
+        <text>toastr.error("@TempData["ToastError"]");</text>  
+    }  
+
+    @if (TempData["ToastSuccess"] != null)  
+    {  
+        <text>toastr.success("@TempData["ToastSuccess"]");</text>  
+    }  
+</script>        
+

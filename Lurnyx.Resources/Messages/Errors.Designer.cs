@@ -70,7 +70,7 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Training category not found. It may have been deleted or is no longer in the system..
+        ///   Looks up a localized string similar to Training category does not exist..
         /// </summary>
         public static string TrainingCategoryDoesNotExist {
             get {
@@ -88,11 +88,47 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Training with this title already exists..
+        /// </summary>
+        public static string TrainingDoesExist {
+            get {
+                return ResourceManager.GetString("TrainingDoesExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Training does not exist.
+        /// </summary>
+        public static string TrainingDoesNotExist {
+            get {
+                return ResourceManager.GetString("TrainingDoesNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User does not exists!.
+        /// </summary>
+        public static string UserDoesNotExist {
+            get {
+                return ResourceManager.GetString("UserDoesNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to UserId already exists!.
         /// </summary>
         public static string UserExists {
             get {
                 return ResourceManager.GetString("UserExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User is not authenticated.
+        /// </summary>
+        public static string UserNotAuth {
+            get {
+                return ResourceManager.GetString("UserNotAuth", resourceCulture);
             }
         }
     }

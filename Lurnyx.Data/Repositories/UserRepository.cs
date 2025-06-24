@@ -11,7 +11,6 @@ namespace Lurnyx.Data.Repositories
         {
         }
 
-        // CREATE
         public void AddUser(User user)
         {
             this.GetDbSet<User>().Add(user);
@@ -21,10 +20,9 @@ namespace Lurnyx.Data.Repositories
             // This gives it control over the transaction.
         }
 
-        // READ
         public User GetUserById(int id)
         {
-            return this.GetDbSet<User>().FirstOrDefault(x => x.Id == id) ?? new User();
+            return this.GetDbSet<User>().FirstOrDefault(x => (x.Id == id && x.DeletedAt == null)) ?? throw new KeyNotFoundException(Resources.Messages.Errors.UserDoesNotExist);
         }
         public bool UserExists(string email)
         {
@@ -32,13 +30,11 @@ namespace Lurnyx.Data.Repositories
         }
         public IQueryable<User> GetUsers()
         {
-            return this.GetDbSet<User>();
+            return this.GetDbSet<User>().Where(t => t.DeletedAt == null);
         }
 
         public void UpdateUser(User user)
         {
-            var existingUser = GetDbSet<User>().Local.FirstOrDefault(x => x.Id == user.Id);
-
             this.GetDbSet<User>().Update(user);
         }
 
@@ -46,12 +42,11 @@ namespace Lurnyx.Data.Repositories
         {
             var existingUser = GetDbSet<User>().Local.FirstOrDefault(x => x.Id == user.Id);
             var currentUser = GetUserById(currentUserId);
-            if (existingUser != null)
-            {
-                existingUser.DeletedAt = DateTime.Now;
-                existingUser.DeletedBy = currentUserId;
-                existingUser.DeletedByUser = currentUser;
-            }
+            existingUser.DeletedAt = DateTime.UtcNow;
+            existingUser.DeletedBy = currentUserId;
+            existingUser.DeletedByUser = currentUser;
+            existingUser.UpdatedAt = DateTime.UtcNow;
+            existingUser.UpdatedBy = currentUserId;
         }
 
 

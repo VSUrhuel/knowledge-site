@@ -34,54 +34,74 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
         // GET: UserController
         public IActionResult Index(int page = 1)
-        {   
-            var users = _userService.GetAllUsers();
-
-            var paginatedUsers = users
-            .Skip((page - 1) * Const.PageSize)
-            .Take(Const.PageSize)
-            .ToList();
-
-            var model = new PaginationModel<UserViewModel>
+        {
+            try
             {
-                Items = paginatedUsers,
-                CurrentPage = page,
-                PageSize = Const.PageSize,
-                TotalCount = users.Count()
-            };
-            return View(model);
+                var users = _userService.GetAllUsers();
+
+                var paginatedUsers = users
+                .Skip((page - 1) * Const.PageSize)
+                .Take(Const.PageSize)
+                .ToList();
+
+                var model = new PaginationModel<UserViewModel>
+                {
+                    Items = paginatedUsers,
+                    CurrentPage = page,
+                    PageSize = Const.PageSize,
+                    TotalCount = users.Count()
+                };
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
         // GET: UserController/Details/5
         public IActionResult Details(int id)
         {
-            var user = _userService.GetUserById(id);
-            if (user == null)
+            try
             {
-                return RedirectToAction(nameof(Index));
+                var user = _userService.GetUserById(id);
+                return View(user);
             }
-            return View(user);
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
         // GET: UserController/Create
         public IActionResult Create()
         {
-            return View();
+            try
+            {
+                return View();
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
         // POST: UserController/Create
         [HttpPost]
         public IActionResult Create(UserViewModel model)
         {
-            _userService.AddNewUser(model);
-            
             try
             {
+                _userService.AddNewUser(model);
                 return RedirectToAction(nameof(Index));
             }
-            catch
+            catch (Exception ex)
             {
-                return View(model);
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
             }
         }
 
@@ -89,12 +109,16 @@ namespace Lurnyx.WebApp.Controllers.Admin
         [HttpGet]
         public IActionResult Edit(int id)
         {
-            var user = _userService.GetUserById(id);
-            if (user == null)
+            try
             {
-                return RedirectToAction(nameof(Index)); 
+                var user = _userService.GetUserById(id);
+                return View(user);
             }
-            return View(user);
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
         // POST: UserController/Edit/5
@@ -118,13 +142,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                var user = _userService.GetUserById(id);
-                if (user == null)
-                {
-                    return NotFound();
-                }
                 _userService.DeleteUser(id);
-
                 return RedirectToAction(nameof(Index));
             }
             catch

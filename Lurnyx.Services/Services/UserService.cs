@@ -15,7 +15,7 @@ namespace Lurnyx.Services.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
-
+       
         public UserService(IUserRepository repository, IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
             _repository = repository;
@@ -65,6 +65,7 @@ namespace Lurnyx.Services.Services
             // 3. Now that user.Id has a value, set the audit fields.
             user.CreatedBy = user.Id;
             user.UpdatedBy = user.Id;
+            user.UpdatedByUser = GetCurrentUser();
 
             // 4. Save changes a second time to persist the updated audit fields.
             _unitOfWork.SaveChanges();
@@ -76,10 +77,6 @@ namespace Lurnyx.Services.Services
             List<UserViewModel> usersViewModels = new List<UserViewModel>();
             foreach (var user in users)
             {
-                if(user.DeletedAt != null)
-                {
-                    continue;
-                }
                 var userViewModel = _mapper.Map<UserViewModel>(user);
 
                 usersViewModels.Add(userViewModel);
@@ -90,6 +87,10 @@ namespace Lurnyx.Services.Services
         public UserViewModel GetUserById(int id)
         {
             var user = _repository.GetUserById(id);
+            if(user == null)
+            {
+                throw new KeyNotFoundException(Resources.Messages.Errors.UserDoesNotExist);
+            }
             return _mapper.Map<UserViewModel>(user);
 
         }
@@ -98,7 +99,6 @@ namespace Lurnyx.Services.Services
         {
             if (_repository.UserExists(model.Email))
             {
-                // Using the specific error message from the resource file
                 throw new InvalidDataException(Resources.Messages.Errors.UserExists);
             }
 
@@ -108,16 +108,14 @@ namespace Lurnyx.Services.Services
 
             user.CreatedAt = DateTime.UtcNow;
             user.UpdatedAt = DateTime.UtcNow;
-
-
+            
             var currentUserId = GetCurrentUserId();
             user.CreatedBy = currentUserId;
             user.UpdatedBy = currentUserId;
-
+            user.UpdatedByUser = GetCurrentUser();
 
             _repository.AddUser(user);
             _unitOfWork.SaveChanges();
-
         }
 
         public void UpdateUser(UserViewModel model)
@@ -125,17 +123,17 @@ namespace Lurnyx.Services.Services
             var user = _repository.GetUserById(model.Id);
             if (user == null)
             {
-                throw new KeyNotFoundException("User not found.");
+                throw new KeyNotFoundException(Resources.Messages.Errors.UserDoesNotExist);
             }
+
             user.Email = model.Email;
             user.FirstName = model.FirstName;
             user.LastName = model.LastName;
             user.Role = model.Role;
             user.UpdatedAt = DateTime.UtcNow;
 
-            // Get current user ID from claims
-            var currentUserId = GetCurrentUserId();
-            user.UpdatedBy = currentUserId;
+            user.UpdatedBy = GetCurrentUserId();
+            user.UpdatedByUser = GetCurrentUser();
 
             _repository.UpdateUser(user);
             _unitOfWork.SaveChanges();
@@ -146,11 +144,9 @@ namespace Lurnyx.Services.Services
             var user = _repository.GetUserById(id);
             if (user == null)
             {
-                throw new KeyNotFoundException("User not found.");
+                throw new KeyNotFoundException(Resources.Messages.Errors.UserDoesNotExist);
             }
-
-            var currentUserId = GetCurrentUserId();
-            _repository.DeleteUser(user, currentUserId);
+            _repository.DeleteUser(user, GetCurrentUserId());
             _unitOfWork.SaveChanges();
         }
 
@@ -161,10 +157,18 @@ namespace Lurnyx.Services.Services
 
             if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
             {
-                throw new UnauthorizedAccessException("User is not authenticated");
+                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
             }
 
             return currentUserId;
+        }
+
+        private User GetCurrentUser()
+        {
+            var currentUserId = GetCurrentUserId();
+            var user = _repository.GetUserById(currentUserId) 
+                ?? throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
+            return user;
         }
     }
 
