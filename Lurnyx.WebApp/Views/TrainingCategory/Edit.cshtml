@@ -57,15 +57,15 @@
                                     class="px-4 py-2 border border-[#022B3A] text-[#022B3A] font-semibold rounded-lg hover:bg-[#022B3A]/10 transition-colors">
                                     @(string.IsNullOrEmpty(Model?.CoverImageUrl) ? "Upload Image" : "Change Image")
                                 </span>
-                                <input asp-for="ImageFile" type="file" class="sr-only" accept="image/png, image/jpeg"
+                                <input type="file" class="sr-only" accept="image/png, image/jpeg"
                                     onchange="updateImagePreview(this)">
                             </label>
                         </div>
                         <p class="mt-2 text-xs text-gray-500">PNG, JPG up to 10MB</p>
                     </div>
-                    <span asp-validation-for="ImageFile" class="text-red-500 text-sm mt-2"></span>
+                    @* <span asp-validation-for="ImageFile" class="text-red-500 text-sm mt-2"></span> *@
                 </div>
-                <input type="hidden" asp-for="CoverImageUrl" id="CoverImageUrlInput" />
+                <input type="hidden" id="CoverImageUrlInput" />
             </div>
         </div>
         <!-- Category Name -->
@@ -101,6 +101,11 @@
         </div>
     </form>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ToastError" />
+}
 
 <script>
     function updateImagePreview(input) {
@@ -149,8 +154,5 @@
         });
     }
 
-    @section Scripts {
-                <partial name="_ValidationScriptsPartial" />
-                <partial name="_ToastError" />
-    }
+
 </script>

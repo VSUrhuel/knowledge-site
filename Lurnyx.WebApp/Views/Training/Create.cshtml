@@ -19,12 +19,12 @@
     </div>
 
     <form asp-action="Create" method="post" enctype="multipart/form-data"
-        class="w-full bg-white rounded-lg shadow-sm p-6">
+        class="w-full bg-white rounded-lg shadow-sm p-6" id="trainingForm">
         <!-- Training Image Section -->
         <div class="mb-8">
-            <label class="block text-lg font-medium text-gray-700 mb-4">Training Image</label>
-
-            <!-- Image Preview Container -->
+            <label class="block text-lg font-medium text-gray-700 mb-4">Training Image
+            </label>
+            <!-- Remove the hidden input for ImageFile -->
             <div id="imagePreviewContainer" class="@(Model.ImageFile != null ? "" : "hidden") mb-4">
                 <img id="imagePreview" class="w-full h-56 object-cover rounded-xl" src="@(Model.CoverImageUrl ?? "")"
                     alt="Category preview" />
@@ -34,6 +34,7 @@
             </div>
 
             <div id="uploadArea" class="@(Model.ImageFile != null ? "hidden" : "")">
+
                 <div
                     class="flex flex-col h-56 items-center justify-center rounded-md border-2 border-dashed border-gray-300 px-6 py-8 focus-within:border-[#022B3A] focus-within:outline-none hover:border-gray-400 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-3" fill="none"
@@ -47,15 +48,14 @@
                                 class="px-4 py-2 border border-[#022B3A] text-[#022B3A] font-semibold rounded-lg hover:bg-[#022B3A]/10 transition-colors">
                                 Upload Image
                             </span>
-                            <input asp-for="ImageFile" type="file" class="sr-only" accept="image/png, image/jpeg"
+                            <input type="file" class="sr-only" accept="image/png, image/jpeg"
                                 onchange="previewImage(this)">
                         </label>
                     </div>
                     <p class="mt-2 text-xs text-gray-500">PNG, JPG up to 10MB</p>
                 </div>
             </div>
-            <span asp-validation-for="ImageFile" class="text-red-500 text-xs"></span>
-            <input type="hidden" asp-for="ImageFile" id="coverImageInput" />
+            @* <span asp-validation-for="ImageFile" class="text-red-500 text-xs"></span> *@
         </div>
 
 
@@ -104,17 +104,20 @@
                 <span asp-validation-for="Description" class="text-red-500 text-xs"></span>
             </div>
 
-            <!-- Level -->
-            <div>
-                <label asp-for="Difficulty" class="block text-lg font-medium text-gray-700 mb-2"></label>
+            <!-- Difficulty Level -->
+            <div class="mb-6">
+                <label asp-for="Difficulty" class="block text-lg text-gray-700 mb-2 font-semibold">Difficulty
+                    Level</label>
                 <div class="relative">
                     <select asp-for="Difficulty"
                         class="block w-full rounded-lg bg-white py-2.5 px-4 text-base text-gray-900 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20 appearance-none">
                         <option value="">Select level</option>
-                        @foreach (var difficulty in Enum.GetValues(typeof(TrainingDifficulty)))
-                        {
-                            <option value="@difficulty">@difficulty</option>
-                        }
+                        <option value="Beginner" selected="@(Model.Difficulty.ToString() == "BEGINNER")">Beginner
+                        </option>
+                        <option value="Intermediate" selected="@(Model.Difficulty.ToString() == "INTERMEDIATE")">
+                            Intermediate</option>
+                        <option value="Advanced" selected="@(Model.Difficulty.ToString() == "ADVANCED")">Advanced
+                        </option>
                     </select>
                     <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
                         <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -125,15 +128,15 @@
                 </div>
             </div>
 
-            <!-- Is Featured -->
-            <div>
-                <label asp-for="IsFeatured" class="block text-lg font-medium text-gray-700 mb-2"></label>
+            <!-- Featured Status -->
+            <div class="mb-6">
+                <label asp-for="IsFeatured" class="block text-lg font-medium text-gray-700 mb-2">Featured Status</label>
                 <div class="relative">
                     <select asp-for="IsFeatured"
                         class="block w-full rounded-lg bg-white py-2.5 px-4 text-base text-gray-900 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20 appearance-none">
-                        <option value="">Select level</option>
-                        <option value="true">True</option>
-                        <option value="false">False</option>
+                        <option value="">Update featured status</option>
+                        <option value="true" selected="@(Model.IsFeatured == true)">Yes, feature this training</option>
+                        <option value="false" selected="@(Model.IsFeatured == false)">No, don't feature this</option>
                     </select>
                     <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
                         <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -148,7 +151,7 @@
         </div>
 
         <!-- Submit Button -->
-        <div class="flex justify-end mt-8">
+        <div class="flex justify-end mt-8 col-span-2">
             <button type="submit"
                 class="group flex items-center focus:outline-none transition-transform hover:scale-105">
                 <span
@@ -164,7 +167,13 @@
     </form>
 </div>
 
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ToastError" />
+}
+
 <script>
+
     function previewImage(input) {
         if (input.files && input.files[0]) {
             const reader = new FileReader();
@@ -186,8 +195,4 @@
         document.getElementById('ImageFile').value = '';
     }
 
-    @section Scripts {
-            <partial name="_ValidationScriptsPartial" />
-            <partial name="_ToastError" />
-    }
 </script>

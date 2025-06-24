@@ -21,7 +21,6 @@ namespace Lurnyx.Services.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
-        private readonly User _currentUser;
         private readonly int _currentUserId;
 
         public TrainingCategoryService(ITrainingCategoryRepository repository, ITrainingRepository trainingRepository, IUserService userService, IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor)
@@ -32,7 +31,6 @@ namespace Lurnyx.Services.Services
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
-            _currentUser = GetCurrentUser();
             _currentUserId = GetCurrentUserId();
         }
 
@@ -49,7 +47,6 @@ namespace Lurnyx.Services.Services
             trainingCategory.UpdatedAt = DateTime.UtcNow;
             trainingCategory.CreatedBy = _currentUserId;
             trainingCategory.UpdatedBy = _currentUserId;
-            trainingCategory.UpdatedByUser = _currentUser;
 
             _repository.AddTrainingCategory(trainingCategory);
             _unitOfWork.SaveChanges();
@@ -104,7 +101,6 @@ namespace Lurnyx.Services.Services
             trainingCategory.Description = model.Description;
             trainingCategory.UpdatedAt = DateTime.UtcNow;
             trainingCategory.UpdatedBy = _currentUserId;
-            trainingCategory.UpdatedByUser = _currentUser;
 
             _repository.UpdateTrainingCategory(trainingCategory);
             _unitOfWork.SaveChanges();
@@ -132,13 +128,6 @@ namespace Lurnyx.Services.Services
                 throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
             }
             return currentUserId;
-        }
-
-        private User GetCurrentUser()
-        {
-            var currentUserId = GetCurrentUserId();
-            var user = _userService.GetUserById(currentUserId) ?? throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-            return _mapper.Map<User>(user);
         }
     }
 }

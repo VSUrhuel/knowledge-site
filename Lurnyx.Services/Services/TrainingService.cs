@@ -44,6 +44,10 @@ namespace Lurnyx.Services.Services
 
         public void AddTraining(TrainingViewModel model)
         {
+            if(model.Title == null || model.Title.Length < 2 || model.Title.Length > 200)
+            {
+                throw new InvalidDataException("Title must be between 2 and 200 characters.");
+            }
             if (_repository.TrainingExists(model.Title))
             {
                 throw new InvalidDataException(Resources.Messages.Errors.TrainingDoesExist);
@@ -59,6 +63,8 @@ namespace Lurnyx.Services.Services
             training.TrainingCategoryId = _trainingCategoryRepository.GetTrainingCategories()
                 .FirstOrDefault(c => c.Name == model.CategoryName)?.Id
                 ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
+            training.Difficulty = model.Difficulty;
+            training.IsFeatured = model.IsFeatured;
 
             _repository.AddTraining(training);
             _unitOfWork.SaveChanges();
@@ -77,6 +83,7 @@ namespace Lurnyx.Services.Services
                 viewModel.CategoryName = training.TrainingCategory?.Name;
                 viewModel.TrainingCatgories = allCategories.Select(tc => tc.Name).ToList();
                 viewModel.Author = training.UpdatedByUser?.LastName + ", " + training.UpdatedByUser?.FirstName;
+               
                 
                 trainingViewModels.Add(viewModel);
             }
@@ -120,6 +127,7 @@ namespace Lurnyx.Services.Services
                 ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
             training.TrainingCategory = _trainingCategoryRepository.GetTrainingCategoryById(training.TrainingCategoryId);
             training.Difficulty = model.Difficulty;
+            training.IsFeatured = model.IsFeatured;
 
             _repository.UpdateTraining(training);
             _unitOfWork.SaveChanges();
