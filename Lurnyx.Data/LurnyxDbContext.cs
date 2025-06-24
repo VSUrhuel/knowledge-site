@@ -14,6 +14,7 @@ namespace Lurnyx.Data
         // By adding '= null!;', you are telling the compiler that these properties
         // will be initialized by Entity Framework Core and will not be null.
         public virtual DbSet<User> Users { get; set; } = null!;
+        public virtual DbSet<PasswordResetToken> PasswordResetTokens { get; set; } = null!;
 
         // For Trainings
         public virtual DbSet<TrainingCategory> TrainingCategories { get; set; } = null!;
@@ -48,6 +49,17 @@ namespace Lurnyx.Data
                 entity.Property(e => e.LastName).HasMaxLength(255);
                 entity.Property(e => e.ProfileImageUrl).HasMaxLength(255);
                 entity.Property(e => e.Role).IsRequired().HasConversion<string>().HasMaxLength(50);
+            });
+
+            // PasswordResetToken Configuration
+            modelBuilder.Entity<PasswordResetToken>(entity =>
+            {
+                entity.ToTable("PasswordResetToken");
+                entity.HasKey(e => e.Id);
+                entity.HasIndex(e => e.Token).IsUnique();
+                entity.Property(e => e.Token).IsRequired().HasMaxLength(255);;
+                entity.Property(e => e.UserEmail).IsRequired().HasMaxLength(255);;
+                entity.Property(e => e.ExpirationDate).IsRequired().HasColumnType("datetime2");
             });
 
             // TrainingCategory Configuration

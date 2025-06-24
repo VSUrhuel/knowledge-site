@@ -28,7 +28,7 @@ namespace Lurnyx.Services.ServiceModels
         [DataType(DataType.Upload)]
         [FileExtensions(Extensions = "jpg,jpeg,png,gif", ErrorMessage = "Please upload a valid image file (jpg, jpeg, png, gif).")]
         [MaxLength(2 * 1024 * 1024, ErrorMessage = "Image file size cannot exceed 2 MB.")]
-        public IFormFile? ImageFile { get; set; }
+        public IFormFile ImageFile { get; set; }
 
 
         [Display(Name = "Training Count")]

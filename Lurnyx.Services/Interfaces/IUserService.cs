@@ -6,13 +6,22 @@ namespace Lurnyx.Services.Interfaces
 {
     public interface IUserService
     {
-        LoginResult AuthenticateUser(string email, string password, ref User user);
+        // Create
         void RegisterUser(UserViewModel model);
-        // Add other methods as needed, e.g., GetUserProfile, UpdateUserProfile, etc.
+        void AddNewUser(UserViewModel user);
+
+        // Read
+        LoginResult AuthenticateUser(string email, string password, ref User user);
         List<UserViewModel> GetAllUsers();
         UserViewModel GetUserById(int id);
-        void AddNewUser(UserViewModel user);
+        UserViewModel GetUserByEmail(string email);
+
+        // Update
         void UpdateUser(UserViewModel user);
+        string GeneratePasswordResetToken(string email);
+        bool ResetPassword(string token, string newPassword);
+
+        // Delete
         void DeleteUser(int id);
     }
 }

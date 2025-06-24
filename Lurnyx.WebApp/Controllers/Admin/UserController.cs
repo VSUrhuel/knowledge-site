@@ -1,13 +1,8 @@
 ﻿using AutoMapper;
 using Lurnyx.Services.Interfaces;
-using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using static Lurnyx.Resources.Constants.Enums;
 using Lurnyx.Resources.Constants;
 using UserViewModel = Lurnyx.Services.ServiceModels.UserViewModel;
 namespace Lurnyx.WebApp.Controllers.Admin

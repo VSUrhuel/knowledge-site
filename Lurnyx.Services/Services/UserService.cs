@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Lurnyx.Data;
 using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Models;
 using Lurnyx.Services.Interfaces;
@@ -15,14 +16,72 @@ namespace Lurnyx.Services.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
-       
-        public UserService(IUserRepository repository, IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        private readonly LurnyxDBContext _context;
+
+        public UserService(IUserRepository repository, IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor, LurnyxDBContext context)
         {
             _repository = repository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _context = context;
         }
+
+        #region Create
+
+         public void RegisterUser(UserViewModel model)
+        {
+            if (_repository.UserExists(model.Email))
+            {
+                throw new InvalidDataException(Resources.Messages.Errors.UserExists);
+            }
+
+            var user = _mapper.Map<User>(model);
+            user.Password = PasswordManager.HashPassword(model.Password);
+            user.CreatedAt = DateTime.UtcNow;
+            user.UpdatedAt = DateTime.UtcNow;
+
+            // Add the user to the context.
+            _repository.AddUser(user);
+            // Save changes to get the new User ID from the database.
+            _unitOfWork.SaveChanges();
+
+            // Now that the user has an ID, set the audit fields.
+            // A new user is their own creator.
+            user.CreatedBy = user.Id;
+            user.UpdatedBy = user.Id;
+
+            // Mark the entity as modified and save again to persist the audit IDs.
+            _repository.UpdateUser(user);
+            _unitOfWork.SaveChanges();
+        }
+
+        public void AddNewUser(UserViewModel model)
+        {
+            if (_repository.UserExists(model.Email))
+            {
+                throw new InvalidDataException(Resources.Messages.Errors.UserExists);
+            }
+
+            var user = _mapper.Map<User>(model);
+
+            user.Password = PasswordManager.HashPassword("defaultpass");
+
+            user.CreatedAt = DateTime.UtcNow;
+            user.UpdatedAt = DateTime.UtcNow;
+
+            var currentUserId = GetCurrentUserId();
+            user.CreatedBy = currentUserId;
+            user.UpdatedBy = currentUserId;
+            user.UpdatedByUser = GetCurrentUser();
+
+            _repository.AddUser(user);
+            _unitOfWork.SaveChanges();
+        }
+
+        #endregion
+
+        #region Read
 
         public LoginResult AuthenticateUser(string email, string password, ref User user)
         {
@@ -40,35 +99,31 @@ namespace Lurnyx.Services.Services
             return LoginResult.Failed;
         }
 
-        public void RegisterUser(UserViewModel model)
+        public UserViewModel GetUserByEmail(string email)
         {
-            if (_repository.UserExists(model.Email))
+            var user = _repository.GetUserByEmail(email);
+            return _mapper.Map<UserViewModel>(user);
+        }
+
+        private int GetCurrentUserId()
+        {
+            var userIdClaim = _httpContextAccessor.HttpContext?.User?
+                .FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
+
+            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
             {
-                // Using the specific error message from the resource file
-                throw new InvalidDataException(Resources.Messages.Errors.UserExists);
+                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
             }
 
-            var user = _mapper.Map<User>(model);
+            return currentUserId;
+        }
 
-            user.Password = PasswordManager.HashPassword(model.Password);
-
-            user.CreatedAt = DateTime.UtcNow;
-            user.UpdatedAt = DateTime.UtcNow;
-
-            // 1. Add the user to the context (this does NOT save to the DB yet)
-            _repository.AddUser(user);
-
-            // 2. Save changes for the first time.
-            // After this line executes, EF Core populates our 'user' object with the ID from the database.
-            _unitOfWork.SaveChanges();
-
-            // 3. Now that user.Id has a value, set the audit fields.
-            user.CreatedBy = user.Id;
-            user.UpdatedBy = user.Id;
-            user.UpdatedByUser = GetCurrentUser();
-
-            // 4. Save changes a second time to persist the updated audit fields.
-            _unitOfWork.SaveChanges();
+        private User GetCurrentUser()
+        {
+            var currentUserId = GetCurrentUserId();
+            var user = _repository.GetUserById(currentUserId)
+                ?? throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
+            return user;
         }
 
         public List<UserViewModel> GetAllUsers()
@@ -87,7 +142,7 @@ namespace Lurnyx.Services.Services
         public UserViewModel GetUserById(int id)
         {
             var user = _repository.GetUserById(id);
-            if(user == null)
+            if (user == null)
             {
                 throw new KeyNotFoundException(Resources.Messages.Errors.UserDoesNotExist);
             }
@@ -95,28 +150,9 @@ namespace Lurnyx.Services.Services
 
         }
 
-        public void AddNewUser(UserViewModel model)
-        {
-            if (_repository.UserExists(model.Email))
-            {
-                throw new InvalidDataException(Resources.Messages.Errors.UserExists);
-            }
+        #endregion
 
-            var user = _mapper.Map<User>(model);
-
-            user.Password = PasswordManager.HashPassword("defaultpass");
-
-            user.CreatedAt = DateTime.UtcNow;
-            user.UpdatedAt = DateTime.UtcNow;
-            
-            var currentUserId = GetCurrentUserId();
-            user.CreatedBy = currentUserId;
-            user.UpdatedBy = currentUserId;
-            user.UpdatedByUser = GetCurrentUser();
-
-            _repository.AddUser(user);
-            _unitOfWork.SaveChanges();
-        }
+        #region Update
 
         public void UpdateUser(UserViewModel model)
         {
@@ -138,7 +174,69 @@ namespace Lurnyx.Services.Services
             _repository.UpdateUser(user);
             _unitOfWork.SaveChanges();
         }
-        
+
+         public string GeneratePasswordResetToken(string email)
+        {
+            var user = _repository.GetUserByEmail(email);
+            if (user == null)
+            {
+                // To prevent email enumeration, we do not reveal that the user does not exist.
+                return null;
+            }
+
+            var token = Guid.NewGuid().ToString("N");
+            var passwordResetToken = new PasswordResetToken
+            {
+                UserEmail = user.Email,
+                Token = token,
+                ExpirationDate = DateTime.UtcNow.AddHours(1), // Token is valid for 1 hour
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                CreatedBy = user.Id,
+                UpdatedBy = user.Id,
+                CreatedByUser = user,
+                UpdatedByUser = user
+            };
+
+            _context.PasswordResetTokens.Add(passwordResetToken);
+            _unitOfWork.SaveChanges();
+
+            return token;
+        }
+
+         public bool ResetPassword(string token, string newPassword)
+        {
+            var passwordResetToken = _context.PasswordResetTokens
+                .FirstOrDefault(t => t.Token == token);
+
+            if (passwordResetToken == null || passwordResetToken.ExpirationDate < DateTime.UtcNow)
+            {
+                return false; // Token is invalid or expired
+            }
+
+            var user = _repository.GetUserByEmail(passwordResetToken.UserEmail);
+            if (user == null)
+            {
+                return false; // Should not happen if data integrity is maintained
+            }
+
+            user.Password = PasswordManager.HashPassword(newPassword);
+            user.UpdatedAt = DateTime.UtcNow;
+            user.UpdatedBy = user.Id;
+            user.UpdatedByUser = user;
+
+            _repository.UpdateUser(user);
+            
+            _unitOfWork.SaveChanges();
+
+            return true;
+        }
+
+
+        #endregion
+
+        #region Delete
+
         public void DeleteUser(int id)
         {
             var user = _repository.GetUserById(id);
@@ -149,28 +247,7 @@ namespace Lurnyx.Services.Services
             _repository.DeleteUser(user, GetCurrentUserId());
             _unitOfWork.SaveChanges();
         }
-
-        private int GetCurrentUserId()
-        {
-            var userIdClaim = _httpContextAccessor.HttpContext?.User?
-                .FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
-
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
-            {
-                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-            }
-
-            return currentUserId;
-        }
-
-        private User GetCurrentUser()
-        {
-            var currentUserId = GetCurrentUserId();
-            var user = _repository.GetUserById(currentUserId) 
-                ?? throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-            return user;
-        }
+        
+        #endregion
     }
-
-   
 }

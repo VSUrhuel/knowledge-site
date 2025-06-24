@@ -43,6 +43,7 @@ namespace Lurnyx.Services.ServiceModels
         [Required(ErrorMessage = "Category name is required.")]
         public string? CategoryName { get; set; } = string.Empty;
 
+
         [Display(Name = "View Count")]
         [Range(0, int.MaxValue, ErrorMessage = "View count cannot be a negative number.")]
         public int ViewCount { get; set; } = 0;

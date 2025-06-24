@@ -832,6 +832,9 @@
   .w-14 {
     width: calc(var(--spacing) * 14);
   }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
+  }
   .w-20 {
     width: calc(var(--spacing) * 20);
   }
@@ -2749,6 +2752,11 @@
   .dark\:text-\[\#1DE6D0\] {
     @media (prefers-color-scheme: dark) {
       color: #1DE6D0;
+    }
+  }
+  .dark\:text-\[\#2d92a6\] {
+    @media (prefers-color-scheme: dark) {
+      color: #2d92a6;
     }
   }
   .dark\:text-\[\#022B3A\] {
