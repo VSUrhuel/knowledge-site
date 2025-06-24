@@ -29,7 +29,7 @@ namespace Lurnyx.Services.ServiceModels
         [DataType(DataType.Upload)]
         [FileExtensions(Extensions = "jpg,jpeg,png,gif", ErrorMessage = "Please upload a valid image file (jpg, jpeg, png, gif).")]
         [MaxLength(2 * 1024 * 1024, ErrorMessage = "Image file size cannot exceed 2 MB.")]
-        public IFormFile? ImageFile { get; set; }
+        public IFormFile ImageFile { get; set; }
 
         [Display(Name = "Training Difficulty")]
         [Required(ErrorMessage = "Training Difficulty is required.")]
@@ -39,7 +39,7 @@ namespace Lurnyx.Services.ServiceModels
         [Range(1, int.MaxValue, ErrorMessage = "Training Category must be avalid ID.")]
         public int TrainingCategoryId { get; set; }
 
-        public string? CategoryName { get; set; } = string.Empty;
+        public string CategoryName { get; set; } = string.Empty;
 
         [Display(Name = "View Count")]
         [Range(0, int.MaxValue, ErrorMessage = "View count cannot be a negative number.")]
