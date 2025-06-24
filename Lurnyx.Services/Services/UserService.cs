@@ -15,17 +15,13 @@ namespace Lurnyx.Services.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
-        private readonly int _currentUserId;
-        private readonly User _currentUser;
-
+       
         public UserService(IUserRepository repository, IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
             _repository = repository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
-            _currentUser = GetCurrentUser();
-            _currentUserId = GetCurrentUserId();
         }
 
         public LoginResult AuthenticateUser(string email, string password, ref User user)
@@ -69,7 +65,7 @@ namespace Lurnyx.Services.Services
             // 3. Now that user.Id has a value, set the audit fields.
             user.CreatedBy = user.Id;
             user.UpdatedBy = user.Id;
-            user.UpdatedByUser = _currentUser;
+            user.UpdatedByUser = GetCurrentUser();
 
             // 4. Save changes a second time to persist the updated audit fields.
             _unitOfWork.SaveChanges();
@@ -112,10 +108,11 @@ namespace Lurnyx.Services.Services
 
             user.CreatedAt = DateTime.UtcNow;
             user.UpdatedAt = DateTime.UtcNow;
-
-            user.CreatedBy = _currentUserId;
-            user.UpdatedBy = _currentUserId;
-            user.UpdatedByUser = _currentUser;
+            
+            var currentUserId = GetCurrentUserId();
+            user.CreatedBy = currentUserId;
+            user.UpdatedBy = currentUserId;
+            user.UpdatedByUser = GetCurrentUser();
 
             _repository.AddUser(user);
             _unitOfWork.SaveChanges();
@@ -134,8 +131,9 @@ namespace Lurnyx.Services.Services
             user.LastName = model.LastName;
             user.Role = model.Role;
             user.UpdatedAt = DateTime.UtcNow;
-            user.UpdatedBy = _currentUserId;
-            user.UpdatedByUser = _currentUser;
+
+            user.UpdatedBy = GetCurrentUserId();
+            user.UpdatedByUser = GetCurrentUser();
 
             _repository.UpdateUser(user);
             _unitOfWork.SaveChanges();
@@ -148,7 +146,7 @@ namespace Lurnyx.Services.Services
             {
                 throw new KeyNotFoundException(Resources.Messages.Errors.UserDoesNotExist);
             }
-            _repository.DeleteUser(user, _currentUserId);
+            _repository.DeleteUser(user, GetCurrentUserId());
             _unitOfWork.SaveChanges();
         }
 

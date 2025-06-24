@@ -1,6 +1,7 @@
 using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Training;
 using Lurnyx.Data.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,15 +16,35 @@ namespace Lurnyx.Data.Repositories
         {
         }
 
-        public IQueryable<Training> GetTrainings()
+        public IQueryable<Training> GetTrainings(bool includeDetails = false)
         {
-            var trainings = this.GetDbSet<Training>();
-            return trainings.Where(t => t.DeletedAt == null);
+            if (includeDetails)
+            {
+                return this.GetDbSet<Training>()
+                           .Where(t => t.DeletedAt == null)
+                           .Include(t => t.TrainingCategory)
+                           .Include(t => t.CreatedByUser)
+                           .Include(t => t.UpdatedByUser);
+            }
+            else
+            {
+                return this.GetDbSet<Training>()
+                           .Where(t => t.DeletedAt == null);
+            }
         }
 
-        public Training GetTrainingById(int id)
+        public Training GetTrainingById(int id, bool includeDetails = false)
         {
-            return this.GetDbSet<Training>().FirstOrDefault(t => (t.Id == id && t.DeletedAt == null)) ?? throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
+            var query = this.GetDbSet<Training>().Where(t => (t.Id == id && t.DeletedAt == null));
+
+            if (includeDetails)
+            {
+                query = query.Include(t => t.TrainingCategory)
+                             .Include(t => t.CreatedByUser)
+                             .Include(t => t.UpdatedByUser);
+            }
+
+            return query.FirstOrDefault() ?? throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
         }
 
         public void AddTraining(Training training)
@@ -44,13 +65,10 @@ namespace Lurnyx.Data.Repositories
         public void DeleteTraining(int trainingId, int currentUserId)
         {
             var existingTraining = GetTrainingById(trainingId);
-            var userDeletedBy = this.GetDbSet<User>().FirstOrDefault(u => u.Id == currentUserId);
             existingTraining.DeletedAt = DateTime.UtcNow;
             existingTraining.DeletedBy = currentUserId;
             existingTraining.UpdatedAt = DateTime.UtcNow;
             existingTraining.UpdatedBy = currentUserId;
-            existingTraining.DeletedByUser = userDeletedBy;
-            existingTraining.UpdatedByUser = userDeletedBy;
             this.GetDbSet<Training>().Update(existingTraining);
         }
     }

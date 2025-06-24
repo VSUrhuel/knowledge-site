@@ -9,8 +9,8 @@ namespace Lurnyx.Data.Interfaces.Training
 {
     public interface ITrainingRepository
     {
-        IQueryable<Lurnyx.Data.Models.Training> GetTrainings();
-        Lurnyx.Data.Models.Training GetTrainingById(int id);
+        IQueryable<Lurnyx.Data.Models.Training> GetTrainings(bool includeDetails = false);
+        Lurnyx.Data.Models.Training GetTrainingById(int id, bool includeDetails = false);
         void AddTraining(Lurnyx.Data.Models.Training training);
         bool TrainingExists(string name);
         void UpdateTraining(Lurnyx.Data.Models.Training training);

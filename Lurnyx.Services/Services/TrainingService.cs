@@ -25,11 +25,11 @@ namespace Lurnyx.Services.Services
         private readonly User _currentUser;
 
         public TrainingService(
-            ITrainingRepository repository, 
-            ITrainingCategoryRepository trainingCategoryRepository, 
-            IUserRepository userRepository, 
-            IUnitOfWork unitOfWork, 
-            IMapper mapper, 
+            ITrainingRepository repository,
+            ITrainingCategoryRepository trainingCategoryRepository,
+            IUserRepository userRepository,
+            IUnitOfWork unitOfWork,
+            IMapper mapper,
             IHttpContextAccessor httpContextAccessor)
         {
             _repository = repository;
@@ -50,14 +50,14 @@ namespace Lurnyx.Services.Services
             }
 
             var training = _mapper.Map<Training>(model);
-           
+
             training.CreatedAt = DateTime.UtcNow;
             training.UpdatedAt = DateTime.UtcNow;
             training.CreatedBy = _currentUserId;
             training.UpdatedBy = _currentUserId;
             training.UpdatedByUser = _currentUser;
             training.TrainingCategoryId = _trainingCategoryRepository.GetTrainingCategories()
-                .FirstOrDefault(c => c.Name == model.CategoryName)?.Id 
+                .FirstOrDefault(c => c.Name == model.CategoryName)?.Id
                 ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
 
             _repository.AddTraining(training);
@@ -66,39 +66,38 @@ namespace Lurnyx.Services.Services
 
         public List<TrainingViewModel> GetAllTrainings()
         {
-            var trainings = _repository.GetTrainings().ToList();
-            var trainingViewModels = new List<TrainingViewModel>(trainings.Count);
+            var trainings = _repository.GetTrainings(includeDetails: true).ToList();
+            var allCategories = _trainingCategoryRepository.GetTrainingCategories().ToList();
+
+           var trainingViewModels = new List<TrainingViewModel>();
 
             foreach (var training in trainings)
             {
-                var trainingViewModel = _mapper.Map<TrainingViewModel>(training);
-               
-                trainingViewModel.TrainingCategoryId = training.TrainingCategoryId;
-                trainingViewModel.CategoryName = _trainingCategoryRepository.GetTrainingCategoryById(trainingViewModel.TrainingCategoryId).Name;
-                trainingViewModel.TrainingCatgories = _trainingCategoryRepository.GetTrainingCategories()
-                    .Select(tc => tc.Name).ToList();
-                trainingViewModel.Author = GetAuthorName((int)training.UpdatedBy);
-
-                trainingViewModels.Add(trainingViewModel);
+                var viewModel = _mapper.Map<TrainingViewModel>(training);
+                viewModel.CategoryName = training.TrainingCategory?.Name;
+                viewModel.TrainingCatgories = allCategories.Select(tc => tc.Name).ToList();
+                viewModel.Author = training.UpdatedByUser?.LastName + ", " + training.UpdatedByUser?.FirstName;
+                
+                trainingViewModels.Add(viewModel);
             }
+
             return trainingViewModels;
         }
 
         public TrainingViewModel GetTrainingById(int id)
         {
-            var training = _repository.GetTrainingById(id);
+            var training = _repository.GetTrainingById(id, includeDetails: true);
             if (training == null)
             {
                 throw new InvalidDataException(Resources.Messages.Errors.TrainingDoesNotExist);
             }
-
+            var allCategories = _trainingCategoryRepository.GetTrainingCategories().ToList();
             var trainingViewModel = _mapper.Map<TrainingViewModel>(training);
-           
+
             trainingViewModel.TrainingCategoryId = training.TrainingCategoryId;
-            trainingViewModel.TrainingCatgories = _trainingCategoryRepository.GetTrainingCategories().Select(tc => tc.Name).ToList();
-            trainingViewModel.CategoryName = _trainingCategoryRepository.GetTrainingCategoryById(trainingViewModel.TrainingCategoryId)?.Name 
-                ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
-            trainingViewModel.Author = GetAuthorName((int)training.UpdatedBy);
+            trainingViewModel.TrainingCatgories = allCategories.Select(tc => tc.Name).ToList();
+            trainingViewModel.CategoryName = training.TrainingCategory.Name;
+            trainingViewModel.Author =training.UpdatedByUser?.LastName + ", " + training.UpdatedByUser?.FirstName;
 
             return trainingViewModel;
         }
@@ -117,11 +116,11 @@ namespace Lurnyx.Services.Services
             training.UpdatedBy = _currentUserId;
             training.UpdatedByUser = _currentUser;
             training.TrainingCategoryId = _trainingCategoryRepository.GetTrainingCategories()
-                .FirstOrDefault(c => c.Name == model.CategoryName)?.Id 
+                .FirstOrDefault(c => c.Name == model.CategoryName)?.Id
                 ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
             training.TrainingCategory = _trainingCategoryRepository.GetTrainingCategoryById(training.TrainingCategoryId);
             training.Difficulty = model.Difficulty;
-            
+
             _repository.UpdateTraining(training);
             _unitOfWork.SaveChanges();
         }
@@ -151,21 +150,12 @@ namespace Lurnyx.Services.Services
             return currentUserId;
         }
 
-        private string GetAuthorName(int userId)
-        {
-            var user = _userRepository.GetUserById(userId);
-            if (user == null)
-            {
-                throw new InvalidDataException(Resources.Messages.Errors.UserNotAuth);
-            }
-            return $"{user.LastName}, {user.FirstName}";
-        }
-
         private User GetCurrentUser()
         {
             var currentUserId = GetCurrentUserId();
             return _userRepository.GetUserById(_currentUserId)
                 ?? throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
         }
+
       }
 }
