@@ -1,3 +1,4 @@
+using Lurnyx.Data.Repositories;
 using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
@@ -25,11 +26,9 @@ namespace Lurnyx.Services.ServiceModels
         [Url(ErrorMessage = "Invalid URL format.")]
         public string CoverImageUrl { get; set; } = string.Empty;
 
-        [Display(Name = "Image File")]
         [DataType(DataType.Upload)]
-        [FileExtensions(Extensions = "jpg,jpeg,png,gif", ErrorMessage = "Please upload a valid image file (jpg, jpeg, png, gif).")]
-        [MaxLength(2 * 1024 * 1024, ErrorMessage = "Image file size cannot exceed 2 MB.")]
-        public IFormFile ImageFile { get; set; }
+        [FileExtensions(Extensions = "png,jpg,jpeg", ErrorMessage = "Please upload a valid image file (PNG, JPG)")]
+        public IFormFile? ImageFile { get; set; }
 
         [Display(Name = "Training Difficulty")]
         [Required(ErrorMessage = "Training Difficulty is required.")]
@@ -39,7 +38,11 @@ namespace Lurnyx.Services.ServiceModels
         [Range(1, int.MaxValue, ErrorMessage = "Training Category must be avalid ID.")]
         public int TrainingCategoryId { get; set; }
 
-        public string CategoryName { get; set; } = string.Empty;
+        [Display(Name = "Training Category Name")]
+        [StringLength(100, ErrorMessage = "Category name cannot exceed 100 characters.")]
+        [Required(ErrorMessage = "Category name is required.")]
+        public string? CategoryName { get; set; } = string.Empty;
+
 
         [Display(Name = "View Count")]
         [Range(0, int.MaxValue, ErrorMessage = "View count cannot be a negative number.")]
@@ -55,8 +58,9 @@ namespace Lurnyx.Services.ServiceModels
         [Range(0.0, 5.0, ErrorMessage = "Average rating must be between 0.0 and 5.0.")]
         public double AverageRating { get; set; } = 0.0;
 
-        [Display(Name = "Is Featured")]
-        public bool IsFeatured { get; set; } = false;
+        [Display(Name = "Featured")]
+        [Required(ErrorMessage = "Featured status is required.")]
+        public bool IsFeatured { get; set; }
 
         public List<string> TrainingCatgories { get; set; } = new List<string>();
 

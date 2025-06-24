@@ -24,7 +24,7 @@
             <label class="block text-sm font-medium text-gray-900 mb-2">Category Image</label>
 
             <!-- Image Preview Container -->
-            <div id="imagePreviewContainer" class="@(Model.CoverImageUrl != null ? "" : "hidden") mb-4">
+            <div id="imagePreviewContainer" class="@(Model.ImageFile != null ? "" : "hidden") mb-4">
                 <img id="imagePreview" class="w-full h-40 object-cover rounded-xl" src="@(Model.CoverImageUrl ?? "")"
                     alt="Category preview" />
                 <button type="button" onclick="clearImage()" class="mt-2 text-sm text-red-600 hover:text-red-800">
@@ -32,7 +32,7 @@
                 </button>
             </div>
 
-            <div id="uploadArea" class="@(Model.CoverImageUrl != null ? "hidden" : "")">
+            <div id="uploadArea" class="@(Model.ImageFile != null ? "hidden" : "")">
                 <div
                     class="flex flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 px-6 py-8 focus-within:border-[#022B3A] focus-within:outline-none hover:border-gray-400 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-3" fill="none"
@@ -46,15 +46,15 @@
                                 class="px-4 py-2 border border-[#022B3A] text-[#022B3A] font-semibold rounded-lg hover:bg-[#022B3A]/10 transition-colors">
                                 Upload Image
                             </span>
-                            <input asp-for="ImageFile" type="file" class="sr-only" accept="image/png, image/jpeg"
+                            <input type="file" class="sr-only" accept="image/png, image/jpeg"
                                 onchange="previewImage(this)">
                         </label>
                     </div>
                     <p class="mt-2 text-xs text-gray-500">PNG, JPG up to 10MB</p>
                 </div>
             </div>
-            <span asp-validation-for="ImageFile" class="text-red-500 text-xs"></span>
-            <input type="hidden" asp-for="ImageFile" id="coverImageInput" />
+            @* <span asp-validation-for="ImageFile" class="text-red-500 text-xs"></span> *@
+            <input type="hidden" id="coverImageInput" />
         </div>
 
         <div class="mt-6 grid grid-cols-1 gap-6">
@@ -95,6 +95,10 @@
         </div>
     </form>
 </div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ToastError" />
+}
 
 <script>
     function previewImage(input) {
@@ -118,8 +122,4 @@
         document.getElementById('ImageFile').value = '';
     }
 
-    @section Scripts {
-                 <partial name="_ValidationScriptsPartial" />
-                 <partial name="_ToastError" />
-     }
 </script>

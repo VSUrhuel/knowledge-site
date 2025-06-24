@@ -54,7 +54,7 @@ namespace Lurnyx.Data.Repositories
 
         public bool TrainingExists(string title)
         {
-            return this.GetDbSet<Training>().Any(t => (t.Title.ToLower().Trim()).Equals(title.ToLower().Trim()));
+            return this.GetDbSet<Training>().Any(t => (t.Title.ToLower()).Equals(title.ToLower()));
         }
 
         public void UpdateTraining(Training training)
