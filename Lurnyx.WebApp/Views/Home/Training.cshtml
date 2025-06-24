@@ -92,7 +92,7 @@
                                 </svg>
                                 Begin Training
                             </a>
-                            <button class="border-2 border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] hover:bg-blue-50 dark:hover:bg-[#14b8a6]/10 px-6 py-3 rounded-lg font-semibold flex items-center transition-colors">
+                            <button id="rateTrainingButton" class="border-2 border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] hover:bg-blue-50 dark:hover:bg-[#14b8a6]/10 px-6 py-3 rounded-lg font-semibold flex items-center transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.539-1.118l1.518-4.674a1 1 0 00-.364-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
                                 </svg>
@@ -182,36 +182,80 @@
     </div>
 </div>
 
+
+<!-- Rating Modal -->
+<div id="ratingModal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+
+    <!-- Modal Box -->
+    <div class="relative z-10 bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-white/10 px-6 py-8 sm:p-8 w-full max-w-sm mx-4 transition-all">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Rate this Training</h3>
+            <button id="closeRatingModal" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Star Rating -->
+        <div class="flex flex-col items-center gap-4">
+            <div class="flex justify-center gap-2" id="starRating">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <svg class="w-10 h-10 text-gray-300 dark:text-gray-700 hover:scale-110 transition-transform duration-150 cursor-pointer rating-star"
+                         data-rating="@i"
+                         fill="currentColor"
+                         viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                }
+            </div>
+            <p id="ratingText" class="text-sm text-gray-500 dark:text-gray-400">Tap to rate</p>
+            <input type="hidden" id="selectedRating" value="0" />
+        </div>
+
+        <!-- Submit Button -->
+        <button id="submitRating"
+                class="mt-8 w-full py-3 rounded-lg font-semibold bg-[#1F7A8C] hover:bg-[#2FA3BA] text-white dark:bg-[#022B3A] dark:hover:bg-[#1C4858] dark:text-[#BFDBF7] transition-colors">
+            Submit Rating
+        </button>
+    </div>
+</div>
+
+
 @section scripts {
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const trainingButton = document.getElementById('trainingButton');
             const ongoingIndicator = document.getElementById('ongoingIndicator');
 
-            // Check localStorage for training status
+            const rateTrainingButton = document.getElementById('rateTrainingButton');
+            const ratingModal = document.getElementById('ratingModal');
+            const closeRatingModal = document.getElementById('closeRatingModal');
+            const ratingStars = document.querySelectorAll('.rating-star');
+            const selectedRatingInput = document.getElementById('selectedRating');
+            const ratingText = document.getElementById('ratingText');
+            const submitRatingButton = document.getElementById('submitRating');
+
             const trainingStarted = localStorage.getItem('trainingStarted') === 'true';
 
             if (trainingStarted) {
                 updateUIForStartedTraining();
             }
 
-            // Initial click handler for "Begin Training"
-            trainingButton.addEventListener('click', function(e) {
-                // Only prevent default if we're handling it via JavaScript
+            trainingButton.addEventListener('click', function (e) {
                 if (!trainingStarted) {
                     e.preventDefault();
-
-                    // Simulate starting training (frontend only)
                     localStorage.setItem('trainingStarted', 'true');
                     updateUIForStartedTraining();
-
-                    // Redirect to training materials page
                     window.location.href = trainingButton.href;
                 }
             });
 
             function updateUIForStartedTraining() {
-                // Update button text and icon
                 trainingButton.innerHTML = `
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
@@ -219,10 +263,82 @@
                     </svg>
                     View Training
                 `;
-
-                // Show ongoing indicator below the button
                 ongoingIndicator.classList.remove('hidden');
             }
+
+            rateTrainingButton.addEventListener('click', function () {
+                ratingModal.classList.remove('hidden');
+            });
+
+            closeRatingModal.addEventListener('click', function () {
+                ratingModal.classList.add('hidden');
+            });
+
+            ratingStars.forEach(star => {
+                star.addEventListener('click', function () {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    selectedRatingInput.value = rating;
+
+                    ratingStars.forEach((s, index) => {
+                        if (index < rating) {
+                            s.classList.add('text-yellow-400', 'fill-yellow-400');
+                            s.classList.remove('text-gray-300', 'dark:text-gray-600');
+                        } else {
+                            s.classList.remove('text-yellow-400', 'fill-yellow-400');
+                            s.classList.add('text-gray-300', 'dark:text-gray-600');
+                        }
+                    });
+
+                    const ratingTexts = [
+                        "Tap to rate",
+                        "Poor",
+                        "Fair",
+                        "Good",
+                        "Very Good",
+                        "Excellent"
+                    ];
+                    ratingText.textContent = ratingTexts[rating];
+                });
+            });
+
+            ratingModal.addEventListener('click', function (e) {
+                if (e.target === ratingModal) {
+                    ratingModal.classList.add('hidden');
+                }
+            });
+
+            submitRatingButton.addEventListener('click', function () {
+                const rating = selectedRatingInput.value;
+
+                if (rating === "0") {
+                    alert("Please select a rating before submitting.");
+                    return;
+                }
+
+                const ratingMessages = {
+                    "1": "We're sorry to hear you had a poor experience. We'll use your feedback to improve.",
+                    "2": "Thank you for your feedback. We'll work to make our trainings better.",
+                    "3": "Thank you for your rating! We're glad you found some value in this training.",
+                    "4": "Thank you for your positive rating! We're happy you enjoyed the training.",
+                    "5": "Thank you for your excellent rating! We're thrilled you loved the training."
+                };
+
+                alert(ratingMessages[rating]);
+
+                ratingModal.classList.add('hidden');
+
+                ratingStars.forEach(star => {
+                    star.classList.remove('text-yellow-400', 'fill-yellow-400');
+                    star.classList.add('text-gray-300', 'dark:text-gray-600');
+                });
+
+                selectedRatingInput.value = "0";
+                ratingText.textContent = "Tap to rate";
+
+                console.log("Rating submitted:", {
+                    rating: rating
+                });
+            });
         });
     </script>
 }
