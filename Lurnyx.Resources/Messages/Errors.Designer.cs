@@ -61,6 +61,15 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to An error occurred. Please try again later!.
+        /// </summary>
+        public static string GenericError {
+            get {
+                return ResourceManager.GetString("GenericError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Server error occured!.
         /// </summary>
         public static string ServerError {

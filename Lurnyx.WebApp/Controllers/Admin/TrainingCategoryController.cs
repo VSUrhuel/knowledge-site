@@ -51,9 +51,9 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 };
                 return View(model);
             }
-            catch (Exception ex)
+            catch
             {
-                TempData["ToastError"] = ex.Message;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Index");
             }
         }
@@ -70,9 +70,9 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 TempData["ToastError"] = ex.Message;
                 return RedirectToAction(nameof(Index));
             }
-            catch (Exception ex)
+            catch
             {
-                TempData["ToastError"] = ex.Message;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }   
         }
@@ -84,9 +84,9 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 var trainingCat = new TrainingCategoryViewModel();
                 return View(trainingCat);
             }
-            catch (Exception ex)
+            catch 
             {
-                TempData["ToastError"] = ex.Message;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -97,6 +97,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             try
             {
                 _trainingCategoryService.AddTrainingCategory(trainingCategory);
+                TempData["ToastSuccess"] = $"Category '{trainingCategory.Name}' created successfully";
                 return RedirectToAction(nameof(Index));
             }
             catch (InvalidDataException ex)
@@ -104,9 +105,9 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 TempData["ToastError"] = ex.Message;
                 return RedirectToAction(nameof(Index));
             }
-            catch (Exception ex)
+            catch 
             {
-                TempData["ToastError"] = ex.Message;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -125,7 +126,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
             catch (Exception ex)
             {
-                TempData["ToastError"] = ex.Message;
+                TempData["ToastError"] = "Error occured. Please try again later";
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -136,6 +137,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             try
             {
                 _trainingCategoryService.UpdateTrainingCategory(trainingCategory);
+                TempData["ToastSuccess"] = $"Category '{trainingCategory.Name}' updated successfully";
                 return RedirectToAction(nameof(Index));
             }
             catch (InvalidDataException ex)
@@ -143,9 +145,9 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 TempData["ToastError"] = ex.Message;
                 return RedirectToAction(nameof(Index));
             }
-            catch (Exception ex)
+            catch 
             {
-                TempData["ToastError"] = ex.Message;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -156,6 +158,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             try
             {
                 var existingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
+                TempData["ToastSuccess"] = $"Category '{existingCategory.Name}' deleted successfully";
                 return RedirectToAction(nameof(Index));
             }
             catch (InvalidDataException ex)
@@ -163,9 +166,9 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 TempData["ToastError"] = ex.Message;
                 return RedirectToAction(nameof(Index));
             }
-            catch (Exception ex)
+            catch
             {
-                TempData["ToastError"] = ex.Message;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
