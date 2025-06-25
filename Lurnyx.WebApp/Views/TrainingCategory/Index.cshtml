@@ -82,6 +82,7 @@
                 <!-- Action Buttons -->
                 <form id="deleteForm" method="POST" action="@Url.Action("Delete", "TrainingCategory")"
                     class="flex gap-3 mt-6">
+                    @Html.AntiForgeryToken()
                     <input type="hidden" id="userId" name="id" value="" />
                     <button type="button" onclick="hideModal()"
                         class="flex-1 py-2.5 px-4 text-sm font-medium text-gray-700 bg-white rounded-lg border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all">

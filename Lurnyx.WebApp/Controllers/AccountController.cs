@@ -114,15 +114,6 @@ namespace Lurnyx.WebApp.Controllers
         {
             this._session.SetString("HasSession", "Exist");
 
-            // Fake user login
-            // User user = new() { Id = 0, UserId = "0", Name = "Name", Password = "Password" };
-            
-            // await this._signInManager.SignInAsync(user);
-            // this._session.SetString("UserName", model.UserId);
-            // return RedirectToAction("Index", "Home");
-            // return View();
-
-
             // This variable will hold the user from the database if authentication is successful.
             User user = null;
 
@@ -134,8 +125,18 @@ namespace Lurnyx.WebApp.Controllers
                 this._session.SetString("UserFirstName", user.FirstName);
                 this._session.SetString("UserLastName", user.LastName);
                 this._session.SetString("UserRole", user.Role.ToString());
-                // All Users will be redirected to Home/Dashboard
-                return RedirectToAction("Dashboard", "Home"); 
+
+                // Redirect based on user role
+                if (user.Role == UserRole.ADMIN)
+                {
+                    // Redirect to the Admin area's dashboard.
+                    return RedirectToAction("Index", "User");
+                }
+                else
+                {
+                    // All other roles (SUPER_ADMIN, USER) go to the main user dashboard.
+                    return RedirectToAction("Dashboard", "Home");
+                }
             }
             else
             {
@@ -143,6 +144,7 @@ namespace Lurnyx.WebApp.Controllers
                 return View();
             }
         }
+
 
         /// <summary>
         /// Sign Out current account and return login view.

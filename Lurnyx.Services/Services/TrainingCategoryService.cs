@@ -66,12 +66,11 @@ namespace Lurnyx.Services.Services
 
             // Handle file upload
             if (model.ImageFile != null && model.ImageFile.Length > 0)
-            {
-                // Use a bucket name like 'training-category-images'.
-                // Ensure this bucket exists in your Supabase project.
-                var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, "training-category-images");
-                trainingCategory.CoverImageUrl = imageUrl;
-            }
+{
+            // Pass the top-level folder name here
+            var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, "training-category-images");
+            trainingCategory.CoverImageUrl = imageUrl;
+}
 
             trainingCategory.CreatedAt = DateTime.UtcNow;
             trainingCategory.UpdatedAt = DateTime.UtcNow;

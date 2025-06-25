@@ -1,16 +1,11 @@
 using AutoMapper;
 using Lurnyx.WebApp.Mvc;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using System.Threading.Tasks;
-using System.IO;
-using static Lurnyx.Resources.Constants.Enums;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Lurnyx.Resources.Constants;
 using Lurnyx.WebApp.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
@@ -21,11 +16,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="httpContextAccessor"></param>
-        /// <param name="loggerFactory"></param>
-        /// <param name="configuration"></param>
-        /// <param name="localizer"></param>
-        /// <param name="mapper"></param>
         public TrainingCategoryController(IHttpContextAccessor httpContextAccessor,
                               ILoggerFactory loggerFactory,
                               IConfiguration configuration,
@@ -35,6 +25,54 @@ namespace Lurnyx.WebApp.Controllers.Admin
             _trainingCategoryService = trainingCategoryService;
         }
 
+                #region Create
+
+        public IActionResult Create()
+        {
+            try
+            {
+                var trainingCat = new TrainingCategoryViewModel();
+                return View(trainingCat);
+            }
+            catch 
+            {
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(TrainingCategoryViewModel trainingCategory)
+        {
+            try
+            {
+                // The service call is now awaited.
+                await _trainingCategoryService.AddTrainingCategory(trainingCategory);
+                TempData["ToastSuccess"] = $"Category '{trainingCategory.Name}' created successfully";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                // Return to the view with the model to show validation errors.
+                return View(trainingCategory); 
+            }
+            catch (Exception ex)
+            {
+                this._logger.LogError(ex, "Error creating training category.");
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                return View(trainingCategory);
+            }
+        }
+
+        #endregion
+
+
+        #region Read
+
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN,USER")]
         public IActionResult Index(int page = 1)
         {
             try
@@ -58,6 +96,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN,USER")]
         public IActionResult Details(int id)
         {
             try
@@ -77,41 +116,11 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }   
         }
 
-        public IActionResult Create()
-        {
-            try
-            {
-                var trainingCat = new TrainingCategoryViewModel();
-                return View(trainingCat);
-            }
-            catch 
-            {
-                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
-                return RedirectToAction(nameof(Index));
-            }
-        }
+        #endregion
 
-        [HttpPost]
-        public IActionResult Create(TrainingCategoryViewModel trainingCategory)
-        {
-            try
-            {
-                _trainingCategoryService.AddTrainingCategory(trainingCategory);
-                TempData["ToastSuccess"] = $"Category '{trainingCategory.Name}' created successfully";
-                return RedirectToAction(nameof(Index));
-            }
-            catch (InvalidDataException ex)
-            {
-                TempData["ToastError"] = ex.Message;
-                return RedirectToAction(nameof(Index));
-            }
-            catch 
-            {
-                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
-                return RedirectToAction(nameof(Index));
-            }
-        }
+        #region Update
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Edit(int id)
         {
             try
@@ -132,33 +141,45 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
-        public IActionResult Edit(TrainingCategoryViewModel trainingCategory)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(TrainingCategoryViewModel trainingCategory)
         {
             try
             {
-                _trainingCategoryService.UpdateTrainingCategory(trainingCategory);
+                // The service call is now awaited.
+                await _trainingCategoryService.UpdateTrainingCategory(trainingCategory);
                 TempData["ToastSuccess"] = $"Category '{trainingCategory.Name}' updated successfully";
                 return RedirectToAction(nameof(Index));
             }
             catch (InvalidDataException ex)
             {
                 TempData["ToastError"] = ex.Message;
-                return RedirectToAction(nameof(Index));
+                // Return to the view with the model to show validation errors.
+                return View(trainingCategory); 
             }
-            catch 
+            catch(Exception ex) 
             {
+                this._logger.LogError(ex, "Error updating training category.");
                 TempData["ToastError"] = Resources.Messages.Errors.GenericError;
-                return RedirectToAction(nameof(Index));
+                return View(trainingCategory);
             }
         }
 
+        #endregion
+
+        #region Delete
+
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Delete(int id)
         {
             try
             {
                 var existingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
+                _trainingCategoryService.DeleteTrainingCategory(id); 
                 TempData["ToastSuccess"] = $"Category '{existingCategory.Name}' deleted successfully";
                 return RedirectToAction(nameof(Index));
             }
@@ -173,5 +194,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 return RedirectToAction(nameof(Index));
             }
         }
+
+        #endregion
     }
 }

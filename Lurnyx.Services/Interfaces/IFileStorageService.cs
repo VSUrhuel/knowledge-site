@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Http;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Lurnyx.Services.Interfaces
 {
@@ -8,27 +10,27 @@ namespace Lurnyx.Services.Interfaces
     public interface IFileStorageService
     {
         /// <summary>
-        /// Uploads an image to the specified storage bucket.
+        /// Uploads an image to the configured image storage bucket within a specified folder.
         /// </summary>
         /// <param name="file">The image file to upload.</param>
-        /// <param name="bucketName">The name of the storage bucket.</param>
+        /// <param name="folder">The base folder path for the file (e.g., "training-category-images").</param>
         /// <returns>The public URL of the uploaded image.</returns>
-        Task<string> UploadImageAsync(IFormFile file, string bucketName);
+        Task<string> UploadImageAsync(IFormFile file, string folder);
 
         /// <summary>
-        /// Uploads a single file to the specified storage bucket.
+        /// Uploads a single file to the configured file storage bucket within a specified folder.
         /// </summary>
         /// <param name="file">The file to upload.</param>
-        /// <param name="bucketName">The name of the storage bucket.</param>
+        /// <param name="folder">The base folder path for the file (e.g., "resource-materials").</param>
         /// <returns>The public URL of the uploaded file.</returns>
-        Task<string> UploadFileAsync(IFormFile file, string bucketName);
+        Task<string> UploadFileAsync(IFormFile file, string folder);
 
         /// <summary>
-        /// Uploads multiple files to the specified storage bucket.
+        /// Uploads multiple files to the configured file storage bucket within a specified folder.
         /// </summary>
         /// <param name="files">The list of files to upload.</param>
-        /// <param name="bucketName">The name of the storage bucket.</param>
+        /// <param name="folder">The base folder path for the files.</param>
         /// <returns>A list of public URLs for the uploaded files.</returns>
-        Task<List<string>> UploadFilesAsync(List<IFormFile> files, string bucketName);
+        Task<List<string>> UploadFilesAsync(List<IFormFile> files, string folder);
     }
 }

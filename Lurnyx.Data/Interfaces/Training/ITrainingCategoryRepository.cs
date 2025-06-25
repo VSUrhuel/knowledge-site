@@ -1,19 +1,22 @@
 ﻿using Lurnyx.Data.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Lurnyx.Data.Interfaces.Training
 {
     public interface ITrainingCategoryRepository
     {
+
+        // Create
+        void AddTrainingCategory(TrainingCategory trainingCategory);
+
+        // Read
         IQueryable<TrainingCategory> GetTrainingCategories();
         TrainingCategory GetTrainingCategoryById(int id);
-        void AddTrainingCategory(TrainingCategory trainingCategory);
         bool TrainingCategoryExists(string name);
+
+        // Update
         void UpdateTrainingCategory(TrainingCategory trainingCategory);
+
+        // Delete
         void DeleteTrainingCategory(int trainingCategoryId, int currentUserId);
     }
 }

@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Lurnyx.Infrastructure.Helpers
+namespace Lurnyx.Services.Helpers
 {
     public static class FileHelpers
     {
