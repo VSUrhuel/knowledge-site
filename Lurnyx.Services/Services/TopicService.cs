@@ -71,20 +71,19 @@ namespace Lurnyx.Services.Services
         #region Read
         public TopicViewModel GetTopicById(int id)
         {
-            var topic = _topicRepository.GetTopicById(id, true);
+            var topic = _topicRepository.GetTopicByIdWithDetails(id);
             if (topic == null) return null;
 
             var vm = _mapper.Map<TopicViewModel>(topic);
             vm.Training = _mapper.Map<TrainingViewModel>(topic.Training);
             vm.TrainingList = _trainings;
-            vm.UpdatedByUser = _mapper.Map<UserViewModel>(_userRepository.GetUserById((int)topic.UpdatedBy));
 
             return vm;
         }
 
         public List<TopicViewModel> GetAllTopics()
         {
-            var topics = _topicRepository.GetTopics(true).ToList();
+            var topics = _topicRepository.GetTopicsWithDetails().ToList();
             var vmList = new List<TopicViewModel>();
 
             foreach (var topic in topics)
@@ -92,7 +91,6 @@ namespace Lurnyx.Services.Services
                 var topicVm = _mapper.Map<TopicViewModel>(topic);
                 topicVm.Training = _mapper.Map<TrainingViewModel>(topic.Training);
                 topicVm.TrainingList = _trainings;
-                topicVm.UpdatedByUser = _mapper.Map<UserViewModel>(_userRepository.GetUserById((int)topic.UpdatedBy));
                 vmList.Add(topicVm);
             }
 

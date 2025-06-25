@@ -16,37 +16,38 @@ namespace Lurnyx.Data.Repositories
         {
         }
 
-        public IQueryable<Topic> GetTopics(bool includeDetails = false)
+        public IQueryable<Topic> GetTopics()
         {
-            if (includeDetails)
-            {
-                return this.GetDbSet<Topic>()
-                           .Where(t => t.DeletedAt == null)
-                           .Include(t => t.CreatedByUser)
-                           .Include(t => t.UpdatedByUser)
-                           .Include(t => t.Training)
-                           .Include(t => t.Training!.TrainingCategory);
-            }
-            else
-            {
-                return this.GetDbSet<Topic>()
-                           .Where(t => t.DeletedAt == null);
-            }
+            return this.GetDbSet<Topic>()
+                          .Where(t => t.DeletedAt == null);
         }
 
-        public Topic GetTopicById(int id, bool includeDetails = false)
+        public IQueryable<Topic> GetTopicsWithDetails()
         {
-            var query = this.GetDbSet<Topic>().Where(t => (t.Id == id && t.DeletedAt == null));
+            return this.GetDbSet<Topic>()
+                       .Where(t => t.DeletedAt == null)
+                       .Include(t => t.CreatedByUser)
+                       .Include(t => t.UpdatedByUser)
+                       .Include(t => t.Training)
+                       .Include(t => t.Training!.TrainingCategory);
+        }
 
-            if (includeDetails)
-            {
-                query = query.Include(t => t.CreatedByUser)
-                             .Include(t => t.UpdatedByUser)
-                             .Include(t => t.Training)
-                             .Include(t => t.Training!.TrainingCategory);
-            }
+        public Topic GetTopicById(int id)
+        {
+            return this.GetDbSet<Topic>()
+                       .Where(t => t.Id == id && t.DeletedAt == null)
+                       .FirstOrDefault() ?? throw new InvalidOperationException(Resources.Messages.Errors.TrainingDoesNotExist);
+        }
 
-            return query.FirstOrDefault() ?? throw new KeyNotFoundException("Topic does not exist.");
+        public Topic GetTopicByIdWithDetails(int id)
+        {
+            return this.GetDbSet<Topic>()
+                       .Where(t => t.Id == id && t.DeletedAt == null)
+                       .Include(t => t.CreatedByUser)
+                       .Include(t => t.UpdatedByUser)
+                       .Include(t => t.Training)
+                       .Include(t => t.Training!.TrainingCategory)
+                       .FirstOrDefault() ?? throw new InvalidOperationException(Resources.Messages.Errors.TrainingDoesNotExist);
         }
 
         public void AddTopic(Topic topic)
@@ -66,7 +67,7 @@ namespace Lurnyx.Data.Repositories
 
         public void DeleteTopic(int topicId, int currentUserId)
         {
-            var topic = this.GetTopicById(topicId, true);
+            var topic = this.GetTopicByIdWithDetails(topicId);
             topic.DeletedAt = DateTime.UtcNow;
             topic.DeletedBy = currentUserId;
             topic.UpdatedAt = DateTime.UtcNow;

@@ -74,7 +74,7 @@ namespace Lurnyx.Services.Services
         #region Read
         public List<TrainingViewModel> GetAllTrainings()
         {
-            var trainings = _repository.GetTrainings(includeDetails: true).ToList();
+            var trainings = _repository.GetTrainingsWithDetails().ToList();
 
             var trainingViewModels = _mapper.Map<List<TrainingViewModel>>(trainings);
             trainingViewModels.ForEach(vm => vm.TrainingCatgories = _trainingCategories);
@@ -84,7 +84,7 @@ namespace Lurnyx.Services.Services
 
         public TrainingViewModel GetTrainingById(int id)
         {
-            var training = _repository.GetTrainingById(id, includeDetails: true);
+            var training = _repository.GetTrainingsWithDetails();
             if (training == null)
             {
                 throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);

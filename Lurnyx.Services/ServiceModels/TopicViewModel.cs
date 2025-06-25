@@ -18,7 +18,7 @@ namespace Lurnyx.Services.ServiceModels
         [Display(Name = "Description")]
         [StringLength(1000, MinimumLength = 10, ErrorMessage = "Description must be between 10 and 1000 characters.")]
         [Required(ErrorMessage = "Description is required.")]
-        public string? Description { get; set; }
+        public string Description { get; set; }
 
         [Display(Name = "Duration (in minutes)")]
         [Range(1, int.MaxValue, ErrorMessage = "Duration must be a positive number.")]
@@ -38,8 +38,8 @@ namespace Lurnyx.Services.ServiceModels
 
 
         // Navigation Properties
-        public virtual TrainingViewModel? Training { get; set; }
-        public virtual UserViewModel? UpdatedByUser { get; set; }
+        public virtual TrainingViewModel Training { get; set; }
+        public virtual UserViewModel UpdatedByUser { get; set; }
 
         // List of available trainings for dropdown
         public List<TrainingViewModel> TrainingList { get; set; } = new List<TrainingViewModel>();
