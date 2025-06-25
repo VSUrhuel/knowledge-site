@@ -1,5 +1,9 @@
 using AutoMapper;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
@@ -9,9 +13,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using static Lurnyx.Resources.Constants.Enums;
-using Lurnyx.Services.Interfaces;
-using Lurnyx.Resources.Constants;
-using Lurnyx.Services.ServiceModels;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
@@ -30,6 +31,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
            _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Index(int page = 1)
         {
             try
@@ -57,6 +59,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Details(int id)
         {
             try
@@ -71,6 +74,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Create()
         {
             try
@@ -85,6 +89,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Create(TrainingViewModel training)
         {
@@ -106,6 +111,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             return View(training);
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Edit(int id)
         {
             try
@@ -120,6 +126,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Edit(TrainingViewModel training)
         {
@@ -141,6 +148,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             return View(training);
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Delete(int id)
         {

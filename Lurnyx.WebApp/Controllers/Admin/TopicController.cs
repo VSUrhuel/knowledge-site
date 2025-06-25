@@ -3,6 +3,7 @@ using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
@@ -27,6 +28,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             _topicService = topicService ?? throw new ArgumentNullException(nameof(topicService));
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Index(int page = 1)
         {
             try
@@ -54,6 +56,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Edit(int id)
         {
             try
@@ -73,6 +76,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Edit(TopicViewModel model)
         {
@@ -93,6 +97,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             return View(model);
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Details(int id)
         {
             try
@@ -112,6 +117,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Create()
         {
             try
@@ -126,6 +132,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Create(TopicViewModel model)
         {

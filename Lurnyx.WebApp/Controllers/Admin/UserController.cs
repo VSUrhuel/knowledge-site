@@ -5,6 +5,7 @@ using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Mvc;
 using Lurnyx.Resources.Constants;
 using UserViewModel = Lurnyx.Services.ServiceModels.UserViewModel;
+using Microsoft.AspNetCore.Authorization;
 namespace Lurnyx.WebApp.Controllers.Admin
 {
     public class UserController : ControllerBase<HomeController>
@@ -28,6 +29,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
         }
 
         // GET: UserController
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Index(int page = 1)
         {
             try
@@ -56,6 +58,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
         }
 
         // GET: UserController/Details/5
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Details(int id)
         {
             try
@@ -71,6 +74,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
         }
 
         // GET: UserController/Create
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Create()
         {
             try
@@ -85,6 +89,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
         }
 
         // POST: UserController/Create
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Create(UserViewModel model)
         {
@@ -117,6 +122,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
         }
 
         // POST: UserController/Edit/5
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Edit(int id, UserViewModel userViewModel)
         {
@@ -129,9 +135,10 @@ namespace Lurnyx.WebApp.Controllers.Admin
             {
                 return View(userViewModel);
             }
-        }  
+        }
 
         // POST: UserController/Delete/5
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Delete(int id)
         {
