@@ -117,7 +117,7 @@
         <h3 class="text-2xl font-bold text-[#022b3a] mb-4">Topics in This Training</h3>
 
         <div class="space-y-3">
-            @* @if (Model.Topics != null && Model.Topics.Any())
+            @if (Model.Topics != null && Model.Topics.Any())
             {
                 foreach (var topic in Model.Topics)
                 {
@@ -130,9 +130,9 @@
                             <h4 class="text-lg font-semibold text-[#022b3a]">@topic.Title</h4>
                             <p class="text-sm text-[#022b3a]/70">@topic.Description</p>
                         </div>
-                        @* <div class="text-sm text-[#1f7a8c] font-medium">
-                            @topic.Duration minutes
-                        </div> 
+                        <div class="text-sm text-[#1f7a8c] font-medium">
+                            @topic.DurationInMinutes minutes
+                        </div>
                     </div>
                 }
             }
@@ -141,14 +141,12 @@
                 <div class="bg-white/90 rounded-xl border border-[#bfdbf7] p-6 text-center">
                     <p class="text-[#022b3a]/70">No topics available for this training yet.</p>
                 </div>
-            } *@
+            }
         </div>
     </div>
 </div>
 
-<script>
-    @section Scripts {
-                <partial name="_ValidationScriptsPartial" />
-                <partial name="_ToastError" />
-    }
-</script>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ToastError" />
+}

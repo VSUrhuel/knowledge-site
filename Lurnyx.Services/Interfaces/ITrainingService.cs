@@ -15,5 +15,6 @@ namespace Lurnyx.Services.Interfaces
         void DeleteTraining(int id);
         TrainingViewModel GetTrainingById(int id);
         List<TrainingViewModel> GetAllTrainings();
+        TrainingViewModel GetCreateViewModel();
     }
 }

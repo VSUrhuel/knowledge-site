@@ -24,7 +24,8 @@ namespace Lurnyx.Data.Repositories
                            .Where(t => t.DeletedAt == null)
                            .Include(t => t.TrainingCategory)
                            .Include(t => t.CreatedByUser)
-                           .Include(t => t.UpdatedByUser);
+                           .Include(t => t.UpdatedByUser)
+                           .Include(t => t.Topics);
             }
             else
             {
@@ -40,8 +41,9 @@ namespace Lurnyx.Data.Repositories
             if (includeDetails)
             {
                 query = query.Include(t => t.TrainingCategory)
-                             .Include(t => t.CreatedByUser)
-                             .Include(t => t.UpdatedByUser);
+                           .Include(t => t.CreatedByUser)
+                           .Include(t => t.UpdatedByUser)
+                           .Include(t => t.Topics);
             }
 
             return query.FirstOrDefault() ?? throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);

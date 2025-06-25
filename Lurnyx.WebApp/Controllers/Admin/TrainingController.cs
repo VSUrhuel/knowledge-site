@@ -18,8 +18,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
     public class TrainingController : ControllerBase<HomeController>
     {
         private readonly ITrainingService _trainingService;
-        private readonly ITrainingCategoryService _trainingCategoryService;
-        private readonly List<string> _trainingCategories;
 
         public TrainingController(
             IHttpContextAccessor httpContextAccessor,
@@ -29,12 +27,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             ITrainingCategoryService trainingCategoryService,
             IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
-            _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
-            _trainingCategoryService = trainingCategoryService ?? throw new ArgumentNullException(nameof(trainingCategoryService));
-            
-            _trainingCategories = _trainingCategoryService.GetAllTrainingCategories()
-                .Select(tc => tc.Name)
-                .ToList();
+           _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
         }
 
         public IActionResult Index(int page = 1)
@@ -82,7 +75,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                var vm = new TrainingViewModel { TrainingCatgories = _trainingCategories };
+                var vm = _trainingService.GetCreateViewModel();
                 return View(vm);
             }
             catch
@@ -110,7 +103,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 TempData["ToastError"] = "Error creating training";
             }
 
-            training.TrainingCatgories = _trainingCategories;
             return View(training);
         }
 
@@ -119,7 +111,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
             try
             {
                 var training = _trainingService.GetTrainingById(id);
-                training.TrainingCatgories = _trainingCategories;
                 return View(training);
             }
             catch 
@@ -147,7 +138,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 TempData["ToastError"] = "Error updating training";
             }
 
-            training.TrainingCatgories = _trainingCategories;
             return View(training);
         }
 

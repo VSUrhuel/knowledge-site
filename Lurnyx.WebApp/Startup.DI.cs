@@ -39,11 +39,13 @@ namespace Lurnyx.WebApp
             this._services.AddScoped<ITrainingCategoryService, TrainingCategoryService>();
             this._services.AddScoped<ITrainingService, TrainingService>();
             this._services.AddScoped<IEmailService, EmailService>();
+            this._services.AddScoped<ITopicService, TopicService>();
 
             // Repositories
             this._services.AddScoped<IUserRepository, UserRepository>();
             this._services.AddScoped<ITrainingCategoryRepository, TrainingCategoryRepository>();
             this._services.AddScoped<ITrainingRepository, TrainingRepository>();
+            this._services.AddScoped<ITopicRepository, TopicRepository>();
 
             // Manager Class
             this._services.AddScoped<SignInManager>();
