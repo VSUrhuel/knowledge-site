@@ -126,6 +126,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
             catch (Exception ex)
             {
+                this._logger.LogError(ex, ex.Message);
                 TempData["ToastError"] = "Error occured. Please try again later";
                 return RedirectToAction(nameof(Index));
             }

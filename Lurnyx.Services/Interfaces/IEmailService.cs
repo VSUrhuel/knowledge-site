@@ -1,4 +1,7 @@
-public interface IEmailService
+namespace Lurnyx.Services.Interfaces
 {
-    Task SendEmailAsync(string toEmail, string subject, string message);
+    public interface IEmailService
+    {
+        Task SendEmailAsync(string toEmail, string subject, string message);
+    }
 }

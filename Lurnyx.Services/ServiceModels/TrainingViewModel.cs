@@ -28,7 +28,7 @@ namespace Lurnyx.Services.ServiceModels
 
         [DataType(DataType.Upload)]
         [FileExtensions(Extensions = "png,jpg,jpeg", ErrorMessage = "Please upload a valid image file (PNG, JPG)")]
-        public IFormFile? ImageFile { get; set; }
+        public IFormFile ImageFile { get; set; }
 
         [Display(Name = "Training Difficulty")]
         [Required(ErrorMessage = "Training Difficulty is required.")]
@@ -41,7 +41,7 @@ namespace Lurnyx.Services.ServiceModels
         [Display(Name = "Training Category Name")]
         [StringLength(100, ErrorMessage = "Category name cannot exceed 100 characters.")]
         [Required(ErrorMessage = "Category name is required.")]
-        public string? CategoryName { get; set; } = string.Empty;
+        public string CategoryName { get; set; } = string.Empty;
 
 
         [Display(Name = "View Count")]
