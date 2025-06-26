@@ -14,7 +14,7 @@
                 stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
-            Back to List
+            View Training List
         </a>
     </div>
 
@@ -114,13 +114,14 @@
 
     <!-- Topics Section -->
     <div class="mt-8">
-        <h3 class="text-2xl font-bold text-[#022b3a] mb-4">Topics in This Training</h3>
+        <h3 class="text-2xl font-bold text-[#022b3a] mb-4">Topics in this Training</h3>
 
         <div class="space-y-3">
             @if (Model.Topics != null && Model.Topics.Any())
             {
                 foreach (var topic in Model.Topics)
                 {
+                    <a href="@Url.Action("Details", "Topic", new { id = topic.Id })">
                     <div
                         class="bg-white/90 rounded-xl border border-[#bfdbf7] p-4 flex items-center gap-4 hover:bg-[#f5f8ff] transition-colors">
                         <div class="w-8 h-8 bg-[#e1e5f2] rounded-lg flex items-center justify-center">
@@ -134,6 +135,7 @@
                             @topic.DurationInMinutes minutes
                         </div>
                     </div>
+                    </a>
                 }
             }
             else
