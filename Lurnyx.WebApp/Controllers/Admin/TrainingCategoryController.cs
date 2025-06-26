@@ -25,7 +25,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             _trainingCategoryService = trainingCategoryService;
         }
 
-                #region Create
+        #region Create
 
         public IActionResult Create()
         {
