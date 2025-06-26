@@ -44,11 +44,8 @@ namespace Lurnyx.Data.Repositories
         public void DeleteTrainingCategory(int trainingCategoryId, int currentUserId)
         {
             var existingCategory = GetTrainingCategoryById(trainingCategoryId);
-            var userDeletedBy = this.GetDbSet<User>().FirstOrDefault(u => u.Id == currentUserId);
             existingCategory.DeletedAt = DateTime.UtcNow;
             existingCategory.DeletedBy = currentUserId;
-            existingCategory.DeletedByUser = userDeletedBy;
-            existingCategory.UpdatedByUser = userDeletedBy;
             existingCategory.UpdatedAt = DateTime.UtcNow;
         }
     }

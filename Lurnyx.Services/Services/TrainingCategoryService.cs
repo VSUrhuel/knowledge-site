@@ -15,6 +15,7 @@ namespace Lurnyx.Services.Services
 {
     public class TrainingCategoryService : ITrainingCategoryService
     {
+        #region Fields and Constructor
         private readonly ITrainingCategoryRepository _repository;
         private readonly ITrainingRepository _trainingRepository;
         private readonly IUserService _userService;
@@ -33,7 +34,9 @@ namespace Lurnyx.Services.Services
             _httpContextAccessor = httpContextAccessor;
             _currentUserId = GetCurrentUserId();
         }
+        #endregion
 
+        #region Create
         public void AddTrainingCategory(TrainingCategoryViewModel model)
         {
             if (_repository.TrainingCategoryExists(model.Name))
@@ -42,7 +45,6 @@ namespace Lurnyx.Services.Services
             }
 
             var trainingCategory = _mapper.Map<TrainingCategory>(model);
-
             trainingCategory.CreatedAt = DateTime.UtcNow;
             trainingCategory.UpdatedAt = DateTime.UtcNow;
             trainingCategory.CreatedBy = _currentUserId;
@@ -51,23 +53,26 @@ namespace Lurnyx.Services.Services
             _repository.AddTrainingCategory(trainingCategory);
             _unitOfWork.SaveChanges();
         }
+        #endregion
 
+        #region Read
         public List<TrainingCategoryViewModel> GetAllTrainingCategories()
         {
             var trainingCategories = _repository.GetTrainingCategories().ToList();
-            List<TrainingCategoryViewModel> trainingCategoryViewModels = new List<TrainingCategoryViewModel>();
+            var trainingCategoryViewModels = new List<TrainingCategoryViewModel>();
+
             foreach (var trainingCategory in trainingCategories)
             {
-                var trainingCategoryViewModel = _mapper.Map<TrainingCategoryViewModel>(trainingCategory);
+                var viewModel = _mapper.Map<TrainingCategoryViewModel>(trainingCategory);
                 var trainings = _trainingRepository.GetTrainings()
-                .Where(t => t.TrainingCategoryId == trainingCategoryViewModel.Id)
-                .ToList();
+                    .Where(t => t.TrainingCategoryId == viewModel.Id)
+                    .ToList();
 
-                trainingCategoryViewModel.Trainings = _mapper.Map<List<TrainingViewModel>>(trainings);
-                trainingCategoryViewModel.TrainingCount = trainingCategoryViewModel.Trainings.Count;
-
-                trainingCategoryViewModels.Add(trainingCategoryViewModel);
+                viewModel.Trainings = _mapper.Map<List<TrainingViewModel>>(trainings);
+                viewModel.TrainingCount = viewModel.Trainings.Count;
+                trainingCategoryViewModels.Add(viewModel);
             }
+
             return trainingCategoryViewModels;
         }
 
@@ -76,27 +81,30 @@ namespace Lurnyx.Services.Services
             var trainingCategory = _repository.GetTrainingCategoryById(id);
             if (trainingCategory.DeletedAt != null)
             {
-                throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
+                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
             }
 
-            var trainingCategoryViewModel = _mapper.Map<TrainingCategoryViewModel>(trainingCategory);
+            var viewModel = _mapper.Map<TrainingCategoryViewModel>(trainingCategory);
             var trainings = _trainingRepository.GetTrainings()
-                .Where(t => t.TrainingCategoryId == trainingCategoryViewModel.Id)
+                .Where(t => t.TrainingCategoryId == viewModel.Id)
                 .ToList();
 
-            trainingCategoryViewModel.Trainings = _mapper.Map<List<TrainingViewModel>>(trainings);
-            trainingCategoryViewModel.TrainingCount = trainingCategoryViewModel.Trainings.Count;
+            viewModel.Trainings = _mapper.Map<List<TrainingViewModel>>(trainings);
+            viewModel.TrainingCount = viewModel.Trainings.Count;
 
-            return trainingCategoryViewModel;
+            return viewModel;
         }
+        #endregion
 
+        #region Update
         public void UpdateTrainingCategory(TrainingCategoryViewModel model)
         {
             var trainingCategory = _repository.GetTrainingCategoryById(model.Id);
             if (trainingCategory.DeletedAt != null)
             {
-                throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
+                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
             }
+
             trainingCategory.Name = model.Name;
             trainingCategory.Description = model.Description;
             trainingCategory.UpdatedAt = DateTime.UtcNow;
@@ -105,19 +113,23 @@ namespace Lurnyx.Services.Services
             _repository.UpdateTrainingCategory(trainingCategory);
             _unitOfWork.SaveChanges();
         }
+        #endregion
 
+        #region Delete
         public void DeleteTrainingCategory(int id)
         {
             var trainingCategory = _repository.GetTrainingCategoryById(id);
             if (trainingCategory.DeletedAt != null)
             {
-                throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
+                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
             }
+
             _repository.DeleteTrainingCategory(id, _currentUserId);
             _unitOfWork.SaveChanges();
         }
+        #endregion
 
-
+        #region Private Methods
         private int GetCurrentUserId()
         {
             var userIdClaim = _httpContextAccessor.HttpContext?.User?
@@ -129,5 +141,6 @@ namespace Lurnyx.Services.Services
             }
             return currentUserId;
         }
+        #endregion
     }
 }

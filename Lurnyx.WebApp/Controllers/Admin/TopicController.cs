@@ -1,72 +1,156 @@
 using AutoMapper;
-using Lurnyx.WebApp.Models;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using System.Threading.Tasks;
-using System.IO;
+using System;
+using System.Linq;
 using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
     public class TopicController : ControllerBase<HomeController>
     {
+        private readonly ITopicService _topicService;
 
-        private static List<TopicViewModel> _topics = new List<TopicViewModel>
+        public TopicController(
+            IHttpContextAccessor httpContextAccessor,
+            ILoggerFactory loggerFactory,
+            IConfiguration configuration,
+            ITopicService topicService,
+            IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
-            new TopicViewModel { Id = 1, Title = "Introduction to Programming", Description = "Learn the basics of programming.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CreatedBy = 1, UpdatedBy = 1, TrainingId = 1 },
-            new TopicViewModel { Id = 2, Title = "Advanced Data Science", Description = "Deep dive into data science techniques.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CreatedBy = 1, UpdatedBy = 1, TrainingId = 2 },
-            new TopicViewModel { Id = 3, Title = "Web Development Essentials", Description = "Build modern web applications.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CreatedBy = 1, UpdatedBy = 1, TrainingId = 3 },
-            new TopicViewModel { Id = 4, Title = "Mobile App Development", Description = "Create mobile applications for Android and iOS.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CreatedBy = 1, UpdatedBy = 1, TrainingId = 4 },
-            new TopicViewModel { Id = 5, Title = "Machine Learning Basics", Description = "Learn the fundamentals of machine learning.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CreatedBy = 1, UpdatedBy = 1, TrainingId = 5 }
-        };
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="httpContextAccessor"></param>
-        /// <param name="loggerFactory"></param>
-        /// <param name="configuration"></param>
-        /// <param name="localizer"></param>
-        /// <param name="mapper"></param>
-        public TopicController(IHttpContextAccessor httpContextAccessor,
-                              ILoggerFactory loggerFactory,
-                              IConfiguration configuration,
-                              IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
-        {
-
+            _topicService = topicService ?? throw new ArgumentNullException(nameof(topicService));
         }
 
-        public IActionResult Index()
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
+        public IActionResult Index(int page = 1)
         {
-            return View();
+            try
+            {
+                var topics = _topicService.GetAllTopics();
+                var paginatedTopics = topics
+                    .Skip((page - 1) * Const.CardsPageSize)
+                    .Take(Const.CardsPageSize)
+                    .ToList();
+
+                var model = new Lurnyx.WebApp.Models.PaginationModel<TopicViewModel>
+                {
+                    Items = paginatedTopics,
+                    CurrentPage = page,
+                    PageSize = Const.CardsPageSize,
+                    TotalCount = topics.Count
+                };
+
+                return View(model);
+            }
+            catch
+            {
+                TempData["ToastError"] = "Error loading topics";
+                return RedirectToAction(nameof(Index));
+            }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Edit(int id)
         {
-            var topic = _topics.FirstOrDefault(t => t.Id == id);
-            if (topic == null)
+            try
             {
+                var topic = _topicService.GetTopicById(id);
+                if (topic == null)
+                {
+                    TempData["ToastError"] = "Topic not found";
+                    return RedirectToAction(nameof(Index));
+                }
+                return View(topic);
+            }
+            catch
+            {
+                TempData["ToastError"] = "Error loading topic for editing";
                 return RedirectToAction(nameof(Index));
             }
-            return View(topic);
         }
 
-        public IActionResult Details(int id)
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
+        [HttpPost]
+        public IActionResult Edit(TopicViewModel model)
         {
-            var topic = _topics.FirstOrDefault(t => t.Id == id);
-            if (topic == null)
+            try
             {
+                _topicService.UpdateTopic(model);
+                TempData["ToastSuccess"] = "Topic updated successfully";
                 return RedirectToAction(nameof(Index));
             }
-            return View(topic);
-        }  
-        
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+            }
+            catch
+            {
+                TempData["ToastError"] = "Error updating topic";
+            }
+            return View(model);
+        }
+
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
+        public IActionResult Details(int id)
+        {
+            try
+            {
+                var topic = _topicService.GetTopicById(id);
+                if (topic == null)
+                {
+                    TempData["ToastError"] = "Topic not found";
+                    return RedirectToAction(nameof(Index));
+                }
+                return View(topic);
+            }
+            catch
+            {
+                TempData["ToastError"] = "Error loading topic details";
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Create()
         {
-            return View(new TopicViewModel());
-        }   
+            try
+            {
+                var vm = _topicService.GetCreateViewModel();
+                return View(vm);
+            }
+            catch
+            {
+                TempData["ToastError"] = "Error loading create form";
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
+        [HttpPost]
+        public IActionResult Create(TopicViewModel model)
+        {
+            try
+            {
+                _topicService.AddTopic(model);
+                TempData["ToastSuccess"] = "Topic created successfully";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+            }
+            catch
+            {
+                TempData["ToastError"] = "Error creating topic";
+            }
+            return View(model);
+        }
     }
 }

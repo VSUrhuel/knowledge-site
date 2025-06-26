@@ -16,35 +16,38 @@ namespace Lurnyx.Data.Repositories
         {
         }
 
-        public IQueryable<Training> GetTrainings(bool includeDetails = false)
+        public IQueryable<Training> GetTrainings()
         {
-            if (includeDetails)
-            {
-                return this.GetDbSet<Training>()
+            return this.GetDbSet<Training>()
+                           .Where(t => t.DeletedAt == null);
+        }
+
+        public IQueryable<Training> GetTrainingsWithDetails()
+        {
+            return this.GetDbSet<Training>()
                            .Where(t => t.DeletedAt == null)
                            .Include(t => t.TrainingCategory)
                            .Include(t => t.CreatedByUser)
-                           .Include(t => t.UpdatedByUser);
-            }
-            else
-            {
-                return this.GetDbSet<Training>()
-                           .Where(t => t.DeletedAt == null);
-            }
+                           .Include(t => t.UpdatedByUser)
+                           .Include(t => t.Topics);
         }
 
-        public Training GetTrainingById(int id, bool includeDetails = false)
+        public Training GetTrainingById(int id)
         {
-            var query = this.GetDbSet<Training>().Where(t => (t.Id == id && t.DeletedAt == null));
+            return this.GetDbSet<Training>()
+                           .Where(t => t.Id == id && t.DeletedAt == null)
+                           .FirstOrDefault() ?? throw new InvalidOperationException(Resources.Messages.Errors.TrainingDoesNotExist);
+        }
 
-            if (includeDetails)
-            {
-                query = query.Include(t => t.TrainingCategory)
-                             .Include(t => t.CreatedByUser)
-                             .Include(t => t.UpdatedByUser);
-            }
-
-            return query.FirstOrDefault() ?? throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
+        public Training GetTrainingByIdWithDetails(int id)
+        {
+            return this.GetDbSet<Training>()
+                           .Where(t => t.Id == id && t.DeletedAt == null)
+                           .Include(t => t.TrainingCategory)
+                           .Include(t => t.CreatedByUser)
+                           .Include(t => t.UpdatedByUser)
+                           .Include(t => t.Topics)
+                           .FirstOrDefault() ?? throw new InvalidOperationException(Resources.Messages.Errors.TrainingDoesNotExist);
         }
 
         public void AddTraining(Training training)
