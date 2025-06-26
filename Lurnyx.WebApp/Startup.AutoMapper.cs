@@ -31,8 +31,29 @@ namespace Lurnyx.WebApp
                     .ForMember(dest => dest.ConfirmPassword, opt => opt.Ignore());
                 CreateMap<TrainingCategory, TrainingCategoryViewModel>();
                 CreateMap<TrainingCategoryViewModel, TrainingCategory>();
-                CreateMap<Training, TrainingViewModel>();
-                CreateMap<TrainingViewModel, Training>();
+                CreateMap<Training, TrainingViewModel>()
+                    .ForMember(dest => dest.CategoryName,
+                        opt => opt.MapFrom(src => src.TrainingCategory.Name))
+                    .ForMember(dest => dest.Author,
+                        opt => opt.MapFrom(src => $"{src.UpdatedByUser.LastName}, {src.UpdatedByUser.FirstName}"))
+                    .ForMember(dest => dest.TrainingCatgories,
+                        opt => opt.Ignore())
+                    .ForMember(dest => dest.Topics,
+                        opt => opt.MapFrom(src => src.Topics));
+
+                CreateMap<TrainingViewModel, Training>()
+                   .ForMember(dest => dest.UpdatedAt,
+                       opt => opt.MapFrom(_ => DateTime.UtcNow)) 
+                   .ForMember(dest => dest.Difficulty,
+                       opt => opt.MapFrom(src => src.Difficulty))
+                   .ForMember(dest => dest.IsFeatured,
+                       opt => opt.MapFrom(src => src.IsFeatured))
+                   .ForMember(dest => dest.UpdatedByUser,
+                       opt => opt.Ignore());
+                CreateMap<Topic, TopicViewModel>()
+                    .ForMember(dest => dest.TrainingId, opt => opt.MapFrom(src => src.Training.Id))
+                    .ForMember(dest => dest.Training, opt => opt.MapFrom(src => src.Training));
+                CreateMap<TopicViewModel, Topic>();
 
             }
         }

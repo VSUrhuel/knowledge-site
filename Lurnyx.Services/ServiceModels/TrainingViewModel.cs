@@ -1,3 +1,4 @@
+using Lurnyx.Data.Models;
 using Lurnyx.Data.Repositories;
 using Microsoft.AspNetCore.Http;
 using System;
@@ -36,6 +37,8 @@ namespace Lurnyx.Services.ServiceModels
 
         [Required(ErrorMessage = "Training Category is required.")]
         [Range(1, int.MaxValue, ErrorMessage = "Training Category must be avalid ID.")]
+
+        [Display(Name = "Training Category")]
         public int TrainingCategoryId { get; set; }
 
         [Display(Name = "Training Category Name")]
@@ -62,7 +65,7 @@ namespace Lurnyx.Services.ServiceModels
         [Required(ErrorMessage = "Featured status is required.")]
         public bool IsFeatured { get; set; }
 
-        public List<string> TrainingCatgories { get; set; } = new List<string>();
+        public List<TrainingCategory> TrainingCatgories { get; set; } 
 
         [Display(Name = "Updated At")]
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
@@ -77,6 +80,8 @@ namespace Lurnyx.Services.ServiceModels
         [Display(Name = "Created By")]
         [Range(1, int.MaxValue, ErrorMessage = "Created By must be a valid user ID.")]
         public int CreatedBy { get; set; }
+
+        public List<TopicViewModel> Topics { get; set; } = new List<TopicViewModel>();
 
     }
 }

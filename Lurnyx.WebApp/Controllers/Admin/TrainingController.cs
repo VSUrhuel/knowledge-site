@@ -1,5 +1,9 @@
 using AutoMapper;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
@@ -9,17 +13,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using static Lurnyx.Resources.Constants.Enums;
-using Lurnyx.Services.Interfaces;
-using Lurnyx.Resources.Constants;
-using Lurnyx.Services.ServiceModels;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
     public class TrainingController : ControllerBase<HomeController>
     {
         private readonly ITrainingService _trainingService;
-        private readonly ITrainingCategoryService _trainingCategoryService;
-        private readonly List<string> _trainingCategories;
 
         public TrainingController(
             IHttpContextAccessor httpContextAccessor,
@@ -29,14 +28,10 @@ namespace Lurnyx.WebApp.Controllers.Admin
             ITrainingCategoryService trainingCategoryService,
             IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
-            _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
-            _trainingCategoryService = trainingCategoryService ?? throw new ArgumentNullException(nameof(trainingCategoryService));
-            
-            _trainingCategories = _trainingCategoryService.GetAllTrainingCategories()
-                .Select(tc => tc.Name)
-                .ToList();
+           _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Index(int page = 1)
         {
             try
@@ -64,6 +59,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Details(int id)
         {
             try
@@ -78,11 +74,12 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Create()
         {
             try
             {
-                var vm = new TrainingViewModel { TrainingCatgories = _trainingCategories };
+                var vm = _trainingService.GetCreateViewModel();
                 return View(vm);
             }
             catch
@@ -92,6 +89,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Create(TrainingViewModel training)
         {
@@ -110,16 +108,15 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 TempData["ToastError"] = "Error creating training";
             }
 
-            training.TrainingCatgories = _trainingCategories;
             return View(training);
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Edit(int id)
         {
             try
             {
                 var training = _trainingService.GetTrainingById(id);
-                training.TrainingCatgories = _trainingCategories;
                 return View(training);
             }
             catch 
@@ -129,6 +126,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Edit(TrainingViewModel training)
         {
@@ -147,10 +145,10 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 TempData["ToastError"] = "Error updating training";
             }
 
-            training.TrainingCatgories = _trainingCategories;
             return View(training);
         }
 
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Delete(int id)
         {

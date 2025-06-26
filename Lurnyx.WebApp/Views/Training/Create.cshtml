@@ -75,15 +75,14 @@
 
             <!-- Category -->
             <div>
-                <label asp-for="CategoryName" class="block text-lg font-medium text-gray-700 mb-2"></label>
+                <label asp-for="TrainingCategoryId" class="block text-lg font-medium text-gray-700 mb-2"></label>
                 <div class="relative">
-                    <select asp-for="CategoryName"
+                    <select asp-for="TrainingCategoryId"
                         class="block w-full rounded-lg bg-white py-2.5 px-4 text-base text-gray-900 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20 appearance-none">
                         <option value="">Select category</option>
-                        @* Temporary Logic *@
                         @foreach (var category in Model.TrainingCatgories)
                         {
-                            <option value="@category">@category</option>
+                            <option value="@category.Id">@category.Name</option>
                         }
                     </select>
                     <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
@@ -91,7 +90,7 @@
                             <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
                         </svg>
                     </div>
-                    <span asp-validation-for="CategoryName" class="text-red-500 text-xs"></span>
+                    <span asp-validation-for="TrainingCategoryId" class="text-red-500 text-xs"></span>
                 </div>
             </div>
 

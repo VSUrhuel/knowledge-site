@@ -1,10 +1,10 @@
 using AutoMapper;
-using Lurnyx.WebApp.Mvc;
-using Microsoft.AspNetCore.Mvc;
+using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
-using Lurnyx.Resources.Constants;
 using Lurnyx.WebApp.Models;
+using Lurnyx.WebApp.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 
 namespace Lurnyx.WebApp.Controllers.Admin
@@ -72,7 +72,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
         #region Read
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN,USER")]
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Index(int page = 1)
         {
             try
@@ -96,7 +96,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN,USER")]
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Details(int id)
         {
             try
@@ -133,9 +133,8 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 TempData["ToastError"] = ex.Message;
                 return RedirectToAction(nameof(Index));
             }
-            catch (Exception ex)
+            catch 
             {
-                this._logger.LogError(ex, ex.Message);
                 TempData["ToastError"] = "Error occured. Please try again later";
                 return RedirectToAction(nameof(Index));
             }

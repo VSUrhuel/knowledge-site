@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -15,19 +16,23 @@ namespace Lurnyx.Services.Services
 {
     public class TrainingService : ITrainingService
     {
+        #region Fields and Constructor
         private readonly ITrainingRepository _repository;
         private readonly ITrainingCategoryRepository _trainingCategoryRepository;
         private readonly IUserRepository _userRepository;
+        private readonly ITopicRepository _topicRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly int _currentUserId;
         private readonly User _currentUser;
+        private readonly List<TrainingCategory> _trainingCategories;
 
         public TrainingService(
             ITrainingRepository repository,
             ITrainingCategoryRepository trainingCategoryRepository,
             IUserRepository userRepository,
+            ITopicRepository topicRepository,
             IUnitOfWork unitOfWork,
             IMapper mapper,
             IHttpContextAccessor httpContextAccessor)
@@ -35,120 +40,110 @@ namespace Lurnyx.Services.Services
             _repository = repository;
             _trainingCategoryRepository = trainingCategoryRepository;
             _userRepository = userRepository;
+            _topicRepository = topicRepository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
             _currentUserId = GetCurrentUserId();
             _currentUser = GetCurrentUser();
+            _trainingCategories = _trainingCategoryRepository.GetTrainingCategories().ToList();
         }
+        #endregion
 
+        #region Create
         public void AddTraining(TrainingViewModel model)
         {
-            if(model.Title == null || model.Title.Length < 2 || model.Title.Length > 200)
-            {
-                throw new InvalidDataException("Title must be between 2 and 200 characters.");
-            }
             if (_repository.TrainingExists(model.Title))
             {
                 throw new InvalidDataException(Resources.Messages.Errors.TrainingDoesExist);
             }
 
             var training = _mapper.Map<Training>(model);
-
             training.CreatedAt = DateTime.UtcNow;
             training.UpdatedAt = DateTime.UtcNow;
             training.CreatedBy = _currentUserId;
             training.UpdatedBy = _currentUserId;
             training.UpdatedByUser = _currentUser;
-            training.TrainingCategoryId = _trainingCategoryRepository.GetTrainingCategories()
-                .FirstOrDefault(c => c.Name == model.CategoryName)?.Id
-                ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
-            training.Difficulty = model.Difficulty;
-            training.IsFeatured = model.IsFeatured;
+            training.TrainingCategoryId = GetCategoryIdByName(model.CategoryName);
 
             _repository.AddTraining(training);
             _unitOfWork.SaveChanges();
         }
+        #endregion
 
+        #region Read
         public List<TrainingViewModel> GetAllTrainings()
         {
-            var trainings = _repository.GetTrainings(includeDetails: true).ToList();
-            var allCategories = _trainingCategoryRepository.GetTrainingCategories().ToList();
+            var trainings = _repository.GetTrainingsWithDetails().ToList();
 
-           var trainingViewModels = new List<TrainingViewModel>();
-
-            foreach (var training in trainings)
-            {
-                var viewModel = _mapper.Map<TrainingViewModel>(training);
-                viewModel.CategoryName = training.TrainingCategory?.Name;
-                viewModel.TrainingCatgories = allCategories.Select(tc => tc.Name).ToList();
-                viewModel.Author = training.UpdatedByUser?.LastName + ", " + training.UpdatedByUser?.FirstName;
-               
-                
-                trainingViewModels.Add(viewModel);
-            }
+            var trainingViewModels = _mapper.Map<List<TrainingViewModel>>(trainings);
+            trainingViewModels.ForEach(vm => vm.TrainingCatgories = _trainingCategories);
 
             return trainingViewModels;
         }
 
         public TrainingViewModel GetTrainingById(int id)
         {
-            var training = _repository.GetTrainingById(id, includeDetails: true);
+            var training = _repository.GetTrainingsWithDetails();
             if (training == null)
             {
-                throw new InvalidDataException(Resources.Messages.Errors.TrainingDoesNotExist);
+                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
             }
-            var allCategories = _trainingCategoryRepository.GetTrainingCategories().ToList();
-            var trainingViewModel = _mapper.Map<TrainingViewModel>(training);
 
-            trainingViewModel.TrainingCategoryId = training.TrainingCategoryId;
-            trainingViewModel.TrainingCatgories = allCategories.Select(tc => tc.Name).ToList();
-            trainingViewModel.CategoryName = training.TrainingCategory.Name;
-            trainingViewModel.Author =training.UpdatedByUser?.LastName + ", " + training.UpdatedByUser?.FirstName;
+            var viewModel = _mapper.Map<TrainingViewModel>(training);
+            viewModel.TrainingCatgories = _trainingCategories;
+
+            return viewModel;
+        }
+
+        public TrainingViewModel GetCreateViewModel()
+        {
+            var trainingViewModel = new TrainingViewModel();
+            trainingViewModel.TrainingCatgories = _trainingCategories;
 
             return trainingViewModel;
         }
+        #endregion
 
+        #region Update
         public void UpdateTraining(TrainingViewModel model)
         {
             var training = _repository.GetTrainingById(model.Id);
             if (training == null)
             {
-                throw new InvalidDataException(Resources.Messages.Errors.TrainingDoesNotExist);
+                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
             }
 
-            training.Title = model.Title;
-            training.Description = model.Description;
+            _mapper.Map(model, training);
             training.UpdatedAt = DateTime.UtcNow;
             training.UpdatedBy = _currentUserId;
             training.UpdatedByUser = _currentUser;
-            training.TrainingCategoryId = _trainingCategoryRepository.GetTrainingCategories()
-                .FirstOrDefault(c => c.Name == model.CategoryName)?.Id
-                ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
-            training.TrainingCategory = _trainingCategoryRepository.GetTrainingCategoryById(training.TrainingCategoryId);
-            training.Difficulty = model.Difficulty;
-            training.IsFeatured = model.IsFeatured;
+            training.TrainingCategoryId = GetCategoryIdByName(model.CategoryName);
 
             _repository.UpdateTraining(training);
             _unitOfWork.SaveChanges();
         }
+        #endregion
 
+        #region Delete
         public void DeleteTraining(int id)
         {
             var training = _repository.GetTrainingById(id);
             if (training == null || training.DeletedAt != null)
             {
-                throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
+                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
             }
 
             _repository.DeleteTraining(id, _currentUserId);
             _unitOfWork.SaveChanges();
         }
+        #endregion
 
+        #region Private Methods
         private int GetCurrentUserId()
         {
             var userIdClaim = _httpContextAccessor.HttpContext?.User?
-                .FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
+                .FindFirst(ClaimTypes.NameIdentifier);
 
             if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
             {
@@ -160,10 +155,21 @@ namespace Lurnyx.Services.Services
 
         private User GetCurrentUser()
         {
-            var currentUserId = GetCurrentUserId();
             return _userRepository.GetUserById(_currentUserId)
                 ?? throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
         }
 
-      }
+        private int GetCategoryIdByName(string categoryName)
+        {
+            var category = _trainingCategoryRepository.GetTrainingCategories()
+                .FirstOrDefault(c => c.Name.ToLower() == categoryName.ToLower());
+            if (category == null)
+            {
+                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
+            }
+            return category.Id;
+        }
+
+        #endregion
+    }
 }

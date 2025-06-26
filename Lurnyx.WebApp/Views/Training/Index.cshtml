@@ -3,9 +3,6 @@
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
 }
-
-
-
 <!-- Backdrop Blur Overlay -->
 <div id="modalBackdrop" class="hidden fixed inset-0 backdrop-blur-xs z-40"></div>
 
@@ -86,8 +83,7 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <form id="deleteForm" method="POST" action="@Url.Action("Delete", "TrainingCategory")"
-                    class="flex gap-3 mt-6">
+                <form id="deleteForm" method="POST" action="@Url.Action("Delete", "Training")" class="flex gap-3 mt-6">
                     <input type="hidden" id="trainingId" name="id" value="" />
                     <button type="button" onclick="hideModal()"
                         class="flex-1 py-2.5 px-4 text-sm font-medium text-gray-700 bg-white rounded-lg border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all">
@@ -150,7 +146,7 @@
                             class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                             <i class="fas fa-edit mr-2 text-green-500"></i>Edit
                         </a>
-                        <a onclick="showModal('@training.Title', '', '@training.Description', '@training.Id')"
+                        <a onclick="showModal('@training.Title', '@training.CategoryName', '@training.Description', '@training.Id')"
                             class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
                             <i class="fas fa-trash-alt mr-2"></i>Delete
                         </a>
@@ -269,8 +265,10 @@
         }
     });
 
-    @section Scripts {
-            <partial name="_ValidationScriptsPartial" />
-            <partial name="_ToastError" />
-    }
+
 </script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ToastError" />
+}
