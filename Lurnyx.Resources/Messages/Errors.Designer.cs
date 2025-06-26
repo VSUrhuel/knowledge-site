@@ -60,6 +60,7 @@ namespace Lurnyx.Resources.Messages {
             }
         }
         
+        #region Generic Errors
         /// <summary>
         ///   Looks up a localized string similar to An error occurred. Please try again later!.
         /// </summary>
@@ -77,7 +78,83 @@ namespace Lurnyx.Resources.Messages {
                 return ResourceManager.GetString("ServerError", resourceCulture);
             }
         }
+        #endregion
+
+        #region File Upload Errors
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to retrieve public URL for the uploaded file..
+        /// </summary>
+        public static string FailedToGetPublicUrl {
+            get {
+                return ResourceManager.GetString("FailedToGetPublicUrl", resourceCulture);
+            }
+        }
         
+        /// <summary>
+        ///   Looks up a localized string similar to File cannot be empty..
+        /// </summary>
+        public static string FileCannotBeEmpty {
+            get {
+                return ResourceManager.GetString("FileCannotBeEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File exceeds the size limit of {0}MB..
+        /// </summary>
+        public static string FileExceedsSizeLimit {
+            get {
+                return ResourceManager.GetString("FileExceedsSizeLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File upload failed..
+        /// </summary>
+        public static string FileUploadFailed {
+            get {
+                return ResourceManager.GetString("FileUploadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid file..
+        /// </summary>
+        public static string InvalidFile {
+            get {
+                return ResourceManager.GetString("InvalidFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid file extension..
+        /// </summary>
+        public static string InvalidFileExtension {
+            get {
+                return ResourceManager.GetString("InvalidFileExtension", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid image..
+        /// </summary>
+        public static string InvalidImage {
+            get {
+                return ResourceManager.GetString("InvalidImage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid MIME type..
+        /// </summary>
+        public static string InvalidMimeType {
+            get {
+                return ResourceManager.GetString("InvalidMimeType", resourceCulture);
+            }
+        }
+        #endregion
+
+        #region Training Category Errors
         /// <summary>
         ///   Looks up a localized string similar to Training category does not exist..
         /// </summary>
@@ -95,7 +172,9 @@ namespace Lurnyx.Resources.Messages {
                 return ResourceManager.GetString("TrainingCategoryExist", resourceCulture);
             }
         }
-        
+        #endregion
+
+        #region Training Errors
         /// <summary>
         ///   Looks up a localized string similar to Training with this title already exists..
         /// </summary>
@@ -113,7 +192,9 @@ namespace Lurnyx.Resources.Messages {
                 return ResourceManager.GetString("TrainingDoesNotExist", resourceCulture);
             }
         }
-        
+        #endregion
+
+        #region User Errors
         /// <summary>
         ///   Looks up a localized string similar to User does not exists!.
         /// </summary>
@@ -140,5 +221,6 @@ namespace Lurnyx.Resources.Messages {
                 return ResourceManager.GetString("UserNotAuth", resourceCulture);
             }
         }
+        #endregion
     }
 }

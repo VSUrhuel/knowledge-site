@@ -37,5 +37,6 @@
   <ItemGroup>
     <ProjectReference Include="..\Lurnyx.Resources\Lurnyx.Resources.csproj" />
     <ProjectReference Include="..\Lurnyx.Services\Lurnyx.Services.csproj" />
+    <ProjectReference Include="..\Lurnyx.Infrastructure\Lurnyx.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

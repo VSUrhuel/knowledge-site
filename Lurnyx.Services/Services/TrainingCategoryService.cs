@@ -2,14 +2,11 @@
 using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Training;
 using Lurnyx.Data.Models;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Resources.Helpers;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Lurnyx.Services.Services
 {
@@ -22,9 +19,17 @@ namespace Lurnyx.Services.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IFileStorageService _fileStorageService;
         private readonly int _currentUserId;
 
-        public TrainingCategoryService(ITrainingCategoryRepository repository, ITrainingRepository trainingRepository, IUserService userService, IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public TrainingCategoryService(
+            ITrainingCategoryRepository repository,
+            ITrainingRepository trainingRepository,
+            IUserService userService,
+            IUnitOfWork unitOfWork,
+            IMapper mapper,
+            IHttpContextAccessor httpContextAccessor,
+            IFileStorageService fileStorageService)
         {
             _repository = repository;
             _trainingRepository = trainingRepository;
@@ -32,12 +37,29 @@ namespace Lurnyx.Services.Services
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _fileStorageService = fileStorageService;
             _currentUserId = GetCurrentUserId();
         }
         #endregion
 
+
+
+        #region Helpers
+        private int GetCurrentUserId()
+        {
+            var userIdClaim = _httpContextAccessor.HttpContext?.User?
+                .FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
+
+            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
+            {
+                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
+            }
+            return currentUserId;
+        }
+        #endregion
+
         #region Create
-        public void AddTrainingCategory(TrainingCategoryViewModel model)
+        public async Task AddTrainingCategory(TrainingCategoryViewModel model)
         {
             if (_repository.TrainingCategoryExists(model.Name))
             {
@@ -45,6 +67,14 @@ namespace Lurnyx.Services.Services
             }
 
             var trainingCategory = _mapper.Map<TrainingCategory>(model);
+
+            // Handle file upload
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+{
+            // Pass the top-level folder name here
+            var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TrainingCategoryImages.GetDescription());            trainingCategory.CoverImageUrl = imageUrl;
+}
+
             trainingCategory.CreatedAt = DateTime.UtcNow;
             trainingCategory.UpdatedAt = DateTime.UtcNow;
             trainingCategory.CreatedBy = _currentUserId;
@@ -97,12 +127,19 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Update
-        public void UpdateTrainingCategory(TrainingCategoryViewModel model)
+        public async Task UpdateTrainingCategory(TrainingCategoryViewModel model)
         {
             var trainingCategory = _repository.GetTrainingCategoryById(model.Id);
             if (trainingCategory.DeletedAt != null)
             {
                 throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
+            }
+
+            // Handle file upload
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, "training-category-images");
+                trainingCategory.CoverImageUrl = imageUrl;
             }
 
             trainingCategory.Name = model.Name;
@@ -126,20 +163,6 @@ namespace Lurnyx.Services.Services
 
             _repository.DeleteTrainingCategory(id, _currentUserId);
             _unitOfWork.SaveChanges();
-        }
-        #endregion
-
-        #region Private Methods
-        private int GetCurrentUserId()
-        {
-            var userIdClaim = _httpContextAccessor.HttpContext?.User?
-                .FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
-
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
-            {
-                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-            }
-            return currentUserId;
         }
         #endregion
     }

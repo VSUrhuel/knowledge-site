@@ -117,24 +117,58 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  
+  <!-- Generic Errors -->
   <data name="GenericError" xml:space="preserve">
     <value>An error occurred. Please try again later!</value>
   </data>
   <data name="ServerError" xml:space="preserve">
     <value>Server error occured!</value>
   </data>
+
+  <!-- File Upload Errors -->
+  <data name="FailedToGetPublicUrl" xml:space="preserve">
+    <value>Failed to retrieve public URL for the uploaded file.</value>
+  </data>
+  <data name="FileCannotBeEmpty" xml:space="preserve">
+    <value>File cannot be empty.</value>
+  </data>
+  <data name="FileExceedsSizeLimit" xml:space="preserve">
+    <value>File exceeds the size limit of {0}MB.</value>
+  </data>
+  <data name="FileUploadFailed" xml:space="preserve">
+    <value>File upload failed.</value>
+  </data>
+  <data name="InvalidFile" xml:space="preserve">
+    <value>Invalid file.</value>
+  </data>
+  <data name="InvalidFileExtension" xml:space="preserve">
+    <value>Invalid file extension.</value>
+  </data>
+  <data name="InvalidImage" xml:space="preserve">
+    <value>Invalid image.</value>
+  </data>
+  <data name="InvalidMimeType" xml:space="preserve">
+    <value>Invalid MIME type.</value>
+  </data>
+
+  <!-- Training Category Errors -->
   <data name="TrainingCategoryDoesNotExist" xml:space="preserve">
     <value>Training category does not exist.</value>
   </data>
   <data name="TrainingCategoryExist" xml:space="preserve">
     <value>Training name already exists!</value>
   </data>
+  
+  <!-- Training Errors -->
   <data name="TrainingDoesExist" xml:space="preserve">
     <value>Training with this title already exists.</value>
   </data>
   <data name="TrainingDoesNotExist" xml:space="preserve">
     <value>Training does not exist</value>
   </data>
+
+  <!-- User Errors -->
   <data name="UserDoesNotExist" xml:space="preserve">
     <value>User does not exists!</value>
   </data>

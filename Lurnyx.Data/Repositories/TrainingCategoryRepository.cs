@@ -1,11 +1,6 @@
 ﻿using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Training;
 using Lurnyx.Data.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Lurnyx.Data.Repositories
 {
@@ -15,6 +10,14 @@ namespace Lurnyx.Data.Repositories
         {
         }
         // All defensive logic and error handling are implemented in the service layer, not here.
+
+        // Create
+         public void AddTrainingCategory(TrainingCategory trainingCategory)
+        {
+            this.GetDbSet<TrainingCategory>().Add(trainingCategory);
+        }
+
+        // Read
         public IQueryable<TrainingCategory> GetTrainingCategories()
         {
             var trainingCategories = this.GetDbSet<TrainingCategory>();
@@ -23,12 +26,7 @@ namespace Lurnyx.Data.Repositories
 
         public TrainingCategory GetTrainingCategoryById(int id)
         {
-            return this.GetDbSet<TrainingCategory>().FirstOrDefault(tc => (tc.Id == id && tc.DeletedAt == null)) ?? throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
-        }
-
-        public void AddTrainingCategory(TrainingCategory trainingCategory)
-        {
-            this.GetDbSet<TrainingCategory>().Add(trainingCategory);
+            return this.GetDbSet<TrainingCategory>().FirstOrDefault(tc => tc.Id == id && tc.DeletedAt == null) ?? throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
         }
 
         public bool TrainingCategoryExists(string name)
@@ -36,17 +34,21 @@ namespace Lurnyx.Data.Repositories
             return this.GetDbSet<TrainingCategory>().Any(tc => (tc.Name.ToLower()).Equals(name.ToLower()));
         }
 
+        // Update
         public void UpdateTrainingCategory(TrainingCategory trainingCategory)
         {
             this.GetDbSet<TrainingCategory>().Update(trainingCategory);
         }
 
+        // Delete
         public void DeleteTrainingCategory(int trainingCategoryId, int currentUserId)
         {
             var existingCategory = GetTrainingCategoryById(trainingCategoryId);
-            existingCategory.DeletedAt = DateTime.UtcNow;
-            existingCategory.DeletedBy = currentUserId;
             existingCategory.UpdatedAt = DateTime.UtcNow;
+            existingCategory.UpdatedBy = currentUserId;
+            existingCategory.DeletedBy = currentUserId;
+            existingCategory.DeletedAt = DateTime.UtcNow;
+            this.GetDbSet<TrainingCategory>().Update(existingCategory);
         }
     }
 }
