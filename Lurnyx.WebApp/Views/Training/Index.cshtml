@@ -2,6 +2,7 @@
 @using static Lurnyx.Resources.Views.Screen
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Trainings";
 }
 <!-- Backdrop Blur Overlay -->
 <div id="modalBackdrop" class="hidden fixed inset-0 backdrop-blur-xs z-40"></div>
@@ -172,7 +173,7 @@
                             <p class="text-xs text-gray-500">Rating (<span>5</span>)</p>
                         </div>
                         <div class="text-center">
-                            <p class="text-xl font-bold text-gray-800">5</p>
+                            <p class="text-xl font-bold text-gray-800">@training.Topics.Count</p>
                             <p class="text-xs text-gray-500">Topics</p>
                         </div>
                     </div>

@@ -150,6 +150,20 @@ namespace Lurnyx.Services.Services
 
         }
 
+        public List<UserViewModel> GetUsersExceptSuperAdmin()
+        {
+            var users = _repository.GetUsers()
+                .Where(u => u.Role != UserRole.SUPER_ADMIN)
+                .ToList();
+            List<UserViewModel> usersViewModels = new List<UserViewModel>();
+            foreach (var user in users)
+            {
+                var userModel = _mapper.Map<UserViewModel>(user);
+                usersViewModels.Add(userModel);
+            }
+            return usersViewModels;
+        }
+
         #endregion
 
         #region Update

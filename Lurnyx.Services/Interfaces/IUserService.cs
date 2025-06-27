@@ -15,6 +15,7 @@ namespace Lurnyx.Services.Interfaces
         List<UserViewModel> GetAllUsers();
         UserViewModel GetUserById(int id);
         UserViewModel GetUserByEmail(string email);
+        List<UserViewModel> GetUsersExceptSuperAdmin();
 
         // Update
         void UpdateUser(UserViewModel user);

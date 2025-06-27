@@ -34,7 +34,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                var users = _userService.GetAllUsers();
+                var users = _userService.GetUsersExceptSuperAdmin();
 
                 var paginatedUsers = users
                 .Skip((page - 1) * Const.PageSize)

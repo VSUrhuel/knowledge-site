@@ -64,7 +64,7 @@ namespace Lurnyx.Services.Services
             training.CreatedBy = _currentUserId;
             training.UpdatedBy = _currentUserId;
             training.UpdatedByUser = _currentUser;
-            training.TrainingCategoryId = GetCategoryIdByName(model.CategoryName);
+            training.TrainingCategoryId = model.TrainingCategoryId;
 
             _repository.AddTraining(training);
             _unitOfWork.SaveChanges();
@@ -84,7 +84,7 @@ namespace Lurnyx.Services.Services
 
         public TrainingViewModel GetTrainingById(int id)
         {
-            var training = _repository.GetTrainingsWithDetails();
+            var training = _repository.GetTrainingByIdWithDetails(id);
             if (training == null)
             {
                 throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
@@ -118,7 +118,7 @@ namespace Lurnyx.Services.Services
             training.UpdatedAt = DateTime.UtcNow;
             training.UpdatedBy = _currentUserId;
             training.UpdatedByUser = _currentUser;
-            training.TrainingCategoryId = GetCategoryIdByName(model.CategoryName);
+            training.TrainingCategoryId = model.TrainingCategoryId;
 
             _repository.UpdateTraining(training);
             _unitOfWork.SaveChanges();
@@ -128,10 +128,19 @@ namespace Lurnyx.Services.Services
         #region Delete
         public void DeleteTraining(int id)
         {
-            var training = _repository.GetTrainingById(id);
+            var training = _repository.GetTrainingByIdWithDetails(id);
             if (training == null || training.DeletedAt != null)
             {
                 throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
+            }
+
+            if (training.Topics != null)
+            {
+                foreach (var topics in training.Topics)
+                {
+                    _topicRepository.DeleteTopic(topics.Id, _currentUserId);
+                    _unitOfWork.SaveChanges();
+                }
             }
 
             _repository.DeleteTraining(id, _currentUserId);
@@ -159,16 +168,6 @@ namespace Lurnyx.Services.Services
                 ?? throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
         }
 
-        private int GetCategoryIdByName(string categoryName)
-        {
-            var category = _trainingCategoryRepository.GetTrainingCategories()
-                .FirstOrDefault(c => c.Name.ToLower() == categoryName.ToLower());
-            if (category == null)
-            {
-                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
-            }
-            return category.Id;
-        }
 
         #endregion
     }

@@ -67,7 +67,7 @@ namespace Lurnyx.Data.Repositories
 
         public void DeleteTraining(int trainingId, int currentUserId)
         {
-            var existingTraining = GetTrainingById(trainingId);
+            var existingTraining = GetTrainingById(trainingId); 
             existingTraining.DeletedAt = DateTime.UtcNow;
             existingTraining.DeletedBy = currentUserId;
             existingTraining.UpdatedAt = DateTime.UtcNow;
