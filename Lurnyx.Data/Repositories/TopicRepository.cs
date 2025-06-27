@@ -36,7 +36,7 @@ namespace Lurnyx.Data.Repositories
         {
             return this.GetDbSet<Topic>()
                        .Where(t => t.Id == id && t.DeletedAt == null)
-                       .FirstOrDefault() ?? throw new InvalidOperationException(Resources.Messages.Errors.TrainingDoesNotExist);
+                       .FirstOrDefault() ?? throw new InvalidOperationException(Resources.Messages.Errors.TopicDoesNotExist);
         }
 
         public Topic GetTopicByIdWithDetails(int id)
@@ -47,7 +47,7 @@ namespace Lurnyx.Data.Repositories
                        .Include(t => t.UpdatedByUser)
                        .Include(t => t.Training)
                        .Include(t => t.Training!.TrainingCategory)
-                       .FirstOrDefault() ?? throw new InvalidOperationException(Resources.Messages.Errors.TrainingDoesNotExist);
+                       .FirstOrDefault() ?? throw new InvalidOperationException(Resources.Messages.Errors.TopicDoesNotExist);
         }
 
         public void AddTopic(Topic topic)
