@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using Lurnyx.Data.Interfaces;
-using Lurnyx.Data.Interfaces.Training;
+using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Models;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Resources.Helpers;
@@ -68,10 +68,11 @@ namespace Lurnyx.Services.Services
 
             // Handle file upload
             if (model.ImageFile != null && model.ImageFile.Length > 0)
-{
-            // Pass the top-level folder name here
-            var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TrainingCategoryImages.GetDescription());            trainingCategory.CoverImageUrl = imageUrl;
-}
+            {
+                // Pass the top-level folder name here
+                var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TrainingCategoryImages.GetDescription());
+                trainingCategory.CoverImageUrl = imageUrl;
+            }
 
             trainingCategory.CreatedAt = DateTime.UtcNow;
             trainingCategory.UpdatedAt = DateTime.UtcNow;
@@ -138,7 +139,7 @@ namespace Lurnyx.Services.Services
             // Handle file upload
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
-                var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, "training-category-images");
+                var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TrainingCategoryImages.GetDescription());
                 trainingCategory.CoverImageUrl = imageUrl;
             }
 

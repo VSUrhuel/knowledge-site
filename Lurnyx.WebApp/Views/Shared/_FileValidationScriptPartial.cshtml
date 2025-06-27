@@ -1,0 +1,105 @@
+<!--
+  This script manages the dynamic addition of resource material forms (files and URLs)
+  and provides client-side validation for uploaded files.
+-->
+<script>
+    // Use a global index to ensure unique names for dynamically added fields.
+    let resourceIndex = 0;
+
+    /**
+     * Adds a new resource input section to the form.
+     * param {string} type - The type of resource to add ('PPTX', 'PDF', 'PNG', 'MP4', 'URL').
+     */
+    function addResource(type) {
+        const container = document.getElementById('resourceUploadContainer');
+        const index = resourceIndex++;
+        const fileInputId = `ResourceMaterials_${index}__File`;
+        const errorSpanId = `error_span_${index}`;
+
+        let acceptTypes = "";
+        let maxSizeMB = 10; // Default max size for all files
+        let isUrl = type.toUpperCase() === 'URL';
+
+        if (!isUrl) {
+            switch(type.toUpperCase()) {
+                case 'PPTX':
+                    acceptTypes = ".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation";
+                    break;
+                case 'PDF':
+                    acceptTypes = ".pdf,application/pdf";
+                    break;
+                case 'PNG':
+                    acceptTypes = ".png,image/png";
+                    // MODIFIED: Removed the line that set maxSizeMB to 2 for PNGs.
+                    break;
+                case 'MP4':
+                    acceptTypes = ".mp4,video/mp4";
+                    break;
+            }
+        }
+        
+        // Conditionally generate either a file input or a URL input.
+        const fileOrUrlInputHtml = isUrl
+            ? `<div>
+                   <label for="ResourceMaterials_${index}__FileAccessUrl" class="block text-sm font-medium text-gray-700 mb-1">Video URL</label>
+                   <input type="url" name="ResourceMaterials[${index}].FileAccessUrl" id="ResourceMaterials_${index}__FileAccessUrl" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="Paste video link here (e.g., YouTube)">
+               </div>`
+            : `<div>
+                   <label for="${fileInputId}" class="block text-sm font-medium text-gray-700 mb-1">File (Max ${maxSizeMB}MB)</label>
+                   <input type="file" name="ResourceMaterials[${index}].File" id="${fileInputId}" accept="${acceptTypes}"
+                          onchange="validateResourceFile(this, ${maxSizeMB}, '${errorSpanId}')" 
+                          class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                   <span id="${errorSpanId}" class="text-red-600 text-xs mt-1 hidden"></span>
+               </div>`;
+
+        const resourceHtml = `
+            <div class="resource-item bg-slate-50 p-4 rounded-lg border border-slate-200">
+                <div class="flex justify-between items-center mb-3">
+                    <h4 class="font-bold text-gray-600">Resource: ${type}</h4>
+                    <button type="button" onclick="this.closest('.resource-item').remove()" class="text-gray-400 hover:text-red-500 transition-colors" title="Remove Resource">
+                        <i class="fas fa-times-circle"></i>
+                    </button>
+                </div>
+                
+                <input type="hidden" name="ResourceMaterials[${index}].FileType" value="${type}" />
+                
+                <div class="space-y-4">
+                    <div>
+                        <label for="ResourceMaterials_${index}__Name" class="block text-sm font-medium text-gray-700 mb-1">Resource Name</label>
+                        <input type="text" name="ResourceMaterials[${index}].Name" id="ResourceMaterials_${index}__Name" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="e.g., Chapter 1 Slides">
+                    </div>
+                    <div>
+                        <label for="ResourceMaterials_${index}__Metadata" class="block text-sm font-medium text-gray-700 mb-1">Metadata (e.g., "15 pages", "10:32")</label>
+                        <input type="text" name="ResourceMaterials_${index}__Metadata" id="ResourceMaterials_${index}__Metadata" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="e.g., 15 pages or 10:32">
+                    </div>
+                    ${fileOrUrlInputHtml}
+                </div>
+            </div>
+        `;
+
+        container.insertAdjacentHTML('beforeend', resourceHtml);
+    }
+
+    /**
+     * Validates a resource file based on its size.
+     * param {HTMLInputElement} input - The file input element.
+     * param {number} maxSizeMB - The maximum allowed file size in megabytes.
+     * param {string} errorSpanId - The ID of the span element to display errors.
+     */
+    function validateResourceFile(input, maxSizeMB, errorSpanId) {
+        const errorSpan = document.getElementById(errorSpanId);
+        const file = input.files[0];
+        const MAX_SIZE_BYTES = maxSizeMB * 1024 * 1024;
+
+        errorSpan.classList.add('hidden');
+        errorSpan.textContent = '';
+
+        if (!file) { return; }
+
+        if (file.size > MAX_SIZE_BYTES) {
+            errorSpan.textContent = `File is too large. Maximum size is ${maxSizeMB}MB.`;
+            errorSpan.classList.remove('hidden');
+            input.value = ''; 
+        }
+    }
+</script>

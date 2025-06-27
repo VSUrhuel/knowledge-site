@@ -1,6 +1,6 @@
 ﻿using Lurnyx.Data.Models;
 
-namespace Lurnyx.Data.Interfaces.Training
+namespace Lurnyx.Data.Interfaces.Trainings
 {
     public interface ITrainingCategoryRepository
     {
