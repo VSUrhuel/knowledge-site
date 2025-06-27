@@ -54,6 +54,12 @@ namespace Lurnyx.WebApp.Controllers
         }
 
         [Authorize(Roles = "SUPER_ADMIN,USER")]
+        public IActionResult EditRatings()
+        {
+            return View();
+        }
+
+        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult UserProfile()
         {
             return View();
