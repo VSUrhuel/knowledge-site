@@ -94,21 +94,21 @@
                     <span class="text-teal-950 text-sm font-normal">Web Development</span>
                 </div>
 
-                <!-- Non-Editable Star Rating -->
-                <div class="flex items-center gap-1 static-rating" data-rating-value="5">
+                <!-- Static Star Rating-->
+                <div class="flex items-center gap-1 rating-group">
+                    @{
+                        int ratingValue1 = 5;
+                    }
                     @for (int i = 1; i <= 5; i++)
                     {
-                        <div class="w-5 h-5 relative">
-                            <img src="~/img/star-rating-empty.svg" class="w-full h-full" />
-                            @if (i <= 5)
-                            {
-                                <img src="~/img/star-rating-filled.svg" class="w-full h-full absolute top-0 left-0" />
-                            }
+                        bool isFilled = i <= ratingValue1;
+                        <div class="star-wrapper w-5 h-5 relative">
+                            <img src="~/img/star-rating-empty.svg" class="w-full h-full @(isFilled ? "hidden" : "")" />
+                            <img src="~/img/star-rating-filled.svg" class="w-full h-full absolute top-0 left-0 @(isFilled ? "" : "hidden")" />
                         </div>
                     }
-                    <span class="text-sm font-medium text-[#64748B] ml-2">5.0</span>
+                    <span class="text-sm font-medium text-[#64748B] ml-2">@ratingValue1.0</span>
                 </div>
-
 
                 <!-- Comment -->
                 <p class="text-sm text-[#64748b] mt-2">
@@ -143,19 +143,20 @@
                     <span class="text-teal-950 text-sm font-normal">Data Science</span>
                 </div>
 
-                <!-- Non-Editable Star Rating -->
-                <div class="flex items-center gap-1 static-rating" data-rating-value="5">
+                <!-- Static Star Rating-->
+                <div class="flex items-center gap-1 rating-group">
+                    @{
+                        int ratingValue2 = 4;
+                    }
                     @for (int i = 1; i <= 5; i++)
                     {
-                        <div class="w-5 h-5 relative">
-                            <img src="~/img/star-rating-empty.svg" class="w-full h-full" />
-                            @if (i <= 5)
-                            {
-                                <img src="~/img/star-rating-filled.svg" class="w-full h-full absolute top-0 left-0" />
-                            }
+                        bool isFilled = i <= ratingValue2;
+                        <div class="star-wrapper w-5 h-5 relative">
+                            <img src="~/img/star-rating-empty.svg" class="w-full h-full @(isFilled ? "hidden" : "")" />
+                            <img src="~/img/star-rating-filled.svg" class="w-full h-full absolute top-0 left-0 @(isFilled ? "" : "hidden")" />
                         </div>
                     }
-                    <span class="text-sm font-medium text-[#64748B] ml-2">5.0</span>
+                    <span class="text-sm font-medium text-[#64748B] ml-2">@ratingValue2.0</span>
                 </div>
 
                 <!-- Comment -->
