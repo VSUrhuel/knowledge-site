@@ -27,10 +27,20 @@
                     <i class="fa-solid fa-layer-group w-5 text-center mr-3 "></i>
                     <span class="text-sm font-medium text-[#022b3a]">@Model.Training.Title</span>
                 </div>
-                <div class="flex items-center bg-[#1f7a8c]/90 rounded-md px-5 py-3">
-                    <i class="fa-solid fa-chalkboard-user w-5 text-center mr-3 text-white"></i>
-                    <span class="text-sm font-medium text-white">@Model.Training.CategoryName</span>
-                </div>
+                @if (@Model.Training.CategoryName != "Unassigned")
+                {
+                    <div class="flex items-center bg-[#1f7a8c]/90 rounded-md px-5 py-3">
+                        <i class="fa-solid fa-chalkboard-user w-5 text-center mr-3 text-white"></i>
+                        <span class="text-sm font-medium text-white">@Model.Training.CategoryName</span>
+                    </div>
+                }
+                else
+                {
+                    <div class="flex items-center bg-gray-900 rounded-md px-5 py-3">
+                        <i class="fa-solid fa-question w-5 text-center mr-3 text-white"></i>
+                        <span class="text-sm font-medium text-white">Unassigned</span>
+                    </div>
+                }
             </div>
             <h2 class="text-3xl font-bold text-white">@Model.Title</h2>
         </div>
@@ -40,7 +50,8 @@
     <div class="flex items-center p-6 gap-4 border-b">
         <div class="w-14 h-14 bg-gray-200 rounded-full"></div>
         <div>
-            <p class="text-base font-medium text-gray-900">@Model.UpdatedByUser.LastName, @Model.UpdatedByUser.FirstName</p>
+            <p class="text-base font-medium text-gray-900">@Model.UpdatedByUser.LastName, @Model.UpdatedByUser.FirstName
+            </p>
             <p class="text-sm font-light text-gray-600">Updated: @Model.UpdatedAt.ToString("MM/dd/yyyy")</p>
         </div>
         <div class="ml-auto flex items-center text-gray-600">
@@ -68,7 +79,7 @@
     <div id="overviewContent" class="hidden p-6">
         <h3 class="text-xl font-bold text-[#022b3a] mb-4">Description</h3>
         <p class="text-gray-700">
-            
+
             @Model.Description
         </p>
     </div>

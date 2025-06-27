@@ -70,10 +70,10 @@
                     <div>
                         <p class="text-red-800 font-bold mb-1">WARNING:
                             <span class="text-red-800 font-normal">
-                                Deleting this category will also remove <span class="font-semibold"
-                                    id="numberOfTrainings">4 </span><span> training(s)</span>
+                                Deleting this category will unlink <span class="font-semibold" id="numberOfTrainings">4
+                                </span>
                                 and
-                                <span class="font-semibold" id="numberOfTopics">9</span><span> topic(s)</span>
+                                <span class="font-semibold" id="numberOfTopics">9</span>
                                 associated with it.
                             </span>
                         </p>
@@ -156,13 +156,15 @@
                 <div class="px-5 pt-3 flex justify-start space-x-5 border-t border-gray-200">
                     <div class="text-center">
                         <p class="text-2xl font-bold text-gray-800">@category.TrainingCount</p>
-                        <p class="text-xs text-gray-500 uppercase tracking-wider">Trainings</p>
-                    </div>
-                    <div class="text-center">
-                        <p class="text-2xl font-bold text-gray-800">@category.TopicCount</p>
-                        <p class="text-xs text-gray-500 uppercase tracking-wider">Topics</p>
-                    </div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">@(@category.TrainingCount < 2 ? "Training"
+                                                    : "Trainings")</p>
                 </div>
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-gray-800">@category.TopicCount</p>
+                    <p class="text-xs text-gray-500 uppercase tracking-wider">@(@category.TopicCount < 2 ? "Topic" :
+                                                "Topics") </p>
+                </div>
+            </div>
 
                 <div class="px-5 py-4">
                     <h3 class="text-lg font-bold text-gray-900 mb-1 truncate uppercase">@category.Name</h3>
@@ -173,7 +175,7 @@
                     <p class="text-sm text-gray-600 line-clamp-2">@category.Description</p>
                 </div>
             </div>
-        }
+                }
     </div>
     @{
         var paginationInfo = new PaginationInfo
@@ -186,63 +188,67 @@
     <partial name="_Pagination" model="paginationInfo" />
 </div>
 
-<script>
-    document.querySelectorAll('.dropdown-button').forEach(button => {
-        button.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const dropdownId = this.getAttribute('data-dropdown');
-            const dropdownMenu = document.getElementById(dropdownId);
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ToastError" />
 
-            // Close all other dropdowns first
-            document.querySelectorAll('[id^="dropdownMenu"]').forEach(dropDown => {
+    <script>
+        document.querySelectorAll('.dropdown-button').forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const dropdownId = this.getAttribute('data-dropdown');
+                const dropdownMenu = document.getElementById(dropdownId);
+
+                // Close all other dropdowns first
+                document.querySelectorAll('[id^="dropdownMenu"]').forEach(dropDown => {
+                    if (!dropDown.classList.contains('hidden')) {
+                        dropDown.classList.add('hidden');
+                    }
+                });
+
+                dropdownMenu.classList.remove('hidden');
+            });
+        });
+
+        document.addEventListener('click', function () {
+            document.querySelectorAll('[id^="dropdownMenu"]').forEach(menu => {
+                menu.classList.add('hidden');
+            });
+        });
+
+
+        function showModal(trainingCategoryName, trainingCategoryDescription, userId, numberOfTrainings, numberOfTopics) {
+            document.getElementById('popupModal').classList.remove('hidden');
+            document.getElementById('modalBackdrop').classList.remove('hidden');
+            document.querySelectorAll('#dropdownMenu').forEach(dropDown => {
                 if (!dropDown.classList.contains('hidden')) {
                     dropDown.classList.add('hidden');
                 }
             });
 
-            dropdownMenu.classList.remove('hidden');
-        });
-    });
 
-    document.addEventListener('click', function () {
-        document.querySelectorAll('[id^="dropdownMenu"]').forEach(menu => {
-            menu.classList.add('hidden');
-        });
-    });
+            document.getElementById('trainingCategoryName').textContent = trainingCategoryName;
+            document.getElementById('trainingCategoryDescription').textContent = trainingCategoryDescription;
 
-    function showModal(trainingCategoryName, trainingCategoryDescription, userId, numberOfTrainings, numberOfTopics) {
-        document.getElementById('popupModal').classList.remove('hidden');
-        document.getElementById('modalBackdrop').classList.remove('hidden');
-        document.querySelectorAll('#dropdownMenu').forEach(dropDown => {
-            if (!dropDown.classList.contains('hidden')) {
-                dropDown.classList.add('hidden');
+            document.getElementById('userId').value = userId;
+
+            document.getElementById('numberOfTrainings').textContent = numberOfTrainings + (numberOfTrainings < 2 ? " training" : " trainings");
+            document.getElementById('numberOfTopics').textContent = numberOfTopics + (numberOfTopics < 2 ? " topic" : " topics");
+        }
+
+        function hideModal() {
+            document.getElementById('popupModal').classList.add('hidden');
+            document.getElementById('modalBackdrop').classList.add('hidden');
+        }
+
+        document.getElementById('popupModal').addEventListener('click', function (event) {
+            if (event.target === this) {
+                hideModal();
             }
         });
 
 
-        document.getElementById('trainingCategoryName').textContent = trainingCategoryName;
-        document.getElementById('trainingCategoryDescription').textContent = trainingCategoryDescription;
-
-        document.getElementById('userId').value = userId;
-
-        document.getElementById('numberOfTrainings').textContent = numberOfTrainings;
-        document.getElementById('numberOfTopics').textContent = numberOfTopics;
-    }
-
-    function hideModal() {
-        document.getElementById('popupModal').classList.add('hidden');
-        document.getElementById('modalBackdrop').classList.add('hidden');
-    }
-
-    document.getElementById('popupModal').addEventListener('click', function (event) {
-        if (event.target === this) {
-            hideModal();
-        }
-    });
 
 
-    @section Scripts {
-                <partial name="_ValidationScriptsPartial" />
-                <partial name="_ToastError" />
-    }
-</script>
+    </script>
+}

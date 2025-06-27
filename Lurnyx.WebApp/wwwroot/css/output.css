@@ -63,6 +63,7 @@
     --container-md: 28rem;
     --container-lg: 32rem;
     --container-xl: 36rem;
+    --container-2xl: 42rem;
     --container-4xl: 56rem;
     --container-5xl: 64rem;
     --container-6xl: 72rem;
@@ -853,6 +854,9 @@
   .w-7 {
     width: calc(var(--spacing) * 7);
   }
+  .w-7xl {
+    width: var(--container-7xl);
+  }
   .w-8 {
     width: calc(var(--spacing) * 8);
   }
@@ -910,6 +914,9 @@
   .w-91 {
     width: calc(var(--spacing) * 91);
   }
+  .w-96 {
+    width: calc(var(--spacing) * 96);
+  }
   .w-100 {
     width: calc(var(--spacing) * 100);
   }
@@ -939,6 +946,9 @@
   }
   .w-screen {
     width: 100vw;
+  }
+  .max-w-2xl {
+    max-width: var(--container-2xl);
   }
   .max-w-4xl {
     max-width: var(--container-4xl);
@@ -1171,13 +1181,6 @@
       margin-inline-end: calc(-1px * calc(1 - var(--tw-space-x-reverse)));
     }
   }
-  .space-x-1 {
-    :where(& > :not(:last-child)) {
-      --tw-space-x-reverse: 0;
-      margin-inline-start: calc(calc(var(--spacing) * 1) * var(--tw-space-x-reverse));
-      margin-inline-end: calc(calc(var(--spacing) * 1) * calc(1 - var(--tw-space-x-reverse)));
-    }
-  }
   .space-x-2 {
     :where(& > :not(:last-child)) {
       --tw-space-x-reverse: 0;
@@ -1346,6 +1349,9 @@
   }
   .border-\[\#1F7A8C\] {
     border-color: #1F7A8C;
+  }
+  .border-\[\#1f7a8c\] {
+    border-color: #1f7a8c;
   }
   .border-\[\#022B3A\] {
     border-color: #022B3A;
@@ -1941,6 +1947,11 @@
   .text-blue-800 {
     color: var(--color-blue-800);
   }
+  .text-gray-50 {
+    color: var(--color-gray-50);
+  }
+  .text-gray-100 {
+    color: var(--color-gray-100);
   .text-cyan-600 {
     color: var(--color-cyan-600);
   }
@@ -2299,6 +2310,13 @@
       }
     }
   }
+  .hover\:cursor-pointer {
+    &:hover {
+      @media (hover: hover) {
+        cursor: pointer;
+      }
+    }
+  }
   .hover\:border-gray-400 {
     &:hover {
       @media (hover: hover) {
@@ -2345,6 +2363,13 @@
     &:hover {
       @media (hover: hover) {
         background-color: color-mix(in oklab, #022B3A 90%, transparent);
+      }
+    }
+  }
+  .hover\:bg-\[\#022b3a\] {
+    &:hover {
+      @media (hover: hover) {
+        background-color: #022b3a;
       }
     }
   }

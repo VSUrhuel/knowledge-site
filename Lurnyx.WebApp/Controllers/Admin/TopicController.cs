@@ -84,7 +84,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             {
                 _topicService.UpdateTopic(model);
                 TempData["ToastSuccess"] = "Topic updated successfully";
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index), "Topic");
             }
             catch (InvalidDataException ex)
             {
@@ -140,7 +140,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             {
                 _topicService.AddTopic(model);
                 TempData["ToastSuccess"] = "Topic created successfully";
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Index");
             }
             catch (InvalidDataException ex)
             {

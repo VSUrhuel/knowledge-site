@@ -51,7 +51,7 @@ namespace Lurnyx.Services.Services
         {
             if (TopicExists(model.Title))
             {
-                throw new InvalidOperationException("A topic with this title already exists.");
+                throw new InvalidDataException(Resources.Messages.Errors.TopicExist);
             }
 
             var topic = _mapper.Map<Topic>(model);
