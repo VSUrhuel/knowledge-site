@@ -94,17 +94,21 @@
                     <span class="text-teal-950 text-sm font-normal">Web Development</span>
                 </div>
 
-                <!-- Editable Star Rating -->
-                <div class="flex items-center gap-1 rating-group" data-rating-id="rating1" data-rating-value="5">
+                <!-- Non-Editable Star Rating -->
+                <div class="flex items-center gap-1 static-rating" data-rating-value="5">
                     @for (int i = 1; i <= 5; i++)
                     {
-                        <div class="star-wrapper cursor-pointer w-5 h-5 relative" data-star="@i">
-                            <img src="~/img/star-rating-empty.svg" class="w-full h-full star-empty" />
-                            <img src="~/img/star-rating-filled.svg" class="w-full h-full star-filled absolute top-0 left-0 hidden" />
+                        <div class="w-5 h-5 relative">
+                            <img src="~/img/star-rating-empty.svg" class="w-full h-full" />
+                            @if (i <= 5)
+                            {
+                                <img src="~/img/star-rating-filled.svg" class="w-full h-full absolute top-0 left-0" />
+                            }
                         </div>
                     }
-                    <span class="text-sm font-medium text-[#64748B] ml-2 rating-value">5.0</span>
+                    <span class="text-sm font-medium text-[#64748B] ml-2">5.0</span>
                 </div>
+
 
                 <!-- Comment -->
                 <p class="text-sm text-[#64748b] mt-2">
@@ -139,16 +143,19 @@
                     <span class="text-teal-950 text-sm font-normal">Data Science</span>
                 </div>
 
-                <!-- Editable Star Rating -->
-                <div class="flex items-center gap-1 rating-group" data-rating-id="rating2" data-rating-value="4">
+                <!-- Non-Editable Star Rating -->
+                <div class="flex items-center gap-1 static-rating" data-rating-value="5">
                     @for (int i = 1; i <= 5; i++)
                     {
-                        <div class="star-wrapper cursor-pointer w-5 h-5 relative" data-star="@i">
-                            <img src="~/img/star-rating-empty.svg" class="w-full h-full star-empty" />
-                            <img src="~/img/star-rating-filled.svg" class="w-full h-full star-filled absolute top-0 left-0 hidden" />
+                        <div class="w-5 h-5 relative">
+                            <img src="~/img/star-rating-empty.svg" class="w-full h-full" />
+                            @if (i <= 5)
+                            {
+                                <img src="~/img/star-rating-filled.svg" class="w-full h-full absolute top-0 left-0" />
+                            }
                         </div>
                     }
-                    <span class="text-sm font-medium text-[#64748B] ml-2 rating-value">4.0</span>
+                    <span class="text-sm font-medium text-[#64748B] ml-2">5.0</span>
                 </div>
 
                 <!-- Comment -->
@@ -214,7 +221,7 @@
 
 
 @section Scripts {
-    <!-- Updates Rating (Stars) Display -->
+    @* <!-- Updates Rating (Stars) Display -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const ratingGroups = document.querySelectorAll('.rating-group');
@@ -252,8 +259,7 @@
                 });
             });
         });
-     </script>
-
+     </script> *@
 
 
      <!-- Pagination -->
