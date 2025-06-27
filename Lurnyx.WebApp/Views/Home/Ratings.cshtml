@@ -16,16 +16,17 @@
 
     <!-- Ratings Filter Bar -->
     <div class="bg-white rounded-lg border border-[#f3f4f6] p-6 shadow-sm mb-8">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+
             <!-- Left: Filter options -->
-            <div class="flex flex-wrap items-center gap-4">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-4">
                 <span class="text-slate-800 text-sm font-medium">Filter by:</span>
 
                 <!-- Search by training -->
-                <div class="relative">
+                <div class="relative w-full sm:w-52 md:w-60">
                     <input type="text"
                            placeholder="Search training"
-                           class="h-12 w-44 md:w-60 px-4 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                           class="h-12 w-full px-4 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                     <div class="absolute right-3 top-3">
                         <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -35,8 +36,8 @@
                 </div>
 
                 <!-- Filter by ratings -->
-                <div class="relative">
-                    <select class="h-12 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <div class="relative w-full sm:w-44">
+                    <select class="h-12 w-full px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">Filter by ratings</option>
                         <option value="5">5 Stars</option>
                         <option value="4">4+ Stars</option>
@@ -53,8 +54,8 @@
                 </div>
 
                 <!-- Filter by category -->
-                <div class="relative">
-                    <select class="h-12 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <div class="relative w-full sm:w-48">
+                    <select class="h-12 w-full px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">Filter by category</option>
                         <option value="web">Web Development</option>
                         <option value="data">Data Science</option>
@@ -72,12 +73,11 @@
             </div>
 
             <!-- Right: Ratings count -->
-            <div class="text-slate-500 text-sm">
+            <div class="text-slate-500 text-sm text-left md:text-right">
                 Showing <span class="font-semibold text-slate-700">2</span> of <span class="font-semibold text-slate-700">2</span> ratings
             </div>
         </div>
     </div>
-
 
     <!-- Rating Cards -->
     <div class="grid gap-6"> 
