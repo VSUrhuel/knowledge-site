@@ -1,0 +1,174 @@
+﻿@{
+    ViewBag.LoginView = true;
+    ViewData["Title"] = "Edit Ratings";
+}
+
+@section styles {
+    <link rel="stylesheet" href="~/css/output.css?v=1.0.0" />
+}
+
+<div class="min-h-screen bg-[#F9FAFB]">
+    <!-- Breadcrumb -->
+    <div class="w-full h-12 bg-white border-b border-gray-300 flex items-center space-x-2 text-base font-normal text-slate-500">
+        <a asp-controller="Home" asp-action="Ratings" class="text-cyan-600 flex items-center space-x-2 hover:underline">
+            <img src="~/img/back-button-multi.svg" alt="Back" class="h-12 w-12" />
+            <span>Back to My Ratings</span>
+        </a>
+        <span class="text-slate-500">/</span>
+        <span>Edit Your Rating</span>
+    </div>
+
+
+    <!-- Main Container -->
+    <div class="container mx-auto mt-4 px-6 space-y-8">
+
+        <!-- Header Section -->
+        <div>
+            <h1 class="text-slate-800 text-3xl font-bold leading-9">Edit Your Rating</h1>
+            <p class="text-slate-500 text-base font-normal leading-normal mt-1">Update your rating and review for this training course</p>
+        </div>
+
+        <!-- Training Info, Rating, & Review -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            <!-- Training Info Card -->
+            <div class="lg:col-span-1 lg:w-full mx-auto">
+                <div class="bg-white border rounded-lg p-6 border-gray-200 shadow-[1px_1px_5px_4px_rgba(0,0,0,0.05)] h-auto">
+                    <!-- row for < lg, column for lg and above -->
+                    <div class="flex flex-row lg:flex-col items-center lg:items-center gap-4">
+                        <!-- Image -->
+                        <div class="w-28 h-28 bg-[#f0d9d9] rounded-lg flex-shrink-0 overflow-hidden">
+                            <img src="~/img/placeholder_img/react-training-2.svg" alt="Advanced React Development" class="object-cover w-full h-full" />
+                        </div>
+                        <!-- Info -->
+                        <div class="text-center lg:text-center">
+                            <h2 class="text-slate-800 text-xl font-semibold mb-1 leading-7">Advanced React Development</h2>
+                            <p class="text-slate-500 text-base font-normal leading-normal mb-1">by Sarah Johnson</p>
+                            <span class="inline-block px-3 py-1 bg-sky-200 text-teal-950 text-sm rounded-full">Web Development</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Rating & Review Section -->
+            <div class="lg:col-span-4 space-y-6">
+                <!-- Rating Section -->
+
+                <div class="bg-white border rounded-lg p-6 border-gray-200 shadow-[1px_1px_5px_4px_rgba(0,0,0,0.05)] space-y-6">
+                    <div>
+                        <h3 class="text-slate-800 text-xl font-semibold leading-7">Your Rating & Review</h3>
+                    </div>
+
+                    <!-- Editable Star Rating -->
+                    <div class="max-w-full overflow-x-auto">
+                        <p class="text-slate-500 text-base leading-normal mb-2">Overall Rating</p>
+
+                        <div class="flex flex-wrap items-center gap-3 w-full min-w-0 rating-group" data-rating-value="5">
+                            <!-- Stars -->
+                            <div class="flex gap-2 flex-shrink-0">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <div class="star-wrapper cursor-pointer w-8 h-8 relative" data-star="@i">
+                                        <img src="~/img/star-rating-empty.svg" class="w-full h-full star-empty" />
+                                        <img src="~/img/star-rating-filled.svg" class="w-full h-full star-filled absolute top-0 left-0 hidden" />
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- Rating Value -->
+                            <span class="text-slate-500 text-2xl font-normal leading-tight rating-value">5.0</span>
+                        </div>
+
+                        <p class="text-slate-500 text-sm font-normal leading-tight mt-1">Click on the stars to rate this course</p>
+                    </div>
+
+                    <!-- Review -->
+                    <div>
+                        <label class="text-slate-500 text-base font-normal leading-tight mb-1 block">Your Review</label>
+                        <textarea id="reviewText" maxlength="1000"
+                                  class="w-full min-h-[160px] border border-gray-300 rounded-lg p-4 text-zinc-950 text-base font-normal leading-normal resize-none"
+                                  placeholder="Share your experience...">Excellent course with practical examples. Really helped me understand advanced React concepts and best practices. The instructor explains complex topics in a clear and engaging way.</textarea>
+                        <p id="charCount" class="text-gray-500 text-sm font-normal leading-tight mt-1">0/1000 characters</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex justify-end space-x-4">
+            <a asp-controller="Home" asp-action="Ratings"
+               class="px-6 py-2 border border-gray-300 rounded-lg text-slate-800 text-base font-normal hover:bg-gray-100 transition cursor-pointer flex items-center">
+                <img src="~/img/cancel-button.svg" alt="Cancel Icon" class="w-6 h-6 mr-2" />
+                Cancel
+            </a>
+            <a asp-controller="Home" asp-action="Ratings"
+               class="px-6 py-2 bg-cyan-700 text-white text-base font-normal rounded-lg hover:bg-[#1f7a8c]/90 transition cursor-pointer flex items-center">
+                <img src="~/img/save-button.svg" alt="Save Icon" class="w-6 h-6 mr-2" />
+                Save Changes
+            </a>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <!-- Updates Rating (Stars) Display -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const group = document.querySelector('.rating-group');
+            const stars = group.querySelectorAll('.star-wrapper');
+            const display = group.querySelector('.rating-value');
+            let rating = parseInt(group.getAttribute('data-rating-value')) || 0;
+
+            const updateStars = (val) => {
+                stars.forEach((star, idx) => {
+                    const filled = star.querySelector('.star-filled');
+                    const empty = star.querySelector('.star-empty');
+                    if (idx < val) {
+                        filled.classList.remove('hidden');
+                        empty.classList.add('hidden');
+                    } else {
+                        filled.classList.add('hidden');
+                        empty.classList.remove('hidden');
+                    }
+                });
+                display.textContent = `${val}.0`;
+                group.setAttribute('data-rating-value', val);
+            };
+
+            // Initial rendering
+            updateStars(rating);
+
+            // Click to update
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const selected = parseInt(star.getAttribute('data-star'));
+                    rating = selected;
+                    updateStars(rating);
+                });
+            });
+        });
+     </script>
+
+    <!-- Character count -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const textarea = document.getElementById('reviewText');
+            const charCountDisplay = document.getElementById('charCount');
+            const maxChars = 1000;
+
+            function updateCharCount() {
+                const length = textarea.value.length;
+                charCountDisplay.textContent = `${length}/${maxChars} characters`;
+            }
+
+            // Initialize with current length
+            updateCharCount();
+
+            // Update on input
+            textarea.addEventListener('input', updateCharCount);
+        });
+    </script>
+}
