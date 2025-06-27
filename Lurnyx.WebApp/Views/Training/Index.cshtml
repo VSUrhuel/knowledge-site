@@ -158,7 +158,7 @@
                 <div class="px-5 py-4">
                     <!-- Category Tag -->
                     <div class="mb-3">
-                        <span class="inline-block bg-[#bfdbf7]/90 text-gray-800 text-xs px-2 py-1 rounded-md">
+                        <span class="inline-block text-xs px-2 py-1 rounded-md @(@training.CategoryName == "Unassigned" ? "bg-gray-200 text-gray-600" : "bg-[#bfdbf7]/90 text-gray-800")">
                             @training.CategoryName
                         </span>
                     </div>

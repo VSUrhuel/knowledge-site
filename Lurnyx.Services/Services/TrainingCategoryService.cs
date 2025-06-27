@@ -161,6 +161,16 @@ namespace Lurnyx.Services.Services
                 throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
             }
 
+            var trainings = _trainingRepository.GetTrainingsWithDetails()
+                .Where(t => t.TrainingCategoryId == id)
+                .ToList();
+
+            foreach (var training in trainings)
+            {
+                training.TrainingCategoryId = null; // Unlink the training from the category
+                _trainingRepository.UpdateTraining(training);
+            }
+
             _repository.DeleteTrainingCategory(id, _currentUserId);
             _unitOfWork.SaveChanges();
         }

@@ -33,7 +33,7 @@ namespace Lurnyx.WebApp
                 CreateMap<TrainingCategoryViewModel, TrainingCategory>();
                 CreateMap<Training, TrainingViewModel>()
                     .ForMember(dest => dest.CategoryName,
-                        opt => opt.MapFrom(src => src.TrainingCategory.Name))
+                        opt => opt.MapFrom(src => ((src.TrainingCategoryId == null) ? "Unassigned" : src.TrainingCategory.Name)))
                     .ForMember(dest => dest.Author,
                         opt => opt.MapFrom(src => $"{src.UpdatedByUser.LastName}, {src.UpdatedByUser.FirstName}"))
                     .ForMember(dest => dest.TrainingCatgories,
