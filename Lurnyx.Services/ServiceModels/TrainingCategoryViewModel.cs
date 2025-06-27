@@ -19,6 +19,7 @@ namespace Lurnyx.Services.ServiceModels
         [Url(ErrorMessage = "Invalid URL format.")]
         public string CoverImageUrl { get; set; } = string.Empty;
 
+        // The size validation is manually handled in the client-side, through script
         [Display(Name = "Image File")]
         [DataType(DataType.Upload)]
         public IFormFile ImageFile { get; set; }

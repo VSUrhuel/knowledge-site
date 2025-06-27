@@ -1,6 +1,7 @@
 @model Lurnyx.Services.ServiceModels.TopicViewModel
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "View Topic";
 }
 
 <div class="w-full max-w-7xl bg-white rounded-xl shadow-sm overflow-hidden">
@@ -10,11 +11,7 @@
             <h1 class="text-2xl font-bold text-[#022b3a]">Topic Details</h1>
         </div>
         <a href="@Url.Action("Index")"
-            class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors flex items-center">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
+            class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors flex items-center mr-4">
             View Topic List
         </a>
     </div>

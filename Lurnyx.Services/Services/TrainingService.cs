@@ -128,10 +128,19 @@ namespace Lurnyx.Services.Services
         #region Delete
         public void DeleteTraining(int id)
         {
-            var training = _repository.GetTrainingById(id);
+            var training = _repository.GetTrainingByIdWithDetails(id);
             if (training == null || training.DeletedAt != null)
             {
                 throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
+            }
+
+            if (training.Topics != null)
+            {
+                foreach (var topics in training.Topics)
+                {
+                    _topicRepository.DeleteTopic(topics.Id, _currentUserId);
+                    _unitOfWork.SaveChanges();
+                }
             }
 
             _repository.DeleteTraining(id, _currentUserId);

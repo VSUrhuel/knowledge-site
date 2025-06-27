@@ -42,8 +42,6 @@ namespace Lurnyx.Services.Services
         }
         #endregion
 
-
-
         #region Helpers
         private int GetCurrentUserId()
         {
@@ -94,12 +92,13 @@ namespace Lurnyx.Services.Services
             foreach (var trainingCategory in trainingCategories)
             {
                 var viewModel = _mapper.Map<TrainingCategoryViewModel>(trainingCategory);
-                var trainings = _trainingRepository.GetTrainings()
+                var trainings = _trainingRepository.GetTrainingsWithDetails()
                     .Where(t => t.TrainingCategoryId == viewModel.Id)
                     .ToList();
 
                 viewModel.Trainings = _mapper.Map<List<TrainingViewModel>>(trainings);
                 viewModel.TrainingCount = viewModel.Trainings.Count;
+                viewModel.TopicCount = trainings.Sum(t => t.Topics.Count);
                 trainingCategoryViewModels.Add(viewModel);
             }
 
@@ -115,12 +114,13 @@ namespace Lurnyx.Services.Services
             }
 
             var viewModel = _mapper.Map<TrainingCategoryViewModel>(trainingCategory);
-            var trainings = _trainingRepository.GetTrainings()
+            var trainings = _trainingRepository.GetTrainingsWithDetails()
                 .Where(t => t.TrainingCategoryId == viewModel.Id)
                 .ToList();
 
             viewModel.Trainings = _mapper.Map<List<TrainingViewModel>>(trainings);
             viewModel.TrainingCount = viewModel.Trainings.Count;
+            viewModel.TopicCount = trainings.Sum(t => t.Topics.Count);
 
             return viewModel;
         }
