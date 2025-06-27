@@ -14,14 +14,14 @@
 <body class="h-full m-0 p-0 dark:bg-[#0F1B2E] bg-white flex flex-col">
     @if (ViewBag.LoginView == true)
     {
-        <partial name="_Header" />
+        <header class="sticky top-0 z-50">
+            <partial name="_Header" />
+        </header>
     }
 
-    <div class="flex-grow">
-        <main class="min-h-full">
-            @RenderBody()
-        </main>
-    </div>
+    <main class="flex-grow @(ViewBag.LoginView == true ? "pt-5" : "")">
+        @RenderBody()
+    </main>
 
     <partial name="_Footer" />
 
