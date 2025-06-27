@@ -3,7 +3,334 @@
     ViewData["Title"] = "User Ratings";
 }
 
-<div class="container dark:text-white">
-    <h1>Welcome to My Ratings, @User.Identity.Name!</h1>
-    <!-- Add ratings content here -->
+@section styles {
+    <link rel="stylesheet" href="~/css/output.css?v=1.0.0" />
+}
+
+<!-- Main container -->
+<div class="container mx-auto px-6 py-8 pb-32">
+    <div class="mb-6">
+        <h1 class="text-slate-800 text-3xl font-bold leading-9">My Ratings</h1>
+        <p class="text-[#64748b] mt-2">View and manage your training course ratings</p>
+    </div>
+
+    <!-- Ratings Filter Bar -->
+    <div class="bg-white rounded-lg border border-[#f3f4f6] p-6 shadow-sm mb-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <!-- Left: Filter options -->
+            <div class="flex flex-wrap items-center gap-4">
+                <span class="text-slate-800 text-sm font-medium">Filter by:</span>
+
+                <!-- Search by training -->
+                <div class="relative">
+                    <input type="text"
+                           placeholder="Search training"
+                           class="h-12 w-44 md:w-60 px-4 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <div class="absolute right-3 top-3">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Filter by ratings -->
+                <div class="relative">
+                    <select class="h-12 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Filter by ratings</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="3">3+ Stars</option>
+                        <option value="2">2+ Stars</option>
+                        <option value="1">1+ Stars</option>
+                        <option value="0">0 (Unrated)</option>
+                    </select>
+                    <div class="absolute right-3 top-3 pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Filter by category -->
+                <div class="relative">
+                    <select class="h-12 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Filter by category</option>
+                        <option value="web">Web Development</option>
+                        <option value="data">Data Science</option>
+                        <option value="design">Design</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="cloud">Cloud Computing</option>
+                        <option value="cyber">Cybersecurity</option>
+                    </select>
+                    <div class="absolute right-3 top-3 pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Ratings count -->
+            <div class="text-slate-500 text-sm">
+                Showing <span class="font-semibold text-slate-700">2</span> of <span class="font-semibold text-slate-700">2</span> ratings
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Rating Cards -->
+    <div class="grid gap-6"> 
+        <!-- Rating Card 1 -->
+        <div class="flex flex-col md:flex-row items-start gap-6 rounded-lg border border-gray-200 shadow-[1px_1px_5px_4px_rgba(0,0,0,0.05)] overflow-hidden p-6">
+            <div class="w-24 h-24 bg-[#f0d9d9] rounded-lg flex items-center justify-center overflow-hidden">
+                <img src="~/img/placeholder_img/react-training-2.svg" alt="Advanced React Development" class="object-cover w-full h-full" />
+            </div>
+            <div class="flex-grow grid gap-2">
+                <h2 class="text-xl font-semibold text-black">Advanced React Development</h2>
+                <p class="text-base text-[#64748b]">by Sarah Johnson</p>
+                <!-- Category Pill -->
+                <div class="w-fit h-7 bg-sky-200 rounded-full px-4 flex items-center border border-gray-200">
+                    <span class="text-teal-950 text-sm font-normal">Web Development</span>
+                </div>
+
+                <!-- Editable Star Rating -->
+                <div class="flex items-center gap-1 rating-group" data-rating-id="rating1" data-rating-value="5">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <div class="star-wrapper cursor-pointer w-5 h-5 relative" data-star="@i">
+                            <img src="~/img/star-rating-empty.svg" class="w-full h-full star-empty" />
+                            <img src="~/img/star-rating-filled.svg" class="w-full h-full star-filled absolute top-0 left-0 hidden" />
+                        </div>
+                    }
+                    <span class="text-sm font-medium text-[#64748B] ml-2 rating-value">5.0</span>
+                </div>
+
+                <!-- Comment -->
+                <p class="text-sm text-[#64748b] mt-2">
+                    Excellent course with practical examples. Really helped me understand advanced React concepts and best practices.
+                </p>
+
+                <!-- Buttons -->
+                <div class="mt-4 flex gap-2">
+                    <a asp-controller="Home" asp-action="EditRatings" class="bg-[#1f7a8c] hover:bg-[#1f7a8c]/90 text-white px-4 py-2 rounded-lg border-gray-200 flex items-center text-base cursor-pointer">
+                        <img src="~/img/edit-button.svg" alt="Edit Icon" class="mr-2 h-4 w-4" />
+                        Edit Rating
+                    </a>
+                    <a asp-controller="Home" asp-action="Training"
+                       class="border border-[#e5e7eb] text-black hover:bg-gray-100 px-4 py-2 rounded-lg flex items-center text-base cursor-pointer">
+                        <img src="~/img/view-button.svg" alt="View Icon" class="mr-2 h-4 w-4" />
+                        View Training
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rating Card 2 -->
+        <div class="flex flex-col md:flex-row items-start gap-6 rounded-lg border border-gray-200 shadow-[1px_1px_5px_4px_rgba(0,0,0,0.05)] overflow-hidden p-6">
+            <div class="w-24 h-24 bg-black rounded-lg flex items-center justify-center overflow-hidden">
+                <img src="~/img/placeholder_img/react-training-2.svg" alt="Python for Data Science" class="object-cover w-full h-full" />
+            </div>
+            <div class="flex-grow grid gap-2">
+                <h2 class="text-xl font-semibold text-black">Python for Data Science</h2>
+                <p class="text-base text-[#64748b]">by Michael Chen</p>
+                <!-- Category Pill -->
+                <div class="w-fit h-7 bg-sky-200 rounded-full px-4 flex items-center border border-gray-200">
+                    <span class="text-teal-950 text-sm font-normal">Data Science</span>
+                </div>
+
+                <!-- Editable Star Rating -->
+                <div class="flex items-center gap-1 rating-group" data-rating-id="rating2" data-rating-value="4">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <div class="star-wrapper cursor-pointer w-5 h-5 relative" data-star="@i">
+                            <img src="~/img/star-rating-empty.svg" class="w-full h-full star-empty" />
+                            <img src="~/img/star-rating-filled.svg" class="w-full h-full star-filled absolute top-0 left-0 hidden" />
+                        </div>
+                    }
+                    <span class="text-sm font-medium text-[#64748B] ml-2 rating-value">4.0</span>
+                </div>
+
+                <!-- Comment -->
+                <p class="text-sm text-[#64748b] mt-2">
+                    Good introduction to data science concepts. Could use more advanced topics but overall solid foundation.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="mt-4 flex gap-2">
+                    <a asp-controller="Home" asp-action="EditRatings"
+                       class="bg-[#1f7a8c] hover:bg-[#1f7a8c]/90 text-white px-4 py-2 rounded-lg border-gray-200 flex items-center text-base cursor-pointer">
+                        <img src="~/img/edit-button.svg" alt="Edit Icon" class="mr-2 h-4 w-4" />
+                        Edit Rating
+                    </a>
+                    <a asp-controller="Home" asp-action="Training"
+                       class="border border-[#e5e7eb] text-black hover:bg-gray-100 px-4 py-2 rounded-lg flex items-center text-base cursor-pointer">
+                        <img src="~/img/view-button.svg" alt="View Icon" class="mr-2 h-4 w-4" />
+                        View Training
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+
+<!-- Pagination -->
+<div class="flex justify-center items-center gap-2 mt-8">
+    <!-- Previous Button -->
+    <button id="prevPage"
+            class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            disabled>
+        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+
+    <!-- Page 1 (Always visible) -->
+    <button data-page="1"
+            class="page-btn w-10 h-10 flex items-center justify-center rounded-lg transition-colors bg-[#1f7a8c] text-white">
+        1
+    </button>
+
+    <!-- Dynamic Page Numbers -->
+    <div id="pageNumbers" class="flex items-center gap-2">
+        <!-- Will be added by JS -->
+    </div>
+
+    <!-- Last Page (Always visible) -->
+    <button data-page="10"
+            class="page-btn w-10 h-10 flex items-center justify-center text-gray-700 rounded-lg hover:bg-gray-100 transition-colors">
+        10
+    </button>
+
+    <!-- Next Button -->
+    <button id="nextPage"
+            class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 hover:bg-gray-100 transition-colors">
+        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+</div>
+
+
+@section Scripts {
+    <!-- Updates Rating (Stars) Display -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ratingGroups = document.querySelectorAll('.rating-group');
+
+            ratingGroups.forEach(group => {
+                const ratingValueDisplay = group.querySelector('.rating-value');
+                let currentRating = parseInt(group.getAttribute('data-rating-value')) || 0;
+
+                const updateStars = (rating) => {
+                    const stars = group.querySelectorAll('.star-wrapper');
+                    stars.forEach((star, index) => {
+                        const filled = star.querySelector('.star-filled');
+                        const empty = star.querySelector('.star-empty');
+                        if (index < rating) {
+                            filled.classList.remove('hidden');
+                            empty.classList.add('hidden');
+                        } else {
+                            filled.classList.add('hidden');
+                            empty.classList.remove('hidden');
+                        }
+                    });
+                    ratingValueDisplay.textContent = `${rating}.0`;
+                    group.setAttribute('data-rating-value', rating);
+                };
+
+                // Initial state
+                updateStars(currentRating);
+
+                // Click to update
+                group.querySelectorAll('.star-wrapper').forEach(star => {
+                    star.addEventListener('click', () => {
+                        const newRating = parseInt(star.getAttribute('data-star'));
+                        updateStars(newRating);
+                    });
+                });
+            });
+        });
+     </script>
+
+
+
+     <!-- Pagination -->
+     <script>
+        let currentPage = 1;
+        const totalPages = 10; // Update this dynamically if needed
+        const pageNumbersContainer = document.getElementById('pageNumbers');
+
+        function updatePagination() {
+            const pageButtons = document.querySelectorAll('.page-btn');
+
+            // Highlight active page
+            pageButtons.forEach(btn => {
+                const page = parseInt(btn.dataset.page);
+                if (page === currentPage) {
+                    btn.classList.add('bg-[#1f7a8c]', 'text-white');
+                    btn.classList.remove('text-gray-700', 'hover:bg-gray-100');
+                } else {
+                    btn.classList.remove('bg-[#1f7a8c]', 'text-white');
+                    btn.classList.add('text-gray-700', 'hover:bg-gray-100');
+                }
+            });
+
+            // Enable/Disable nav buttons
+            document.getElementById('prevPage').disabled = currentPage === 1;
+            document.getElementById('nextPage').disabled = currentPage === totalPages;
+
+            // Regenerate middle page numbers
+            updateDynamicPageNumbers();
+        }
+
+        function updateDynamicPageNumbers() {
+            pageNumbersContainer.innerHTML = '';
+            const startPage = Math.max(2, currentPage - 1);
+            const endPage = Math.min(totalPages - 1, currentPage + 1);
+
+            if (startPage > 2) {
+                pageNumbersContainer.innerHTML += `<span class="text-gray-500">...</span>`;
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                pageNumbersContainer.innerHTML += `
+                    <button data-page="${i}"
+                            class="page-btn w-10 h-10 flex items-center justify-center rounded-lg transition-colors ${i === currentPage ?
+                                'bg-[#1f7a8c] text-white' :
+                                'text-gray-700 hover:bg-gray-100'}">
+                        ${i}
+                    </button>
+                `;
+            }
+
+            if (endPage < totalPages - 1) {
+                pageNumbersContainer.innerHTML += `<span class="text-gray-500">...</span>`;
+            }
+        }
+
+        document.addEventListener('click', function (e) {
+            const pageBtn = e.target.closest('.page-btn');
+            if (pageBtn) {
+                currentPage = parseInt(pageBtn.dataset.page);
+                updatePagination();
+                // fetchRatings(currentPage); // Optional: call backend if needed
+            }
+
+            if (e.target.closest('#prevPage') && currentPage > 1) {
+                currentPage--;
+                updatePagination();
+                // fetchRatings(currentPage);
+            }
+
+            if (e.target.closest('#nextPage') && currentPage < totalPages) {
+                currentPage++;
+                updatePagination();
+                // fetchRatings(currentPage);
+            }
+        });
+
+        updatePagination();
+    </script>
+}
