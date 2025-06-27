@@ -77,7 +77,7 @@
                     <div>
                         <p class="text-red-800 font-bold mb-1">WARNING:
                             <span class="text-red-800 font-normal">
-                                Deleting this training will also remove the topics under this training.
+                                Deleting this training will also delete the topics under this training.
                             </span>
                         </p>
                     </div>
@@ -158,7 +158,8 @@
                 <div class="px-5 py-4">
                     <!-- Category Tag -->
                     <div class="mb-3">
-                        <span class="inline-block text-xs px-2 py-1 rounded-md @(@training.CategoryName == "Unassigned" ? "bg-gray-200 text-gray-600" : "bg-[#bfdbf7]/90 text-gray-800")">
+                        <span
+                            class="inline-block text-xs px-2 py-1 rounded-md @(@training.CategoryName == "Unassigned" ? "bg-gray-200 text-gray-600" : "bg-[#bfdbf7]/90 text-gray-800")">
                             @training.CategoryName
                         </span>
                     </div>
@@ -174,7 +175,7 @@
                         </div>
                         <div class="text-center">
                             <p class="text-xl font-bold text-gray-800">@training.Topics.Count</p>
-                            <p class="text-xs text-gray-500">Topics</p>
+                            <p class="text-xs text-gray-500">@(@training.Topics.Count < 2 ? "Topic" : "Topics")</p>
                         </div>
                     </div>
 

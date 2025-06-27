@@ -168,6 +168,8 @@ namespace Lurnyx.Services.Services
             foreach (var training in trainings)
             {
                 training.TrainingCategoryId = null; // Unlink the training from the category
+                training.UpdatedAt = DateTime.UtcNow;
+                training.UpdatedBy = _currentUserId;
                 _trainingRepository.UpdateTraining(training);
             }
 
