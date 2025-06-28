@@ -21,7 +21,7 @@
         let isUrl = type.toUpperCase() === 'URL';
 
         if (!isUrl) {
-            switch(type.toUpperCase()) {
+            switch (type.toUpperCase()) {
                 case 'PPTX':
                     acceptTypes = ".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation";
                     break;
@@ -37,12 +37,12 @@
                     break;
             }
         }
-        
+
         // Conditionally generate either a file input or a URL input.
         const fileOrUrlInputHtml = isUrl
             ? `<div>
                    <label for="ResourceMaterials_${index}__FileAccessUrl" class="block text-sm font-medium text-gray-700 mb-1">Video URL</label>
-                   <input type="url" name="ResourceMaterials[${index}].FileAccessUrl" id="ResourceMaterials_${index}__FileAccessUrl" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="Paste video link here (e.g., YouTube)">
+                   <input type="url" name="ResourceMaterials[${index}].FileAccessUrl" id="ResourceMaterials_${index}__FileAccessUrl" class="block w-full rounded-md bg-white py-2 px-3 text-sm text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20" placeholder="Paste video link here (e.g., YouTube)">
                </div>`
             : `<div>
                    <label for="${fileInputId}" class="block text-sm font-medium text-gray-700 mb-1">File (Max ${maxSizeMB}MB)</label>
@@ -53,7 +53,7 @@
                </div>`;
 
         const resourceHtml = `
-            <div class="resource-item bg-slate-50 p-4 rounded-lg border border-slate-200">
+            <div class="resource-item p-4 rounded-lg border border-slate-200">
                 <div class="flex justify-between items-center mb-3">
                     <h4 class="font-bold text-gray-600">Resource: ${type}</h4>
                     <button type="button" onclick="this.closest('.resource-item').remove()" class="text-gray-400 hover:text-red-500 transition-colors" title="Remove Resource">
@@ -66,11 +66,11 @@
                 <div class="space-y-4">
                     <div>
                         <label for="ResourceMaterials_${index}__Name" class="block text-sm font-medium text-gray-700 mb-1">Resource Name</label>
-                        <input type="text" name="ResourceMaterials[${index}].Name" id="ResourceMaterials_${index}__Name" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="e.g., Chapter 1 Slides">
+                        <input type="text" name="ResourceMaterials[${index}].Name" id="ResourceMaterials_${index}__Name" class="block w-full rounded-md bg-white py-2 px-3 text-sm text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20" placeholder="e.g., Intro to C">
                     </div>
                     <div>
-                        <label for="ResourceMaterials_${index}__Metadata" class="block text-sm font-medium text-gray-700 mb-1">Metadata (e.g., "15 pages", "10:32")</label>
-                        <input type="text" name="ResourceMaterials_${index}__Metadata" id="ResourceMaterials_${index}__Metadata" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="e.g., 15 pages or 10:32">
+                        <label for="ResourceMaterials_${index}__Metadata" class="block text-sm font-medium text-gray-700 mb-1">Metadata</label>
+                        <input type="text" name="ResourceMaterials_${index}__Metadata" id="ResourceMaterials_${index}__Metadata" class="block w-full rounded-md bg-white py-2 px-3 text-sm text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20" placeholder="e.g., 15 pg, 10:32 mins">
                     </div>
                     ${fileOrUrlInputHtml}
                 </div>
@@ -99,7 +99,7 @@
         if (file.size > MAX_SIZE_BYTES) {
             errorSpan.textContent = `File is too large. Maximum size is ${maxSizeMB}MB.`;
             errorSpan.classList.remove('hidden');
-            input.value = ''; 
+            input.value = '';
         }
     }
 </script>
