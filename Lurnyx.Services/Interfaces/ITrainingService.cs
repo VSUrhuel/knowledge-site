@@ -4,11 +4,19 @@ namespace Lurnyx.Services.Interfaces
 {
     public interface ITrainingService
     {
-        void AddTraining(TrainingViewModel model);
-        void UpdateTraining(TrainingViewModel model);
-        void DeleteTraining(int id);
-        TrainingViewModel GetTrainingById(int id);
-        List<TrainingViewModel> GetAllTrainings();
-        TrainingViewModel GetCreateViewModel();
+        // Create
+        Task AddTrainingAsync(TrainingViewModel model);
+
+        // Read
+        Task<TrainingViewModel> GetTrainingByIdAsync(int id);
+        Task<List<TrainingViewModel>> GetAllTrainingsAsync();
+        Task<TrainingViewModel> GetCreateViewModelAsync();
+
+        // Update
+        Task UpdateTrainingAsync(TrainingViewModel model);
+        Task IncrementViewCountAsync(int trainingId);
+
+        // Delete
+        Task DeleteTrainingAsync(int id);
     }
 }

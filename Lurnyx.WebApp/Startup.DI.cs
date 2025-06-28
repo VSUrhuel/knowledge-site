@@ -1,6 +1,6 @@
 ﻿using Lurnyx.Data;
 using Lurnyx.Data.Interfaces;
-using Lurnyx.Data.Interfaces.Training;
+using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Repositories;
 using Lurnyx.Infrastructure.Services;
 using Lurnyx.Services.Interfaces;

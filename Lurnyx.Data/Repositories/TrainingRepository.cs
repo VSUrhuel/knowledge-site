@@ -1,12 +1,7 @@
 using Lurnyx.Data.Interfaces;
-using Lurnyx.Data.Interfaces.Training;
+using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Lurnyx.Data.Repositories
 {
@@ -16,6 +11,14 @@ namespace Lurnyx.Data.Repositories
         {
         }
 
+        #region Create
+        public async Task AddTrainingAsync(Training training)
+        {
+            await this.GetDbSet<Training>().AddAsync(training);
+        }
+        #endregion
+
+        #region Read
         public IQueryable<Training> GetTrainings()
         {
             return this.GetDbSet<Training>()
@@ -27,52 +30,69 @@ namespace Lurnyx.Data.Repositories
             return this.GetDbSet<Training>()
                            .Where(t => t.DeletedAt == null)
                            .Include(t => t.TrainingCategory)
+                           .Include(t => t.Topics)
+                           .Include(t => t.Ratings) 
                            .Include(t => t.CreatedByUser)
-                           .Include(t => t.UpdatedByUser)
-                           .Include(t => t.Topics);
+                           .Include(t => t.UpdatedByUser);
         }
 
-        public Training GetTrainingById(int id)
+        public async Task<Training> GetTrainingByIdAsync(int id)
         {
-            return this.GetDbSet<Training>()
-                           .Where(t => t.Id == id && t.DeletedAt == null)
-                           .FirstOrDefault() ?? throw new InvalidOperationException(Resources.Messages.Errors.TrainingDoesNotExist);
+            var training = await this.GetDbSet<Training>()
+                           .FirstOrDefaultAsync(t => t.Id == id && t.DeletedAt == null);
+            
+            return training ?? throw new InvalidOperationException(Resources.Messages.Errors.TrainingDoesNotExist);
         }
 
-        public Training GetTrainingByIdWithDetails(int id)
+        public async Task<Training> GetTrainingByIdWithDetailsAsync(int id)
         {
-            return this.GetDbSet<Training>()
+            var training = await this.GetDbSet<Training>()
                            .Where(t => t.Id == id && t.DeletedAt == null)
                            .Include(t => t.TrainingCategory)
+                           .Include(t => t.Topics)
+                           .Include(t => t.Ratings) 
                            .Include(t => t.CreatedByUser)
                            .Include(t => t.UpdatedByUser)
-                           .Include(t => t.Topics)
-                           .FirstOrDefault() ?? throw new InvalidOperationException(Resources.Messages.Errors.TrainingDoesNotExist);
+                           .FirstOrDefaultAsync();
+
+            return training ?? throw new InvalidOperationException(Resources.Messages.Errors.TrainingDoesNotExist);
         }
 
-        public void AddTraining(Training training)
+         public async Task<bool> TrainingExistsAsync(string title)
         {
-            this.GetDbSet<Training>().Add(training);
+            var searchTitle = title.ToUpper();
+            return await this.GetDbSet<Training>()
+                       .AnyAsync(t => t.DeletedAt == null && t.Title.ToUpper() == searchTitle);
         }
+        #endregion
 
-        public bool TrainingExists(string title)
-        {
-            return this.GetDbSet<Training>().Any(t => (t.Title.ToLower()).Equals(title.ToLower()));
-        }
-
+        #region Update
         public void UpdateTraining(Training training)
         {
             this.GetDbSet<Training>().Update(training);
         }
 
-        public void DeleteTraining(int trainingId, int currentUserId)
+        public async Task IncrementViewCountAsync(int trainingId)
         {
-            var existingTraining = GetTrainingById(trainingId); 
-            existingTraining.DeletedAt = DateTime.UtcNow;
-            existingTraining.DeletedBy = currentUserId;
-            existingTraining.UpdatedAt = DateTime.UtcNow;
-            existingTraining.UpdatedBy = currentUserId;
-            this.GetDbSet<Training>().Update(existingTraining);
+            var training = await GetTrainingByIdAsync(trainingId);
+            if (training != null)
+            {
+                training.ViewCount++;
+                this.UpdateTraining(training);
+            }
         }
+        #endregion
+
+        #region Delete
+        public async Task DeleteTrainingAsync(int trainingId, int currentUserId)
+        {
+            var existingTraining = await GetTrainingByIdAsync(trainingId);
+            existingTraining.DeletedBy = currentUserId;
+            existingTraining.DeletedAt = DateTime.UtcNow;
+            existingTraining.UpdatedBy = currentUserId;
+            existingTraining.UpdatedAt = DateTime.UtcNow;
+            this.UpdateTraining(existingTraining);
+        }
+        #endregion
     }
 }

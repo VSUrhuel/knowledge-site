@@ -1,5 +1,5 @@
 ﻿using Lurnyx.Data.Interfaces;
-using Lurnyx.Data.Interfaces.Training;
+using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Models;
 
 namespace Lurnyx.Data.Repositories
@@ -31,7 +31,7 @@ namespace Lurnyx.Data.Repositories
 
         public bool TrainingCategoryExists(string name)
         {
-            return this.GetDbSet<TrainingCategory>().Any(tc => (tc.Name.ToLower()).Equals(name.ToLower()));
+            return this.GetDbSet<TrainingCategory>().Any(tc => tc.Name.ToLower().Equals(name.ToLower()));
         }
 
         // Update
@@ -44,10 +44,10 @@ namespace Lurnyx.Data.Repositories
         public void DeleteTrainingCategory(int trainingCategoryId, int currentUserId)
         {
             var existingCategory = GetTrainingCategoryById(trainingCategoryId);
-            existingCategory.UpdatedAt = DateTime.UtcNow;
-            existingCategory.UpdatedBy = currentUserId;
             existingCategory.DeletedBy = currentUserId;
             existingCategory.DeletedAt = DateTime.UtcNow;
+            existingCategory.UpdatedBy = currentUserId;
+            existingCategory.UpdatedAt = DateTime.UtcNow;
             this.GetDbSet<TrainingCategory>().Update(existingCategory);
         }
     }

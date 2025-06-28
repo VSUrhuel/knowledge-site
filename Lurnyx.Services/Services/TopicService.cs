@@ -1,14 +1,14 @@
 using AutoMapper;
-using Lurnyx.Data;
 using Lurnyx.Data.Interfaces;
-using Lurnyx.Data.Interfaces.Training;
+using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Models;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Resources.Helpers;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace Lurnyx.Services.Services
 {
@@ -21,9 +21,8 @@ namespace Lurnyx.Services.Services
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IFileStorageService _fileStorageService;
         private readonly int _currentUserId;
-        private readonly User _currentUser;
-        private readonly List<TrainingViewModel> _trainings;
 
         public TopicService(
             ITopicRepository topicRepository,
@@ -31,122 +30,135 @@ namespace Lurnyx.Services.Services
             IUserRepository userRepository,
             IMapper mapper,
             IUnitOfWork unitOfWork,
-            IHttpContextAccessor httpContextAccessor)
+            IHttpContextAccessor httpContextAccessor,
+            IFileStorageService fileStorageService)
         {
             _topicRepository = topicRepository ?? throw new ArgumentNullException(nameof(topicRepository));
             _trainingRepository = trainingRepository ?? throw new ArgumentNullException(nameof(trainingRepository));
             _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
             _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-            _httpContextAccessor = httpContextAccessor ?? throw new ArgumentNullException(nameof(httpContextAccessor));
             _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
-
+            _httpContextAccessor = httpContextAccessor ?? throw new ArgumentNullException(nameof(httpContextAccessor));
+            _fileStorageService = fileStorageService ?? throw new ArgumentNullException(nameof(fileStorageService));
             _currentUserId = GetCurrentUserId();
-            _currentUser = GetCurrentUser();
-            _trainings = _mapper.Map<List<TrainingViewModel>>(_trainingRepository.GetTrainings());
         }
         #endregion
 
-        #region Create
-        public void AddTopic(TopicViewModel model)
+        #region Private Helpers
+        private int GetCurrentUserId()
         {
-            if (TopicExists(model.Title))
+            var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
+            {
+                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
+            }
+            return currentUserId;
+        }
+        #endregion
+
+
+        #region Create
+        public async Task AddTopicAsync(TopicViewModel model)
+        {
+            if (await TopicExistsAsync(model.Title))
             {
                 throw new InvalidDataException(Resources.Messages.Errors.TopicExist);
             }
 
             var topic = _mapper.Map<Topic>(model);
+
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                var imageUrl = await _fileStorageService.UploadImageAsync(
+                    model.ImageFile,
+                    Enums.FolderName.TopicCoverImages.GetDescription());
+                topic.CoverImageUrl = imageUrl;
+            }
+
             topic.CreatedAt = DateTime.UtcNow;
             topic.UpdatedAt = DateTime.UtcNow;
             topic.CreatedBy = _currentUserId;
             topic.UpdatedBy = _currentUserId;
-            topic.UpdatedByUser = _currentUser;
-            topic.CreatedByUser = _currentUser;
 
-            _topicRepository.AddTopic(topic);
-            _unitOfWork.SaveChanges();
+            await _topicRepository.AddTopicAsync(topic);
+            await _unitOfWork.SaveChangesAsync();
         }
-
         #endregion
 
         #region Read
-        public TopicViewModel GetTopicById(int id)
+        public async Task<TopicViewModel> GetTopicByIdAsync(int id)
         {
-            var topic = _topicRepository.GetTopicByIdWithDetails(id);
-            if (topic == null) return null;
-
+            var topic = await _topicRepository.GetTopicByIdWithDetailsAsync(id);
             var vm = _mapper.Map<TopicViewModel>(topic);
+
             vm.Training = _mapper.Map<TrainingViewModel>(topic.Training);
-            vm.TrainingList = _trainings;
+            vm.ResourceMaterials = _mapper.Map<List<ResourceMaterialViewModel>>(topic.ResourceMaterials);
+
+            var trainings = await _trainingRepository.GetTrainings().ToListAsync();
+            vm.TrainingList = _mapper.Map<List<TrainingViewModel>>(trainings);
 
             return vm;
         }
 
-        public List<TopicViewModel> GetAllTopics()
+        public async Task<List<TopicViewModel>> GetAllTopicsAsync()
         {
-            var topics = _topicRepository.GetTopicsWithDetails().ToList();
-            var vmList = new List<TopicViewModel>();
-
-            foreach (var topic in topics)
-            {
-                var topicVm = _mapper.Map<TopicViewModel>(topic);
-                topicVm.Training = _mapper.Map<TrainingViewModel>(topic.Training);
-                topicVm.TrainingList = _trainings;
-                vmList.Add(topicVm);
-            }
-
+            var topics = await _topicRepository.GetTopicsWithDetails().ToListAsync();
+            var vmList = _mapper.Map<List<TopicViewModel>>(topics);
             return vmList;
         }
 
-        public TopicViewModel GetCreateViewModel()
+        public async Task<TopicViewModel> GetCreateViewModelAsync()
         {
+            var trainings = await _trainingRepository.GetTrainings().ToListAsync();
             return new TopicViewModel
             {
-                TrainingList = _trainings
+                TrainingList = _mapper.Map<List<TrainingViewModel>>(trainings)
             };
         }
-        public bool TopicExists(string title)
+
+        public async Task<bool> TopicExistsAsync(string title)
         {
-            return _topicRepository.TopicExists(title);
+            return await _topicRepository.TopicExistsAsync(title);
         }
         #endregion
 
         #region Update
-        public void UpdateTopic(TopicViewModel model)
+        public async Task UpdateTopicAsync(TopicViewModel model)
         {
-            var topic = _mapper.Map<Topic>(model);
+            var topic = await _topicRepository.GetTopicByIdAsync(model.Id);
+
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                var imageUrl = await _fileStorageService.UploadImageAsync(
+                    model.ImageFile,
+                    Enums.FolderName.TopicCoverImages.GetDescription());
+                topic.CoverImageUrl = imageUrl;
+            }
+
+            topic.Title = model.Title;
+            topic.Description = model.Description;
+            topic.Order = model.Order;
+            topic.DurationInMinutes = model.DurationInMinutes;
+            topic.TrainingId = model.TrainingId;
             topic.UpdatedAt = DateTime.UtcNow;
             topic.UpdatedBy = _currentUserId;
-            topic.UpdatedByUser = _currentUser;
 
             _topicRepository.UpdateTopic(topic);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
         }
 
-        public void DeleteTopic(int id)
+         public async Task IncrementViewCountAsync(int topicId)
         {
-            _topicRepository.DeleteTopic(id, _currentUserId);
-            _unitOfWork.SaveChanges();
+            await _topicRepository.IncrementViewCountAsync(topicId);
+            await _unitOfWork.SaveChangesAsync();
         }
         #endregion
 
-        #region Private Methods
-        private int GetCurrentUserId()
+        #region Delete
+        public async Task DeleteTopicAsync(int id)
         {
-            var userIdClaim = _httpContextAccessor.HttpContext?.User?
-                .FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
-
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
-            {
-                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-            }
-
-            return currentUserId;
-        }
-
-        private User GetCurrentUser()
-        {
-            return _userRepository.GetUserById(_currentUserId)
-                ?? throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
+            await _topicRepository.DeleteTopicAsync(id, _currentUserId);
+            await _unitOfWork.SaveChangesAsync();
         }
         #endregion
     }

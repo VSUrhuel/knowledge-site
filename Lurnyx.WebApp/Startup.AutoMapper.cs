@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using Lurnyx.Data.Models;
 using Lurnyx.Services.ServiceModels;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Lurnyx.WebApp
 {
@@ -18,43 +17,43 @@ namespace Lurnyx.WebApp
                 config.AddProfile(new AutoMapperProfileConfiguration());
             });
 
-            this._services.AddSingleton<IMapper>(sp => mapperConfiguration.CreateMapper());
+            this._services.AddSingleton(sp => mapperConfiguration.CreateMapper());
         }
 
         private class AutoMapperProfileConfiguration : Profile
         {
             public AutoMapperProfileConfiguration()
             {
+                // User Mappings
                 CreateMap<UserViewModel, User>();
                 CreateMap<User, UserViewModel>()
                     .ForMember(dest => dest.Password, opt => opt.Ignore())
                     .ForMember(dest => dest.ConfirmPassword, opt => opt.Ignore());
-                CreateMap<TrainingCategory, TrainingCategoryViewModel>();
-                CreateMap<TrainingCategoryViewModel, TrainingCategory>();
+
+                // Training Category Mappings
+                CreateMap<TrainingCategory, TrainingCategoryViewModel>().ReverseMap();
+
+                // Training Mappings
                 CreateMap<Training, TrainingViewModel>()
-                    .ForMember(dest => dest.CategoryName,
-                        opt => opt.MapFrom(src => ((src.TrainingCategoryId == null) ? "Unassigned" : src.TrainingCategory.Name)))
                     .ForMember(dest => dest.Author,
-                        opt => opt.MapFrom(src => $"{src.UpdatedByUser.LastName}, {src.UpdatedByUser.FirstName}"))
-                    .ForMember(dest => dest.TrainingCatgories,
-                        opt => opt.Ignore())
-                    .ForMember(dest => dest.Topics,
-                        opt => opt.MapFrom(src => src.Topics));
+                        opt => opt.MapFrom(src => (src.UpdatedByUser != null) ? $"{src.UpdatedByUser.LastName}, {src.UpdatedByUser.FirstName}" : "N/A"))
+                    .ForMember(dest => dest.CategoryList, opt => opt.Ignore());
 
+                // Training View Model Mappings
                 CreateMap<TrainingViewModel, Training>()
-                   .ForMember(dest => dest.UpdatedAt,
-                       opt => opt.MapFrom(_ => DateTime.UtcNow)) 
-                   .ForMember(dest => dest.Difficulty,
-                       opt => opt.MapFrom(src => src.Difficulty))
-                   .ForMember(dest => dest.IsFeatured,
-                       opt => opt.MapFrom(src => src.IsFeatured))
-                   .ForMember(dest => dest.UpdatedByUser,
-                       opt => opt.Ignore());
-                CreateMap<Topic, TopicViewModel>()
-                    .ForMember(dest => dest.TrainingId, opt => opt.MapFrom(src => src.Training.Id))
-                    .ForMember(dest => dest.Training, opt => opt.MapFrom(src => src.Training));
-                CreateMap<TopicViewModel, Topic>();
+                   .ForMember(dest => dest.CoverImageUrl, opt => opt.Ignore())
+                   .ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
+                   .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
+                   .ForMember(dest => dest.UpdatedByUser, opt => opt.Ignore())
+                   .ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(_ => DateTime.UtcNow))
+                   .ForMember(dest => dest.TrainingCategory, opt => opt.Ignore())
+                   .ForMember(dest => dest.Topics, opt => opt.Ignore());
 
+                // Topic Mappings
+                CreateMap<Topic, TopicViewModel>().ReverseMap();
+
+                // Resource Material Mappings
+                CreateMap<ResourceMaterial, ResourceMaterialViewModel>().ReverseMap();
             }
         }
     }

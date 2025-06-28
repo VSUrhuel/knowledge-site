@@ -1,13 +1,15 @@
+using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
-using AutoMapper;
-using Lurnyx.Data.Interfaces.Training;
-using Lurnyx.Services.ServiceModels;
 
 namespace Lurnyx.Services.ServiceModels
 {
     public class TopicViewModel
     {
         public int Id { get; set; }
+
+        [Display(Name = "Order Number")]
+        [Range(1, int.MaxValue, ErrorMessage = "Order must be a positive number.")]
+        [Required(ErrorMessage = "Order number is required.")]
         public int Order { get; set; }
 
         [Display(Name = "Topic Title")]
@@ -26,7 +28,12 @@ namespace Lurnyx.Services.ServiceModels
         public int DurationInMinutes { get; set; }
         public string CoverImageUrl { get; set; } = string.Empty;
 
-        [Display(Name = "Training Category")]
+        // The file validation is done in the view.
+        [Display(Name = "Image File")]
+        [DataType(DataType.Upload)]
+        public IFormFile ImageFile { get; set; }
+
+        [Display(Name = "Training")]
         public int TrainingId { get; set; }
         public int ViewCount { get; set; }
 
@@ -36,12 +43,10 @@ namespace Lurnyx.Services.ServiceModels
         [Display(Name = "Created At")]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-
         // Navigation Properties
-        public virtual TrainingViewModel Training { get; set; }
         public virtual UserViewModel UpdatedByUser { get; set; }
-
-        // List of available trainings for dropdown
+        public virtual TrainingViewModel Training { get; set; }
         public List<TrainingViewModel> TrainingList { get; set; } = new List<TrainingViewModel>();
+        public List<ResourceMaterialViewModel> ResourceMaterials { get; set; } = null;
     }
 }

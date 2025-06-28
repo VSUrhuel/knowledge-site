@@ -1,16 +1,14 @@
 using AutoMapper;
 using Lurnyx.Data.Interfaces;
-using Lurnyx.Data.Interfaces.Training;
+using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Models;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Resources.Helpers;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Lurnyx.Services.Services
 {
@@ -19,156 +17,165 @@ namespace Lurnyx.Services.Services
         #region Fields and Constructor
         private readonly ITrainingRepository _repository;
         private readonly ITrainingCategoryRepository _trainingCategoryRepository;
-        private readonly IUserRepository _userRepository;
         private readonly ITopicRepository _topicRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IFileStorageService _fileStorageService;
         private readonly int _currentUserId;
-        private readonly User _currentUser;
-        private readonly List<TrainingCategory> _trainingCategories;
 
         public TrainingService(
             ITrainingRepository repository,
             ITrainingCategoryRepository trainingCategoryRepository,
-            IUserRepository userRepository,
             ITopicRepository topicRepository,
             IUnitOfWork unitOfWork,
             IMapper mapper,
-            IHttpContextAccessor httpContextAccessor)
+            IHttpContextAccessor httpContextAccessor,
+            IFileStorageService fileStorageService)
         {
             _repository = repository;
             _trainingCategoryRepository = trainingCategoryRepository;
-            _userRepository = userRepository;
             _topicRepository = topicRepository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _fileStorageService = fileStorageService;
             _currentUserId = GetCurrentUserId();
-            _currentUser = GetCurrentUser();
-            _trainingCategories = _trainingCategoryRepository.GetTrainingCategories().ToList();
         }
         #endregion
 
         #region Create
-        public void AddTraining(TrainingViewModel model)
+        public async Task AddTrainingAsync(TrainingViewModel model)
         {
-            if (_repository.TrainingExists(model.Title))
+            if (await _repository.TrainingExistsAsync(model.Title))
             {
                 throw new InvalidDataException(Resources.Messages.Errors.TrainingDoesExist);
             }
 
             var training = _mapper.Map<Training>(model);
+
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                var imageUrl = await _fileStorageService.UploadImageAsync(
+                    model.ImageFile,
+                    Enums.FolderName.TrainingCoverImages.GetDescription());
+                training.CoverImageUrl = imageUrl;
+            }
+
             training.CreatedAt = DateTime.UtcNow;
             training.UpdatedAt = DateTime.UtcNow;
             training.CreatedBy = _currentUserId;
             training.UpdatedBy = _currentUserId;
-            training.UpdatedByUser = _currentUser;
-            training.TrainingCategoryId = model.TrainingCategoryId;
 
-            _repository.AddTraining(training);
-            _unitOfWork.SaveChanges();
+            await _repository.AddTrainingAsync(training);
+            await _unitOfWork.SaveChangesAsync();
         }
         #endregion
 
         #region Read
-        public List<TrainingViewModel> GetAllTrainings()
+        public async Task<List<TrainingViewModel>> GetAllTrainingsAsync()
         {
-            var trainings = _repository.GetTrainingsWithDetails().ToList();
+            var trainings = await _repository.GetTrainingsWithDetails().ToListAsync();
+            var viewModels = _mapper.Map<List<TrainingViewModel>>(trainings);
 
-            var trainingViewModels = _mapper.Map<List<TrainingViewModel>>(trainings);
-            trainingViewModels.ForEach(vm => vm.TrainingCatgories = _trainingCategories);
-
-            return trainingViewModels;
-        }
-
-        public TrainingViewModel GetTrainingById(int id)
-        {
-            var training = _repository.GetTrainingByIdWithDetails(id);
-            if (training == null)
+            foreach (var vm in viewModels)
             {
-                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
+                var sourceTraining = trainings.First(t => t.Id == vm.Id);
+                if (sourceTraining.Ratings != null && sourceTraining.Ratings.Any())
+                {
+                    vm.AverageRating = sourceTraining.Ratings.Average(r => r.Rating);
+                    vm.RatingCount = sourceTraining.Ratings.Count;
+                }
             }
 
-            var viewModel = _mapper.Map<TrainingViewModel>(training);
-            viewModel.TrainingCatgories = _trainingCategories;
+            return viewModels;
+        }
 
+        public async Task<TrainingViewModel> GetTrainingByIdAsync(int id)
+        {
+            var training = await _repository.GetTrainingByIdWithDetailsAsync(id);
+            var viewModel = _mapper.Map<TrainingViewModel>(training);
+
+            if (training.Ratings != null && training.Ratings.Any())
+            {
+                viewModel.AverageRating = training.Ratings.Average(r => r.Rating);
+                viewModel.RatingCount = training.Ratings.Count;
+            }
+
+            // Note: Assuming GetTrainingCategories() returns IQueryable
+            var categories = await _trainingCategoryRepository.GetTrainingCategories().ToListAsync();
+            viewModel.CategoryList = _mapper.Map<List<TrainingCategoryViewModel>>(categories);
             return viewModel;
         }
 
-        public TrainingViewModel GetCreateViewModel()
+        public async Task<TrainingViewModel> GetCreateViewModelAsync()
         {
-            var trainingViewModel = new TrainingViewModel();
-            trainingViewModel.TrainingCatgories = _trainingCategories;
-
-            return trainingViewModel;
+            // Note: Assuming GetTrainingCategories() returns IQueryable
+            var categories = await _trainingCategoryRepository.GetTrainingCategories().ToListAsync();
+            return new TrainingViewModel
+            {
+                CategoryList = _mapper.Map<List<TrainingCategoryViewModel>>(categories)
+            };
         }
         #endregion
 
         #region Update
-        public void UpdateTraining(TrainingViewModel model)
+        public async Task UpdateTrainingAsync(TrainingViewModel model)
         {
-            var training = _repository.GetTrainingById(model.Id);
-            if (training == null)
-            {
-                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
-            }
+            var training = await _repository.GetTrainingByIdAsync(model.Id);
 
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                var imageUrl = await _fileStorageService.UploadImageAsync(
+                    model.ImageFile,
+                    Enums.FolderName.TrainingCoverImages.GetDescription());
+                training.CoverImageUrl = imageUrl;
+            }
+            
             _mapper.Map(model, training);
             training.UpdatedAt = DateTime.UtcNow;
             training.UpdatedBy = _currentUserId;
-            training.UpdatedByUser = _currentUser;
-            training.TrainingCategoryId = model.TrainingCategoryId;
 
             _repository.UpdateTraining(training);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
+        }
+
+        public async Task IncrementViewCountAsync(int trainingId)
+        {
+            await _repository.IncrementViewCountAsync(trainingId);
+            await _unitOfWork.SaveChangesAsync();
         }
         #endregion
 
         #region Delete
-        public void DeleteTraining(int id)
+        public async Task DeleteTrainingAsync(int id)
         {
-            var training = _repository.GetTrainingByIdWithDetails(id);
-            if (training == null || training.DeletedAt != null)
-            {
-                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
-            }
+            var training = await _repository.GetTrainingByIdWithDetailsAsync(id);
 
-            if (training.Topics != null)
+            if (training.Topics != null && training.Topics.Any())
             {
-                foreach (var topics in training.Topics)
+                foreach (var topic in training.Topics.ToList())
                 {
-                    _topicRepository.DeleteTopic(topics.Id, _currentUserId);
-                    _unitOfWork.SaveChanges();
+                    // Note: Assuming ITopicRepository has an async DeleteTopicAsync method
+                    await _topicRepository.DeleteTopicAsync(topic.Id, _currentUserId);
                 }
             }
 
-            _repository.DeleteTraining(id, _currentUserId);
-            _unitOfWork.SaveChanges();
+            await _repository.DeleteTrainingAsync(id, _currentUserId);
+            await _unitOfWork.SaveChangesAsync();
         }
         #endregion
 
-        #region Private Methods
+        #region Helpers
         private int GetCurrentUserId()
         {
-            var userIdClaim = _httpContextAccessor.HttpContext?.User?
-                .FindFirst(ClaimTypes.NameIdentifier);
-
+            var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
             if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
             {
                 throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
             }
-
             return currentUserId;
         }
-
-        private User GetCurrentUser()
-        {
-            return _userRepository.GetUserById(_currentUserId)
-                ?? throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-        }
-
-
         #endregion
     }
 }

@@ -2,22 +2,17 @@ using AutoMapper;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
+using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
+    [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
     public class TrainingController : ControllerBase<HomeController>
     {
+        #region Fields & Constructor
         private readonly ITrainingService _trainingService;
 
         public TrainingController(
@@ -25,24 +20,75 @@ namespace Lurnyx.WebApp.Controllers.Admin
             ILoggerFactory loggerFactory,
             IConfiguration configuration,
             ITrainingService trainingService,
-            ITrainingCategoryService trainingCategoryService,
             IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
            _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
         }
+        #endregion
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        public IActionResult Index(int page = 1)
+        #region Create
+        public async Task<IActionResult> Create()
         {
             try
             {
-                var trainings = _trainingService.GetAllTrainings();
+                var model = await _trainingService.GetCreateViewModelAsync();
+                return View(model);
+            }
+            catch(Exception ex)
+            {
+                _logger.LogError(ex, "Error loading the Create Training page.");
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+         public async Task<IActionResult> Create(TrainingViewModel training)
+        {
+            if (!ModelState.IsValid)
+            {
+                var vm = await _trainingService.GetCreateViewModelAsync();
+                training.CategoryList = vm.CategoryList;
+                return View(training);
+            }   
+
+            try
+            {
+                await _trainingService.AddTrainingAsync(training);
+                TempData["ToastSuccess"] = $"Training '{training.Title}' created successfully";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                var vm = await _trainingService.GetCreateViewModelAsync();
+                training.CategoryList = vm.CategoryList;
+                return View(training);
+            }
+            catch (Exception ex)
+            {
+                this._logger.LogError(ex, "Error creating training.");
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                var vm = await _trainingService.GetCreateViewModelAsync();
+                training.CategoryList = vm.CategoryList;
+                return View(training);
+            }
+        }
+        #endregion
+
+        #region Read
+        public async Task<IActionResult> Index(int page = 1)
+        {
+            try
+            {
+                var trainings = await _trainingService.GetAllTrainingsAsync();
                 var paginatedTrainings = trainings
                     .Skip((page - 1) * Const.CardsPageSize)
                     .Take(Const.CardsPageSize)
                     .ToList();
 
-                var model = new Lurnyx.WebApp.Models.PaginationModel<TrainingViewModel>
+                var model = new PaginationModel<TrainingViewModel>
                 {
                     Items = paginatedTrainings,
                     CurrentPage = page,
@@ -52,122 +98,118 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
                 return View(model);
             }
-            catch
+            catch (Exception ex)
             {
-                TempData["ToastError"] = "Error loading trainings";
-                return RedirectToAction("Index");
+                _logger.LogError(ex, "Error loading trainings index page.");
+                TempData["ToastError"] = "An unexpected error occurred while loading trainings.";
+                return RedirectToAction(nameof(Index), "Dashboard", new { area = "Admin" });
             }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        public IActionResult Details(int id)
+        public async Task<IActionResult> Details(int id)
         {
             try
             {
-                var training = _trainingService.GetTrainingById(id);
+                await _trainingService.IncrementViewCountAsync(id);
+                var training = await _trainingService.GetTrainingByIdAsync(id);
                 return View(training);
             }
-            catch
+            catch (KeyNotFoundException)
             {
-                TempData["ToastError"] = "Error loading training details";
-                return RedirectToAction("Index");
+                return NotFound();
+            }
+            catch(Exception ex)
+            {
+                _logger.LogError(ex, "Error loading training details for ID {TrainingId}", id);
+                TempData["ToastError"] = "An unexpected error occurred.";
+                return RedirectToAction(nameof(Index));
             }
         }
+        #endregion
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        public IActionResult Create()
+        #region Update
+        public async Task<IActionResult> Edit(int id)
         {
             try
             {
-                var vm = _trainingService.GetCreateViewModel();
-                return View(vm);
-            }
-            catch
-            {
-                TempData["ToastError"] = "Error loading create form";
-                return RedirectToAction("Index");
-            }
-        }
-
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        [HttpPost]
-        public IActionResult Create(TrainingViewModel training)
-        {
-            try
-            {
-                _trainingService.AddTraining(training);
-                TempData["ToastSuccess"] = "Training created successfully";
-                return RedirectToAction("Index");
-            }
-            catch (InvalidDataException ex)
-            {
-                TempData["ToastError"] = ex.Message;
-            }
-            catch 
-            {
-                TempData["ToastError"] = "Error creating training";
-            }
-
-            return View(training);
-        }
-
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        public IActionResult Edit(int id)
-        {
-            try
-            {
-                var training = _trainingService.GetTrainingById(id);
+                var training = await _trainingService.GetTrainingByIdAsync(id);
                 return View(training);
             }
-            catch 
+            catch(KeyNotFoundException)
             {
-                TempData["ToastError"] = "Error loading training";
-                return RedirectToAction("Index");
+                return NotFound();
+            }
+            catch(Exception ex)
+            {
+                _logger.LogError(ex, "Error loading training for editing. ID: {TrainingId}", id);
+                TempData["ToastError"] = "An unexpected error occurred.";
+                return RedirectToAction(nameof(Index));
             }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
-        public IActionResult Edit(TrainingViewModel training)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, TrainingViewModel model)
         {
+            if (id != model.Id)
+            {
+                return BadRequest();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                var vm = await _trainingService.GetCreateViewModelAsync();
+                model.CategoryList = vm.CategoryList;
+                return View(model);
+            }
+            
             try
             {
-                _trainingService.UpdateTraining(training);
-                TempData["ToastSuccess"] = "Training updated successfully";
-                return RedirectToAction("Index");
+                await _trainingService.UpdateTrainingAsync(model);
+                TempData["ToastSuccess"] = "Training updated successfully.";
+                return RedirectToAction(nameof(Index));
             }
             catch (InvalidDataException ex)
             {
                 TempData["ToastError"] = ex.Message;
             }
-            catch 
+            catch (KeyNotFoundException)
             {
-                TempData["ToastError"] = "Error updating training";
+                return NotFound();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating training. ID: {TrainingId}", model.Id);
+                TempData["ToastError"] = "An unexpected error occurred while updating the training.";
             }
 
-            return View(training);
+            var errorVm = await _trainingService.GetCreateViewModelAsync();
+            model.CategoryList = errorVm.CategoryList;
+            return View(model);
         }
+        #endregion
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
+        #region Delete
         [HttpPost]
-        public IActionResult Delete(int id)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
         {
             try
             {
-                _trainingService.DeleteTraining(id);
-                TempData["ToastSuccess"] = "Training deleted successfully";
-                return RedirectToAction("Index");
+                await _trainingService.DeleteTrainingAsync(id);
+                TempData["ToastSuccess"] = "Training and its topics were deleted successfully.";
             }
-            catch (InvalidDataException ex)
+            catch (KeyNotFoundException)
             {
-                TempData["ToastError"] = ex.Message;
+                TempData["ToastError"] = "Training not found.";
             }
-            catch 
+            catch (Exception ex)
             {
-                TempData["ToastError"] = "Error deleting training";
+                _logger.LogError(ex, "Error deleting training. ID: {TrainingId}", id);
+                TempData["ToastError"] = "An unexpected error occurred while deleting the training.";
             }
-
-            return RedirectToAction("Index");
+            return RedirectToAction(nameof(Index));
         }
+        #endregion
     }
 }
