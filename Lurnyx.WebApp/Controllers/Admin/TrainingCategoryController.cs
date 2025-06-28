@@ -1,19 +1,15 @@
 using AutoMapper;
-using Lurnyx.WebApp.Mvc;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using System.Threading.Tasks;
-using System.IO;
-using static Lurnyx.Resources.Constants.Enums;
+using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
-using Lurnyx.Resources.Constants;
 using Lurnyx.WebApp.Models;
+using Lurnyx.WebApp.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
+    [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
     public class TrainingCategoryController : ControllerBase<HomeController>
     {
         private readonly ITrainingCategoryService _trainingCategoryService;
@@ -21,11 +17,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="httpContextAccessor"></param>
-        /// <param name="loggerFactory"></param>
-        /// <param name="configuration"></param>
-        /// <param name="localizer"></param>
-        /// <param name="mapper"></param>
         public TrainingCategoryController(IHttpContextAccessor httpContextAccessor,
                               ILoggerFactory loggerFactory,
                               IConfiguration configuration,
@@ -34,77 +25,165 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             _trainingCategoryService = trainingCategoryService;
         }
-        // GET: UserController
-        public IActionResult Index(int page = 1)
-        {
-            var trainingCategories = _trainingCategoryService.GetAllTrainingCategories();
-            var paginatedTrainingCategories = trainingCategories.Skip((page - 1) * Const.CardsPageSize).Take(Const.CardsPageSize).ToList();
 
-            var model = new PaginationModel<TrainingCategoryViewModel>
-            {
-                Items = paginatedTrainingCategories,
-                CurrentPage = page,
-                PageSize = Const.CardsPageSize,
-                TotalCount = trainingCategories.Count()
-            };
-            return View(model);
-        }
-
-        // GET: UserController/Details/5
-        public IActionResult Details(int id)
-        {
-            var trainingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
-            if (trainingCategory == null )
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            return View(trainingCategory);
-        }
-
-        // GET: UserController/Create
+        #region Create
         public IActionResult Create()
         {
-            var trainingCat = new TrainingCategoryViewModel();
-            return View(trainingCat);
-        }
-
-         // POST: UserController/Create
-        [HttpPost]
-
-        public IActionResult Create(TrainingCategoryViewModel trainingCategory)
-        {
-            _trainingCategoryService.AddTrainingCategory(trainingCategory);
-            return RedirectToAction(nameof(Index));
-        }
-
-         // GET: UserController/Edit/5
-        public IActionResult Edit(int id)
-        {
-            var trainingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
-            if (trainingCategory == null)
+            try
             {
+                var trainingCat = new TrainingCategoryViewModel();
+                return View(trainingCat);
+            }
+            catch 
+            {
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
-            return View(trainingCategory);
         }
 
         [HttpPost]
-        public IActionResult Edit(TrainingCategoryViewModel trainingCategory)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(TrainingCategoryViewModel trainingCategory)
         {
-            _trainingCategoryService.UpdateTrainingCategory(trainingCategory);
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                await _trainingCategoryService.AddTrainingCategory(trainingCategory);
+                TempData["ToastSuccess"] = $"Category '{trainingCategory.Name}' created successfully";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return View(trainingCategory); 
+            }
+            catch (Exception ex)
+            {
+                this._logger.LogError(ex, "Error creating training category.");
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                return View(trainingCategory);
+            }
         }
 
-        // POST: UserController/Delete/5
+        #endregion
+
+
+        #region Read
+        public IActionResult Index(int page = 1)
+        {
+            try
+            {
+                var trainingCategories = _trainingCategoryService.GetAllTrainingCategories();
+                var paginatedTrainingCategories = trainingCategories.Skip((page - 1) * Const.CardsPageSize).Take(Const.CardsPageSize).ToList();
+
+                var model = new PaginationModel<TrainingCategoryViewModel>
+                {
+                    Items = paginatedTrainingCategories,
+                    CurrentPage = page,
+                    PageSize = Const.CardsPageSize,
+                    TotalCount = trainingCategories.Count()
+                };
+                return View(model);
+            }
+            catch
+            {
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                return RedirectToAction("Index");
+            }
+        }
+
+        public IActionResult Details(int id)
+        {
+            try
+            {
+                var trainingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
+                return View(trainingCategory);
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                return RedirectToAction(nameof(Index));
+            }   
+        }
+
+        #endregion
+
+        #region Update
+        public IActionResult Edit(int id)
+        {
+            try
+            {
+                var trainingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
+                return View(trainingCategory);
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
+            catch 
+            {
+                TempData["ToastError"] = "Error occured. Please try again later";
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
         [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(TrainingCategoryViewModel trainingCategory)
+        {
+            try
+            {
+                // The service call is now awaited.
+                await _trainingCategoryService.UpdateTrainingCategory(trainingCategory);
+                TempData["ToastSuccess"] = $"Category '{trainingCategory.Name}' updated successfully";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                // Return to the view with the model to show validation errors.
+                return View(trainingCategory); 
+            }
+            catch(Exception ex) 
+            {
+                this._logger.LogError(ex, "Error updating training category.");
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                return View(trainingCategory);
+            }
+        }
+
+        #endregion
+
+        #region Delete
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Delete(int id)
         {
-            var existingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
-            if (existingCategory != null)
+            try
             {
-                _trainingCategoryService.DeleteTrainingCategory(id);
+                var existingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
+                _trainingCategoryService.DeleteTrainingCategory(id); 
+                TempData["ToastSuccess"] = $"Category '{existingCategory.Name}' deleted successfully";
+                return RedirectToAction(nameof(Index));
             }
-            return RedirectToAction(nameof(Index));
-        }    
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        #endregion
     }
 }

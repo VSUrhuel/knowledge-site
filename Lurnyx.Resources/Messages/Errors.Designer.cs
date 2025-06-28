@@ -61,6 +61,87 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Failed to retrieve public URL for the uploaded file..
+        /// </summary>
+        public static string FailedToGetPublicUrl {
+            get {
+                return ResourceManager.GetString("FailedToGetPublicUrl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File cannot be empty..
+        /// </summary>
+        public static string FileCannotBeEmpty {
+            get {
+                return ResourceManager.GetString("FileCannotBeEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File exceeds the size limit of {0}MB..
+        /// </summary>
+        public static string FileExceedsSizeLimit {
+            get {
+                return ResourceManager.GetString("FileExceedsSizeLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File upload failed..
+        /// </summary>
+        public static string FileUploadFailed {
+            get {
+                return ResourceManager.GetString("FileUploadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An error occurred. Please try again later!.
+        /// </summary>
+        public static string GenericError {
+            get {
+                return ResourceManager.GetString("GenericError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid file..
+        /// </summary>
+        public static string InvalidFile {
+            get {
+                return ResourceManager.GetString("InvalidFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid file extension..
+        /// </summary>
+        public static string InvalidFileExtension {
+            get {
+                return ResourceManager.GetString("InvalidFileExtension", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid image..
+        /// </summary>
+        public static string InvalidImage {
+            get {
+                return ResourceManager.GetString("InvalidImage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid MIME type..
+        /// </summary>
+        public static string InvalidMimeType {
+            get {
+                return ResourceManager.GetString("InvalidMimeType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Server error occured!.
         /// </summary>
         public static string ServerError {
@@ -70,7 +151,25 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Training category not found. It may have been deleted or is no longer in the system..
+        ///   Looks up a localized string similar to Topic does not exist..
+        /// </summary>
+        public static string TopicDoesNotExist {
+            get {
+                return ResourceManager.GetString("TopicDoesNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Topic with this title already exists..
+        /// </summary>
+        public static string TopicExist {
+            get {
+                return ResourceManager.GetString("TopicExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Training category does not exist..
         /// </summary>
         public static string TrainingCategoryDoesNotExist {
             get {
@@ -88,11 +187,47 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Training with this title already exists..
+        /// </summary>
+        public static string TrainingDoesExist {
+            get {
+                return ResourceManager.GetString("TrainingDoesExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Training does not exist.
+        /// </summary>
+        public static string TrainingDoesNotExist {
+            get {
+                return ResourceManager.GetString("TrainingDoesNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User does not exists!.
+        /// </summary>
+        public static string UserDoesNotExist {
+            get {
+                return ResourceManager.GetString("UserDoesNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to UserId already exists!.
         /// </summary>
         public static string UserExists {
             get {
                 return ResourceManager.GetString("UserExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User is not authenticated.
+        /// </summary>
+        public static string UserNotAuth {
+            get {
+                return ResourceManager.GetString("UserNotAuth", resourceCulture);
             }
         }
     }

@@ -1,15 +1,11 @@
 ﻿using AutoMapper;
 using Lurnyx.Services.Interfaces;
-using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using static Lurnyx.Resources.Constants.Enums;
 using Lurnyx.Resources.Constants;
 using UserViewModel = Lurnyx.Services.ServiceModels.UserViewModel;
+using Microsoft.AspNetCore.Authorization;
 namespace Lurnyx.WebApp.Controllers.Admin
 {
     public class UserController : ControllerBase<HomeController>
@@ -33,55 +29,79 @@ namespace Lurnyx.WebApp.Controllers.Admin
         }
 
         // GET: UserController
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Index(int page = 1)
-        {   
-            var users = _userService.GetAllUsers();
-
-            var paginatedUsers = users
-            .Skip((page - 1) * Const.PageSize)
-            .Take(Const.PageSize)
-            .ToList();
-
-            var model = new PaginationModel<UserViewModel>
+        {
+            try
             {
-                Items = paginatedUsers,
-                CurrentPage = page,
-                PageSize = Const.PageSize,
-                TotalCount = users.Count()
-            };
-            return View(model);
+                var users = _userService.GetUsersExceptSuperAdmin();
+
+                var paginatedUsers = users
+                .Skip((page - 1) * Const.PageSize)
+                .Take(Const.PageSize)
+                .ToList();
+
+                var model = new PaginationModel<UserViewModel>
+                {
+                    Items = paginatedUsers,
+                    CurrentPage = page,
+                    PageSize = Const.PageSize,
+                    TotalCount = users.Count()
+                };
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
         // GET: UserController/Details/5
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Details(int id)
         {
-            var user = _userService.GetUserById(id);
-            if (user == null)
+            try
             {
-                return RedirectToAction(nameof(Index));
+                var user = _userService.GetUserById(id);
+                return View(user);
             }
-            return View(user);
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
         // GET: UserController/Create
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Create()
         {
-            return View();
+            try
+            {
+                return View();
+            }
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
         // POST: UserController/Create
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Create(UserViewModel model)
         {
-            _userService.AddNewUser(model);
-            
             try
             {
+                _userService.AddNewUser(model);
                 return RedirectToAction(nameof(Index));
             }
-            catch
+            catch (Exception ex)
             {
-                return View(model);
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
             }
         }
 
@@ -89,15 +109,20 @@ namespace Lurnyx.WebApp.Controllers.Admin
         [HttpGet]
         public IActionResult Edit(int id)
         {
-            var user = _userService.GetUserById(id);
-            if (user == null)
+            try
             {
-                return RedirectToAction(nameof(Index)); 
+                var user = _userService.GetUserById(id);
+                return View(user);
             }
-            return View(user);
+            catch (Exception ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
         // POST: UserController/Edit/5
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Edit(int id, UserViewModel userViewModel)
         {
@@ -110,21 +135,16 @@ namespace Lurnyx.WebApp.Controllers.Admin
             {
                 return View(userViewModel);
             }
-        }  
+        }
 
         // POST: UserController/Delete/5
+        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         public IActionResult Delete(int id)
         {
             try
             {
-                var user = _userService.GetUserById(id);
-                if (user == null)
-                {
-                    return NotFound();
-                }
                 _userService.DeleteUser(id);
-
                 return RedirectToAction(nameof(Index));
             }
             catch

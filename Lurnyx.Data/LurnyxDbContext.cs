@@ -14,6 +14,7 @@ namespace Lurnyx.Data
         // By adding '= null!;', you are telling the compiler that these properties
         // will be initialized by Entity Framework Core and will not be null.
         public virtual DbSet<User> Users { get; set; } = null!;
+        public virtual DbSet<PasswordResetToken> PasswordResetTokens { get; set; } = null!;
 
         // For Trainings
         public virtual DbSet<TrainingCategory> TrainingCategories { get; set; } = null!;
@@ -48,6 +49,17 @@ namespace Lurnyx.Data
                 entity.Property(e => e.LastName).HasMaxLength(255);
                 entity.Property(e => e.ProfileImageUrl).HasMaxLength(255);
                 entity.Property(e => e.Role).IsRequired().HasConversion<string>().HasMaxLength(50);
+            });
+
+            // PasswordResetToken Configuration
+            modelBuilder.Entity<PasswordResetToken>(entity =>
+            {
+                entity.ToTable("PasswordResetToken");
+                entity.HasKey(e => e.Id);
+                entity.HasIndex(e => e.Token).IsUnique();
+                entity.Property(e => e.Token).IsRequired().HasMaxLength(255);;
+                entity.Property(e => e.UserEmail).IsRequired().HasMaxLength(255);;
+                entity.Property(e => e.ExpirationDate).IsRequired().HasColumnType("datetime2");
             });
 
             // TrainingCategory Configuration
@@ -106,9 +118,9 @@ namespace Lurnyx.Data
                 entity.ToTable("ResourceMaterial");
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Name).IsRequired().HasMaxLength(255);
-                entity.Property(e => e.FileAccessUrl).IsRequired();
-                entity.Property(e => e.FileType).IsRequired().HasMaxLength(50);
-                entity.Property(e => e.Metadata).HasMaxLength(8);
+                entity.Property(e => e.FileAccessUrl).HasMaxLength(255).IsRequired();
+                entity.Property(e => e.FileType).IsRequired().HasMaxLength(7);
+                entity.Property(e => e.Metadata).HasMaxLength(15);
                 entity.Property(e => e.FileSize).HasColumnType("integer");
                 
                 entity.HasIndex(e => e.TopicId).HasDatabaseName("idx_resource_topic");

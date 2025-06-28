@@ -9,7 +9,7 @@ namespace Lurnyx.Data.Models
         public string Title { get; set; } = string.Empty;
         public string? Description { get; set; }
         public TrainingDifficulty Difficulty { get; set; }
-        public int TrainingCategoryId { get; set; }
+        public int? TrainingCategoryId { get; set; }
         public int ViewCount { get; set; }
         public bool IsFeatured { get; set; }
 

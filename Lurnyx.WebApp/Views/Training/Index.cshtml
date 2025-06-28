@@ -1,259 +1,129 @@
-@model List<Lurnyx.WebApp.Models.TrainingViewModel>
+@using Lurnyx.WebApp.Models
+@using System.Web
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Manage Trainings";
 }
-
 <!-- Backdrop Blur Overlay -->
-<div id="modalBackdrop" class="hidden fixed inset-0 backdrop-blur-xs z-40"></div>
+<div id="modalBackdrop" class="hidden fixed inset-0 bg-black bg-opacity-30 backdrop-blur-sm z-40"></div>
 
 <!-- Delete Confirmation Modal -->
 <div id="popupModal" tabindex="-1" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div class="relative w-full max-w-lg">
-        <div class="relative bg-white rounded-xl shadow-xl p-6">
+        <form id="deleteForm" asp-action="Delete" asp-controller="Training" method="POST" class="relative bg-white rounded-xl shadow-xl p-6">
+             @Html.AntiForgeryToken()
+            <input type="hidden" id="trainingId" name="id" />
             <div class="flex items-center justify-between mb-4">
                 <h1 class="text-2xl font-bold text-gray-800">Delete Training </h1>
-                <button type="button" onclick="hideModal()"
-                    class="text-gray-400 hover:text-gray-500 rounded-full p-1 hover:bg-gray-100 transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+                <button type="button" onclick="hideModal()" class="text-gray-400 hover:text-gray-500 rounded-full p-1 hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-times"></i>
                 </button>
             </div>
-
-            <!-- Modal Content -->
             <div class="space-y-4">
                 <div class="flex flex-col items-center text-center">
-                    <div class="p-3 bg-red-100 rounded-full mb-3">
-                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                        </svg>
-                    </div>
+                    <div class="p-3 bg-red-100 rounded-full mb-3"><i class="fas fa-exclamation-triangle text-2xl text-red-600"></i></div>
                     <h3 class="text-xl font-medium text-gray-800">Are you sure?</h3>
-
-                    <p class="text-gray-600 text-md">You are about to delete the training "<span id="trainingName"
-                            class="font-bold text-gray-800"></span>". This action cannot be
-                        undone and will affect all
-                        associated topics.</p>
+                    <p class="text-gray-600 text-md">You are about to delete the training "<span id="modalTrainingName" class="font-bold text-gray-800"></span>".</p>
                 </div>
-
-                <!-- Training Details Card -->
-                <div
-                    class="w-full max-w-xl bg-white bg-opacity-90 rounded-xl border border-gray-300 p-4 flex gap-4 shadow-sm hover:shadow-md transition-shadow">
-                    <!-- Image -->
-                    <div class="flex-shrink-0">
-                        <img class="w-24 h-20 rounded-xl object-cover" src="https://placehold.co/95x84"
-                            alt="Category Name" />
-                    </div>
-
-                    <!-- Content -->
-                    <div class="flex-grow">
-                        <!-- Title -->
-                        <div class="flex items-center justify-between mb-2">
-                            <h3 id="trainingName"
-                                class="text-lg font-bold text-gray-700 mb-1 w-40 truncate overflow-ellipsis">C
-                                Programming
-                            </h3>
-                            <span id="trainingCategoryName"
-                                class="inline-block bg-[#bfdbf7]/90 text-gray-800 text-xs px-2 py-1 rounded-md w-36 text-center truncate overflow-ellipsis">
-                                Programming Languagesddfdfdf
-                            </span>
-
-                        </div>
-                        <!-- Description -->
-                        <p class="text-sm text-gray-700 mb-3 line-clamp-4" id="trainingDescription">
-                            Lorem ipsum dolor sit amet consectetur. Dictum massa et ac ut egestas iaculis malesuada.
-                        </p>
-
-
-                    </div>
-                </div>
-
                 <div class="max-w-xl bg-red-100 rounded-lg border border-red-300 p-4 flex items-start gap-3">
-
-                    <!-- Warning message -->
                     <div>
-                        <p class="text-red-800 font-bold mb-1">WARNING:
-                            <span class="text-red-800 font-normal">
-                                Deleting this training will also remove the topics under this training.
-                            </span>
-                        </p>
+                        <p class="text-red-800 font-bold">WARNING: <span class="font-normal">This will also delete all topics associated with this training. This action cannot be undone.</span></p>
                     </div>
                 </div>
-
-                <!-- Action Buttons -->
-                <form id="deleteForm" method="POST" action="@Url.Action("Delete", "TrainingCategory")"
-                    class="flex gap-3 mt-6">
-                    <input type="hidden" id="trainingId" name="id" value="" />
-                    <button type="button" onclick="hideModal()"
-                        class="flex-1 py-2.5 px-4 text-sm font-medium text-gray-700 bg-white rounded-lg border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all">
-                        Cancel
-                    </button>
-                    <button type="submit"
-                        class="flex-1 py-2.5 px-4 text-sm font-medium text-white bg-red-600 rounded-lg border border-transparent hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-all">
-                        Delete Training Category
-                    </button>
-                </form>
+                <div class="flex gap-3 mt-6">
+                    <button type="button" onclick="hideModal()" class="flex-1 py-2.5 px-4 text-sm font-medium text-gray-700 bg-white rounded-lg border border-gray-300 hover:bg-gray-50">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 px-4 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700">Delete Training</button>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 </div>
 
-
-<div class="container px-4 py-8 max-w-7xl">
-    <!-- Page Heading -->
-    <div class="flex justify-between items-center mb-1">
+<div class="container px-4 py-8 mx-auto max-w-7xl">
+    <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold text-gray-800">Manage Trainings</h1>
-        <button id="userMenuButton"
-            class="group flex items-center focus:outline-none transition-transform hover:scale-105">
-            <a href="@Url.Action("Create", "Training")"
-                class="flex items-center bg-[#1F7A8C] text-white px-5 py-2.5 rounded-lg shadow-md hover:bg-[#195b69] transition-all duration-300 hover:shadow-lg font-bold">
-                <i class="fas fa-plus mr-2"></i>
-                Add Training
-            </a>
-        </button>
+        <a href="@Url.Action("Create", "Training")" class="group flex items-center focus:outline-none transition-transform hover:scale-105">
+            <span class="flex items-center bg-[#1F7A8C] text-white px-5 py-2.5 rounded-lg shadow-md hover:bg-[#195b69] transition-all duration-300 hover:shadow-lg font-bold">
+                <i class="fas fa-plus mr-2"></i> Add Training
+            </span>
+        </a>
     </div>
-</div>
 
-<div class="bg-transparent shadow rounded-lg w-full max-w-7xl">
-    <div class="bg-transparent border-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
-        @foreach (var training in Model)
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @foreach (var training in Model.Items)
         {
-            <div
-                class="w-full bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                <!-- Card Image -->
+            <div class="w-full h-full bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col">
                 <div class="relative">
-                    <img class="w-full h-48 object-cover" src="https://placehold.co/400x250" alt="C Programming Course" />
-
-                    <!-- Dropdown Menu -->
-                    <button
-                        class="absolute top-3 right-3 bg-white/90 rounded-full w-8 h-8 flex items-center justify-center shadow-sm hover:bg-gray-100 transition-colors dropdown-button"
-                        data-dropdown="dropdownMenu-@training.Id">
-                        <div class="w-5 space-y-1">
-                            <span class="block h-0.5 bg-gray-600"></span>
-                            <span class="block h-0.5 bg-gray-600"></span>
-                            <span class="block h-0.5 bg-gray-600"></span>
+                    <img class="w-full h-48 object-cover" src="@(!string.IsNullOrEmpty(training.CoverImageUrl) ? training.CoverImageUrl : "https://placehold.co/400x250/EBF4F6/022B3A?text=No+Image")" alt="Cover for @training.Title" />
+                    <div class="absolute top-3 right-3">
+                        <button class="bg-white/90 rounded-full w-8 h-8 flex items-center justify-center shadow-sm hover:bg-gray-100 transition-colors dropdown-button" data-dropdown="dropdownMenu-@training.Id">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <div id="dropdownMenu-@training.Id" class="hidden absolute right-0 mt-2 z-10 w-28 bg-white rounded-md shadow-lg py-1 border border-gray-200">
+                            <a href="@Url.Action("Details", "Training", new { id = training.Id })" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"><i class="fas fa-eye w-5 mr-2 text-blue-500"></i>View</a>
+                            <a href="@Url.Action("Edit", "Training", new { id = training.Id })" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"><i class="fas fa-edit w-5 mr-2 text-green-500"></i>Edit</a>
+                            <button onclick="showModal('@training.Id', '@HttpUtility.JavaScriptStringEncode(training.Title)')" class="w-full text-left flex items-center px-4 py-2 text-sm text-red-600 hover:bg-gray-100"><i class="fas fa-trash-alt w-5 mr-2"></i>Delete</button>
                         </div>
-                    </button>
-
-                    <div id="dropdownMenu-@training.Id"
-                        class="hidden absolute right-3 top-11 z-10 w-28 bg-white rounded-md shadow-lg py-1 border border-gray-200">
-                        <a href="@Url.Action("Details", "Training", new { id = @training.Id })"
-                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                            <i class="fas fa-eye mr-2 text-blue-500"></i>View
-                        </a>
-                        <a href="@Url.Action("Edit", "Training", new { id = @training.Id })"
-                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                            <i class="fas fa-edit mr-2 text-green-500"></i>Edit
-                        </a>
-                        <a onclick="showModal('@training.Title', '', '@training.Description', '@training.Id')"
-                            class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
-                            <i class="fas fa-trash-alt mr-2"></i>Delete
-                        </a>
                     </div>
                 </div>
-
-                <!-- Card Content -->
-                <div class="px-5 py-4">
-                    <!-- Category Tag -->
+                <div class="px-5 py-4 flex flex-col flex-grow">
                     <div class="mb-3">
-                        <span class="inline-block bg-[#bfdbf7]/90 text-gray-800 text-xs px-2 py-1 rounded-md">
-                            @training.Title
+                        <span class="inline-block text-xs px-2 py-1 rounded-md @(training.TrainingCategory == null ? "bg-gray-200 text-gray-600" : "bg-[#bfdbf7]/90 text-gray-800")">
+                            @(training.TrainingCategory?.Name ?? "Unassigned")
                         </span>
                     </div>
-
-                    <!-- Title -->
                     <h3 class="text-lg font-bold text-gray-900 mb-1 uppercase">@training.Title</h3>
-
-                    <!-- Stats -->
                     <div class="flex justify-start space-x-5 mb-3">
-                        <div class="text-center">
-                            <p class="text-xl font-bold text-gray-800">4.8</p>
-                            <p class="text-xs text-gray-500">Rating (<span>5</span>)</p>
-                        </div>
-                        <div class="text-center">
-                            <p class="text-xl font-bold text-gray-800">@training.Topics.Count</p>
-                            <p class="text-xs text-gray-500">Topics</p>
-                        </div>
+                        <div class="text-center"><p class="text-xl font-bold text-gray-800">@training.AverageRating.ToString("0.0")</p><p class="text-xs text-gray-500">Rating (@training.RatingCount)</p></div>
+                        <div class="text-center"><p class="text-xl font-bold text-gray-800">@training.Topics.Count</p><p class="text-xs text-gray-500">@(training.Topics.Count == 1 ? "Topic" : "Topics")</p></div>
                     </div>
-
-                    <!-- Description -->
-                    <p class="text-sm text-gray-600 line-clamp-2 mb-4">
-                        @training.Description
-                    </p>
-
-                    <!-- Footer -->
-                    <div class="flex justify-between text-sm text-gray-500 border-t border-gray-200 pt-3">
-                        <div class="flex items-center">
-                            <i class="fas fa-user-tie mr-2 text-gray-400"></i>
-                            <span>@training.CreatedBy</span>
-                        </div>
-                        <div class="flex items-center">
-                            <i class="fas fa-calendar-week mr-2 text-gray-400"></i>
-                            <span>@training.UpdatedAt.ToString("MM/dd/yyyy")</span>
-                        </div>
+                    <p class="text-sm text-gray-600 line-clamp-2 mb-4 flex-grow">@training.Description</p>
+                    <div class="flex justify-between items-center text-sm text-gray-500 border-t border-gray-200 pt-3">
+                        <div class="flex items-center"><i class="fas fa-user-tie mr-2 text-gray-400"></i><span>@training.Author</span></div>
+                        <div class="flex items-center"><i class="fas fa-calendar-week mr-2 text-gray-400"></i><span>@training.UpdatedAt.ToString("MM/dd/yyyy")</span></div>
                     </div>
                 </div>
             </div>
         }
     </div>
+    
+    <partial name="_Pagination" model='new PaginationInfo { CurrentPage = Model.CurrentPage, TotalCount = Model.TotalCount, PageSize = Model.PageSize }' />
 </div>
 
+@section Scripts {
+<partial name="_ToastError" />
 <script>
-    // Reuse the same dropdown functionality from the categories page
-    document.querySelectorAll('.dropdown-button').forEach(button => {
-        button.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const dropdownId = this.getAttribute('data-dropdown');
-            const dropdownMenu = document.getElementById(dropdownId);
-
-            // Close all other dropdowns first
-            document.querySelectorAll('[id^="dropdownMenu"]').forEach(dropDown => {
-                if (!dropDown.classList.contains('hidden')) {
-                    dropDown.classList.add('hidden');
+    document.addEventListener('click', function (e) {
+        const dropdownButtons = document.querySelectorAll('.dropdown-button');
+        const dropdownMenus = document.querySelectorAll('[id^="dropdownMenu-"]');
+        let isClickInside = false;
+        dropdownButtons.forEach(button => {
+            if (button.contains(e.target)) {
+                isClickInside = true;
+                const dropdownId = button.getAttribute('data-dropdown');
+                const dropdownMenu = document.getElementById(dropdownId);
+                const isHidden = dropdownMenu.classList.contains('hidden');
+                dropdownMenus.forEach(menu => menu.classList.add('hidden'));
+                if (isHidden) {
+                    dropdownMenu.classList.remove('hidden');
                 }
-            });
-
-            dropdownMenu.classList.remove('hidden');
-        });
-    });
-
-    document.addEventListener('click', function () {
-        document.querySelectorAll('[id^="dropdownMenu"]').forEach(menu => {
-            menu.classList.add('hidden');
-        });
-    });
-
-    function showModal(trainingName, trainingCategory, trainingDescription, trainingId) {
-
-        // Set the training name and description in the modal
-        document.getElementById('trainingName').textContent = trainingName;
-        document.getElementById('trainingCategoryName').textContent = trainingCategory;
-        document.getElementById('trainingDescription').textContent = trainingDescription;
-
-        // Set the hidden input value for the training ID
-        document.getElementById('trainingId').value = trainingId;
-
-        // Show the modal and backdrop
-        document.getElementById('popupModal').classList.remove('hidden');
-        document.getElementById('modalBackdrop').classList.remove('hidden');
-        document.querySelectorAll('[id^="dropdownMenu"]').forEach(dropDown => {
-            if (!dropDown.classList.contains('hidden')) {
-                dropDown.classList.add('hidden');
             }
         });
+        if (!isClickInside) {
+            dropdownMenus.forEach(menu => menu.classList.add('hidden'));
+        }
+    });
+
+    function showModal(trainingId, trainingName) {
+        document.getElementById('modalTrainingName').textContent = trainingName;
+        document.getElementById('trainingId').value = trainingId;
+        document.getElementById('popupModal').classList.remove('hidden');
+        document.getElementById('modalBackdrop').classList.remove('hidden');
     }
 
     function hideModal() {
-        // Hide the modal and backdrop
         document.getElementById('popupModal').classList.add('hidden');
         document.getElementById('modalBackdrop').classList.add('hidden');
     }
-
-    document.getElementById('popupModal').addEventListener('click', function (event) {
-        if (event.target === this) {
-            hideModal();
-        }
-    });
 </script>
+}

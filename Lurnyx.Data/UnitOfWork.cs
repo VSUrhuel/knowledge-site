@@ -1,5 +1,4 @@
-﻿using System;
-using Lurnyx.Data.Interfaces;
+﻿using Lurnyx.Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Lurnyx.Data
@@ -32,6 +31,17 @@ namespace Lurnyx.Data
             Database.SaveChanges();
         }
 
+
+        /// <summary>
+        /// Saves the changes to database asynchronously
+        /// </summary>
+        /// <returns>The number of state entries written to the underlying database.</returns>
+        public async Task<int> SaveChangesAsync()
+        {
+            return await Database.SaveChangesAsync();
+        }
+
+
         /// <summary>
         /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
@@ -39,5 +49,6 @@ namespace Lurnyx.Data
         {
             Database.Dispose();
         }
+
     }
 }

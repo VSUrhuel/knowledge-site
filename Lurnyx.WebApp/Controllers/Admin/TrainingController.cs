@@ -1,119 +1,215 @@
 using AutoMapper;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
-using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using System.Threading.Tasks;
-using System.IO;
-using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
+    [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
     public class TrainingController : ControllerBase<HomeController>
     {
+        #region Fields & Constructor
+        private readonly ITrainingService _trainingService;
 
-        private static List<TrainingViewModel> _trainings = new List<TrainingViewModel>
+        public TrainingController(
+            IHttpContextAccessor httpContextAccessor,
+            ILoggerFactory loggerFactory,
+            IConfiguration configuration,
+            ITrainingService trainingService,
+            IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
-            new TrainingViewModel { Id = 1, Title = "Introduction to Programming", Description = "Learn the basics of programming.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CategoryName = "Programming", AverageRating = 4.5f, Difficulty = TrainingDifficulty.BEGINNER},
-            new TrainingViewModel { Id = 2, Title = "Advanced Data Science", Description = "Deep dive into data science techniques.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CategoryName = "Data Science", AverageRating = 4.8f, Difficulty = TrainingDifficulty.ADVANCED},
-            new TrainingViewModel { Id = 3, Title = "Web Development Essentials", Description = "Build modern web applications.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CategoryName = "Web Development", AverageRating = 4.2f, Difficulty = TrainingDifficulty.INTERMEDIATE},
-            new TrainingViewModel { Id = 4, Title = "Mobile App Development", Description = "Create mobile applications for Android and iOS.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CategoryName = "Mobile Development", AverageRating = 4.6f, Difficulty = TrainingDifficulty.INTERMEDIATE},
-            new TrainingViewModel { Id = 5, Title = "Machine Learning Basics", Description = "Learn the fundamentals of machine learning.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now,  CategoryName = "Machine Learning", AverageRating = 4.7f, Difficulty = TrainingDifficulty.BEGINNER}
-        };
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="httpContextAccessor"></param>
-        /// <param name="loggerFactory"></param>
-        /// <param name="configuration"></param>
-        /// <param name="localizer"></param>
-        /// <param name="mapper"></param>
-        public TrainingController(IHttpContextAccessor httpContextAccessor,
-                              ILoggerFactory loggerFactory,
-                              IConfiguration configuration,
-                              IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
-        {
-
+           _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
         }
-        // GET: UserController
-        public IActionResult Index()
-        {
+        #endregion
 
-            return View(_trainings);
-        }
-
-        // GET: UserController/Details/5
-        public IActionResult Details(int id)
+        #region Create
+        public async Task<IActionResult> Create()
         {
-            var training = _trainings.FirstOrDefault(t => t.Id == id);
-            if (training == null)
+            try
             {
+                var model = await _trainingService.GetCreateViewModelAsync();
+                return View(model);
+            }
+            catch(Exception ex)
+            {
+                _logger.LogError(ex, "Error loading the Create Training page.");
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
-            return View(training);
-        }
-
-        public IActionResult Create()
-        {
-            return View(new TrainingViewModel());
         }
 
         [HttpPost]
-        public IActionResult Create(TrainingViewModel training)
+        [ValidateAntiForgeryToken]
+         public async Task<IActionResult> Create(TrainingViewModel training)
         {
-            if(ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                training.Id = _trainings.Count+1;
-                training.CreatedAt = DateTime.Now;
-                training.UpdatedAt = DateTime.Now;
-                _trainings.Add(training);
-                return RedirectToAction("Index");
+                var vm = await _trainingService.GetCreateViewModelAsync();
+                training.CategoryList = vm.CategoryList;
+                return View(training);
+            }   
+
+            try
+            {
+                await _trainingService.AddTrainingAsync(training);
+                TempData["ToastSuccess"] = $"Training '{training.Title}' created successfully";
+                return RedirectToAction(nameof(Index));
             }
-            return View(training);
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+                var vm = await _trainingService.GetCreateViewModelAsync();
+                training.CategoryList = vm.CategoryList;
+                return View(training);
+            }
+            catch (Exception ex)
+            {
+                this._logger.LogError(ex, "Error creating training.");
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                var vm = await _trainingService.GetCreateViewModelAsync();
+                training.CategoryList = vm.CategoryList;
+                return View(training);
+            }
         }
-        public IActionResult Edit(int id)
+        #endregion
+
+        #region Read
+        public async Task<IActionResult> Index(int page = 1)
         {
-            var training = _trainings.FirstOrDefault(t => t.Id == id);
-            if (training == null)
+            try
+            {
+                var trainings = await _trainingService.GetAllTrainingsAsync();
+                var paginatedTrainings = trainings
+                    .Skip((page - 1) * Const.CardsPageSize)
+                    .Take(Const.CardsPageSize)
+                    .ToList();
+
+                var model = new PaginationModel<TrainingViewModel>
+                {
+                    Items = paginatedTrainings,
+                    CurrentPage = page,
+                    PageSize = Const.CardsPageSize,
+                    TotalCount = trainings.Count
+                };
+
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading trainings index page.");
+                TempData["ToastError"] = "An unexpected error occurred while loading trainings.";
+                return RedirectToAction(nameof(Index), "Dashboard", new { area = "Admin" });
+            }
+        }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            try
+            {
+                await _trainingService.IncrementViewCountAsync(id);
+                var training = await _trainingService.GetTrainingByIdAsync(id);
+                return View(training);
+            }
+            catch (KeyNotFoundException)
             {
                 return NotFound();
             }
-            return View(training);
+            catch(Exception ex)
+            {
+                _logger.LogError(ex, "Error loading training details for ID {TrainingId}", id);
+                TempData["ToastError"] = "An unexpected error occurred.";
+                return RedirectToAction(nameof(Index));
+            }
+        }
+        #endregion
+
+        #region Update
+        public async Task<IActionResult> Edit(int id)
+        {
+            try
+            {
+                var training = await _trainingService.GetTrainingByIdAsync(id);
+                return View(training);
+            }
+            catch(KeyNotFoundException)
+            {
+                return NotFound();
+            }
+            catch(Exception ex)
+            {
+                _logger.LogError(ex, "Error loading training for editing. ID: {TrainingId}", id);
+                TempData["ToastError"] = "An unexpected error occurred.";
+                return RedirectToAction(nameof(Index));
+            }
         }
 
-        // Saving of Image was not yet implemented for the meantime
         [HttpPost]
-        public IActionResult Edit(int id, TrainingViewModel training)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, TrainingViewModel model)
         {
-            if(ModelState.IsValid)
+            if (id != model.Id)
             {
-                var existingTraining = _trainings.FirstOrDefault(t => t.Id == id);
-                if(existingTraining != null)
-                {
-                    existingTraining.Title = training.Title;
-                    existingTraining.Description = training.Description;
-                    existingTraining.UpdatedAt = DateTime.Now;
-                    // Logic for saving the image is here
-                    return RedirectToAction("Index");
-                }
-                
+                return BadRequest();
             }
-            return View(training);
-        }
 
-        [HttpPost]
-        public IActionResult Delete(int id, TrainingViewModel training)
-        {
-            var existingTraining = _trainings.FirstOrDefault(t => t.Id == id);
-            if(existingTraining != null)
+            if (!ModelState.IsValid)
             {
-                _trainings.Remove(existingTraining);
+                var vm = await _trainingService.GetCreateViewModelAsync();
+                model.CategoryList = vm.CategoryList;
+                return View(model);
             }
-            return RedirectToAction("Index");
+            
+            try
+            {
+                await _trainingService.UpdateTrainingAsync(model);
+                TempData["ToastSuccess"] = "Training updated successfully.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating training. ID: {TrainingId}", model.Id);
+                TempData["ToastError"] = "An unexpected error occurred while updating the training.";
+            }
+
+            var errorVm = await _trainingService.GetCreateViewModelAsync();
+            model.CategoryList = errorVm.CategoryList;
+            return View(model);
         }
+        #endregion
+
+        #region Delete
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            try
+            {
+                await _trainingService.DeleteTrainingAsync(id);
+                TempData["ToastSuccess"] = "Training and its topics were deleted successfully.";
+            }
+            catch (KeyNotFoundException)
+            {
+                TempData["ToastError"] = "Training not found.";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting training. ID: {TrainingId}", id);
+                TempData["ToastError"] = "An unexpected error occurred while deleting the training.";
+            }
+            return RedirectToAction(nameof(Index));
+        }
+        #endregion
     }
-
 }

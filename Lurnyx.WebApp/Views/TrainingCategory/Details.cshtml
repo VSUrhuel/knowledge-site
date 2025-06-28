@@ -1,6 +1,7 @@
 @model Lurnyx.Services.ServiceModels.TrainingCategoryViewModel
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "View Training Category";
 }
 
 <div class="max-w-7xl mx-auto p-6 bg-white rounded-2xl shadow-md">
@@ -9,11 +10,8 @@
         <h1 class="text-3xl font-bold text-[#022b3a] mb-6">@Model.Name</h1>
         <a href="@Url.Action("Index", "TrainingCategory")"
             class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors flex items-center">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-            Back to List
+           @* Remove here the back icon, since there are instances where the user is not coming from the categroy list screen *@
+            View Training Category List
         </a>
     </div>
 
@@ -77,25 +75,27 @@
         </div>
     </div>
 
-    @* <div class="mt-8">
+    <div class="mt-8">
         <h3 class="text-2xl font-bold text-[#022b3a] mb-4">Trainings in this Category</h3>
 
-        <div class="space-y-3">
+        <div class="grid gap-y-2">
             @if (Model.Trainings != null && Model.Trainings.Any())
             {
                 foreach (var training in Model.Trainings)
                 {
-                    <div
-                        class="bg-white/90 rounded-xl border border-[#bfdbf7] p-4 flex items-center gap-4 hover:bg-[#f5f8ff] transition-colors">
-                        <div class="w-8 h-8 bg-[#e1e5f2] rounded-lg flex items-center justify-center">
-                            <i class="fa-solid fa-file text-[#022b3a]"></i>
+                    <a href="@Url.Action("Details", "Training", new { id = training.Id })">
+                        <div
+                            class="bg-white/90 rounded-xl border border-[#bfdbf7] p-4 flex items-center gap-4 hover:bg-[#f5f8ff] transition-colors ">
+                            <div class="w-8 h-8 bg-[#e1e5f2] rounded-lg flex items-center justify-center">
+                                <i class="fa-solid fa-book-open text-[#022b3a]"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-lg font-semibold text-[#022b3a]">@training.Title</h4>
+                                <p class="text-sm text-[#022b3a]/70">@training.Description</p>
+                            </div>
+
                         </div>
-                        <div class="flex-1">
-                            <h4 class="text-lg font-semibold text-[#022b3a]">@training.Title</h4>
-                            <p class="text-sm text-[#022b3a]/70">@training.Description</p>
-                        </div>
-                       
-                    </div>
+                    </a>
                 }
             }
             else
@@ -105,5 +105,10 @@
                 </div>
             }
         </div>
-    </div> *@
+    </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ToastError" />
+}

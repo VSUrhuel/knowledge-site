@@ -70,5 +70,27 @@ namespace Lurnyx.Resources.Constants
             INTERMEDIATE,
             ADVANCED
         }
+
+        /// <summary>
+        /// Defines the folder names used in cloud storage.
+        /// Using an enum prevents typos and centralizes storage paths.
+        /// </summary>
+        public enum FolderName
+        {
+            [Description("user-profile-images")]
+            UserProfileImages,
+
+            [Description("training-category-images")]
+            TrainingCategoryImages,
+
+            [Description("training-cover-images")]
+            TrainingCoverImages,
+
+            [Description("topic-cover-images")]
+            TopicCoverImages,
+
+            [Description("resource-materials")]
+            ResourceMaterials
+        }
     }
 }

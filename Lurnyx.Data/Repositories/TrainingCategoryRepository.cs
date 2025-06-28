@@ -1,11 +1,6 @@
 ﻿using Lurnyx.Data.Interfaces;
-using Lurnyx.Data.Interfaces.Training;
+using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Lurnyx.Data.Repositories
 {
@@ -14,7 +9,15 @@ namespace Lurnyx.Data.Repositories
         public TrainingCategoryRepository(IUnitOfWork unitOfWork) : base(unitOfWork)
         {
         }
+        // All defensive logic and error handling are implemented in the service layer, not here.
 
+        // Create
+         public void AddTrainingCategory(TrainingCategory trainingCategory)
+        {
+            this.GetDbSet<TrainingCategory>().Add(trainingCategory);
+        }
+
+        // Read
         public IQueryable<TrainingCategory> GetTrainingCategories()
         {
             var trainingCategories = this.GetDbSet<TrainingCategory>();
@@ -23,43 +26,29 @@ namespace Lurnyx.Data.Repositories
 
         public TrainingCategory GetTrainingCategoryById(int id)
         {
-            var trainingCategory = this.GetDbSet<TrainingCategory>().FirstOrDefault(tc => tc.Id == id) ?? throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
-            return trainingCategory;
-        }
-
-        public void AddTrainingCategory(TrainingCategory trainingCategory)
-        {
-            this.GetDbSet<TrainingCategory>().Add(trainingCategory);
+            return this.GetDbSet<TrainingCategory>().FirstOrDefault(tc => tc.Id == id && tc.DeletedAt == null) ?? throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
         }
 
         public bool TrainingCategoryExists(string name)
         {
-            return this.GetDbSet<TrainingCategory>().Any(tc => (tc.Name.ToLower()).Equals(name.ToLower()));
+            return this.GetDbSet<TrainingCategory>().Any(tc => tc.Name.ToLower().Equals(name.ToLower()));
         }
 
+        // Update
         public void UpdateTrainingCategory(TrainingCategory trainingCategory)
         {
-            var existingCategory = this.GetDbSet<TrainingCategory>().FirstOrDefault(tc => tc.Id == trainingCategory.Id);
-            if (existingCategory != null)
-            {
-                this.GetDbSet<TrainingCategory>().Update(trainingCategory);
-            }
-            else
-            {
-                throw new InvalidDataException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
-            }
+            this.GetDbSet<TrainingCategory>().Update(trainingCategory);
         }
 
+        // Delete
         public void DeleteTrainingCategory(int trainingCategoryId, int currentUserId)
         {
             var existingCategory = GetTrainingCategoryById(trainingCategoryId);
-            var userDeletedBy = this.GetDbSet<User>().FirstOrDefault(u => u.Id == currentUserId);
-            if (existingCategory != null)
-            {
-                existingCategory.DeletedAt = DateTime.UtcNow;
-                existingCategory.DeletedBy = currentUserId;
-                existingCategory.DeletedByUser = userDeletedBy;
-            }
+            existingCategory.DeletedBy = currentUserId;
+            existingCategory.DeletedAt = DateTime.UtcNow;
+            existingCategory.UpdatedBy = currentUserId;
+            existingCategory.UpdatedAt = DateTime.UtcNow;
+            this.GetDbSet<TrainingCategory>().Update(existingCategory);
         }
     }
 }

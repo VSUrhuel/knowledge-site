@@ -14,9 +14,12 @@ namespace Lurnyx.Data.Interfaces
         /// The database.
         /// </value>
         DbContext Database { get; }
+
         /// <summary>
         /// Saves the changes to database
         /// </summary>
         void SaveChanges();
+        
+        Task<int> SaveChangesAsync();
     }
 }

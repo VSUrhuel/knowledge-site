@@ -11,24 +11,19 @@
     @RenderSection("Styles", required: false)
 </head>
 
-<body class="h-full m-0 p-0 dark:bg-[#0F1B2E] bg-white">
-
+<body class="h-full m-0 p-0 dark:bg-[#0F1B2E] bg-white flex flex-col">
     @if (ViewBag.LoginView == true)
     {
-        <partial name="_Header" />
+        <header class="sticky top-0 z-50">
+            <partial name="_Header" />
+        </header>
     }
-    <div class="min-h-full">
-        <main>
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-t border-none dark:bg-[#0F1B2E] bg-white">
-        <div class="mx-auto max-w-7xl px-4 mt-4">
-            <p class="text-center text-sm dark:text-white text-black">@*Copyright*@ ©2025 Lurnyx - Knowledge Hub. All rights reserved.</p>
-        </div>
-    </footer>
+    <main class="flex-grow @(ViewBag.LoginView == true ? "pt-5" : "")">
+        @RenderBody()
+    </main>
 
+    <partial name="_Footer" />
 
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.js"></script>

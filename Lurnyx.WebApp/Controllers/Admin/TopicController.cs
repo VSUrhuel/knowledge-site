@@ -1,72 +1,217 @@
 using AutoMapper;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
-using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using System.Threading.Tasks;
-using System.IO;
-using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
+    [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
     public class TopicController : ControllerBase<HomeController>
     {
+        #region Fields and Constructor
+        private readonly ITopicService _topicService;
 
-        private static List<TopicViewModel> _topics = new List<TopicViewModel>
+        public TopicController(
+            IHttpContextAccessor httpContextAccessor,
+            ILoggerFactory loggerFactory,
+            IConfiguration configuration,
+            ITopicService topicService,
+            IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
-            new TopicViewModel { Id = 1, Title = "Introduction to Programming", Description = "Learn the basics of programming.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CreatedBy = 1, UpdatedBy = 1, TrainingId = 1 },
-            new TopicViewModel { Id = 2, Title = "Advanced Data Science", Description = "Deep dive into data science techniques.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CreatedBy = 1, UpdatedBy = 1, TrainingId = 2 },
-            new TopicViewModel { Id = 3, Title = "Web Development Essentials", Description = "Build modern web applications.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CreatedBy = 1, UpdatedBy = 1, TrainingId = 3 },
-            new TopicViewModel { Id = 4, Title = "Mobile App Development", Description = "Create mobile applications for Android and iOS.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CreatedBy = 1, UpdatedBy = 1, TrainingId = 4 },
-            new TopicViewModel { Id = 5, Title = "Machine Learning Basics", Description = "Learn the fundamentals of machine learning.", CoverImage = String.Empty, CreatedAt = DateTime.Now, UpdatedAt = DateTime.Now, CreatedBy = 1, UpdatedBy = 1, TrainingId = 5 }
-        };
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="httpContextAccessor"></param>
-        /// <param name="loggerFactory"></param>
-        /// <param name="configuration"></param>
-        /// <param name="localizer"></param>
-        /// <param name="mapper"></param>
-        public TopicController(IHttpContextAccessor httpContextAccessor,
-                              ILoggerFactory loggerFactory,
-                              IConfiguration configuration,
-                              IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
-        {
-
+            _topicService = topicService ?? throw new ArgumentNullException(nameof(topicService));
         }
+        #endregion
 
-        public IActionResult Index()
+        #region Create
+        public async Task<IActionResult> Create()
         {
-            return View();
-        }
-
-        public IActionResult Edit(int id)
-        {
-            var topic = _topics.FirstOrDefault(t => t.Id == id);
-            if (topic == null)
+            try
             {
+                var vm = await _topicService.GetCreateViewModelAsync();
+                return View(vm);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading the create topic form.");
+                TempData["ToastError"] = "An unexpected error occurred.";
                 return RedirectToAction(nameof(Index));
             }
-            return View(topic);
         }
 
-        public IActionResult Details(int id)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(TopicViewModel model)
         {
-            var topic = _topics.FirstOrDefault(t => t.Id == id);
-            if (topic == null)
+            if (!ModelState.IsValid)
             {
+                var createViewModel = await _topicService.GetCreateViewModelAsync();
+                model.TrainingList = createViewModel.TrainingList;
+                return View(model);
+            }
+
+            try
+            {
+                await _topicService.AddTopicAsync(model);
+                TempData["ToastSuccess"] = "Topic created successfully.";
                 return RedirectToAction(nameof(Index));
             }
-            return View(topic);
-        }  
-        
-        public IActionResult Create()
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error creating topic.");
+                TempData["ToastError"] = "An unexpected error occurred while creating the topic.";
+            }
+
+            var vm = await _topicService.GetCreateViewModelAsync();
+            model.TrainingList = vm.TrainingList;
+            return View(model);
+        }
+        #endregion
+
+        #region Read
+        public async Task<IActionResult> Index(int page = 1)
         {
-            return View(new TopicViewModel());
-        }   
+            try
+            {
+                var topics = await _topicService.GetAllTopicsAsync();
+                var paginatedTopics = topics
+                    .Skip((page - 1) * Const.CardsPageSize)
+                    .Take(Const.CardsPageSize)
+                    .ToList();
+
+                var model = new PaginationModel<TopicViewModel>
+                {
+                    Items = paginatedTopics,
+                    CurrentPage = page,
+                    PageSize = Const.CardsPageSize,
+                    TotalCount = topics.Count
+                };
+
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading topics index page.");
+                TempData["ToastError"] = "An unexpected error occurred while loading topics.";
+                return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
+            }
+        }
+
+         public async Task<IActionResult> Details(int id)
+        {
+            try
+            {
+                // Increment view count before fetching the topic details
+                await _topicService.IncrementViewCountAsync(id);
+                
+                var topic = await _topicService.GetTopicByIdAsync(id);
+                if (topic == null)
+                {
+                    TempData["ToastError"] = "Topic not found.";
+                    return RedirectToAction(nameof(Index));
+                }
+                return View(topic);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading topic details for ID {TopicId}", id);
+                TempData["ToastError"] = "An unexpected error occurred.";
+                return RedirectToAction(nameof(Index));
+            }
+        }
+        #endregion
+
+        #region Update
+        public async Task<IActionResult> Edit(int id)
+        {
+            try
+            {
+                var topic = await _topicService.GetTopicByIdAsync(id);
+                if (topic == null)
+                {
+                    TempData["ToastError"] = "Topic not found.";
+                    return RedirectToAction(nameof(Index));
+                }
+                return View(topic);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading topic for editing. ID: {TopicId}", id);
+                TempData["ToastError"] = "An unexpected error occurred.";
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, TopicViewModel model)
+        {
+            if (id != model.Id)
+            {
+                return BadRequest();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                var createViewModel = await _topicService.GetCreateViewModelAsync();
+                model.TrainingList = createViewModel.TrainingList;
+                return View(model);
+            }
+
+            try
+            {
+                await _topicService.UpdateTopicAsync(model);
+                TempData["ToastSuccess"] = "Topic updated successfully.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating topic. ID: {TopicId}", model.Id);
+                TempData["ToastError"] = "An unexpected error occurred while updating the topic.";
+            }
+            
+            var vm = await _topicService.GetCreateViewModelAsync();
+            model.TrainingList = vm.TrainingList;
+            return View(model);
+        }
+        #endregion
+
+        #region Delete
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            try
+            {
+                await _topicService.DeleteTopicAsync(id);
+                TempData["ToastSuccess"] = "Topic deleted successfully.";
+            }
+            catch (KeyNotFoundException)
+            {
+                TempData["ToastError"] = "Topic not found.";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting topic. ID: {TopicId}", id);
+                TempData["ToastError"] = "An unexpected error occurred while deleting the topic.";
+            }
+            return RedirectToAction(nameof(Index));
+        }
+        #endregion
     }
 }

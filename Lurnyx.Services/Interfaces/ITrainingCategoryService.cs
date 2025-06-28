@@ -1,20 +1,21 @@
 ﻿using Lurnyx.Services.ServiceModels;
-using Lurnyx.Data.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Lurnyx.Services.Interfaces
 {
     public interface ITrainingCategoryService
     {
-        void AddTrainingCategory(TrainingCategoryViewModel model);
-        void UpdateTrainingCategory(TrainingCategoryViewModel model);
-        void DeleteTrainingCategory(int id);
-        TrainingCategoryViewModel GetTrainingCategoryById(int id);
+        // Create
+        Task AddTrainingCategory(TrainingCategoryViewModel model);
+
         List<TrainingCategoryViewModel> GetAllTrainingCategories();
+        // Read
+        TrainingCategoryViewModel GetTrainingCategoryById(int id);
+
+        // Update
+        Task UpdateTrainingCategory(TrainingCategoryViewModel model);
+
+        // Delete
+        void DeleteTrainingCategory(int id);
 
     }
 }

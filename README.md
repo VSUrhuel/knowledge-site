@@ -60,7 +60,9 @@ The `appsettings.json` file contains secrets like your database connection strin
 1.  Navigate to the `Lurnyx.WebApp` folder.
 2.  Create a new file named `appsettings.json`.
 3.  Copy the entire content from `appsettings.Development.json` and paste it into your new `appsettings.json` file.
-4.  In the new `appsettings.json`, modify the `DefaultConnection` string to point to your SQL server instance, replacing `"YOUR_STRONG_PASSWORD_HERE"` with the `SA_PASSWORD` you set in the `docker-compose.yml` file.
+4.  Modify the necessary configuration sections as described below.
+
+### Database Connection
 
 **Example `DefaultConnection` for Docker users:**
 
@@ -71,6 +73,34 @@ The `appsettings.json` file contains secrets like your database connection strin
 ```
 
 > **Important:** Replace `YOUR_STRONG_PASSWORD_HERE` with the `SA_PASSWORD` set in the `docker-compose.yml` file.
+
+### Supabase and Email Configuration
+
+You must also fill in the credentials for file storage (Supabase) and email sending (Gmail SMTP).
+
+```base
+"SmtpSettings": {
+    "Server": "smtp.gmail.com",
+    "Port": 587,
+    "SenderName": "Lurnyx",
+    "SenderEmail": "your-email@gmail.com",
+    "Username": "your-email@gmail.com",
+    "Password": "your gmail app password"
+},
+ "Supabase": {
+    "ProjectName": "Lurnyx",
+    "DatabasePassword": "your-supabase-database-password",
+    "Url": "YOUR_SUPABASE_URL",
+    "ApiKey": "YOUR_SUPABASE_API_KEY",
+    "ImageBucketName": "lurnyx-images",
+    "FileBucketName": "lurnyx-files"
+  }
+
+```
+
+- Gmail App Password: To get a password for the SmtpSettings, you must enable 2-Factor Authentication on your Google Account and then generate an "App Password". Do not use your regular account password.
+
+- Supabase Credentials: Get your URL and public ApiKey from your Supabase project dashboard under Project Settings > API.
 
 ### 4. Apply Database Migrations
 
@@ -137,11 +167,13 @@ This project uses Tailwind CSS for styling. You'll need to install the npm packa
 
 The solution is divided into four main projects, promoting a clean separation of concerns.
 
+- **`Lurnyx.WebApp`**
+  - This is the main ASP.NET Core MVC project, containing the `Controllers` and `Views`. The controllers should be lightweight, acting as a bridge between the user interface and the `Lurnyx.Services` layer. All complex business logic should be delegated to the service layer.
+- **`Lurnyx.Infrastructure`**
+  - This project contains the concrete implementations for services that communicate with external systems. It implements the interfaces defined in the `Lurnyx.Services` project.
+- **`Lurnyx.Services`**
+  - This project contains the core business logic. It processes data and performs operations before sending data to or receiving it from the `Lurnyx.Data` repositories.
 - **`Lurnyx.Data`**
   - This project contains the repositories, database context (`LurnyxDbContext`), and other logic that interacts directly with the database. Repositories should only be used for data processing (CRUD operations).
 - **`Lurnyx.Resources`**
   - A dedicated project for storing messages, labels, and other resources used by the website. It serves as a centralized location for managing static content and localization strings.
-- **`Lurnyx.Services`**
-  - This project contains the core business logic. It processes data and performs operations before sending data to or receiving it from the `Lurnyx.Data` repositories.
-- **`Lurnyx.WebApp`**
-  - This is the main ASP.NET Core MVC project, containing the `Controllers` and `Views`. The controllers should be lightweight, acting as a bridge between the user interface and the `Lurnyx.Services` layer. All complex business logic should be delegated to the service layer.
