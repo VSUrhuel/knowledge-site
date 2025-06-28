@@ -2,20 +2,17 @@ using AutoMapper;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
+using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using System;
-using System.Linq;
-using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
+    [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
     public class TopicController : ControllerBase<HomeController>
     {
+        #region Fields and Constructor
         private readonly ITopicService _topicService;
 
         public TopicController(
@@ -27,19 +24,69 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             _topicService = topicService ?? throw new ArgumentNullException(nameof(topicService));
         }
+        #endregion
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        public IActionResult Index(int page = 1)
+        #region Create
+        public async Task<IActionResult> Create()
         {
             try
             {
-                var topics = _topicService.GetAllTopics();
+                var vm = await _topicService.GetCreateViewModelAsync();
+                return View(vm);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading the create topic form.");
+                TempData["ToastError"] = "An unexpected error occurred.";
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(TopicViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                var createViewModel = await _topicService.GetCreateViewModelAsync();
+                model.TrainingList = createViewModel.TrainingList;
+                return View(model);
+            }
+
+            try
+            {
+                await _topicService.AddTopicAsync(model);
+                TempData["ToastSuccess"] = "Topic created successfully.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error creating topic.");
+                TempData["ToastError"] = "An unexpected error occurred while creating the topic.";
+            }
+
+            var vm = await _topicService.GetCreateViewModelAsync();
+            model.TrainingList = vm.TrainingList;
+            return View(model);
+        }
+        #endregion
+
+        #region Read
+        public async Task<IActionResult> Index(int page = 1)
+        {
+            try
+            {
+                var topics = await _topicService.GetAllTopicsAsync();
                 var paginatedTopics = topics
                     .Skip((page - 1) * Const.CardsPageSize)
                     .Take(Const.CardsPageSize)
                     .ToList();
 
-                var model = new Lurnyx.WebApp.Models.PaginationModel<TopicViewModel>
+                var model = new PaginationModel<TopicViewModel>
                 {
                     Items = paginatedTopics,
                     CurrentPage = page,
@@ -49,108 +96,122 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
                 return View(model);
             }
-            catch
+            catch (Exception ex)
             {
-                TempData["ToastError"] = "Error loading topics";
-                return RedirectToAction(nameof(Index));
+                _logger.LogError(ex, "Error loading topics index page.");
+                TempData["ToastError"] = "An unexpected error occurred while loading topics.";
+                return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
             }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        public IActionResult Edit(int id)
+         public async Task<IActionResult> Details(int id)
         {
             try
             {
-                var topic = _topicService.GetTopicById(id);
+                // Increment view count before fetching the topic details
+                await _topicService.IncrementViewCountAsync(id);
+                
+                var topic = await _topicService.GetTopicByIdAsync(id);
                 if (topic == null)
                 {
-                    TempData["ToastError"] = "Topic not found";
+                    TempData["ToastError"] = "Topic not found.";
                     return RedirectToAction(nameof(Index));
                 }
                 return View(topic);
             }
-            catch
+            catch (Exception ex)
             {
-                TempData["ToastError"] = "Error loading topic for editing";
+                _logger.LogError(ex, "Error loading topic details for ID {TopicId}", id);
+                TempData["ToastError"] = "An unexpected error occurred.";
+                return RedirectToAction(nameof(Index));
+            }
+        }
+        #endregion
+
+        #region Update
+        public async Task<IActionResult> Edit(int id)
+        {
+            try
+            {
+                var topic = await _topicService.GetTopicByIdAsync(id);
+                if (topic == null)
+                {
+                    TempData["ToastError"] = "Topic not found.";
+                    return RedirectToAction(nameof(Index));
+                }
+                return View(topic);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading topic for editing. ID: {TopicId}", id);
+                TempData["ToastError"] = "An unexpected error occurred.";
                 return RedirectToAction(nameof(Index));
             }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
-        public IActionResult Edit(TopicViewModel model)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, TopicViewModel model)
         {
+            if (id != model.Id)
+            {
+                return BadRequest();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                var createViewModel = await _topicService.GetCreateViewModelAsync();
+                model.TrainingList = createViewModel.TrainingList;
+                return View(model);
+            }
+
             try
             {
-                _topicService.UpdateTopic(model);
-                TempData["ToastSuccess"] = "Topic updated successfully";
-                return RedirectToAction(nameof(Index), "Topic");
+                await _topicService.UpdateTopicAsync(model);
+                TempData["ToastSuccess"] = "Topic updated successfully.";
+                return RedirectToAction(nameof(Index));
             }
             catch (InvalidDataException ex)
             {
                 TempData["ToastError"] = ex.Message;
             }
-            catch
+            catch (KeyNotFoundException)
             {
-                TempData["ToastError"] = "Error updating topic";
+                return NotFound();
             }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating topic. ID: {TopicId}", model.Id);
+                TempData["ToastError"] = "An unexpected error occurred while updating the topic.";
+            }
+            
+            var vm = await _topicService.GetCreateViewModelAsync();
+            model.TrainingList = vm.TrainingList;
             return View(model);
         }
+        #endregion
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        public IActionResult Details(int id)
+        #region Delete
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
         {
             try
             {
-                var topic = _topicService.GetTopicById(id);
-                if (topic == null)
-                {
-                    TempData["ToastError"] = "Topic not found";
-                    return RedirectToAction(nameof(Index));
-                }
-                return View(topic);
+                await _topicService.DeleteTopicAsync(id);
+                TempData["ToastSuccess"] = "Topic deleted successfully.";
             }
-            catch
+            catch (KeyNotFoundException)
             {
-                TempData["ToastError"] = "Error loading topic details";
-                return RedirectToAction(nameof(Index));
+                TempData["ToastError"] = "Topic not found.";
             }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting topic. ID: {TopicId}", id);
+                TempData["ToastError"] = "An unexpected error occurred while deleting the topic.";
+            }
+            return RedirectToAction(nameof(Index));
         }
-
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        public IActionResult Create()
-        {
-            try
-            {
-                var vm = _topicService.GetCreateViewModel();
-                return View(vm);
-            }
-            catch
-            {
-                TempData["ToastError"] = "Error loading create form";
-                return RedirectToAction(nameof(Index));
-            }
-        }
-
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        [HttpPost]
-        public IActionResult Create(TopicViewModel model)
-        {
-            try
-            {
-                _topicService.AddTopic(model);
-                TempData["ToastSuccess"] = "Topic created successfully";
-                return RedirectToAction("Index");
-            }
-            catch (InvalidDataException ex)
-            {
-                TempData["ToastError"] = ex.Message;
-            }
-            catch
-            {
-                TempData["ToastError"] = "Error creating topic";
-            }
-            return View(model);
-        }
+        #endregion
     }
 }

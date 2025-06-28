@@ -1,12 +1,7 @@
 using Lurnyx.Data.Interfaces;
-using Lurnyx.Data.Interfaces.Training;
+using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Lurnyx.Data.Repositories
 {
@@ -16,6 +11,14 @@ namespace Lurnyx.Data.Repositories
         {
         }
 
+        #region Create
+        public async Task AddTopicAsync(Topic topic)
+        {
+            await this.GetDbSet<Topic>().AddAsync(topic);
+        }
+        #endregion
+
+        #region Read
         public IQueryable<Topic> GetTopics()
         {
             return this.GetDbSet<Topic>()
@@ -29,50 +32,64 @@ namespace Lurnyx.Data.Repositories
                        .Include(t => t.CreatedByUser)
                        .Include(t => t.UpdatedByUser)
                        .Include(t => t.Training)
-                       .Include(t => t.Training!.TrainingCategory);
+                            .ThenInclude(tr => tr!.TrainingCategory)
+                       .Include(t => t.ResourceMaterials); 
         }
 
-        public Topic GetTopicById(int id)
+        public async Task<Topic> GetTopicByIdAsync(int id)
         {
-            return this.GetDbSet<Topic>()
-                       .Where(t => t.Id == id && t.DeletedAt == null)
-                       .FirstOrDefault() ?? throw new InvalidOperationException(Resources.Messages.Errors.TopicDoesNotExist);
+            return await this.GetDbSet<Topic>()
+                       .FirstOrDefaultAsync(t => t.Id == id && t.DeletedAt == null)
+                       ?? throw new InvalidOperationException(Resources.Messages.Errors.TopicDoesNotExist);
         }
 
-        public Topic GetTopicByIdWithDetails(int id)
+        public async Task<Topic> GetTopicByIdWithDetailsAsync(int id)
         {
-            return this.GetDbSet<Topic>()
+            return await this.GetDbSet<Topic>()
                        .Where(t => t.Id == id && t.DeletedAt == null)
                        .Include(t => t.CreatedByUser)
                        .Include(t => t.UpdatedByUser)
                        .Include(t => t.Training)
-                       .Include(t => t.Training!.TrainingCategory)
-                       .FirstOrDefault() ?? throw new InvalidOperationException(Resources.Messages.Errors.TopicDoesNotExist);
+                            .ThenInclude(tr => tr!.TrainingCategory) 
+                       .Include(t => t.ResourceMaterials) 
+                       .FirstOrDefaultAsync()
+                       ?? throw new InvalidOperationException(Resources.Messages.Errors.TopicDoesNotExist);
         }
 
-        public void AddTopic(Topic topic)
+        public async Task<bool> TopicExistsAsync(string title)
         {
-            this.GetDbSet<Topic>().Add(topic);
+            var searchTitle = title.ToUpper();
+            return await this.GetDbSet<Topic>().AnyAsync(t => t.Title.ToUpper() == searchTitle && t.DeletedAt == null);
         }
+        #endregion
 
-        public bool TopicExists(string title)
-        {
-            return this.GetDbSet<Topic>().Any(t => (t.Title.ToLower()).Equals(title.ToLower()));
-        }
-
+        #region Update
         public void UpdateTopic(Topic topic)
         {
             this.GetDbSet<Topic>().Update(topic);
         }
 
-        public void DeleteTopic(int topicId, int currentUserId)
+        public async Task IncrementViewCountAsync(int topicId)
         {
-            var topic = this.GetTopicByIdWithDetails(topicId);
+            var topic = await GetTopicByIdAsync(topicId);
+            if (topic != null)
+            {
+                topic.ViewCount++;
+                this.UpdateTopic(topic);
+            }
+        }
+        #endregion
+
+        #region Delete
+        public async Task DeleteTopicAsync(int topicId, int currentUserId)
+        {
+            var topic = await this.GetTopicByIdAsync(topicId);
             topic.DeletedAt = DateTime.UtcNow;
             topic.DeletedBy = currentUserId;
             topic.UpdatedAt = DateTime.UtcNow;
             topic.UpdatedBy = currentUserId;
             this.UpdateTopic(topic);
         }
+        #endregion
     }
 }

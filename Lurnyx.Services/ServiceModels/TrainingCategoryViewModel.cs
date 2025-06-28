@@ -24,7 +24,6 @@ namespace Lurnyx.Services.ServiceModels
         [DataType(DataType.Upload)]
         public IFormFile ImageFile { get; set; }
 
-
         [Display(Name = "Training Count")]
         [Range(0, int.MaxValue, ErrorMessage = "Training count cannot be a negative number.")]
         public int TrainingCount { get; set; } = 0;

@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
+    [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
     public class TrainingCategoryController : ControllerBase<HomeController>
     {
         private readonly ITrainingCategoryService _trainingCategoryService;
@@ -26,7 +27,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
         }
 
         #region Create
-
         public IActionResult Create()
         {
             try
@@ -41,14 +41,12 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(TrainingCategoryViewModel trainingCategory)
         {
             try
             {
-                // The service call is now awaited.
                 await _trainingCategoryService.AddTrainingCategory(trainingCategory);
                 TempData["ToastSuccess"] = $"Category '{trainingCategory.Name}' created successfully";
                 return RedirectToAction(nameof(Index));
@@ -56,7 +54,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (InvalidDataException ex)
             {
                 TempData["ToastError"] = ex.Message;
-                // Return to the view with the model to show validation errors.
                 return View(trainingCategory); 
             }
             catch (Exception ex)
@@ -71,8 +68,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
 
         #region Read
-
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Index(int page = 1)
         {
             try
@@ -96,7 +91,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Details(int id)
         {
             try
@@ -119,8 +113,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
         #endregion
 
         #region Update
-
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         public IActionResult Edit(int id)
         {
             try
@@ -140,7 +132,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(TrainingCategoryViewModel trainingCategory)
@@ -169,7 +160,6 @@ namespace Lurnyx.WebApp.Controllers.Admin
         #endregion
 
         #region Delete
-
         [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         [ValidateAntiForgeryToken]

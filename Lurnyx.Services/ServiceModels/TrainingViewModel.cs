@@ -1,12 +1,6 @@
-using Lurnyx.Data.Models;
-using Lurnyx.Data.Repositories;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Diagnostics.CodeAnalysis;
 using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.Services.ServiceModels
@@ -25,27 +19,19 @@ namespace Lurnyx.Services.ServiceModels
 
         [Display(Name = "Cover Image URL")]
         [Url(ErrorMessage = "Invalid URL format.")]
-        public string CoverImageUrl { get; set; } = string.Empty;
+        public string CoverImageUrl { get; set; } = null;
 
+        // The file validation is done in the view.
+        [Display(Name = "Image File")]
         [DataType(DataType.Upload)]
-        [FileExtensions(Extensions = "png,jpg,jpeg", ErrorMessage = "Please upload a valid image file (PNG, JPG)")]
         public IFormFile ImageFile { get; set; }
 
         [Display(Name = "Training Difficulty")]
         [Required(ErrorMessage = "Training Difficulty is required.")]
         public TrainingDifficulty Difficulty { get; set; }
-
-        [Required(ErrorMessage = "Training Category is required.")]
-        [Range(1, int.MaxValue, ErrorMessage = "Training Category must be avalid ID.")]
-
-        [Display(Name = "Training Category")]
-        public int TrainingCategoryId { get; set; }
-
-        [Display(Name = "Training Category Name")]
-        [StringLength(100, ErrorMessage = "Category name cannot exceed 100 characters.")]
-        [Required(ErrorMessage = "Category name is required.")]
-        public string CategoryName { get; set; } = string.Empty;
-
+        
+        [Display(Name = "Featured")]
+        public bool IsFeatured { get; set; }
 
         [Display(Name = "View Count")]
         [Range(0, int.MaxValue, ErrorMessage = "View count cannot be a negative number.")]
@@ -53,35 +39,37 @@ namespace Lurnyx.Services.ServiceModels
 
         [Display(Name = "Rating Count")]
         [Range(0, int.MaxValue, ErrorMessage = "Rating count cannot be a negative number.")]
-        public int RatingCount { get; set; } = 0;
 
         public string Author { get; set; } = string.Empty;
+
+        // Auditing Properties
+        [Display(Name = "Created By")]
+        [Range(1, int.MaxValue, ErrorMessage = "Created By must be a valid user ID.")]
+        public int? CreatedBy { get; set; }
+        [Display(Name = "Created At")]
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+
+        [Display(Name = "Updated By")]
+        [Range(1, int.MaxValue, ErrorMessage = "Updated By must be a valid user ID.")]
+        public int? UpdatedBy { get; set; }
+        [Display(Name = "Updated At")]
+        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+
+        public int RatingCount { get; set; } = 0;
 
         [Display(Name = "Average Rating")]
         [Range(0.0, 5.0, ErrorMessage = "Average rating must be between 0.0 and 5.0.")]
         public double AverageRating { get; set; } = 0.0;
 
-        [Display(Name = "Featured")]
-        [Required(ErrorMessage = "Featured status is required.")]
-        public bool IsFeatured { get; set; }
+        // Foreign Key & Navigation Properties
+        [Display(Name = "Training Category")]
+        public int? TrainingCategoryId { get; set; }
 
-        public List<TrainingCategory> TrainingCatgories { get; set; } 
-
-        [Display(Name = "Updated At")]
-        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
-
-        [Display(Name = "Updated By")]
-        [Range(1, int.MaxValue, ErrorMessage = "Updated By must be a valid user ID.")]
-        public int UpdatedBy { get; set; }
-
-        [Display(Name = "Created At")]
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-        [Display(Name = "Created By")]
-        [Range(1, int.MaxValue, ErrorMessage = "Created By must be a valid user ID.")]
-        public int CreatedBy { get; set; }
+        public virtual TrainingCategoryViewModel TrainingCategory { get; set; }
+        
+        public List<TrainingCategoryViewModel> CategoryList { get; set; } = new List<TrainingCategoryViewModel>();
 
         public List<TopicViewModel> Topics { get; set; } = new List<TopicViewModel>();
-
     }
 }

@@ -118,9 +118,9 @@ namespace Lurnyx.Data
                 entity.ToTable("ResourceMaterial");
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Name).IsRequired().HasMaxLength(255);
-                entity.Property(e => e.FileAccessUrl).IsRequired();
-                entity.Property(e => e.FileType).IsRequired().HasMaxLength(50);
-                entity.Property(e => e.Metadata).HasMaxLength(8);
+                entity.Property(e => e.FileAccessUrl).HasMaxLength(255).IsRequired();
+                entity.Property(e => e.FileType).IsRequired().HasMaxLength(7);
+                entity.Property(e => e.Metadata).HasMaxLength(15);
                 entity.Property(e => e.FileSize).HasColumnType("integer");
                 
                 entity.HasIndex(e => e.TopicId).HasDatabaseName("idx_resource_topic");
