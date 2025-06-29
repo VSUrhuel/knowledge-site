@@ -5,10 +5,8 @@
     ViewData["Title"] = "Training Categories";
 }
 
-
 <!-- Backdrop Blur Overlay -->
 <div id="modalBackdrop" class="hidden fixed inset-0 backdrop-blur-xs z-40"></div>
-
 <!-- Delete Confirmation Modal -->
 <div id="popupModal" tabindex="-1" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div class="relative w-full max-w-lg">
@@ -192,7 +190,6 @@
                 const dropdownId = this.getAttribute('data-dropdown');
                 const dropdownMenu = document.getElementById(dropdownId);
 
-                // Close all other dropdowns first
                 document.querySelectorAll('[id^="dropdownMenu"]').forEach(dropDown => {
                     if (!dropDown.classList.contains('hidden')) {
                         dropDown.classList.add('hidden');
@@ -219,7 +216,6 @@
                 }
             });
 
-
             document.getElementById('trainingCategoryName').textContent = trainingCategoryName;
             document.getElementById('trainingCategoryDescription').textContent = trainingCategoryDescription;
 
@@ -233,15 +229,5 @@
             document.getElementById('popupModal').classList.add('hidden');
             document.getElementById('modalBackdrop').classList.add('hidden');
         }
-
-        document.getElementById('popupModal').addEventListener('click', function (event) {
-            if (event.target === this) {
-                hideModal();
-            }
-        });
-
-
-
-
     </script>
 }
