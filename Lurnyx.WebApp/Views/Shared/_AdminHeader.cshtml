@@ -1,17 +1,6 @@
 ﻿<!-- Admin Header -->
 <header class="container sticky top-0 z-10 bg-white border-b border-gray-200">
     <div class="flex items-center justify-between px-6 py-3">
-        @* <!-- Search Bar -->
-        <div class="flex-1 max-w-md mr-4">
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                    <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
-                </div>
-                <input type="text"
-                    class="w-full py-2 pl-10 pr-4 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
-                    placeholder="Search...">
-            </div>
-        </div> *@
 
         <!-- Left Side - Logo and Title -->
         <div class="flex items-center space-x-4">
@@ -48,39 +37,10 @@
                     </button>
                 </form>
             </div>
-
-            @* <!-- User Dropdown -->
-            <div class="relative right-3 ml-3">
-                <button id="userMenuButton" class="flex items-center space-x-2 focus:outline-none">
-                    <a href="" class="bg-[#022B3A] text-white px-4 py-2 rounded hover:bg-blue-700">
-                        <i class="fas fa-plus mr-2"></i>Sign Out
-                    </a>
-                </button>
-
-                <!-- Dropdown Menu -->
-                <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-20 border border-gray-200">
-                    <div class="px-4 py-2 border-b border-gray-100">
-                        <p class="text-sm text-gray-700">Signed in as</p>
-                        <p class="text-sm font-medium text-gray-900">admin@example.com</p>
-                    </div>
-                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                        <i class="fa-regular fa-user mr-2"></i> Profile
-                    </a>
-                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                        <i class="fa-solid fa-gear mr-2"></i> Settings
-                    </a>
-                    <form asp-area="Identity" asp-page="/Account/Logout" method="post">
-                        <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
-                            <i class="fa-solid fa-arrow-right-from-bracket mr-2"></i> Sign out
-                        </button>
-                    </form>
-                </div>
-            </div> *@
         </div>
     </div>
 </header>
 
-<!-- JavaScript for Real-time Clock -->
 <script>
     function updateDateTime() {
         const now = new Date();
@@ -95,10 +55,7 @@
         document.getElementById('currentDateTime').textContent =
             now.toLocaleString('en-US', options);
     }
-    console.log('hello');
     // Update immediately and then every minute
     updateDateTime();
     setInterval(updateDateTime, 60000);
-
-
 </script>

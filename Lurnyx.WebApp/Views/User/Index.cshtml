@@ -6,12 +6,11 @@
     ViewData["Title"] = "User Accounts";
 }
 
-
 <!-- Backdrop Blur Overlay -->
 <div id="modalBackdrop" class="hidden fixed inset-0 backdrop-blur-xs z-40"></div>
-
 <!-- Delete Confirmation Modal -->
-<div id="popupModal" tabindex="-1" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+<div id="popupModal" tabindex="-1" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+    data-modal-backdrop="static">
     <div class="relative w-full max-w-lg">
         <div class="relative bg-white rounded-xl shadow-xl p-6">
             <!-- Modal Header -->
@@ -180,62 +179,49 @@
 
     <partial name="_Pagination" model="paginationInfo" />
 </div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ToastError" />
 
-<script>
-
-    // JavaScript functions remain the same
-    function toggleDropdown(button) {
-        document.querySelectorAll('#dropdownMenu').forEach(menu => {
-            if (!menu.classList.contains('hidden')) {
-                menu.classList.add('hidden');
-            }
-        });
-
-        // Toggle current dropdown
-        const menu = button.closest('.relative').querySelector('#dropdownMenu');
-        menu.classList.remove('hidden');
-    }
-
-    document.addEventListener('click', function (e) {
-        if (!e.target.closest('.relative')) {
+    <script>
+        function toggleDropdown(button) {
             document.querySelectorAll('#dropdownMenu').forEach(menu => {
-                menu.classList.add('hidden');
-                document.getElementById('modalBackdrop').classList.add('hidden');
+                if (!menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                }
             });
+            const menu = button.closest('.relative').querySelector('#dropdownMenu');
+            menu.classList.remove('hidden');
         }
-    });
 
-    function showDeleteModal(userId, fullName, userIdDisplay, email, role) {
-        document.getElementById('userToDelete').textContent = fullName;
-        document.getElementById('userId').value = userId;
-        document.getElementById('userIdDisplay').textContent = userIdDisplay;
-        document.getElementById('userEmailDisplay').textContent = email;
-        document.getElementById('userRoleDisplay').textContent = role;
-        document.getElementById('popupModal').classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        document.querySelectorAll('#dropdownMenu').forEach(menu => {
-            if (!menu.classList.contains('hidden')) {
-                menu.classList.add('hidden');
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.relative')) {
+                document.querySelectorAll('#dropdownMenu').forEach(menu => {
+                    menu.classList.add('hidden');
+                });
             }
         });
-        document.getElementById('modalBackdrop').classList.remove('hidden');
-    }
 
-    function hideModal() {
-        document.getElementById('popupModal').classList.add('hidden');
-        document.getElementById('modalBackdrop').classList.add('hidden');
-        document.body.style.overflow = '';
-    }
-
-    document.getElementById('popupModal').addEventListener('click', function (event) {
-        if (event.target === this) {
-            hideModal();
+        function showDeleteModal(userId, fullName, userIdDisplay, email, role) {
+            document.getElementById('userToDelete').textContent = fullName;
+            document.getElementById('userId').value = userId;
+            document.getElementById('userIdDisplay').textContent = userIdDisplay;
+            document.getElementById('userEmailDisplay').textContent = email;
+            document.getElementById('userRoleDisplay').textContent = role;
+            document.getElementById('popupModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            document.querySelectorAll('#dropdownMenu').forEach(menu => {
+                if (!menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                }
+            });
+            document.getElementById('modalBackdrop').classList.remove('hidden');
         }
-    });
 
-
-    @section Scripts {
-       <partial name="_ValidationScriptsPartial" />
-       <partial name="_ToastError" />
-    }
-</script>
+        function hideModal() {
+            document.getElementById('popupModal').classList.add('hidden');
+            document.getElementById('modalBackdrop').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    </script>
+}
