@@ -131,10 +131,9 @@
                 </div>
             }
         </div>
+        <partial name="_Pagination"
+            model='new PaginationInfo { CurrentPage = Model.CurrentPage, TotalCount = Model.TotalCount, PageSize = Model.PageSize }' />
     </div>
-
-    <partial name="_Pagination"
-        model='new PaginationInfo { CurrentPage = Model.CurrentPage, TotalCount = Model.TotalCount, PageSize = Model.PageSize }' />
 </div>
 
 @section Scripts {
