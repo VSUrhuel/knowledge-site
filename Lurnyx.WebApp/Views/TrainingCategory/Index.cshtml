@@ -177,15 +177,8 @@
             </div>
                 }
     </div>
-    @{
-        var paginationInfo = new PaginationInfo
-        {
-            CurrentPage = Model.CurrentPage,
-            TotalCount = Model.TotalCount,
-            PageSize = Model.PageSize,
-        };
-    }
-    <partial name="_Pagination" model="paginationInfo" />
+    <partial name="_Pagination"
+        model='new PaginationInfo { CurrentPage = Model.CurrentPage, TotalCount = Model.TotalCount, PageSize = Model.PageSize }' />
 </div>
 
 @section Scripts {

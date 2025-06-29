@@ -27,6 +27,8 @@ var configurer = new StartupConfigurer(appBuilder.Configuration);
 configurer.ConfigureServices(appBuilder.Services);
 
 var app = appBuilder.Build();
+// 404 error handling
+app.UseStatusCodePagesWithReExecute("/html/404.html");
 
 app.UseAuthentication();
 app.UseAuthorization();
