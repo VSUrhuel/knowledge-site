@@ -7,6 +7,8 @@ using Lurnyx.WebApp.Models.UserViewModel;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Lurnyx.WebApp.Models.UserViewModel;
+
 
 namespace Lurnyx.WebApp.Controllers
 {
@@ -216,7 +218,55 @@ namespace Lurnyx.WebApp.Controllers
         [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult UserProfile()
         {
-            return View();
+            //Mock data
+            var profileImage = "/img/default-profile.jpg"; 
+
+            var userProfileImageUrl = ""; 
+
+            if (!string.IsNullOrWhiteSpace(userProfileImageUrl))
+            {
+                profileImage = userProfileImageUrl;
+            }
+
+            var model = new UserProfileViewModel
+            {
+                FullName = $"{User.Identity.Name}",
+                Email = "example@lurnyx.com",
+                ContactNumber = "+63 912 345 6789",
+                OrganizationName = "Alliance Software Inc.",
+                ProfileImageUrl = profileImage,
+                TrainingsRated = 24,
+                TrainingsViewed = 156,
+                AverageRatingGiven = 4.2,
+                YearsAsMember = 2
+            };
+
+            return View(model);
+        }
+
+        [Authorize(Roles = "SUPER_ADMIN,USER")]
+        public IActionResult EditProfileInfo()
+        {
+            var model = new UserProfileViewModel
+            {
+                FullName = $"{User.Identity.Name}",
+                Email = "example@lurnyx.com",
+                ContactNumber = "+63 912 345 6789",
+                OrganizationName = "Alliance Software Inc.",
+            };
+
+            return View(model);
+        }
+
+        [Authorize(Roles = "SUPER_ADMIN,USER")]
+        public IActionResult ChangePhoto()
+        {
+            var model = new UserProfileViewModel
+            {
+                ProfileImageUrl = "/img/default-profile.jpg"
+            };
+
+            return View(model);
         }
     }
 }
