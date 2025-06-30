@@ -2654,11 +2654,6 @@
       display: block;
     }
   }
-  .lg\:h-\[618px\] {
-    @media (width >= 64rem) {
-      height: 618px;
-    }
-  }
   .lg\:min-h-\[618px\] {
     @media (width >= 64rem) {
       min-height: 618px;
