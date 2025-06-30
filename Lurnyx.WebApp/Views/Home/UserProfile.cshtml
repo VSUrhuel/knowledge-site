@@ -1,9 +1,107 @@
-﻿@{
+﻿@model Lurnyx.WebApp.Models.ViewModels.UserProfileViewModel
+
+@{
     ViewBag.LoginView = true;
     ViewData["Title"] = "User Profile";
 }
 
-<div class="container dark:text-white">
-    <h1>Welcome to User Profile, @User.Identity.Name!</h1>
-    <!-- Add profile content here -->
+@section styles {
+    <link rel="stylesheet" href="~/css/output.css?v=1.0.0" />
+}
+
+<!-- Background Wave for Dark Mode -->
+<div>
+    <img src="~/img/BackgroundWave2.svg"
+         class="fixed inset-0 w-screen h-screen object-cover opacity-0 dark:opacity-100 transition-opacity duration-300 -z-10 pointer-events-none"
+         alt="background wave">
+</div>
+
+<div class="container mx-auto px-6 py-8 dark:bg-transparent">
+    <!-- Main Content -->
+    <main class="p-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Profile Information -->
+            <div class="bg-white p-6 rounded-xl shadow-sm lg:col-span-2 border border-[#f3f4f6] dark:bg-teal-900/20 dark:border-white/20 dark:backdrop-blur-[2.70px]">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-gray-900  dark:text-white">Profile Information</h2>
+                    <a asp-controller="Home" asp-action="EditProfileInfo"
+                       class="flex items-center bg-[#1F7A8C] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#166575] cursor-pointer">
+                        <img src="~/img/edit-button.svg" class="w-4 h-4 mr-2" />
+                        Edit
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-sm font-medium text-gray-700 dark:text-gray-200">Full Name</label>
+                        <div class="w-full mt-1 p-2 border border-gray-200 rounded-md bg-gray-50 text-base text-black dark:text-white dark:bg-gray-800/10 dark:border-white/30">
+                            @Model.FullName
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-700 dark:text-gray-200">Email Address</label>
+                        <div class="w-full mt-1 p-2 border border-gray-200 rounded-md bg-gray-50 text-base text-black dark:text-white dark:bg-gray-800/10 dark:border-white/30">
+                            @Model.Email
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-700 dark:text-gray-200">Contact Number</label>
+                        <div class="w-full mt-1 p-2 border border-gray-200 rounded-md bg-gray-50 text-base text-black dark:text-white dark:bg-gray-800/10 dark:border-white/30">
+                            @Model.ContactNumber
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-700 dark:text-gray-200">Organization Name</label>
+                        <div class="w-full mt-1 p-2 border border-gray-200 rounded-md bg-gray-50 text-base text-black dark:text-white dark:bg-gray-800/10 dark:border-white/30">
+                            @Model.OrganizationName
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Picture -->
+            <div class="bg-white p-6 rounded-xl shadow-sm flex flex-col items-center border border-[#f3f4f6] dark:bg-teal-900/20 dark:border-white/20 dark:backdrop-blur-[2.70px]">
+                <h2 class="text-xl font-bold text-gray-900  dark:text-white mb-4">Profile Picture</h2>
+                <div class="w-32 h-32 rounded-full bg-gray-200 flex items-center justify-center mb-4">
+                    @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                    {
+                        <img src="@Model.ProfileImageUrl" class="w-32 h-32 rounded-full object-cover" />
+                    }
+                    else
+                    {
+                        <span class="text-sm text-gray-500">No Image</span>
+                    }
+                </div>
+                <a asp-controller="Home" asp-action="ChangePhoto"
+                   class="flex items-center bg-[#1F7A8C] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#166575] mb-2 cursor-pointer">
+                    <img src="~/img/change-photo-button.svg" class="w-4 h-4 mr-2" />
+                    Change Photo
+                </a>
+
+                <p class="text-xs text-gray-500 leading-none dark:text-gray-200">JPG, PNG or GIF. Max size 2MB.</p>
+            </div>
+        </div>
+
+        <!-- Activity Summary -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-[#f3f4f6] dark:bg-teal-900/20 dark:border-white/20 dark:backdrop-blur-[2.70px]">
+            <h2 class="text-xl font-bold text-gray-900  dark:text-white mb-4">Activity Summary</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200 dark:bg-gray-800/10 dark:border-white/30">
+                    <span class="text-3xl font-bold text-cyan-700 dark:text-[#14B8A6]">@Model.TrainingsRated</span>
+                    <span class="text-sm text-gray-600 dark:text-gray-200">Trainings Rated</span>
+                </div>
+                <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200 dark:bg-gray-800/10 dark:border-white/30">
+                    <span class="text-3xl font-bold text-blue-900 dark:text-blue-200">@Model.TrainingsViewed</span>
+                    <span class="text-sm text-gray-600 dark:text-gray-200">Trainings Viewed</span>
+                </div>
+                <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200 dark:bg-gray-800/10 dark:border-white/30">
+                    <span class="text-3xl font-bold text-cyan-700 dark:text-[#14B8A6]">@Model.AverageRatingGiven</span>
+                    <span class="text-sm text-gray-600 dark:text-gray-200">Average Rating Given</span>
+                </div>
+                <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200 dark:bg-gray-800/10 dark:border-white/30">
+                    <span class="text-3xl font-bold text-blue-900 dark:text-blue-200">@Model.YearsAsMember</span>
+                    <span class="text-sm text-gray-600 dark:text-gray-200">Years as Member</span>
+                </div>
+            </div>
+        </div>
+    </main>
 </div>
