@@ -1,0 +1,89 @@
+@model Lurnyx.WebApp.Models.UserViewModel.UserProfileViewModel
+
+@{
+    ViewBag.LoginView = true;
+    ViewData["Title"] = "Edit Profile";
+}
+
+@section styles {
+    <link rel="stylesheet" href="~/css/output.css?v=1.0.0" />
+}
+
+<!-- Background Wave for Dark Mode -->
+<div>
+    <img src="~/img/BackgroundWave2.svg"
+         class="fixed inset-0 w-screen h-screen object-cover opacity-0 dark:opacity-100 transition-opacity duration-300 -z-10 pointer-events-none"
+         alt="background wave">
+</div>
+
+<div class="min-h-screen bg-[#F9FAFB] dark:bg-transparent">
+    <!-- Breadcrumb -->
+    <div class="w-full h-16 bg-white dark:bg-teal-900/20 border-b border-gray-300 dark:border-teal-900/10 outline outline-1 outline-offset-[-0.5px] outline-teal-900/10 backdrop-blur-sm dark:backdrop-blur-[2.7px] flex items-center px-6 text-base font-normal text-slate-500">
+        <a asp-controller="Home" asp-action="UserProfile"
+           class="text-[#1f7a8c] dark:text-blue-200 flex items-center space-x-2 hover:underline">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            <span>Back to User Profile</span>
+        </a>
+        <span class="mx-2 dark:text-zinc-100">/</span>
+        <span class="text-slate-700 dark:text-zinc-100">Edit Profile</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container mx-auto mt-6 px-6 pb-12 space-y-8 dark:text-gray-100">
+        <!-- Header -->
+        <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Edit Your Profile</h1>
+            <p class="text-[#64748b] dark:text-blue-200 mt-2">Update your profile information and preferences</p>
+        </div>
+
+        <!-- Form -->
+        <form asp-action="EditProfileInfo" method="post">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8 dark:bg-teal-900/20 dark:border-white/20 dark:backdrop-blur-[2.70px]">
+            @* <div class="bg-white dark:bg-white/10 rounded-lg border-b border-gray-300 dark:border-white/20 dark:outline dark:outline-1 dark:outline-offset-[-1px] dark:outline-white/20 p-6 shadow-sm backdrop-blur-sm dark:backdrop-blur-[5.7px]"> *@
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-8">Profile Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="text-base font-medium text-gray-700 dark:text-gray-200">Full Name</label>
+                        <input asp-for="FullName" type="text" placeholder="@Model.FullName"
+                               class="w-full mt-2 p-3 bg-zinc-100/30 border border-gray-300 rounded-lg text-base text-black font-normal focus:border-black dark:text-white dark:bg-gray-800/10 dark:border-white/30" />
+                    </div>
+                    <div>
+                        <label class="text-base font-medium text-gray-700 dark:text-gray-200">Email Address</label>
+                        <input asp-for="Email" type="email" placeholder="@Model.Email"
+                               class="w-full mt-2 p-3 bg-zinc-100/30 border border-gray-300 rounded-lg text-base text-black font-normal dark:text-white dark:bg-gray-800/10 dark:border-white/20" />
+                    </div>
+                    <div>
+                        <label class="text-base font-medium text-gray-700 dark:text-gray-200">Contact Number</label>
+                        <input asp-for="ContactNumber" type="text" placeholder="@Model.ContactNumber"
+                               class="w-full mt-2 p-3 bg-zinc-100/30 border border-gray-300 rounded-lg text-base text-black font-normal dark:text-white dark:bg-gray-800/10 dark:border-white/20" />
+                    </div>
+                    <div>
+                        <label class="text-base font-medium text-gray-700 dark:text-gray-200">Organization Name</label>
+                        <input asp-for="OrganizationName" type="text" placeholder="@Model.OrganizationName"
+                               class="w-full mt-2 p-3 bg-zinc-100/30 border border-gray-300 rounded-lg text-base text-black font-normal dark:text-white dark:bg-gray-800/10 dark:border-white/20" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="flex flex-col sm:flex-row justify-end gap-4 mt-8">
+                <a asp-controller="Home" asp-action="UserProfile"
+                   class="px-6 py-3 border border-gray-300 dark:border-white/20 rounded-lg text-gray-700 dark:text-white text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    Cancel
+                </a>
+                <button type="submit"
+                        class="px-6 py-3 bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#033F55] dark:hover:bg-[#255D72] text-white text-base font-medium rounded-lg transition-colors flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
