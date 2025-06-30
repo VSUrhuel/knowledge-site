@@ -29,349 +29,448 @@
         </div>
         </br>
 
-        <!-- Topic 1 -->
-        <div class="mb-16">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Topic 1</h2>
-                <img src="~/img/trainingmaterials_img/green-topic-status-check.svg" alt="Completed" class="h-6 w-6" />
+        <!-- Enhanced topic divider -->
+        <div class="topic-container">
+            <!-- Topic 1 -->
+            <div class="topic-section">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Topic 1</h2>
+                    <img src="~/img/trainingmaterials_img/green-topic-status-check.svg" alt="Completed" class="h-6 w-6" />
+                </div>
+
+                <!-- Video container with YouTube embed -->
+                <div class="media-container bg-gray-900 dark:bg-gray-800 rounded-lg overflow-hidden relative aspect-video">
+                    <iframe class="w-full h-full"
+                            src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&controls=1&modestbranding=1&rel=0"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                    </iframe>
+
+                    <!-- Overlay play button (hidden when video is playing) -->
+                    <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 hover:bg-opacity-10 transition-all duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white cursor-pointer hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
+                    This topic covers the fundamentals of our training program. Learn the basics through this engaging video content.
+                </p>
+
+                <!-- Files UI - Random combination (2 resources) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <!-- PDF File -->
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-4">
+                                <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-10 w-10" />
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Video Companion Guide.pdf</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">3.2 MB</p>
+                                </div>
+                            </div>
+                            <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                        </div>
+                        <div class="btn-group">
+                            <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
+                                View
+                            </button>
+                            <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
+                                Download PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- External Video Link -->
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-4">
+                                <img src="~/img/trainingmaterials_img/video-icon.svg" alt="Video Link" class="h-10 w-10" />
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Getting Started Video</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">YouTube</p>
+                                </div>
+                            </div>
+                            <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                        </div>
+                        <button class="w-full view-external-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 mt-2">
+                            Watch Video
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <!-- Video container with YouTube embed -->
-            <div class="media-container bg-gray-900 dark:bg-gray-800 rounded-lg overflow-hidden relative aspect-video">
-                <iframe 
-                    class="w-full h-full" 
-                    src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&controls=1&modestbranding=1&rel=0" 
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
-                
-                <!-- Overlay play button (hidden when video is playing) -->
-                <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 hover:bg-opacity-10 transition-all duration-300">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white cursor-pointer hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <!-- Enhanced divider -->
+            <div class="topic-divider">
+                <div class="divider-line"></div>
+                <div class="divider-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                     </svg>
                 </div>
             </div>
 
-            <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
-                This topic covers the fundamentals of our training program. Learn the basics through this engaging video content.
-            </p>
+            <!-- Topic 2 -->
+            <div class="topic-section">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Topic 2</h2>
+                    <img src="~/img/trainingmaterials_img/topic-status-check.svg" alt="Completed" class="h-6 w-6" />
+                </div>
 
-            <!-- Files UI - Random combination (2 resources) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                <!-- PDF File -->
-                <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
-                    <div class="flex justify-between items-start">
-                        <div class="flex items-center gap-4">
-                            <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-10 w-10" />
-                            <div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Video Companion Guide.pdf</h3>
-                                <p class="text-gray-600 dark:text-gray-400">3.2 MB</p>
+                <!-- Image container -->
+                <div class="media-container bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                    <img src="~/img/trainingmaterials_img/training-image.svg" alt="Training Image" class="w-full h-full object-cover" />
+                </div>
+
+                <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
+                    Visual learning materials for Topic 1. These images summarize key concepts and workflows.
+                </p>
+
+                <!-- Files UI - Random combination (3 resources) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                    <!-- PDF File -->
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-4">
+                                <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-10 w-10" />
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Image Guide.pdf</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">4.5 MB</p>
+                                </div>
                             </div>
+                            <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
                         </div>
-                        <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                        <div class="btn-group">
+                            <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
+                                View
+                            </button>
+                            <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
+                                Download PDF
+                            </button>
+                        </div>
                     </div>
-                    <div class="btn-group">
-                        <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
-                            View
-                        </button>
-                        <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
-                            Download PDF
+
+                    <!-- PPT File -->
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-4">
+                                <img src="~/img/trainingmaterials_img/ppt-icon.svg" alt="PPT" class="h-10 w-10" />
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Presentation Slides.pptx</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">8.7 MB</p>
+                                </div>
+                            </div>
+                            <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                        </div>
+                        <div class="btn-group">
+                            <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
+                                View
+                            </button>
+                            <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
+                                Download PPT
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- External Video Link -->
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-4">
+                                <img src="~/img/trainingmaterials_img/video-icon.svg" alt="Video Link" class="h-10 w-10" />
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Visual Learning Guide</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">Vimeo</p>
+                                </div>
+                            </div>
+                            <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                        </div>
+                        <button class="w-full view-external-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 mt-2">
+                            Watch Video
                         </button>
                     </div>
                 </div>
-
-                <!-- External Video Link -->
-                <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
-                    <div class="flex justify-between items-start">
-                        <div class="flex items-center gap-4">
-                            <img src="~/img/trainingmaterials_img/video-link-icon.svg" alt="Video Link" class="h-10 w-10" />
-                            <div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Getting Started Video</h3>
-                                <p class="text-gray-600 dark:text-gray-400">YouTube</p>
-                            </div>
-                        </div>
-                        <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
-                    </div>
-                    <button class="w-full view-external-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 mt-2">
-                        Watch Video
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Topic 2 -->
-        <div class="mb-16">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Topic 2</h2>
-                <img src="~/img/trainingmaterials_img/topic-status-check.svg" alt="Completed" class="h-6 w-6" />
             </div>
 
-            <!-- Image container -->
-            <div class="media-container bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
-                <img src="~/img/trainingmaterials_img/training-image.svg" alt="Training Image" class="w-full h-full object-cover" />
-            </div>
-
-            <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
-                Visual learning materials for Topic 1. These images summarize key concepts and workflows.
-            </p>
-
-            <!-- Files UI - Random combination (3 resources) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-                <!-- PDF File -->
-                <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
-                    <div class="flex justify-between items-start">
-                        <div class="flex items-center gap-4">
-                            <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-10 w-10" />
-                            <div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Image Guide.pdf</h3>
-                                <p class="text-gray-600 dark:text-gray-400">4.5 MB</p>
-                            </div>
-                        </div>
-                        <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
-                    </div>
-                    <div class="btn-group">
-                        <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
-                            View
-                        </button>
-                        <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
-                            Download PDF
-                        </button>
-                    </div>
-                </div>
-
-                <!-- PPT File -->
-                <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
-                    <div class="flex justify-between items-start">
-                        <div class="flex items-center gap-4">
-                            <img src="~/img/trainingmaterials_img/ppt-icon.svg" alt="PPT" class="h-10 w-10" />
-                            <div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Presentation Slides.pptx</h3>
-                                <p class="text-gray-600 dark:text-gray-400">8.7 MB</p>
-                            </div>
-                        </div>
-                        <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
-                    </div>
-                    <div class="btn-group">
-                        <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
-                            View
-                        </button>
-                        <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
-                            Download PPT
-                        </button>
-                    </div>
-                </div>
-
-                <!-- External Video Link -->
-                <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
-                    <div class="flex justify-between items-start">
-                        <div class="flex items-center gap-4">
-                            <img src="~/img/trainingmaterials_img/video-link-icon.svg" alt="Video Link" class="h-10 w-10" />
-                            <div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Visual Learning Guide</h3>
-                                <p class="text-gray-600 dark:text-gray-400">Vimeo</p>
-                            </div>
-                        </div>
-                        <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
-                    </div>
-                    <button class="w-full view-external-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 mt-2">
-                        Watch Video
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Topic 3 -->
-        <div class="mb-16">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Topic 3</h2>
-                <img src="~/img/trainingmaterials_img/topic-status-check.svg" alt="Completed" class="h-6 w-6" />
-            </div>
-
-            <!-- Video container with play button -->
-            <div class="media-container bg-gray-900 dark:bg-gray-800 rounded-lg flex items-center justify-center relative">
-                <div class="absolute inset-0 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white cursor-pointer hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <!-- Enhanced divider -->
+            <div class="topic-divider">
+                <div class="divider-line"></div>
+                <div class="divider-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                     </svg>
                 </div>
-                <img src="~/img/trainingmaterials_img/video-thumbnail-2.jpg" alt="Video Thumbnail" class="w-full h-full object-cover rounded-lg opacity-70 text-white" />
             </div>
 
-            <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
-                Advanced concepts explained through video demonstrations. Follow along with the practical examples.
-            </p>
+            <!-- Topic 3 -->
+            <div class="topic-section">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Topic 3</h2>
+                    <img src="~/img/trainingmaterials_img/topic-status-check.svg" alt="Completed" class="h-6 w-6" />
+                </div>
 
-            <!-- Files UI - Random combination (1 resource) -->
-            <div class="grid grid-cols-1 gap-8 mb-8">
-                <!-- PPT File -->
-                <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
-                    <div class="flex justify-between items-start">
-                        <div class="flex items-center gap-4">
-                            <img src="~/img/trainingmaterials_img/ppt-icon.svg" alt="PPT" class="h-10 w-10" />
-                            <div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Advanced Slides.pptx</h3>
-                                <p class="text-gray-600 dark:text-gray-400">7.2 MB</p>
-                            </div>
-                        </div>
-                        <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                <!-- Video container with play button -->
+                <div class="media-container bg-gray-900 dark:bg-gray-800 rounded-lg flex items-center justify-center relative">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white cursor-pointer hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
                     </div>
-                    <div class="btn-group">
-                        <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
-                            View
-                        </button>
-                        <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
-                            Download PPT
+                    <img src="~/img/trainingmaterials_img/video-thumbnail-2.jpg" alt="Video Thumbnail" class="w-full h-full object-cover rounded-lg opacity-70 text-white" />
+                </div>
+
+                <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
+                    Advanced concepts explained through video demonstrations. Follow along with the practical examples.
+                </p>
+
+                <!-- Files UI - Random combination (1 resource) -->
+                <div class="grid grid-cols-1 gap-8 mb-8">
+                    <!-- PPT File -->
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-4">
+                                <img src="~/img/trainingmaterials_img/ppt-icon.svg" alt="PPT" class="h-10 w-10" />
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Advanced Slides.pptx</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">7.2 MB</p>
+                                </div>
+                            </div>
+                            <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                        </div>
+                        <div class="btn-group">
+                            <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
+                                View
+                            </button>
+                            <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
+                                Download PPT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced divider -->
+            <div class="topic-divider">
+                <div class="divider-line"></div>
+                <div class="divider-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Topic 4 -->
+            <div class="topic-section">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white"> Topic 4</h2>
+                    <img src="~/img/trainingmaterials_img/topic-status-check.svg" alt="Completed" class="h-6 w-6" />
+                </div>
+
+                <!-- Image container -->
+                <div class="media-container bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                    <img src="~/img/trainingmaterials_img/training-image.svg" alt="Training Image" class="w-full h-full object-cover" />
+                </div>
+
+                <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
+                    Comprehensive visual guide for intermediate concepts. Study these images to reinforce your understanding.
+                </p>
+
+                <!-- Files UI - Random combination (2 resources) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <!-- PDF File -->
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-4">
+                                <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-10 w-10" />
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Intermediate Guide.pdf</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">3.9 MB</p>
+                                </div>
+                            </div>
+                            <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                        </div>
+                        <div class="btn-group">
+                            <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
+                                View
+                            </button>
+                            <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
+                                Download PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- External Video Link -->
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-4">
+                                <img src="~/img/trainingmaterials_img/video-icon.svg" alt="Video Link" class="h-10 w-10" />
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Visual Learning Demo</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">Wistia</p>
+                                </div>
+                            </div>
+                            <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                        </div>
+                        <button class="w-full view-external-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 mt-2">
+                            Watch Video
                         </button>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Topic 4 -->
-        <div class="mb-16">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white"> Topic 4</h2>
-                <img src="~/img/trainingmaterials_img/topic-status-check.svg" alt="Completed" class="h-6 w-6" />
-            </div>
-
-            <!-- Image container -->
-            <div class="media-container bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
-                <img src="~/img/trainingmaterials_img/training-image.svg" alt="Training Image" class="w-full h-full object-cover" />
-            </div>
-
-            <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
-                Comprehensive visual guide for intermediate concepts. Study these images to reinforce your understanding.
-            </p>
-
-            <!-- Files UI - Random combination (2 resources) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                <!-- PDF File -->
-                <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
-                    <div class="flex justify-between items-start">
-                        <div class="flex items-center gap-4">
-                            <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-10 w-10" />
-                            <div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Intermediate Guide.pdf</h3>
-                                <p class="text-gray-600 dark:text-gray-400">3.9 MB</p>
-                            </div>
-                        </div>
-                        <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
-                    </div>
-                    <div class="btn-group">
-                        <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
-                            View
-                        </button>
-                        <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
-                            Download PDF
-                        </button>
-                    </div>
-                </div>
-
-                <!-- External Video Link -->
-                <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
-                    <div class="flex justify-between items-start">
-                        <div class="flex items-center gap-4">
-                            <img src="~/img/trainingmaterials_img/video-link-icon.svg" alt="Video Link" class="h-10 w-10" />
-                            <div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Visual Learning Demo</h3>
-                                <p class="text-gray-600 dark:text-gray-400">Wistia</p>
-                            </div>
-                        </div>
-                        <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
-                    </div>
-                    <button class="w-full view-external-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 mt-2">
-                        Watch Video
-                    </button>
+            <!-- Enhanced divider -->
+            <div class="topic-divider">
+                <div class="divider-line"></div>
+                <div class="divider-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                    </svg>
                 </div>
             </div>
-        </div>
 
-        <!-- Topic 5 -->
-        <div class="mb-16">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Image Topic 5</h2>
-                <img src="~/img/trainingmaterials_img/topic-status-check.svg" alt="Completed" class="h-6 w-6" />
-            </div>
-
-            <!-- Image container -->
-            <div class="media-container bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
-                <img src="~/img/trainingmaterials_img/training-image.svg" alt="Training Image" class="w-full h-full object-cover" />
-            </div>
-
-            <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
-                Advanced visual materials for experienced learners. These images cover complex scenarios and solutions.
-            </p>
-
-            <!-- Files UI - Random combination (3 resources) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-                <!-- PDF File -->
-                <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
-                    <div class="flex justify-between items-start">
-                        <div class="flex items-center gap-4">
-                            <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-10 w-10" />
-                            <div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Advanced Visual Guide.pdf</h3>
-                                <p class="text-gray-600 dark:text-gray-400">6.2 MB</p>
-                            </div>
-                        </div>
-                        <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
-                    </div>
-                    <div class="btn-group">
-                        <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
-                            View
-                        </button>
-                        <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
-                            Download PDF
-                        </button>
-                    </div>
+            <!-- Topic 5 -->
+            <div class="topic-section">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Image Topic 5</h2>
+                    <img src="~/img/trainingmaterials_img/topic-status-check.svg" alt="Completed" class="h-6 w-6" />
                 </div>
 
-                <!-- PPT File -->
-                <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
-                    <div class="flex justify-between items-start">
-                        <div class="flex items-center gap-4">
-                            <img src="~/img/trainingmaterials_img/ppt-icon.svg" alt="PPT" class="h-10 w-10" />
-                            <div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Advanced Slides.pptx</h3>
-                                <p class="text-gray-600 dark:text-gray-400">9.1 MB</p>
-                            </div>
-                        </div>
-                        <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
-                    </div>
-                    <div class="btn-group">
-                        <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
-                            View
-                        </button>
-                        <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
-                            Download PPT
-                        </button>
-                    </div>
+                <!-- Image container -->
+                <div class="media-container bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                    <img src="~/img/trainingmaterials_img/training-image.svg" alt="Training Image" class="w-full h-full object-cover" />
                 </div>
 
-                <!-- External Video Link -->
-                <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
-                    <div class="flex justify-between items-start">
-                        <div class="flex items-center gap-4">
-                            <img src="~/img/trainingmaterials_img/video-link-icon.svg" alt="Video Link" class="h-10 w-10" />
-                            <div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Advanced Tutorial</h3>
-                                <p class="text-gray-600 dark:text-gray-400">YouTube</p>
+                <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
+                    Advanced visual materials for experienced learners. These images cover complex scenarios and solutions.
+                </p>
+
+                <!-- Files UI - Random combination (3 resources) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                    <!-- PDF File -->
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-4">
+                                <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-10 w-10" />
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Advanced Visual Guide.pdf</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">6.2 MB</p>
+                                </div>
                             </div>
+                            <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
                         </div>
-                        <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                        <div class="btn-group">
+                            <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
+                                View
+                            </button>
+                            <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
+                                Download PDF
+                            </button>
+                        </div>
                     </div>
-                    <button class="w-full view-external-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 mt-2">
-                        Watch Video
-                    </button>
+
+                    <!-- PPT File -->
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-4">
+                                <img src="~/img/trainingmaterials_img/ppt-icon.svg" alt="PPT" class="h-10 w-10" />
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Advanced Slides.pptx</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">9.1 MB</p>
+                                </div>
+                            </div>
+                            <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                        </div>
+                        <div class="btn-group">
+                            <button class="view-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium cursor-pointer">
+                                View
+                            </button>
+                            <button class="download-btn border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium cursor-pointer">
+                                Download PPT
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- External Video Link -->
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-4">
+                                <img src="~/img/trainingmaterials_img/video-icon.svg" alt="Video Link" class="h-10 w-10" />
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Advanced Tutorial</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">YouTube</p>
+                                </div>
+                            </div>
+                            <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                        </div>
+                        <button class="w-full view-external-btn bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 mt-2">
+                            Watch Video
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<style>
+    /* Enhanced topic divider styling */
+    .topic-container {
+        position: relative;
+    }
+
+    .topic-divider {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 3rem 0;
+    }
+
+    .divider-line {
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #1F7A8C, transparent);
+        z-index: 1;
+    }
+
+    .dark .divider-line {
+        background: linear-gradient(90deg, transparent, #1DE6D0, transparent);
+    }
+
+    .divider-icon {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: #1F7A8C;
+        border-radius: 50%;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .dark .divider-icon {
+        background-color: #022B3A;
+    }
+
+    .divider-icon svg {
+        color: white;
+    }
+
+    .dark .divider-icon svg {
+        color: #BFDBF7;
+    }
+
+    .topic-section {
+        padding-bottom: 2rem;
+        position: relative;
+    }
+</style>
 
 @section scripts {
     <script>
@@ -404,10 +503,10 @@
             document.querySelector('.media-container svg')?.addEventListener('click', function() {
                 const container = this.closest('.media-container');
                 const iframe = container.querySelector('iframe');
-                
+
                 // Hide the play button overlay
                 this.closest('div').style.display = 'none';
-                
+
                 // Get the current src and add autoplay
                 const src = iframe.src;
                 iframe.src = src.includes('autoplay=1') ? src : src + '&autoplay=1';

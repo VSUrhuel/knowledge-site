@@ -20,8 +20,8 @@
 
     <!-- Welcome Section -->
     <div class="mb-8">
-        <h1 class="text-3xl font-normal text-[#022b3a] dark:text-white mb-2">Welcome back, @User.Identity?.Name!</h1>
-        <p class="text-xl text-[#4b5563] dark:text-gray-100">Here's what's happening with your learning journey today.</p>
+        <h1 class="text-4xl font-bold text-[#022b3a] dark:text-white mb-2">Welcome back, @User.Identity?.Name!</h1>
+        <p class="text-lg text-[#4b5563] dark:text-gray-100">Here's what's happening with your learning journey today.</p>
     </div>
 
     <!-- Stats Cards -->
@@ -33,7 +33,7 @@
                     <img src="~/img/dashboard_img/download.svg" alt="Download" class="w-5 h-5 dark:hidden" />
                     <img src="~/img/dashboard_img/downloadwhite.svg" alt="Download" class="w-5 h-5 hidden dark:block" />
                 </div>
-                <span class="text-sm text-[#6b7280] dark:text-blue-200">@Model.Stats.TotalTrainingsDownloadedChange</span>
+                <span class="text-base text-[#6b7280] dark:text-blue-200">@Model.Stats.TotalTrainingsDownloadedChange</span>
             </div>
             <h3 class="text-2xl font-normal text-[#022b3a] dark:text-white mb-1">@Model.Stats.TotalTrainingsDownloaded</h3>
             <p class="text-base text-[#4b5563] dark:text-blue-200">Total Trainings Downloaded</p>
@@ -46,7 +46,7 @@
                     <img src="~/img/dashboard_img/star.svg" alt="Rate" class="w-6 h-5 dark:hidden" />
                     <img src="~/img/dashboard_img/starwhite.svg" alt="Rate" class="w-6 h-5 hidden dark:block" />
                 </div>
-                <span class="text-sm text-[#6b7280] dark:text-blue-200">@Model.Stats.TrainingsRatedChange</span>
+                <span class="text-base text-[#6b7280] dark:text-blue-200">@Model.Stats.TrainingsRatedChange</span>
             </div>
             <h3 class="text-2xl font-normal text-[#022b3a] dark:text-white mb-1">@Model.Stats.TrainingsRated</h3>
             <p class="text-base text-[#4b5563] dark:text-blue-200">Trainings Rated</p>
@@ -59,7 +59,7 @@
                     <img src="~/img/dashboard_img/view.svg" alt="Views" class="w-6 h-5 dark:hidden" />
                     <img src="~/img/dashboard_img/viewwhite.svg" alt="Views" class="w-6 h-5 hidden dark:block" />
                 </div>
-                <span class="text-sm text-[#6b7280] dark:text-blue-200">@Model.Stats.MostViewedTrainingViews</span>
+                <span class="text-base text-[#6b7280] dark:text-blue-200">@Model.Stats.MostViewedTrainingViews</span>
             </div>
             <h3 class="text-lg font-normal text-[#022b3a] dark:text-white mb-1">@Model.Stats.MostViewedTraining</h3>
             <p class="text-base text-[#4b5563] dark:text-blue-200">Most Viewed Training</p>
@@ -70,18 +70,18 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         <!-- Recent Activity -->
         <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm">
-            <h2 class="text-xl font-normal text-[#022b3a] dark:text-white mb-6">Recent Activity</h2>
+            <h2 class="text-xl font-bold text-[#022b3a] dark:text-white mb-6">Recent Activity</h2>
 
             <div class="space-y-6">
                 @foreach (var activity in Model.RecentActivities)
                 {
                     <div class="flex items-start">
-                        <div class="bg-[#1f7a8c] dark:bg-[#022B3A] rounded-full w-8 h-8 flex items-center justify-center mt-1 mr-4">
-                            <img src="~/img/dashboard_img/@activity.Icon" alt="@activity.Action" class="w-3 h-4" />
+                        <div class="bg-[#1f7a8c] dark:bg-[#022B3A] rounded-full w-10 h-10 flex items-center justify-center mt-1 mr-4">
+                            <img src="~/img/dashboard_img/@activity.Icon" alt="@activity.Action" class="w-4 h-5" />
                         </div>
                         <div>
-                            <p class="text-base text-[#022b3a] dark:text-white">@activity.Action @activity.Training</p>
-                            <p class="text-sm text-[#6b7280] dark:text-blue-200">@activity.TimeAgo</p>
+                            <p class="text-lg font-medium text-[#022b3a] dark:text-white">@activity.Action @activity.Training</p>
+                            <p class="text-base text-[#6b7280] dark:text-blue-200">@activity.TimeAgo</p>
                         </div>
                     </div>
                 }
@@ -92,7 +92,7 @@
 
         <!-- Learning Progress -->
         <div class="bg-white dark:bg-gray-800/20 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm">
-            <h2 class="text-xl font-normal text-[#022b3a] dark:text-white mb-6">Learning Progress</h2>
+            <h2 class="text-xl font-bold text-[#022b3a] dark:text-white mb-6">Learning Progress</h2>
 
             <div class="space-y-6">
                 <!-- Completion Rate -->
@@ -146,7 +146,7 @@
     <!-- Redirect to Browse Trainings -->
     <div>
         <div class="flex justify-between items-center mb-6">
-            <h2 class="text-xl font-normal text-[#022b3a] dark:text-white">Suggested Trainings</h2>
+            <h2 class="text-xl font-bold text-[#022b3a] dark:text-white">Suggested Trainings</h2>
             <a asp-action="BrowseTrainings" asp-controller="Home"
                class="text-[#1f7a8c] dark:text-[#BFDBF7] text-base font-normal hover:underline">
                 View all trainings
@@ -159,10 +159,10 @@
             {
                 <div class="bg-white dark:bg-gray-800/40 rounded-lg border border-[#f3f4f6] dark:border-white/10 p-4 shadow-sm flex flex-col h-full backdrop-blur-sm">
                     <img src="~/img/placeholder_img/@training.ImageUrl" alt="@training.Title" class="w-full h-32 object-cover rounded-lg mb-3" />
-                    <h3 class="text-base font-semibold text-[#022b3a] dark:text-white mb-2">@training.Title</h3>
+                    <h3 class="text-lg font-bold text-[#022b3a] dark:text-white mb-2">@training.Title</h3>
                     <div class="mb-4 relative">
-                        <p class="text-sm text-[#4b5563] dark:text-blue-200 description-text">@training.Description</p>
-                        <button class="text-xs text-[#1f7a8c] dark:text-white mt-1 read-more-btn hover:underline">Read more</button>
+                        <p class="text-base text-[#4b5563] dark:text-blue-200 description-text">@training.Description</p>
+                        <button class="text-sm text-[#1f7a8c] dark:text-white mt-1 read-more-btn hover:underline">Read more</button>
                     </div>
                     <div class="mt-auto flex justify-between items-center">
                         <div class="flex items-center">

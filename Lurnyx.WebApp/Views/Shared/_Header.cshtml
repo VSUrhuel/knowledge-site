@@ -5,17 +5,16 @@
     var finalImageUrl = string.IsNullOrEmpty(profileImageUrl) ? Url.Content("~/img/profile-logo.png") : Url.Content(profileImageUrl);
 }
 
-
 @section styles {
     <link rel="stylesheet" href="~/css/output.css?v=1.0.0" />
 }
 
-<header class="bg-[#022b3a] dark:bg-[rgba(2,43,58,0.06)] h-[72px] fixed top-0 left-0 right-0 z-50 shadow-md w-full dark:backdrop-blur-[5.7px] dark:bg-opacity-5 transition-all duration-300">
+<header class="bg-white dark:bg-[rgba(2,43,58,0.06)] h-[72px] fixed top-0 left-0 right-0 z-50 shadow-md w-full dark:backdrop-blur-[5.7px] dark:bg-opacity-5 transition-all duration-300 border-b border-gray-200 dark:border-gray-700">
     <div class="max-w-[1920px] mx-auto h-full px-8">
         <div class="flex items-center justify-between h-full relative">
             <!-- Logo - Far Left -->
             <div class="flex-shrink-0">
-                <img src="~/img/HeaderLogoLightMode.svg"
+                <img src="~/img/HeaderLogoNewLightMode.svg"
                      alt="Lurnyx Logo"
                      class="h-[74px] w-[194px] cursor-pointer object-contain dark:hidden"
                      onclick="window.location.href = '@Url.Action("Dashboard", "Home")'" />
@@ -28,22 +27,21 @@
             <!-- Navigation - Perfectly Centered -->
             <nav class="absolute left-1/2 transform -translate-x-1/2 flex items-center space-x-10">
                 <a asp-action="Dashboard" asp-controller="Home"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "Dashboard" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-white dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "Dashboard" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     Dashboard
                 </a>
                 <a asp-action="BrowseTrainings" asp-controller="Home"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "BrowseTrainings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-white dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "BrowseTrainings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     Browse Trainings
                 </a>
                 <a asp-action="Ratings" asp-controller="Home"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "Ratings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-white dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "Ratings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     My Ratings
                 </a>
                 <a asp-action="UserProfile" asp-controller="Home"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "UserProfile" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-white dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "UserProfile" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     Profile
                 </a>
-                
             </nav>
 
             <!-- User Profile - Far Right -->
@@ -51,7 +49,7 @@
                 <div class="cursor-pointer relative" id="profileDropdown">
                     <img src="@finalImageUrl"
                          alt="Profile Photo"
-                         class="w-10 h-10 rounded-full object-cover border-2 border-white dark:border-[#bfdbf7] hover:border-teal-300 dark:hover:border-[#bfdbf7] transition-colors duration-200" />
+                         class="w-10 h-10 rounded-full object-cover border-2 border-gray-300 dark:border-[#bfdbf7] hover:border-teal-300 dark:hover:border-[#bfdbf7] transition-colors duration-200" />
 
                     <!-- Dropdown Menu -->
                     <div class="hidden absolute right-0 top-12 mt-2 w-48 bg-white dark:bg-[#0F1B2E] rounded-md shadow-lg py-1 z-50" id="dropdownContent">
@@ -65,7 +63,7 @@
                         </div>
                     </div>
                 </div>
-                <span class="text-white dark:text-[#bfdbf7] font-medium text-base">
+                <span class="text-gray-800 dark:text-[#bfdbf7] font-medium text-base">
                     @User.Identity?.Name
                 </span>
             </div>
@@ -80,17 +78,16 @@
     document.addEventListener('DOMContentLoaded', function() {
         const profileDropdown = document.getElementById('profileDropdown');
         const dropdownContent = document.getElementById('dropdownContent');
-        
+
         // Profile dropdown toggle
         profileDropdown.addEventListener('click', function(e) {
             e.stopPropagation();
             dropdownContent.classList.toggle('hidden');
         });
-        
+
         // Close dropdown when clicking outside
         document.addEventListener('click', function() {
             dropdownContent.classList.add('hidden');
         });
-      
     });
 </script>
