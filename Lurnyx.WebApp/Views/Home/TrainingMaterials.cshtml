@@ -2,6 +2,20 @@
 @{
     ViewBag.LoginView = true;
     ViewData["Title"] = "Lurnyx Training Materials";
+
+    // Get the previous page URL from the referrer header
+    string previousPageUrl = Context.Request.Headers["Referer"].ToString();
+    string defaultBackUrl = Url.Action("Training", "Home");
+
+    // Check if the referrer contains "Training" (case insensitive)
+    if (!string.IsNullOrEmpty(previousPageUrl))
+    {
+        // If coming from Training page, keep that as the back URL
+        if (previousPageUrl.IndexOf("Training", StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            defaultBackUrl = previousPageUrl;
+        }
+    }
 }
 
 @section styles {
@@ -17,117 +31,202 @@
 
 <div class="min-h-screen p-8 dark:text-gray-100">
     <!-- Main container -->
-    <div class="max-w-7xl mx-auto bg-white dark:bg-gray-800/30 rounded-xl border border-gray-200 dark:border-white/20 shadow-sm backdrop-blur-sm p-8">
+    <div class="max-w-7xl mx-auto bg-white dark:bg-gray-800/30 rounded-xl border border-gray-200 dark:border-white/20 shadow-sm backdrop-blur-sm">
 
-        <div class="flex justify-between items-center">
-            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white">Training Materials</h1>
-            <a href="@Url.Action("Training", "Home")"
+        <!-- Header with breadcrumb navigation -->
+        <div class="flex items-center justify-between p-6">
+            <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                <a href="@Url.Action("Dashboard", "Home")" class="hover:text-[#1F7A8C] dark:hover:text-[#1DE6D0] transition-colors">Dashboard</a>
+                <span class="mx-2">/</span>
+                <a href="@Url.Action("Training", "Home", new { id = Model.TrainingId })" class="hover:text-[#1F7A8C] dark:hover:text-[#1DE6D0] transition-colors">Training</a>
+                <span class="mx-2">/</span>
+                <span class="text-gray-600 dark:text-gray-300">Materials</span>
+            </div>
+
+            <!-- Back button -->
+            <a href="@defaultBackUrl"
                class="text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white">
                 <img src="~/img/backbutton.svg" alt="Back Button" class="h-[33px] w-[27px] dark:hidden" />
                 <img src="~/img/backbuttondark.svg" alt="Back Button" class="h-[33px] w-[27px] hidden dark:block" />
             </a>
         </div>
-       
-       
-        <div class="mb-16 mt-8">
-            <!-- Topic Header -->
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">@Model.Title</h2>
-                    <!-- NO LOGIC YET FOR USER PROGRESS -->
-                @if (true)
-                {
-                    <img src="~/img/trainingmaterials_img/green-topic-status-check.svg" alt="Completed" class="h-6 w-6" />
-                }
-                @* else
-                {
-                    <img src="~/img/trainingmaterials_img/topic-status-check.svg" alt="In Progress" class="h-6 w-6" />
-                } *@
-            </div>
 
-            <!-- Media Content -->
-            @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+        <!-- Main content -->
+        <div class="px-8 pb-8">
+            @if (Model == null || Model.ResourceMaterials?.Any() != true)
             {
-                <div class="media-container bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
-                    <img src="@Model.CoverImageUrl" alt="@Model.Title"
-                        class="w-full h-full object-cover" />
+                @*<!-- Uncomment this if the below static UI is implemented for the database -->
+
+                <!-- Fallback content when no resources -->
+                <div class="text-center py-8 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-400 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <h3 class="mt-2 text-lg font-medium text-gray-700 dark:text-gray-300">No resources available</h3>
+                    <p class="mt-1 text-gray-500 dark:text-gray-400">Check back later or contact support if you believe this is an error.</p>
+                </div>*@
+
+                <!-- Static UI when no data in database (UI Overview with Video Uploaded) -->
+                <div class="mb-16 mt-8">
+                    <!-- Topic Header -->
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Advanced React Patterns</h2>
+                        <img src="~/img/trainingmaterials_img/green-topic-status-check.svg" alt="Completed" class="h-6 w-6" />
                     </div>
-            }
 
-            <!-- Description -->
-            <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg my-4">
-                @Model.Description
-            </p>
+                    <!-- Video container -->
+                    <div class="media-container bg-gray-900 dark:bg-gray-800 rounded-lg overflow-hidden relative aspect-video mb-6">
+                        <iframe class="w-full h-full"
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&controls=1&modestbranding=1&rel=0"
+                                frameborder="0"
+                                allowfullscreen>
+                        </iframe>
+                    </div>
 
-            <!-- Resource Materials -->
-            @if (Model.ResourceMaterials?.Any() == true)
-            {
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                    @foreach (var resource in Model.ResourceMaterials)
-                    {
+                    <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
+                        Master advanced React concepts and design patterns for scalable applications, gaining the skills needed to build high-performance, maintainable, and modular user interfaces.
+                    </p>
+
+                    <!-- Static Resources -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <!-- PDF File -->
                         <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 hover:shadow-md transition-shadow">
                             <div class="flex justify-between items-start">
                                 <div class="flex items-center gap-4">
-                                    @{
-                                        var icon = resource.FileType switch
-                                        {
-                                            "PDF" => "pdf-icon.svg",
-                                            "PPPT" or "PPTX" => "ppt-icon.svg",
-                                            "MP4"  => "video-icon.svg",
-                                            "JPG" or "PNG" or "WEBP" => "png-icon.svg",
-                                            _ => "video-link-icon.svg"
-                                        };
-                                    }
-                                    <img src="~/img/trainingmaterials_img/@icon" alt="@resource.FileType" class="h-10 w-10" />
+                                    <img src="~/img/trainingmaterials_img/pdf-icon.svg" alt="PDF" class="h-10 w-10" />
                                     <div>
-                                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">@resource.Name</h3>
-                                        <p class="text-gray-600 dark:text-gray-400">
-                                            @if (resource.FileType != "external")
-                                            {
-                                                <span>@((resource.FileSize / 1024f / 1024f).ToString("0.0")) MB</span>
-                                            }
-                                            else
-                                            {
-                                                <span>@resource.FileType.ToUpper()</span>
-                                            }
-                                        </p>
+                                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">React Patterns Guide.pdf</h3>
+                                        <p class="text-gray-600 dark:text-gray-400">3.2 MB</p>
                                     </div>
                                 </div>
-                                <!-- NO LOGIC YET FOR USER PROGRESS -->
-                                @if (true)
-                                {
-                                    <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
-                                }
-                                @* else
-                                {
-                                    <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="In Progress" class="h-5 w-5" />
-                                } *@
+                                <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
                             </div>
-
                             <div class="flex gap-3 mt-4">
-                                <button onclick="window.open('@resource.FileAccessUrl', '_blank')"
-                                        class="flex-1 bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 px-4 hover:bg-[#2FA3BA] dark:hover:bg-[#A0C4E0] transition-colors">
+                                <button class="flex-1 bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 px-4 hover:bg-[#2FA3BA] dark:hover:bg-[#A0C4E0] transition-colors">
                                     View
                                 </button>
-                                @if (resource.FileType != "URL")
-                                {
-                                    <button onclick="downloadResource('@resource.Id')"
-                                            class="flex-1 border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
-                                        Download
-                                    </button>
-                                }
+                                <button class="flex-1 border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+                                    Download
+                                </button>
                             </div>
                         </div>
-                    }
+
+                        <!-- Video Link -->
+                        <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start">
+                                <div class="flex items-center gap-4">
+                                    <img src="~/img/trainingmaterials_img/video-link-icon.svg" alt="Video Link" class="h-10 w-10" />
+                                    <div>
+                                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Advanced Tutorial</h3>
+                                        <p class="text-gray-600 dark:text-gray-400">YouTube</p>
+                                    </div>
+                                </div>
+                                <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                            </div>
+                            <button class="w-full bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 mt-2 hover:bg-[#2FA3BA] dark:hover:bg-[#A0C4E0] transition-colors">
+                                Watch Video
+                            </button>
+                        </div>
+                    </div>
                 </div>
             }
             else
             {
-                <div class="text-center py-4 text-gray-500 dark:text-gray-400">
-                    No resources available for this topic
+                <!-- Dynamic content when data exists -->
+                <div class="mb-16 mt-8">
+                    <!-- Topic Header -->
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-bold text-gray-900 dark:text-white">@Model.Title</h2>
+                        @if (true) // Replace with actual completion logic
+                        {
+                            <img src="~/img/trainingmaterials_img/green-topic-status-check.svg" alt="Completed" class="h-6 w-6" />
+                        }
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+                    {
+                        <div class="media-container bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-6">
+                            <img src="@Model.CoverImageUrl" alt="@Model.Title" class="w-full h-full object-cover" />
+                        </div>
+                    }
+
+                    <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
+                        @Model.Description
+                    </p>
+
+                    <!-- Resource Materials -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+                        @foreach (var resource in Model.ResourceMaterials)
+                        {
+                            <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 hover:shadow-md transition-shadow">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex items-center gap-4">
+                                        @{
+                                            var icon = resource.FileType switch
+                                            {
+                                                "PDF" => "pdf-icon.svg",
+                                                "PPPT" or "PPTX" => "ppt-icon.svg",
+                                                "MP4" => "video-icon.svg",
+                                                "JPG" or "PNG" or "WEBP" => "png-icons.svg",
+                                                _ => "video-icon.svg"
+                                            };
+                                        }
+                                        <img src="~/img/trainingmaterials_img/@icon" alt="@resource.FileType" class="h-10 w-10" />
+                                        <div>
+                                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white">@resource.Name</h3>
+                                            <p class="text-gray-600 dark:text-gray-400">
+                                                @if (resource.FileType != "external")
+                                                {
+                                                    <span>@((resource.FileSize / 1024f / 1024f).ToString("0.0")) MB</span>
+                                                }
+                                                else
+                                                {
+                                                    <span>@resource.FileType.ToUpper()</span>
+                                                }
+                                            </p>
+                                        </div>
+                                    </div>
+                                    @if (true) // Replace with actual completion logic
+                                    {
+                                        <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                                    }
+                                </div>
+
+                                <div class="flex gap-3 mt-4">
+                                    <button onclick="window.open('@resource.FileAccessUrl', '_blank')"
+                                            class="flex-1 bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 px-4 hover:bg-[#2FA3BA] dark:hover:bg-[#A0C4E0] transition-colors">
+                                        View
+                                    </button>
+                                    @if (resource.FileType != "URL")
+                                    {
+                                        <button onclick="downloadResource('@resource.Id')"
+                                                class="flex-1 border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+                                            Download
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
                 </div>
             }
+
+            <!-- Navigation Buttons for each Topic (UI only no Backend Implementation yet)-->
+            <div class="flex flex-col sm:flex-row justify-between gap-4 mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <a href="#" class="flex items-center justify-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-lg font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Previous Topic
+                </a>
+                <a href="#" class="flex items-center justify-center gap-2 px-6 py-3 bg-[#1F7A8C] dark:bg-[#022B3A] text-white dark:text-[#BFDBF7] rounded-lg font-medium hover:bg-[#2FA3BA] dark:hover:bg-[#1C4858] transition-colors">
+                    Next Topic
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </a>
+            </div>
         </div>
-        
     </div>
 </div>
 
@@ -136,10 +235,26 @@
         function downloadResource(resourceId) {
             // In a real implementation, this would trigger a download
             console.log(`Downloading resource ${resourceId}`);
-            // Example: window.location.href = `/api/resources/download/${resourceId}`;
+            alert('Download functionality would be implemented here');
         }
+
+        // Add click handlers for static UI buttons
+        document.querySelectorAll('.border button').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.textContent.includes('View') || this.textContent.includes('Watch')) {
+                    alert('This would open the resource for viewing');
+                } else if (this.textContent.includes('Download')) {
+                    alert('This would initiate a download');
+                }
+            });
+        });
     </script>
 }
+
+
+
+<!-- Previous Initial Static UI Design -->
+
 @* @model List<Lurnyx.Services.ServiceModels.TopicViewModel>
 @{
     ViewBag.LoginView = true;
