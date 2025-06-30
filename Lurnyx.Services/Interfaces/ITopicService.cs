@@ -12,6 +12,7 @@ namespace Lurnyx.Services.Interfaces
         Task<TopicViewModel> GetTopicByIdAsync(int id);
         Task<List<TopicViewModel>> GetAllTopicsAsync();
         Task<bool> TopicExistsAsync(string title);
+        Task<List<TopicViewModel>> GetTopicsByTrainingIdAsync(int trainingId);
 
         // Update
         Task UpdateTopicAsync(TopicViewModel model);

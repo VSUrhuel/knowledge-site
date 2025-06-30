@@ -1,8 +1,11 @@
-﻿namespace Lurnyx.WebApp.Models.UserViewModel
+﻿using Lurnyx.Services.ServiceModels;
+
+namespace Lurnyx.WebApp.Models
 {
-    public class BrowseTrainingsViewModel
+    public class PaginationTrainingsViewModel
     {
-        public List<TrainingCard> Trainings { get; set; }
+        public List<TrainingViewModel> Trainings { get; set; }
+        public List<string> TrainingCategories { get; set; }
         public int CurrentPage { get; set; }
         public int TotalPages { get; set; }
         public string SearchQuery { get; set; }

@@ -1,22 +1,8 @@
-﻿@model Lurnyx.WebApp.Models.UserViewModel.BrowseTrainingsViewModel
+﻿@model Lurnyx.WebApp.Models.PaginationTrainingsViewModel
 @{
     ViewBag.LoginView = true;
     ViewData["Title"] = "User Browse Trainings";
-
-    // Helper function to format author names as "Surname, First Name"
-    string FormatAuthorName(string fullName)
-    {
-        if (string.IsNullOrWhiteSpace(fullName))
-            return fullName;
-
-        var names = fullName.Trim().Split(' ');
-        if (names.Length == 1)
-            return names[0];
-
-        var surname = names.Last();
-        var firstName = string.Join(" ", names.Take(names.Length - 1));
-        return $"{surname}, {firstName}";
-    }
+    // The formatting of author name was done in the server-side code
 }
 
 @section styles {
@@ -54,6 +40,7 @@
                     <option value="5" selected="@(Model.RatingFilter == "5")">5 Stars</option>
                     <option value="4" selected="@(Model.RatingFilter == "4")">4+ Stars</option>
                     <option value="3" selected="@(Model.RatingFilter == "3")">3+ Stars</option>
+                    <option value="3" selected="@(Model.RatingFilter == "2")">2+ Stars</option>
                 </select>
                 <div class="absolute right-3 top-3 pointer-events-none">
                     <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -66,12 +53,10 @@
             <div class="relative">
                 <select name="categoryFilter" class="h-12 px-4 pr-8 rounded-lg border border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
                     <option value="">Filter by Categories</option>
-                    <option value="Web Development" selected="@(Model.CategoryFilter == "Web Development")">Web Development</option>
-                    <option value="Data Science" selected="@(Model.CategoryFilter == "Data Science")">Data Science</option>
-                    <option value="Design" selected="@(Model.CategoryFilter == "Design")">Design</option>
-                    <option value="Marketing" selected="@(Model.CategoryFilter == "Marketing")">Marketing</option>
-                    <option value="Cloud Computing" selected="@(Model.CategoryFilter == "Cloud Computing")">Cloud Computing</option>
-                    <option value="Cybersecurity" selected="@(Model.CategoryFilter == "Cybersecurity")">Cybersecurity</option>
+                    @foreach (var category in Model.TrainingCategories)
+                    {
+                        <option value="@category" selected="@(Model.CategoryFilter == category)">@category</option>
+                    }
                 </select>
                 <div class="absolute right-3 top-3 pointer-events-none">
                     <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -92,21 +77,21 @@
         @foreach (var training in Model.Trainings)
         {
             <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 shadow-sm overflow-hidden backdrop-blur-sm">
-                <img src="~/img/placeholder_img/@training.ImageUrl" alt="@training.Title" class="w-full h-48 object-cover">
+                <img src="@training.CoverImageUrl" alt="@training.Title" class="w-full h-48 object-cover">
                 <div class="p-6">
                     <div class="flex justify-between items-start mb-4">
                         <span class="bg-[#bfe5f0] dark:bg-[#1F7A8C] text-[#022b3a] dark:text-white px-3 py-1 rounded-full text-sm font-medium">
-                            @training.Category
+                            @training.TrainingCategory.Name
                         </span>
-                        @if (!string.IsNullOrEmpty(training.Status))
-                        {
+                        @* This is yet to be implemnted, based on user progress *@
                             <span class="bg-[#caffda] text-[#00551c] px-3 py-1 rounded-full text-sm font-medium">
-                                @training.Status
+                                On Going
                             </span>
-                        }
+                        
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">@training.Title</h3>
-                    <p class="text-gray-600 dark:text-blue-200 mb-4">By @FormatAuthorName(training.Instructor)</p>
+                    @* Author is formatted already in the server side *@
+                    <p class="text-gray-600 dark:text-blue-200 mb-4">By @training.Author</p>
                     <button onclick="window.location.href='@Url.Action("Training", "Home", new { id = training.Id })'"
                             class="w-full bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#033F55] dark:hover:bg-[#255D72] text-white py-2 rounded-lg transition-colors cursor-pointer">
                         View Details
@@ -115,7 +100,6 @@
             </div>
         }
     </div>
-
     <!-- Pagination -->
     @if (Model.TotalPages > 1)
     {

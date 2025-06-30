@@ -106,6 +106,20 @@ namespace Lurnyx.Services.Services
             var vmList = _mapper.Map<List<TopicViewModel>>(topics);
             return vmList;
         }
+        
+        public async Task<List<TopicViewModel>> GetTopicsByTrainingIdAsync(int trainingId)
+        {
+            var topics = await _topicRepository.GetTopicsWithDetails()
+                .Where(t => t.TrainingId == trainingId)
+                .ToListAsync();
+
+            if (topics == null || topics.Count == 0)
+            {
+                return new List<TopicViewModel>();
+            }
+
+            return _mapper.Map<List<TopicViewModel>>(topics);
+        }
 
         public async Task<TopicViewModel> GetCreateViewModelAsync()
         {

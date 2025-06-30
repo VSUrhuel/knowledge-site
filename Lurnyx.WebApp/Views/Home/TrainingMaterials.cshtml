@@ -1,4 +1,147 @@
-﻿@{
+﻿@model Lurnyx.Services.ServiceModels.TopicViewModel
+@{
+    ViewBag.LoginView = true;
+    ViewData["Title"] = "Lurnyx Training Materials";
+}
+
+@section styles {
+    <link rel="stylesheet" href="~/css/output.css?v=1.0.0" />
+}
+
+<div>
+    <!-- Background Wave for Dark Mode -->
+    <img src="~/img/BackgroundWave2.svg"
+         class="fixed inset-0 w-screen h-screen object-cover opacity-0 dark:opacity-100 transition-opacity duration-300 -z-10 pointer-events-none"
+         alt="background wave">
+</div>
+
+<div class="min-h-screen p-8 dark:text-gray-100">
+    <!-- Main container -->
+    <div class="max-w-7xl mx-auto bg-white dark:bg-gray-800/30 rounded-xl border border-gray-200 dark:border-white/20 shadow-sm backdrop-blur-sm p-8">
+
+        <div class="flex justify-between items-center">
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white">Training Materials</h1>
+            <a href="@Url.Action("Training", "Home")"
+               class="text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white">
+                <img src="~/img/backbutton.svg" alt="Back Button" class="h-[33px] w-[27px] dark:hidden" />
+                <img src="~/img/backbuttondark.svg" alt="Back Button" class="h-[33px] w-[27px] hidden dark:block" />
+            </a>
+        </div>
+       
+       
+        <div class="mb-16 mt-8">
+            <!-- Topic Header -->
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">@Model.Title</h2>
+                    <!-- NO LOGIC YET FOR USER PROGRESS -->
+                @if (true)
+                {
+                    <img src="~/img/trainingmaterials_img/green-topic-status-check.svg" alt="Completed" class="h-6 w-6" />
+                }
+                @* else
+                {
+                    <img src="~/img/trainingmaterials_img/topic-status-check.svg" alt="In Progress" class="h-6 w-6" />
+                } *@
+            </div>
+
+            <!-- Media Content -->
+            @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+            {
+                <div class="media-container bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                    <img src="@Model.CoverImageUrl" alt="@Model.Title"
+                        class="w-full h-full object-cover" />
+                    </div>
+            }
+
+            <!-- Description -->
+            <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg my-4">
+                @Model.Description
+            </p>
+
+            <!-- Resource Materials -->
+            @if (Model.ResourceMaterials?.Any() == true)
+            {
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    @foreach (var resource in Model.ResourceMaterials)
+                    {
+                        <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start">
+                                <div class="flex items-center gap-4">
+                                    @{
+                                        var icon = resource.FileType switch
+                                        {
+                                            "PDF" => "pdf-icon.svg",
+                                            "PPPT" or "PPTX" => "ppt-icon.svg",
+                                            "MP4"  => "video-icon.svg",
+                                            "JPG" or "PNG" or "WEBP" => "png-icon.svg",
+                                            _ => "video-link-icon.svg"
+                                        };
+                                    }
+                                    <img src="~/img/trainingmaterials_img/@icon" alt="@resource.FileType" class="h-10 w-10" />
+                                    <div>
+                                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">@resource.Name</h3>
+                                        <p class="text-gray-600 dark:text-gray-400">
+                                            @if (resource.FileType != "external")
+                                            {
+                                                <span>@((resource.FileSize / 1024f / 1024f).ToString("0.0")) MB</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@resource.FileType.ToUpper()</span>
+                                            }
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- NO LOGIC YET FOR USER PROGRESS -->
+                                @if (true)
+                                {
+                                    <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                                }
+                                @* else
+                                {
+                                    <img src="~/img/trainingmaterials_img/file-status-check.svg" alt="In Progress" class="h-5 w-5" />
+                                } *@
+                            </div>
+
+                            <div class="flex gap-3 mt-4">
+                                <button onclick="window.open('@resource.FileAccessUrl', '_blank')"
+                                        class="flex-1 bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 px-4 hover:bg-[#2FA3BA] dark:hover:bg-[#A0C4E0] transition-colors">
+                                    View
+                                </button>
+                                @if (resource.FileType != "URL")
+                                {
+                                    <button onclick="downloadResource('@resource.Id')"
+                                            class="flex-1 border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+                                        Download
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-4 text-gray-500 dark:text-gray-400">
+                    No resources available for this topic
+                </div>
+            }
+        </div>
+        
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function downloadResource(resourceId) {
+            // In a real implementation, this would trigger a download
+            console.log(`Downloading resource ${resourceId}`);
+            // Example: window.location.href = `/api/resources/download/${resourceId}`;
+        }
+    </script>
+}
+@* @model List<Lurnyx.Services.ServiceModels.TopicViewModel>
+@{
     ViewBag.LoginView = true;
     ViewData["Title"] = "Lurnyx Training Materials";
 }
@@ -11,18 +154,20 @@
 <div>
     <!-- Background Wave for Dark Mode -->
     <img src="~/img/BackgroundWave2.svg"
-         class="fixed inset-0 w-screen h-screen object-cover opacity-0 dark:opacity-100 transition-opacity duration-300 -z-10 pointer-events-none"
-         alt="background wave">
+        class="fixed inset-0 w-screen h-screen object-cover opacity-0 dark:opacity-100 transition-opacity duration-300 -z-10 pointer-events-none"
+        alt="background wave">
 </div>
 
 <div class="min-h-screen p-8 dark:text-gray-100">
 
     <!-- Main container -->
-    <div class="max-w-7xl mx-auto bg-white dark:bg-gray-800/30 rounded-xl border border-gray-200 dark:border-white/20 shadow-sm backdrop-blur-sm p-8">
+    <div
+        class="max-w-7xl mx-auto bg-white dark:bg-gray-800/30 rounded-xl border border-gray-200 dark:border-white/20 shadow-sm backdrop-blur-sm p-8">
 
         <div class="flex justify-between items-center">
             <h1 class="text-5xl font-bold text-gray-900 dark:text-white">Training Materials</h1>
-            <a href="@Url.Action("Training", "Home")" class="text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white">
+            <a href="@Url.Action("Training", "Home")"
+                class="text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white">
                 <img src="~/img/backbutton.svg" alt="Back Button" class="h-[33px] w-[27px] dark:hidden" />
                 <img src="~/img/backbuttondark.svg" alt="Back Button" class="h-[33px] w-[27px] hidden dark:block" />
             </a>
@@ -474,16 +619,16 @@
 
 @section scripts {
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             // Button state toggling
             document.querySelectorAll('.view-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
+                btn.addEventListener('click', function () {
                     this.textContent = this.textContent.includes('Again') ? 'View' : 'View Again';
                 });
             });
 
             document.querySelectorAll('.download-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
+                btn.addEventListener('click', function () {
                     const isPDF = this.textContent.includes('PDF');
                     this.textContent = this.textContent.includes('Again') ?
                         (isPDF ? 'Download PDF' : 'Download PPT') :
@@ -493,14 +638,14 @@
 
             // Handle external video button clicks
             document.querySelectorAll('.view-external-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
+                btn.addEventListener('click', function () {
                     // In a real implementation, this would open the external video link
                     alert('This would open the external video in a new tab or embedded player.');
                 });
             });
 
             // Handle YouTube play button click (for the embedded video)
-            document.querySelector('.media-container svg')?.addEventListener('click', function() {
+            document.querySelector('.media-container svg')?.addEventListener('click', function () {
                 const container = this.closest('.media-container');
                 const iframe = container.querySelector('iframe');
 
@@ -514,7 +659,7 @@
 
             // Handle other video play button clicks
             document.querySelectorAll('.media-container:not([data-has-iframe]) svg').forEach(playBtn => {
-                playBtn.addEventListener('click', function() {
+                playBtn.addEventListener('click', function () {
                     const container = this.closest('.media-container');
                     // In a real implementation, this would show the video player
                     alert('This would play the video in a modal or replace the thumbnail with the player.');
@@ -522,4 +667,4 @@
             });
         });
     </script>
-}
+} *@
