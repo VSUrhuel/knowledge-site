@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
 
-namespace Lurnyx.WebApp.Models.ViewModels
+namespace Lurnyx.WebApp.Models.UserViewModel
 {
     public class UserProfileViewModel
     {
@@ -12,13 +12,13 @@ namespace Lurnyx.WebApp.Models.ViewModels
         [Required, EmailAddress]
         public string Email { get; set; } = string.Empty;
 
-        public string? ContactNumber { get; set; } // Optional
-        public string? OrganizationName { get; set; } // Optional
+        public string ContactNumber { get; set; } // Optional
+        public string OrganizationName { get; set; } // Optional
 
-        public string? ProfileImageUrl { get; set; }
+        public string ProfileImageUrl { get; set; }
 
         // Change profile photo
-        public IFormFile? NewProfileImage { get; set; }
+        public IFormFile NewProfileImage { get; set; }
 
         // Activity Summary
         public int TrainingsRated { get; set; }

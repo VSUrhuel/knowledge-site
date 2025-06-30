@@ -1,4 +1,5 @@
-﻿@model Lurnyx.WebApp.Models.ViewModels.UserProfileViewModel
+﻿@using Lurnyx.WebApp.Models.UserViewModel
+@model UserProfileViewModel
 
 @{
     ViewBag.LoginView = true;
@@ -44,7 +45,7 @@
             <p class="text-[#64748b] dark:text-blue-200 mt-2">Upload and crop your new profile picture</p>
         </div>
 
-        <div class="flex justify-center gap-8 flex-wrap">
+        <div class="flex justify-center gap-10 flex-wrap">
             <!-- Current Photo -->
             <div class="w-96 bg-white dark:bg-white/10 rounded-lg border-b border-gray-300 dark:border-white/20 dark:outline dark:outline-1 dark:outline-offset-[-1px] dark:outline-white/20 p-6 shadow-sm backdrop-blur-sm dark:backdrop-blur-[5.7px] flex flex-col">
                 <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">Current Photo</h2>
@@ -90,7 +91,7 @@
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex justify-end space-x-4">
+        <div class="flex justify-end space-x-4 max-w-[48rem] mx-auto mt-4">
             <a asp-controller="Home" asp-action="UserProfile"
                class="px-6 py-3 border border-gray-300 dark:border-[#D1D5DB] rounded-lg text-gray-700 dark:text-[#F9FAFB] text-base font-medium hover:bg-gray-100 dark:hover:bg-[#0E4147] transition-colors flex items-center justify-center cursor-pointer">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

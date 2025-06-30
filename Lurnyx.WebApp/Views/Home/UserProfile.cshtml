@@ -1,4 +1,5 @@
-﻿@model Lurnyx.WebApp.Models.ViewModels.UserProfileViewModel
+﻿@using Lurnyx.WebApp.Models.UserViewModel
+@model UserProfileViewModel
 
 @{
     ViewBag.LoginView = true;
@@ -16,7 +17,7 @@
          alt="background wave">
 </div>
 
-<div class="container mx-auto px-6 py-8 dark:bg-transparent">
+<div class="min-h-screen container mx-auto px-6 py-8 dark:bg-transparent">
     <!-- Main Content -->
     <main class="p-6 space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">

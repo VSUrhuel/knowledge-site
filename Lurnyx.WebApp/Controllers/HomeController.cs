@@ -2,6 +2,8 @@
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Lurnyx.WebApp.Models.UserViewModel;
+
 
 namespace Lurnyx.WebApp.Controllers
 {
