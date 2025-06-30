@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Lurnyx.WebApp.Models.ViewModels;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
