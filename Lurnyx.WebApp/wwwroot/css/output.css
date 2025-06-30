@@ -2113,6 +2113,17 @@
       color: var(--color-gray-400);
     }
   }
+  .last\:border-b-0 {
+    &:last-child {
+      border-bottom-style: var(--tw-border-style);
+      border-bottom-width: 0px;
+    }
+  }
+  .last\:pb-0 {
+    &:last-child {
+      padding-bottom: calc(var(--spacing) * 0);
+    }
+  }
   .focus-within\:border-\[\#022B3A\] {
     &:focus-within {
       border-color: #022B3A;
