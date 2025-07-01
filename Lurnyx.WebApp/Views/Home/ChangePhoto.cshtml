@@ -15,96 +15,230 @@
          alt="background wave">
 </div>
 
-<div class="min-h-screen bg-[#F9FAFB] dark:bg-transparent">
-    <!-- Breadcrumb -->
-    <div class="w-full h-16 bg-white dark:bg-teal-900/20 border-b border-gray-300 dark:border-teal-900/10 outline outline-1 outline-offset-[-0.5px] outline-teal-900/10 backdrop-blur-sm dark:backdrop-blur-[2.7px] flex items-center px-6 text-base font-normal text-slate-500">
-        <a asp-controller="Home" asp-action="UserProfile"
-           class="text-[#1f7a8c] dark:text-blue-200 flex items-center space-x-2 hover:underline">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            <span>Back to User Profile</span>
-        </a>
-        <span class="mx-2 dark:text-zinc-100">/</span>
-        <span class="text-slate-700 dark:text-zinc-100">Change Profile Picture</span>
-    </div>
+<div class="min-h-screen">
 
     <!-- Main Container -->
-    <div class="container mx-auto mt-6 px-6 pb-12 space-y-8 text-gray-900 dark:text-white">
-        @* <!-- Header -->
-        <div class="bg-white dark:bg-teal-900/20 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm dark:backdrop-blur-[2.70px]">
-            <h1 class="text-3xl font-bold">Change Profile Picture</h1>
-            <p class="text-[#64748b] dark:text-zinc-100 mt-2">Upload and crop your new profile picture</p>
-        </div> *@
+    <div class="container mx-auto px-4 sm:px-6 pb-12 space-y-6 sm:space-y-8 dark:text-gray-100">
+
+        <!-- Breadcrumb -->
+        <div class="h-16 border-b border-gray-300 dark:border-white/20 flex items-center text-base font-normal text-lg">
+            <a asp-controller="Home" asp-action="UserProfile"
+               class="text-gray-500 dark:text-gray-400 hover:text-teal-300 dark:hover:text-[#1DE6D0] flex items-center space-x-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 rounded">
+                <span>User Profile</span>
+            </a>
+            <span class="text-slate-500 dark:text-gray-400 mx-2">/</span>
+            <span class="text-teal-500 dark:text-[#1DE6D0]">Change Profile Picture</span>
+        </div>
 
         <!-- Header -->
-        <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm">
-            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Change Profile Picture</h1>
-            <p class="text-[#64748b] dark:text-blue-200 mt-2">Upload and crop your new profile picture</p>
+        <div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mt-4">Change Profile Picture</h1>
+            <p class="text-[#64748b] dark:text-gray-200 mt-1 sm:mt-2">Upload and crop your new profile picture</p>
         </div>
-        <div class="flex justify-center gap-10 flex-wrap">
 
+        <div class="flex flex-col lg:flex-row justify-center gap-6 sm:gap-8">
             <!-- Current Photo -->
-            <div class="w-96 bg-white dark:bg-white/10 rounded-lg border-b border-gray-300 dark:border-white/20 dark:outline dark:outline-1 dark:outline-offset-[-1px] dark:outline-white/20 p-6 shadow-sm backdrop-blur-sm dark:backdrop-blur-[5.7px] flex flex-col">
-                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">Current Photo</h2>
-                <div class="flex justify-center mb-6">
-                    <div class="w-60 h-60 rounded-full overflow-hidden border border-gray-200 dark:border-[#D1D5DB] mt-2">
-                        <img src="@Model.ProfileImageUrl"
-                             alt="Current Profile"
-                             class="w-full h-full object-cover rounded-full" />
+            <div class="w-full lg:w-96 bg-white dark:bg-teal-900/20 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm transition-all duration-200 hover:shadow-md">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">Current Photo</h2>
+                <div class="flex justify-center mb-4 sm:mb-6">
+                    <div class="relative w-40 h-40 sm:w-60 sm:h-60 rounded-full overflow-hidden border-2 border-gray-200 dark:border-white/20">
+                        @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                        {
+                            <img src="@Model.ProfileImageUrl"
+                                 alt="Current Profile"
+                                 class="absolute inset-0 w-full h-full object-cover" />
+                        }
+                        else
+                        {
+                            <div class="absolute inset-0 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                                <span class="text-gray-500 dark:text-gray-300">No Image</span>
+                            </div>
+                        }
                     </div>
                 </div>
-                <p class="text-base text-gray-500 dark:text-gray-200 text-center">Your current profile picture</p>
+                <p class="text-sm sm:text-base text-gray-500 dark:text-blue-200 text-center">Your current profile picture</p>
             </div>
 
             <!-- New Photo Upload -->
-            <div class="w-96 bg-white dark:bg-white/10 rounded-lg border-b border-gray-300 dark:border-white/20 dark:outline dark:outline-1 dark:outline-offset-[-1px] dark:outline-white/20 p-6 shadow-sm backdrop-blur-sm dark:backdrop-blur-[5.7px] flex flex-col">
-                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">New Photo</h2>
+            <div class="w-full lg:w-96 bg-white dark:bg-teal-900/20 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm transition-all duration-200 hover:shadow-md">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">New Photo</h2>
 
-                <div class="w-full flex-grow border-2 border-dashed border-gray-300 dark:border-white/20 rounded-lg p-6 flex flex-col items-center justify-center text-center min-h-[20rem] bg-transparent">
-                    <picture class="w-20 h-20 mb-4">
-                        <source srcset="~/img/image-upload-dark.svg" media="(prefers-color-scheme: dark)">
-                        <img src="~/img/image-upload-light.svg" alt="Upload Icon" class="w-20 h-20" />
-                    </picture>
+                <div class="w-full min-h-[16rem] sm:min-h-[20rem]">
+                    <!-- Container with fixed height -->
+                    <div class="w-full h-full border-2 border-dashed border-gray-300 dark:border-white/20 rounded-lg p-4 sm:p-6 flex flex-col items-center justify-center text-center bg-gray-50/50 dark:bg-gray-700/20 transition-colors duration-200"
+                         id="dropzone">
+                        <!-- Initial Upload State -->
+                        <div id="upload-state" class="flex flex-col items-center w-full h-full justify-center">
+                            <picture class="w-16 h-16 sm:w-20 sm:h-20 mb-3 sm:mb-4">
+                                <source srcset="~/img/image-upload-dark.svg" media="(prefers-color-scheme: dark)">
+                                <img src="~/img/image-upload-light.svg" alt="Upload Icon" class="w-full h-full object-contain" />
+                            </picture>
 
-                    <p class="text-lg font-medium text-slate-800 dark:text-gray-200">Upload a new photo</p>
-                    <p class="text-base text-gray-500 dark:text-gray-200 mb-6 mt-1">
-                        JPG, PNG or GIF. Max size 2MB.<br />
-                        Recommended: 400x400px or larger
-                    </p>
+                            <p class="text-base sm:text-lg font-medium text-gray-800 dark:text-gray-200">Drag & drop a photo here</p>
+                            <p class="text-sm sm:text-base text-gray-500 dark:text-blue-200 mb-4 sm:mb-6 mt-1">
+                                JPG, PNG or GIF. Max size 2MB.<br />
+                                Recommended: 400px x 400px or larger
+                            </p>
 
-                    <!-- File Upload Button -->
-                    <label for="file-upload"
-                           class="inline-flex items-center px-6 py-3 border border-gray-300 dark:border-[#D1D5DB] rounded-lg text-[1E293B] dark:text-[#F9FAFB] text-base font-medium hover:bg-gray-100 dark:hover:bg-[#0E4147] transition-colors cursor-pointer">
-                        <picture class="w-5 h-5 mr-2">
-                            <source srcset="~/img/upload-button.svg" media="(prefers-color-scheme: dark)">
-                            <img src="~/img/upload-button-black.svg" alt="Upload Icon" class="w-5 h-5" />
-                        </picture>
-                        Upload Image
-                        <input type="file" id="file-upload" name="photo" class="hidden" />
-                    </label>
+                            <!-- File Upload Button -->
+                            <label for="file-upload"
+                                   class="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 border border-gray-300 dark:border-white/20 rounded-lg text-gray-700 dark:text-white text-sm sm:text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                </svg>
+                                Select Image
+                                <input type="file" id="file-upload" name="photo" accept="image/*" class="hidden" />
+                            </label>
+                        </div>
 
+                        <!-- Preview State (hidden by default) -->
+                        <div id="preview-state" class="hidden w-full h-full flex flex-col items-center justify-center">
+                            <div class="relative w-40 h-40 sm:w-60 sm:h-60 mx-auto rounded-full overflow-hidden border-2 border-gray-200 dark:border-white/20 mb-4">
+                                <img id="preview-image" class="absolute inset-0 w-full h-full object-cover" />
+                                <button type="button" id="remove-image" class="absolute top-1 right-1 bg-white/80 dark:bg-gray-800/80 rounded-full p-1 hover:bg-white dark:hover:bg-gray-700 transition-colors">
+                                    <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <p class="text-sm sm:text-base text-gray-500 dark:text-blue-200 mb-4">
+                                Image ready to upload
+                            </p>
+
+                            <label for="change-file-upload"
+                                   class="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 border border-gray-300 dark:border-white/20 rounded-lg text-gray-700 dark:text-white text-sm sm:text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                </svg>
+                                Change Image
+                                <input type="file" id="change-file-upload" name="change-photo" accept="image/*" class="hidden" />
+                            </label>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex justify-end space-x-4 max-w-[48rem] mx-auto mt-4">
-
+        <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mt-6 sm:mt-8">
             <a asp-controller="Home" asp-action="UserProfile"
-               class="px-6 py-3 border border-gray-300 dark:border-[#D1D5DB] rounded-lg text-gray-700 dark:text-[#F9FAFB] text-base font-medium hover:bg-gray-100 dark:hover:bg-[#0E4147] transition-colors flex items-center justify-center cursor-pointer">
-                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+               class="px-4 sm:px-6 py-2 sm:py-3 border border-gray-300 dark:border-white/20 rounded-lg text-gray-700 dark:text-white text-sm sm:text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
                 Cancel
             </a>
-            <a asp-controller="Home" asp-action="UserProfile"
-               class="px-6 py-3 bg-[#1f7a8c] hover:bg-[#28B6D2] dark:bg-[#033F55] dark:hover:bg-[#0E4147] text-white text-base font-medium rounded-lg transition-colors flex items-center justify-center cursor-pointer">
-                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <button type="button" id="save-button" disabled
+                    class="px-4 sm:px-6 py-2 sm:py-3 bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#022B3A] dark:hover:bg-[#1C4858] text-white text-sm sm:text-base font-medium rounded-lg transition-colors flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
                 Save Changes
-            </a>
+            </button>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('file-upload');
+            const changeFileInput = document.getElementById('change-file-upload');
+            const dropzone = document.getElementById('dropzone');
+            const uploadState = document.getElementById('upload-state');
+            const previewState = document.getElementById('preview-state');
+            const previewImage = document.getElementById('preview-image');
+            const removeButton = document.getElementById('remove-image');
+            const saveButton = document.getElementById('save-button');
+
+            // Handle file selection (initial upload)
+            fileInput.addEventListener('change', function(e) {
+                handleFileSelection(e);
+            });
+
+            // Handle file selection (change image)
+            changeFileInput.addEventListener('change', function(e) {
+                handleFileSelection(e);
+            });
+
+            function handleFileSelection(e) {
+                if (e.target.files.length > 0) {
+                    const file = e.target.files[0];
+                    if (file.type.match('image.*')) {
+                        const reader = new FileReader();
+
+                        reader.onload = function(event) {
+                            // Show preview and hide upload state
+                            previewImage.src = event.target.result;
+                            uploadState.classList.add('hidden');
+                            previewState.classList.remove('hidden');
+                            dropzone.classList.remove('border-dashed');
+                            dropzone.classList.add('border-solid');
+                            saveButton.disabled = false;
+                        };
+
+                        reader.readAsDataURL(file);
+                    }
+                }
+            }
+
+            // Handle drag and drop
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropzone.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropzone.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropzone.addEventListener(eventName, unhighlight, false);
+            });
+
+            function highlight() {
+                if (previewState.classList.contains('hidden')) {
+                    dropzone.classList.add('bg-gray-100/50', 'dark:bg-gray-600/30');
+                }
+            }
+
+            function unhighlight() {
+                if (previewState.classList.contains('hidden')) {
+                    dropzone.classList.remove('bg-gray-100/50', 'dark:bg-gray-600/30');
+                }
+            }
+
+            dropzone.addEventListener('drop', handleDrop, false);
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+
+                if (files.length > 0) {
+                    fileInput.files = files;
+                    const event = new Event('change');
+                    fileInput.dispatchEvent(event);
+                }
+            }
+
+            // Remove image
+            removeButton.addEventListener('click', function() {
+                // Reset to initial state
+                uploadState.classList.remove('hidden');
+                previewState.classList.add('hidden');
+                fileInput.value = '';
+                changeFileInput.value = '';
+                saveButton.disabled = true;
+
+                // Restore dashed border
+                dropzone.classList.remove('border-solid');
+                dropzone.classList.add('border-dashed');
+            });
+        });
+    </script>
+}
