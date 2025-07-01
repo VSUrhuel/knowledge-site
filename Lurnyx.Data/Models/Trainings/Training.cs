@@ -1,8 +1,13 @@
+using Lurnyx.Data.Interfaces;
 using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.Data.Models
 {
-    public class Training : SoftDeletableEntity
+    /// <summary>
+    /// Represents a training course in the system.
+    /// Implements IEntity to be compatible with the generic repository.
+    /// </summary>
+    public class Training : SoftDeletableEntity, IEntity
     {
         public int Id { get; set; }
         public string? CoverImageUrl { get; set; }

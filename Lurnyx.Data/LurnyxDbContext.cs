@@ -88,7 +88,7 @@ namespace Lurnyx.Data
                 entity.HasIndex(e => e.TrainingCategoryId).HasDatabaseName("idx_training_category");
                 entity.HasIndex(e => e.Title).HasDatabaseName("idx_training_title");
                 entity.HasOne(d => d.TrainingCategory)
-                    .WithMany()
+                    .WithMany(p => p.Trainings)
                     .HasForeignKey(d => d.TrainingCategoryId)
                     .OnDelete(DeleteBehavior.Restrict);
             });

@@ -5,6 +5,8 @@ namespace Lurnyx.Services.ServiceModels
 {
     public class UserViewModel
     {
+        public int Id { get; set; }
+
         [Required(ErrorMessage = "Email is required.")]
         [EmailAddress(ErrorMessage = "Invalid email address format.")]
         [Display(Name = "Email Address")]
@@ -34,11 +36,10 @@ namespace Lurnyx.Services.ServiceModels
         public string ConfirmPassword { get; set; }
         
 
-        public DateTime CreatedAt { get; set; }
-        public DateTime UpdatedAt { get; set; }
+        public int? CreatedBy { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;  
+        public int? UpdatedBy { get; set; } 
+        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
-        public int Id { get; set; }
-        public int CreatedBy { get; set; } = 1; 
-        public int UpdatedBy { get; set; } = 1; 
     }
 }

@@ -1,6 +1,8 @@
-@using Lurnyx.WebApp.Models
+@using Lurnyx.Data.Models
+@using Lurnyx.Services.ServiceModels
 @using System.Web
-@model PaginationModel<Lurnyx.Services.ServiceModels.TopicViewModel>
+
+@model PaginatedList<TopicViewModel>
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
     ViewData["Title"] = "Manage Topics";
@@ -11,9 +13,10 @@
 <!-- Delete Confirmation Modal -->
 <div id="deleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
     <div class="relative w-full max-w-lg">
-        <form id="deleteForm" asp-action="Delete" asp-controller="Topic" method="post">
+        <form id="deleteForm" asp-action="DeleteConfirmed" asp-controller="Topic" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" id="deleteTopicId" name="id" />
+            <input type="hidden" id="deleteTrainingId" name="trainingId" />
 
             <div class="relative bg-white rounded-2xl shadow-xl p-6">
                 <!-- Header -->
@@ -72,117 +75,116 @@
     <!-- Page Heading -->
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold text-gray-800">Manage Topics</h1>
-        <a href="@Url.Action("Create", "Topic")"
-            class="group flex items-center focus:outline-none transition-transform hover:scale-105">
-            <span
-                class="flex items-center bg-[#1F7A8C] text-white px-5 py-2.5 rounded-lg shadow-md hover:bg-[#195b69] transition-all duration-300 hover:shadow-lg font-bold">
-                <i class="fas fa-plus mr-2"></i>
-                Add Topic
-            </span>
+        <!-- FIX: Changed the button to link to the Topic controller's Create action. -->
+        <a asp-action="Create" asp-controller="Topic" class="group flex items-center bg-[#1F7A8C] text-white px-5 py-2.5 rounded-lg shadow-md hover:bg-[#195b69] transition-all duration-300 hover:shadow-lg font-bold">
+            <i class="fas fa-plus mr-2"></i>
+            Add Topic
         </a>
     </div>
 
     <!-- Topics Grid -->
     <div class="bg-transparent shadow rounded-lg w-full max-w-7xl">
         <div class="bg-transparent grid grid-cols-1 gap-6 p-4">
-            @foreach (var topic in Model.Items)
+            @if (Model != null && Model.Items.Any())
             {
-                <div class="w-full bg-white rounded-xl shadow-sm overflow-hidden">
-                    <div class="flex flex-col md:flex-row">
-                        <!-- Image Section -->
-                        <div class="md:w-96 md:h-auto flex-shrink-0">
-                            <img class="w-full h-full object-cover"
-                                src="@(!string.IsNullOrEmpty(topic.CoverImageUrl) ? topic.CoverImageUrl : "https://placehold.co/384x288/EBF4F6/022B3A?text=No+Image")"
-                                alt="Cover image for @topic.Title" />
-                        </div>
+                @foreach (var topic in Model.Items)
+                {
+                    <div class="w-full bg-white rounded-xl shadow-sm overflow-hidden">
+                        <div class="flex flex-col md:flex-row">
+                            <!-- Image Section -->
+                            <div class="md:w-96 md:h-auto flex-shrink-0">
+                                <img class="w-full h-full object-cover"
+                                     src="@(Url.Content(topic.Training?.CoverImageUrl ?? "https://placehold.co/384x288/EBF4F6/022B3A?text=No+Image"))"
+                                     alt="Cover image for @topic.Title" />
+                            </div>
 
-                        <!-- Content Section -->
-                        <div class="flex-1 p-6 relative">
-                            <!-- Header Row -->
-                            <div class="flex flex-row justify-between items-center my-auto gap-4 mb-">
-                                <h3 class="text-xl font-bold text-[#022b3a]">@topic.Title</h3>
-                                <!-- Category Tags -->
-                                <div class="flex flex-wrap gap-2 flex-shrink-0">
-                                    @if (topic.Training != null)
-                                    {
-                                        <div class="flex items-center bg-[#bfdbf7]/90 rounded-md px-3 py-2">
-                                            <i class="fa-solid fa-layer-group w-5 text-center mr-2 text-gray-700"></i>
-                                            <span class="text-sm font-medium text-[#022b3a]">@topic.Training.Title</span>
-                                        </div>
-                                        @if (topic.Training.TrainingCategory != null)
+                            <!-- Content Section -->
+                            <div class="flex-1 p-6 relative">
+                                <!-- Header Row -->
+                                <div class="flex flex-row justify-between items-center my-auto gap-4 mb-2">
+                                    <h3 class="text-xl font-bold text-[#022b3a]">@topic.Title</h3>
+                                    <!-- Category Tags -->
+                                    <div class="flex flex-wrap gap-2 flex-shrink-0">
+                                        @if (topic.Training != null)
                                         {
-                                            <div class="flex items-center bg-[#1f7a8c]/90 rounded-md p-3">
-                                                <i class="fa-solid fa-chalkboard-user w-5 text-center mr-2 text-white"></i>
-                                                <span
-                                                    class="text-sm font-medium text-white">@topic.Training.TrainingCategory.Name</span>
+                                            <div class="flex items-center bg-[#bfdbf7]/90 rounded-md px-3 py-2">
+                                                <i class="fa-solid fa-layer-group w-5 text-center mr-2 text-gray-700"></i>
+                                                <span class="text-sm font-medium text-[#022b3a]">@topic.Training.Title</span>
                                             </div>
+                                            @if (topic.Training.TrainingCategory != null)
+                                            {
+                                                <div class="flex items-center bg-[#1f7a8c]/90 rounded-md p-3">
+                                                    <i class="fa-solid fa-chalkboard-user w-5 text-center mr-2 text-white"></i>
+                                                    <span class="text-sm font-medium text-white">@topic.Training.TrainingCategory.Name</span>
+                                                </div>
+                                            }
                                         }
-                                    }
-                                </div>
-                            </div>
-
-                            <!-- Metadata Row -->
-                            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mb-4 text-sm text-gray-600 mt-1">
-                                @if (topic.UpdatedByUser != null)
-                                {
-                                    <div class="flex items-center">
-                                        <i class="fas fa-user-tie mr-2 text-gray-500"></i>
-                                        <span>@topic.UpdatedByUser.LastName, @topic.UpdatedByUser.FirstName </span>
                                     </div>
-                                }
-                                <div class="flex items-center">
-                                    <i class="fas fa-calendar-week mr-2 text-gray-500"></i>
-                                    <span>Updated: @topic.UpdatedAt.ToString("MM/dd/yyyy")</span>
                                 </div>
-                                <div class="flex items-center">
-                                    <i class="fas fa-paperclip mr-2 text-gray-500"></i>
-                                    <span>@topic.ResourceMaterials.Count
-                                        @(topic.ResourceMaterials.Count < 2 ? "Attachment" : "Attachments")
-                                    </span>
+
+                                <!-- Metadata Row -->
+                                <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mb-4 text-sm text-gray-600 mt-1">
+                                    @if (topic.UpdatedByUser != null)
+                                    {
+                                        <div class="flex items-center">
+                                            <i class="fas fa-user-tie mr-2 text-gray-500"></i>
+                                            <span>@topic.UpdatedByUser.LastName, @topic.UpdatedByUser.FirstName </span>
+                                        </div>
+                                    }
+                                    <div class="flex items-center">
+                                        <i class="fas fa-calendar-week mr-2 text-gray-500"></i>
+                                        <span>Updated: @topic.UpdatedAt.ToString("MM/dd/yyyy")</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-paperclip mr-2 text-gray-500"></i>
+                                        <span>@topic.ResourceMaterials.Count @(topic.ResourceMaterials.Count == 1 ? "Attachment" : "Attachments")</span>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <!-- Description -->
-                            <p class="text-md text-gray-700 line-clamp-4 mb-16">
-                                @topic.Description
-                            </p>
+                                <!-- Description -->
+                                <p class="text-md text-gray-700 line-clamp-4 mb-16">
+                                    @topic.Description
+                                </p>
 
-                            <!-- Footer Actions -->
-                            <div class="absolute bottom-4 right-6 flex items-center justify-end gap-2">
-                                <a href="@Url.Action("Details", "Topic", new { id = topic.Id })" title="View Details"
-                                    class="p-2 text-gray-500 hover:text-blue-600 transition-colors">
-                                    <i class="fas fa-eye text-lg"></i>
-                                </a>
-                                <a href="@Url.Action("Edit", "Topic", new { id = topic.Id })" title="Edit Topic"
-                                    class="p-2 text-gray-500 hover:text-green-600 transition-colors">
-                                    <i class="fas fa-pen-to-square text-lg"></i>
-                                </a>
-                                <button
-                                    onclick="showModal('@topic.Id', '@HttpUtility.JavaScriptStringEncode(topic.Title)', '@topic.ResourceMaterials.Count')"
-                                    title="Delete Topic" class="p-2 text-gray-500 hover:text-red-600 transition-colors">
-                                    <i class="fas fa-trash-alt text-lg"></i>
-                                </button>
+                                <!-- Footer Actions -->
+                                <div class="absolute bottom-4 right-6 flex items-center justify-end gap-2">
+                                    <a asp-action="Details" asp-controller="Topic" asp-route-id="@topic.Id" title="View Details"
+                                       class="p-2 text-gray-500 hover:text-blue-600 transition-colors">
+                                        <i class="fas fa-eye text-lg"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-controller="Topic" asp-route-id="@topic.Id" title="Edit Topic"
+                                       class="p-2 text-gray-500 hover:text-green-600 transition-colors">
+                                        <i class="fas fa-pen-to-square text-lg"></i>
+                                    </a>
+                                    <button onclick="showModal('@topic.Id', '@HttpUtility.JavaScriptStringEncode(topic.Title)', '@topic.ResourceMaterials.Count', '@topic.TrainingId')"
+                                            title="Delete Topic" class="p-2 text-gray-500 hover:text-red-600 transition-colors">
+                                        <i class="fas fa-trash-alt text-lg"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
+                }
+            }
+            else
+            {
+                <div class="col-span-full text-center py-12">
+                    <p class="text-gray-500">No topics found.</p>
                 </div>
             }
         </div>
-        <partial name="_Pagination"
-        model='new PaginationInfo { CurrentPage = Model.CurrentPage, TotalCount = Model.TotalCount, PageSize =
-        Model.PageSize }' />
+        <partial name="_Pagination" model="Model" />
     </div>
 </div>
 
 @section Scripts {
     <partial name="_ToastError" />
     <script>
-        function showModal(topicId, topicName, resourceCount) {
-            // Set the topic ID and name in the modal
+        function showModal(topicId, topicName, resourceCount, trainingId) {
             document.getElementById('deleteTopicId').value = topicId;
+            document.getElementById('deleteTrainingId').value = trainingId; // Set trainingId for redirect
             document.getElementById('modalTopicName').innerText = topicName;
 
-            // Show/hide and update the resource warning
             const resourceWarning = document.getElementById('modalResourceWarning');
             if (resourceCount > 0) {
                 document.getElementById('modalResourceCount').innerText = resourceCount;
@@ -191,7 +193,6 @@
                 resourceWarning.classList.add('hidden');
             }
 
-            // Show the modal and backdrop
             document.getElementById('deleteModal').classList.remove('hidden');
             document.getElementById('backdropModal').classList.remove('hidden');
         }
@@ -201,7 +202,6 @@
             document.getElementById('backdropModal').classList.add('hidden');
         }
 
-        // Optional: Close modal if backdrop is clicked
         document.getElementById('backdropModal').addEventListener('click', hideModal);
     </script>
 }

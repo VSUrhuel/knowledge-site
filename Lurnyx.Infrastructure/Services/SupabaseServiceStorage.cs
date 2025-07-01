@@ -1,3 +1,4 @@
+using Lurnyx.Infrastructure.Helpers;
 using Lurnyx.Resources.Messages;
 using Lurnyx.Services.Interfaces;
 using Microsoft.AspNetCore.Http;
@@ -30,56 +31,65 @@ namespace Lurnyx.Infrastructure.Services
             _fileBucketName = configuration["Supabase:FileBucketName"] ?? throw new ArgumentNullException(nameof(configuration), "Supabase FileBucketName cannot be null.");
         }
 
+        /// <summary>
+        /// Uploads an image file to the specified folder within the Supabase storage bucket.
+        /// </summary>
+        /// <param name="file">The image file to upload.</param>
+        /// <param name="folder">The folder path within the bucket where the image will be stored.</param>
+        /// <returns>The public URL of the uploaded image.</returns>
+        /// <exception cref="ArgumentException">Thrown if the file is invalid or exceeds size limits.</exception>
+        /// <exception cref="Exception">Thrown if the upload fails or the public URL cannot be retrieved.</exception>
+
         public async Task<string> UploadImageAsync(IFormFile file, string folder)
         {
-            ValidateFile(file, MaxImageSize, AllowedImageExtensions, AllowedImageMimeTypes, Errors.InvalidImage);
-            // Use the dedicated image bucket
+            FileHelper.ValidateFile(file, MaxImageSize, AllowedImageExtensions, AllowedImageMimeTypes, Errors.InvalidImage);
             return await UploadAsync(file, _imageBucketName, folder);
         }
 
+
+        /// <summary>
+        /// Uploads a file to the specified folder within the Supabase storage bucket.
+        /// </summary>
+        /// <param name="file">The file to upload.</param>
+        /// <param name="folder">The folder path within the bucket where the file will be stored.</param>
+        /// <returns>The public URL of the uploaded file.</returns>
+        /// <exception cref="ArgumentException">Thrown if the file is invalid or exceeds size limits.</exception>
+        /// <exception cref="Exception">Thrown if the upload fails or the public URL cannot be retrieved.</exception>
         public async Task<string> UploadFileAsync(IFormFile file, string folder)
         {
-            ValidateFile(file, MaxFileSize, AllowedFileExtensions, AllowedFileMimeTypes, Errors.InvalidFile);
-            // Use the dedicated file bucket
+            FileHelper.ValidateFile(file, MaxFileSize, AllowedFileExtensions, AllowedFileMimeTypes, Errors.InvalidFile);
             return await UploadAsync(file, _fileBucketName, folder);
         }
 
+        /// <summary>
+        /// Uploads a list of files to the specified folder within the Supabase storage bucket.
+        /// </summary>
+        /// <param name="files">The list of files to upload.</param>
+        /// <param name="folder">The folder path within the bucket where the files will be stored.</param>
+        /// <returns>A list of public URLs of the uploaded files.</returns>
+        /// <exception cref="ArgumentException">Thrown if any of the files are invalid or exceeds size limits.</exception>
+        /// <exception cref="Exception">Thrown if any of the uploads fail or the public URL cannot be retrieved.</exception>
         public async Task<List<string>> UploadFilesAsync(List<IFormFile> files, string folder)
         {
             var urls = new List<string>();
             foreach (var file in files)
             {
-                // Each file goes into the general file bucket
                 urls.Add(await UploadFileAsync(file, folder));
             }
             return urls;
         }
 
-        private void ValidateFile(IFormFile file, long maxSize, string[] allowedExtensions, string[] allowedMimeTypes, string errorMessage)
-        {
-            if (file == null || file.Length == 0)
-            {
-                throw new ArgumentException(Errors.FileCannotBeEmpty);
-            }
 
-            if (file.Length > maxSize)
-            {
-                var maxSizeInMB = maxSize / (1024 * 1024);
-                throw new ArgumentException(string.Format(Errors.FileExceedsSizeLimit, maxSizeInMB));
-            }
 
-            var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
-            if (!allowedExtensions.Contains(extension))
-            {
-                throw new ArgumentException($"{errorMessage} {Errors.InvalidFileExtension}");
-            }
-
-            if (!allowedMimeTypes.Contains(file.ContentType.ToLowerInvariant()))
-            {
-                throw new ArgumentException($"{errorMessage} {Errors.InvalidMimeType}");
-            }
-        }
-
+        /// <summary>
+        /// Uploads the specified file to the specified bucket within the Supabase storage using the specified folder path.
+        /// </summary>
+        /// <param name="file">The file to upload.</param>
+        /// <param name="bucketName">The bucket name to upload to.</param>
+        /// <param name="folder">The folder path within the bucket to upload to.</param>
+        /// <returns>The public URL of the uploaded file.</returns>
+        /// <exception cref="ArgumentException">Thrown if the file is invalid or exceeds size limits.</exception>
+        /// <exception cref="Exception">Thrown if the upload fails or the public URL cannot be retrieved.</exception>
         private async Task<string> UploadAsync(IFormFile file, string bucketName, string folder)
         {
             var client = new Supabase.Client(_supabaseUrl, _supabaseKey);
@@ -88,23 +98,18 @@ namespace Lurnyx.Infrastructure.Services
             var storage = client.Storage;
             var bucket = storage.From(bucketName);
 
-            // Path Generation Logic
             var now = DateTime.UtcNow;
-            var yearMonth = now.ToString("yyyy-MM"); // e.g., "2025-06"
-            var day = now.ToString("dd");             // e.g., "25"
+            var yearMonth = now.ToString("yyyy-MM");
+            var day = now.ToString("dd");
             var randomFileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
 
-            // Combine to create the full path, e.g., "training-category-images/2025-06/25/your-guid.jpg"
-            // We use Path.Combine for safety and then replace backslashes to ensure URL-friendly forward slashes.
             var supabasePath = Path.Combine(folder, yearMonth, day, randomFileName).Replace('\\', '/');
-            // End Path Generation Logic
 
             using (var memoryStream = new MemoryStream())
             {
                 await file.CopyToAsync(memoryStream);
                 memoryStream.Position = 0;
 
-                // Upload to the full generated path
                 var response = await bucket.Upload(memoryStream.ToArray(), supabasePath, new Supabase.Storage.FileOptions { CacheControl = "3600", Upsert = false, ContentType = file.ContentType });
 
                 if (response == null || !response.Contains(supabasePath))
@@ -112,8 +117,7 @@ namespace Lurnyx.Infrastructure.Services
                     throw new Exception(Errors.FileUploadFailed);
                 }
             }
-            
-            // Get the public URL for the full generated path
+
             var publicUrl = bucket.GetPublicUrl(supabasePath);
 
             if (string.IsNullOrEmpty(publicUrl))
@@ -122,6 +126,37 @@ namespace Lurnyx.Infrastructure.Services
             }
 
             return publicUrl;
+        }
+        
+        /// <summary>
+        /// Deletes a file from Supabase storage using its public URL.
+        /// </summary>
+        /// <param name="fileUrl">The public URL of the file to be deleted.</param>
+        /// <remarks>
+        /// If the URL is invalid or parsing fails, the method logs a message and returns without performing any deletion.
+        /// </remarks>
+        /// <exception cref="Exception">Thrown if the Supabase client initialization or deletion process encounters an error.</exception>
+
+        public async Task DeleteFileAsync(string fileUrl)
+        {
+            if (string.IsNullOrEmpty(fileUrl))
+            {
+                return;
+            }
+
+            var (bucketName, filePath) = FileHelper.ParseSupabaseUrl(fileUrl, new[] { _imageBucketName, _fileBucketName });
+
+            if (string.IsNullOrEmpty(bucketName) || string.IsNullOrEmpty(filePath))
+            {
+                Console.WriteLine($"Could not parse Supabase bucket and path from URL: {fileUrl}");
+                return;
+            }
+
+            var client = new Supabase.Client(_supabaseUrl, _supabaseKey);
+            await client.InitializeAsync();
+
+            var bucket = client.Storage.From(bucketName);
+            await bucket.Remove(new List<string> { filePath });
         }
     }
 }

@@ -1,8 +1,6 @@
 ﻿using AutoMapper;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
-using Lurnyx.Services.ServiceModels;
-using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,6 +9,7 @@ using Lurnyx.WebApp.Models.UserViewModel;
 
 namespace Lurnyx.WebApp.Controllers
 {
+    [Authorize(Roles = "SUPER_ADMIN,USER")]
     public class HomeController : ControllerBase<HomeController>
     {
         private readonly IHomeService _homeService;
@@ -41,7 +40,6 @@ namespace Lurnyx.WebApp.Controllers
             return View();
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         // Dashboard page with mock data. No database connection yet.
         public IActionResult Dashboard()
         {
@@ -132,45 +130,22 @@ namespace Lurnyx.WebApp.Controllers
             return View(model);
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public async Task<IActionResult> BrowseTrainings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {
             try
             {
-                var filteredTrainings = await _homeService.GetTrainingBySearchQueryAsync(searchQuery, ratingFilter, categoryFilter);
-                // Pagination
-                const int pageSize = Const.CardsPageSize;
-                var totalCount = filteredTrainings.Count;
-                var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
-
-                var paginatedTrainings = filteredTrainings
-                    .Skip((page - 1) * pageSize)
-                    .Take(pageSize)
-                    .ToList();
-
-                var model = new PaginationTrainingsViewModel
-                {
-                    Trainings = paginatedTrainings,
-                    CurrentPage = page,
-                    TotalPages = totalPages,
-                    SearchQuery = searchQuery,
-                    RatingFilter = ratingFilter,
-                    CategoryFilter = categoryFilter,
-                    TrainingCategories = _trainingCategoryService.GetAllTrainingCategories().Select(c => c.Name).ToList()
-                };
-
+                var model = await _homeService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize, searchQuery, ratingFilter, categoryFilter);
                 return View(model);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error fetching trainings");
-                TempData["ToastError"] ="An unexpected error occurred while feteching trainings.";
-                return RedirectToAction("Dashboard");
+                _logger.LogError(ex, "Error fetching trainings for browsing.");
+                TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
+                return RedirectToAction(nameof(Dashboard));
             }
         }
 
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public async Task<IActionResult> Training(int id)
         {
             try
@@ -186,7 +161,6 @@ namespace Lurnyx.WebApp.Controllers
             }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public async Task<IActionResult> TrainingMaterials(int id)
         {
             try
@@ -202,19 +176,16 @@ namespace Lurnyx.WebApp.Controllers
             }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult Ratings()
         {
             return View();
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult EditRatings()
         {
             return View();
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult UserProfile()
         {
             //Mock data
@@ -243,7 +214,6 @@ namespace Lurnyx.WebApp.Controllers
             return View(model);
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult EditProfileInfo()
         {
             var model = new UserProfileViewModel
@@ -257,7 +227,6 @@ namespace Lurnyx.WebApp.Controllers
             return View(model);
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult ChangePhoto()
         {
             var model = new UserProfileViewModel
