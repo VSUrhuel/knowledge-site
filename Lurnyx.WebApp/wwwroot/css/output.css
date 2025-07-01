@@ -2653,11 +2653,6 @@
       height: calc(var(--spacing) * 10);
     }
   }
-  .sm\:h-12 {
-    @media (width >= 40rem) {
-      height: calc(var(--spacing) * 12);
-    }
-  }
   .sm\:h-20 {
     @media (width >= 40rem) {
       height: calc(var(--spacing) * 20);
@@ -2713,21 +2708,6 @@
       width: calc(var(--spacing) * 20);
     }
   }
-  .sm\:w-44 {
-    @media (width >= 40rem) {
-      width: calc(var(--spacing) * 44);
-    }
-  }
-  .sm\:w-48 {
-    @media (width >= 40rem) {
-      width: calc(var(--spacing) * 48);
-    }
-  }
-  .sm\:w-52 {
-    @media (width >= 40rem) {
-      width: calc(var(--spacing) * 52);
-    }
-  }
   .sm\:w-60 {
     @media (width >= 40rem) {
       width: calc(var(--spacing) * 60);
@@ -2753,11 +2733,6 @@
       flex-direction: row;
     }
   }
-  .sm\:flex-wrap {
-    @media (width >= 40rem) {
-      flex-wrap: wrap;
-    }
-  }
   .sm\:items-center {
     @media (width >= 40rem) {
       align-items: center;
@@ -2771,11 +2746,6 @@
   .sm\:gap-2 {
     @media (width >= 40rem) {
       gap: calc(var(--spacing) * 2);
-    }
-  }
-  .sm\:gap-3 {
-    @media (width >= 40rem) {
-      gap: calc(var(--spacing) * 3);
     }
   }
   .sm\:gap-4 {
@@ -2936,11 +2906,6 @@
       width: calc(2/3 * 100%);
     }
   }
-  .md\:w-60 {
-    @media (width >= 48rem) {
-      width: calc(var(--spacing) * 60);
-    }
-  }
   .md\:w-64 {
     @media (width >= 48rem) {
       width: calc(var(--spacing) * 64);
@@ -2969,21 +2934,6 @@
   .md\:flex-row {
     @media (width >= 48rem) {
       flex-direction: row;
-    }
-  }
-  .md\:items-center {
-    @media (width >= 48rem) {
-      align-items: center;
-    }
-  }
-  .md\:justify-between {
-    @media (width >= 48rem) {
-      justify-content: space-between;
-    }
-  }
-  .md\:text-right {
-    @media (width >= 48rem) {
-      text-align: right;
     }
   }
   .md\:text-3xl {
@@ -3100,11 +3050,6 @@
       border-color: #1DE6D0;
     }
   }
-  .dark\:border-\[\#D1D5DB\] {
-    &:where(.dark, .dark *) {
-      border-color: #D1D5DB;
-    }
-  }
   .dark\:border-\[\#bfdbf7\] {
     &:where(.dark, .dark *) {
       border-color: #bfdbf7;
@@ -3128,14 +3073,6 @@
   .dark\:border-gray-700 {
     &:where(.dark, .dark *) {
       border-color: var(--color-gray-700);
-    }
-  }
-  .dark\:border-teal-900\/10 {
-    &:where(.dark, .dark *) {
-      border-color: color-mix(in srgb, oklch(38.6% 0.063 188.416) 10%, transparent);
-      @supports (color: color-mix(in lab, red, red)) {
-        border-color: color-mix(in oklab, var(--color-teal-900) 10%, transparent);
-      }
     }
   }
   .dark\:border-white {
@@ -3228,7 +3165,7 @@
     }
   }
   .dark\:bg-gray-600\/30 {
-    @media (prefers-color-scheme: dark) {
+    &:where(.dark, .dark *) {
       background-color: color-mix(in srgb, oklch(44.6% 0.03 256.802) 30%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
         background-color: color-mix(in oklab, var(--color-gray-600) 30%, transparent);
@@ -3241,7 +3178,7 @@
     }
   }
   .dark\:bg-gray-700\/20 {
-    @media (prefers-color-scheme: dark) {
+    &:where(.dark, .dark *) {
       background-color: color-mix(in srgb, oklch(37.3% 0.034 259.733) 20%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
         background-color: color-mix(in oklab, var(--color-gray-700) 20%, transparent);
@@ -3294,7 +3231,7 @@
     }
   }
   .dark\:bg-gray-800\/80 {
-    @media (prefers-color-scheme: dark) {
+    &:where(.dark, .dark *) {
       background-color: color-mix(in srgb, oklch(27.8% 0.033 256.848) 80%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
         background-color: color-mix(in oklab, var(--color-gray-800) 80%, transparent);
@@ -3302,19 +3239,8 @@
     }
   }
   .dark\:bg-gray-900 {
-    @media (prefers-color-scheme: dark) {
-      background-color: var(--color-gray-900);
-  .dark\:bg-gray-900 {
     &:where(.dark, .dark *) {
       background-color: var(--color-gray-900);
-    }
-  }
-  .dark\:bg-gray-900\/80 {
-    &:where(.dark, .dark *) {
-      background-color: color-mix(in srgb, oklch(21% 0.034 264.665) 80%, transparent);
-      @supports (color: color-mix(in lab, red, red)) {
-        background-color: color-mix(in oklab, var(--color-gray-900) 80%, transparent);
-      }
     }
   }
   .dark\:bg-green-900\/30 {
@@ -3356,11 +3282,6 @@
       color: #1DE6D0;
     }
   }
-  .dark\:text-\[\#2FA3BA\] {
-    &:where(.dark, .dark *) {
-      color: #2FA3BA;
-    }
-  }
   .dark\:text-\[\#2d92a6\] {
     &:where(.dark, .dark *) {
       color: #2d92a6;
@@ -3389,11 +3310,6 @@
   .dark\:text-\[\#BFDBF7\] {
     &:where(.dark, .dark *) {
       color: #BFDBF7;
-    }
-  }
-  .dark\:text-\[\#F9FAFB\] {
-    &:where(.dark, .dark *) {
-      color: #F9FAFB;
     }
   }
   .dark\:text-\[\#bfdbf7\] {
@@ -3476,11 +3392,6 @@
       color: var(--color-white);
     }
   }
-  .dark\:text-zinc-100 {
-    &:where(.dark, .dark *) {
-      color: var(--color-zinc-100);
-    }
-  }
   .dark\:placeholder-\[\#f4fdff\]\/70 {
     &:where(.dark, .dark *) {
       &::placeholder {
@@ -3489,64 +3400,29 @@
     }
   }
   .dark\:opacity-70 {
-    @media (prefers-color-scheme: dark) {
+    &:where(.dark, .dark *) {
       opacity: 70%;
     }
   }
   .dark\:opacity-100 {
-    @media (prefers-color-scheme: dark) {
+    &:where(.dark, .dark *) {
       opacity: 100%;
     }
   }
   .dark\:ring-gray-500 {
-    @media (prefers-color-scheme: dark) {
+    &:where(.dark, .dark *) {
       --tw-ring-color: var(--color-gray-500);
     }
   }
   .dark\:invert {
-    @media (prefers-color-scheme: dark) {
+    &:where(.dark, .dark *) {
       --tw-invert: invert(100%);
       filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
-  .dark\:opacity-100 {
-    &:where(.dark, .dark *) {
-      opacity: 100%;
-    }
-  }
-  .dark\:outline {
-    &:where(.dark, .dark *) {
-      outline-style: var(--tw-outline-style);
-      outline-width: 1px;
-    }
-  }
-  .dark\:outline-1 {
-    &:where(.dark, .dark *) {
-      outline-style: var(--tw-outline-style);
-      outline-width: 1px;
-    }
-  }
-  .dark\:outline-offset-\[-1px\] {
-    &:where(.dark, .dark *) {
-      outline-offset: -1px;
-    }
-  }
-  .dark\:outline-white\/20 {
-    &:where(.dark, .dark *) {
-      outline-color: color-mix(in srgb, #fff 20%, transparent);
-      @supports (color: color-mix(in lab, red, red)) {
-        outline-color: color-mix(in oklab, var(--color-white) 20%, transparent);
-      }
     }
   }
   .dark\:backdrop-blur {
     &:where(.dark, .dark *) {
       --tw-backdrop-blur: blur(8px);
-      -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
-      backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
-    }
-  }
-  .dark\:backdrop-blur-\[2\.7px\] {
-    &:where(.dark, .dark *) {
-      --tw-backdrop-blur: blur(2.7px);
       -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
       backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
     }
@@ -3588,15 +3464,6 @@
       &:hover {
         @media (hover: hover) {
           border-color: #bfdbf7;
-        }
-      }
-    }
-  }
-  .dark\:hover\:bg-\[\#0E4147\] {
-    &:where(.dark, .dark *) {
-      &:hover {
-        @media (hover: hover) {
-          background-color: #0E4147;
         }
       }
     }
@@ -3665,7 +3532,6 @@
     }
   }
   .dark\:hover\:bg-gray-700 {
-    @media (prefers-color-scheme: dark) {
     &:where(.dark, .dark *) {
       &:hover {
         @media (hover: hover) {
@@ -3756,14 +3622,14 @@
     }
   }
   .dark\:focus\:ring-\[\#2FA3BA\] {
-    @media (prefers-color-scheme: dark) {
+    &:where(.dark, .dark *) {
       &:focus {
         --tw-ring-color: #2FA3BA;
       }
     }
   }
   .dark\:focus\:ring-offset-gray-800 {
-    @media (prefers-color-scheme: dark) {
+    &:where(.dark, .dark *) {
       &:focus {
         --tw-ring-offset-color: var(--color-gray-800);
       }
