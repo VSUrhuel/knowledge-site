@@ -174,4 +174,7 @@
   <data name="TopicDoesNotExist" xml:space="preserve">
     <value>Topic does not exist.</value>
   </data>
+  <data name="RatingDoesNotExist" xml:space="preserve">
+    <value>Rating does not exists.</value>
+  </data>
 </root>

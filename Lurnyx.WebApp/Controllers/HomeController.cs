@@ -3,10 +3,11 @@ using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Models;
+using Lurnyx.WebApp.Models.UserViewModel;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Lurnyx.WebApp.Models.UserViewModel;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 
 
 namespace Lurnyx.WebApp.Controllers
@@ -17,11 +18,13 @@ namespace Lurnyx.WebApp.Controllers
         private readonly ITrainingService _trainingService;
         private readonly ITopicService _topicService;
         private readonly ITrainingCategoryService _trainingCategoryService;
+        private readonly ITrainingRatingService _trainingRatingService;
         public HomeController(
                             IHomeService homeService,
                             ITrainingService trainingService,
                             ITopicService topicService,
                             ITrainingCategoryService trainingCategoryService,
+                            ITrainingRatingService trainingRatingService,
                             IHttpContextAccessor httpContextAccessor,
                             ILoggerFactory loggerFactory,
                             IConfiguration configuration,
@@ -32,6 +35,7 @@ namespace Lurnyx.WebApp.Controllers
             _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
             _topicService = topicService ?? throw new ArgumentNullException(nameof(topicService));
             _trainingCategoryService = trainingCategoryService ?? throw new ArgumentNullException(nameof(trainingCategoryService));
+            _trainingRatingService = trainingRatingService ?? throw new ArgumentNullException(nameof(trainingRatingService));
         }
 
         // Public landing page (future use)
@@ -203,15 +207,98 @@ namespace Lurnyx.WebApp.Controllers
         }
 
         [Authorize(Roles = "SUPER_ADMIN,USER")]
-        public IActionResult Ratings()
+        public async Task<IActionResult> Ratings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {
-            return View();
+            try
+            {
+                var ratings = await _homeService.GetRatingsBySearchQueryAsync(searchQuery, ratingFilter, categoryFilter);
+                // Pagination
+                const int pageSize = Const.CardsPageSize;
+                var totalCount = ratings.Count;
+                var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+                var paginatedRatings = ratings
+                    .Skip((page - 1) * pageSize)
+                    .Take(pageSize)
+                    .ToList();
+
+                var model = new PaginationTrainingRatingViewModel
+                {
+                    TrainingRatings = paginatedRatings,
+                    CurrentPage = page,
+                    TotalPages = totalPages,
+                    SearchQuery = searchQuery,
+                    RatingFilter = ratingFilter,
+                    CategoryFilter = categoryFilter,
+                    TrainingCategories = _trainingCategoryService.GetAllTrainingCategories().Select(c => c.Name).ToList()
+                };
+
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading ratings!");
+                TempData["ToastError"] = "An unexpected error occurred while loading the ratings.";
+                return RedirectToAction("Dashboard");
+            }
         }
 
         [Authorize(Roles = "SUPER_ADMIN,USER")]
-        public IActionResult EditRatings()
+        [HttpGet]
+        public async Task<IActionResult> EditRatings(int id)
         {
-            return View();
+            try
+            {
+                var rating = await _trainingRatingService.GetTrainingRatingByIdAsync(id);
+                if (rating == null)
+                {
+                    TempData["ToastError"] = "Rating not found.";
+                    return RedirectToAction("Ratings");
+                }
+                return View(rating);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading rating for ID {RatingId}", id);
+                TempData["ToastError"] = "An unexpected error occurred while loading the rating.";
+                return RedirectToAction("Ratings");
+            }
+        }
+
+        [Authorize(Roles = "SUPER_ADMIN,USER")]
+        [HttpPost]
+        public async Task<IActionResult> EditRatings(TrainingRatingViewModel model)
+        {
+            try
+            {
+                await _trainingRatingService.UpdateTrainingRatingAsync(model.TrainingId, model.Rating, model.Comments);
+                TempData["ToastSuccess"] = "Rating updated successfully.";
+                return RedirectToAction("Ratings");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating rating for ID {RatingId}", model.Id);
+                TempData["ToastError"] = "An unexpected error occurred while updating the rating.";
+                return View(model);
+            }
+        }
+
+        [Authorize(Roles = "SUPER_ADMIN, USER")]
+        [HttpPost]
+        public async Task<IActionResult> SubmitRating(int trainingId, int rating, string comments)
+        {
+            try
+            {   
+                await _trainingRatingService.AddTrainingRatingAsync(trainingId, rating, comments);
+                TempData["ToastSuccess"] = "Rating submitted successfully.";
+                return RedirectToAction("Training", new { id = trainingId });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error submitting rating for training ID {TrainingId}", trainingId);
+                TempData["ToastError"] = "An unexpected error occurred while submitting the rating.";
+                return RedirectToAction("Training", new { id = trainingId });
+            }
         }
 
         [Authorize(Roles = "SUPER_ADMIN,USER")]

@@ -117,6 +117,7 @@ namespace Lurnyx.Services.Services
                 CategoryList = _mapper.Map<List<TrainingCategoryViewModel>>(categories)
             };
         }
+
         #endregion
 
         #region Update

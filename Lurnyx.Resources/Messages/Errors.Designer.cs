@@ -142,6 +142,15 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Rating does not exists..
+        /// </summary>
+        public static string RatingDoesNotExist {
+            get {
+                return ResourceManager.GetString("RatingDoesNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Server error occured!.
         /// </summary>
         public static string ServerError {
