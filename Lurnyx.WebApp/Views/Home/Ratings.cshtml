@@ -87,19 +87,22 @@
 
             <!-- Right: Ratings count -->
             <div class="text-sm text-left md:text-right text-gray-600 dark:text-blue-200">
-                Showing <span class="font-semibold text-gray-900 dark:text-white">2</span> of <span class="font-semibold text-gray-900 dark:text-white">2</span> ratings
+                Showing <span class="font-semibold text-gray-900 dark:text-white">2</span> of <span
+                    class="font-semibold text-gray-900 dark:text-white">2</span> ratings
             </div>
         </div>
     </div>
 
     <!-- Rating Cards -->
     <div class="grid gap-4 sm:gap-6">
-        <!-- Rating Card 1 -->
+        <!-- Rating Card 1 - Improved with larger image -->
         <div class="flex flex-col md:flex-row items-center gap-4 sm:gap-6 bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 shadow-sm overflow-hidden p-4 sm:p-6 backdrop-blur-sm transition-all duration-200 hover:shadow-md hover:border-[#1F7A8C]/30">
-            <div class="w-full md:w-48 h-48 md:h-auto bg-[#f0d9d9] dark:bg-gray-700 rounded-lg flex items-center justify-center overflow-hidden">
+            <!-- Enlarged image container -->
+            <div class="w-full md:w-64 h-64 md:h-auto rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
                 <img src="~/img/placeholder_img/react-training-2.svg" alt="Advanced React Development"
-                     class="object-cover w-full h-full" loading="lazy" />
+                     class="object-cover w-full h-full transform hover:scale-105 transition-transform duration-300" loading="lazy" />
             </div>
+
             <div class="flex-grow w-full grid gap-2 sm:gap-3">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">Advanced React Development</h2>
@@ -154,12 +157,16 @@
             </div>
         </div>
 
-        <!-- Rating Card 2 -->
+        <!-- Rating Card 2 - Improved with larger image -->
         <div class="flex flex-col md:flex-row items-center gap-4 sm:gap-6 bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 shadow-sm overflow-hidden p-4 sm:p-6 backdrop-blur-sm transition-all duration-200 hover:shadow-md hover:border-[#1F7A8C]/30">
-            <div class="w-full md:w-48 h-48 md:h-auto bg-black rounded-lg flex items-center justify-center overflow-hidden">
+            <!-- Enlarged image container with subtle hover effect -->
+            <div class="w-full md:w-64 h-64 md:h-auto rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 relative group">
                 <img src="~/img/placeholder_img/react-training-2.svg" alt="Python for Data Science"
-                     class="object-cover w-full h-full" loading="lazy" />
+                     class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                <!-- Optional overlay effect on hover -->
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
             </div>
+
             <div class="flex-grow w-full grid gap-2 sm:gap-3">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">Python for Data Science</h2>
