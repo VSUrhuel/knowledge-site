@@ -1,14 +1,22 @@
 ﻿@using static Lurnyx.Resources.Views.Screen
 
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en" class="h-full @(Context.Request.Cookies["Theme"] == "Dark" ? "dark" : "")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"]</title>
+    <script>
+        // Critical theme init script (prevents flash)
+        const savedTheme = localStorage.getItem('color-theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme ? savedTheme === 'dark' : systemDark;
+        if (theme) document.documentElement.classList.add('dark');
+    </script>
+
+     @await RenderSectionAsync("styles", required: false)
+
     <link rel="stylesheet" href="~/css/output.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
-    @RenderSection("Styles", required: false)
 </head>
 
 <body class="h-full m-0 p-0 dark:bg-[#0F1B2E] bg-white flex flex-col">
