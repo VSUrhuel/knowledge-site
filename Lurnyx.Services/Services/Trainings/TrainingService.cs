@@ -62,6 +62,39 @@ namespace Lurnyx.Services.Services
             }
             return currentUserId;
         }
+
+        private void UserRatingUpdate(TrainingViewModel viewModel, Training training)
+        {
+            if (training.Ratings != null && training.Ratings.Any())
+            {
+                viewModel.AverageRating = training.Ratings.Average(r => r.Rating);
+                viewModel.RatingCount = training.Ratings.Count;
+
+                // Check if the current user has rated this training
+                var userRating = training.Ratings.FirstOrDefault(r => r.CreatedBy == _currentUserId);
+                if (userRating != null)
+                {
+                    viewModel.UserRating = _mapper.Map<TrainingRatingViewModel>(userRating);
+                    viewModel.UserRating.HasExistingRating = true;
+                }
+                else
+                {
+                    viewModel.UserRating = new TrainingRatingViewModel
+                    {
+                        HasExistingRating = false,
+                        TrainingId = training.Id
+                    };
+                }
+            }
+            else
+            {
+                viewModel.UserRating = new TrainingRatingViewModel
+                {
+                    HasExistingRating = false,
+                    TrainingId = training.Id
+                };
+            }
+        }
         #endregion
 
         #region Create
@@ -113,11 +146,7 @@ namespace Lurnyx.Services.Services
             foreach (var vm in viewModels)
             {
                 var sourceTraining = trainings.First(t => t.Id == vm.Id);
-                if (sourceTraining.Ratings != null && sourceTraining.Ratings.Any())
-                {
-                    vm.AverageRating = sourceTraining.Ratings.Average(r => r.Rating);
-                    vm.RatingCount = sourceTraining.Ratings.Count;
-                }
+                UserRatingUpdate(vm, sourceTraining);
             }
 
             return viewModels;
@@ -128,11 +157,7 @@ namespace Lurnyx.Services.Services
             var training = await _repository.GetByIdWithDetailsAsync(id);
             var viewModel = _mapper.Map<TrainingViewModel>(training);
 
-            if (training.Ratings != null && training.Ratings.Any())
-            {
-                viewModel.AverageRating = training.Ratings.Average(r => r.Rating);
-                viewModel.RatingCount = training.Ratings.Count;
-            }
+            UserRatingUpdate(viewModel, training);
 
             var categories = await _trainingCategoryRepository.GetAllAsync();
             viewModel.CategoryList = _mapper.Map<List<TrainingCategoryViewModel>>(categories);

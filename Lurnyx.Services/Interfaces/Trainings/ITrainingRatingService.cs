@@ -1,0 +1,55 @@
+using Lurnyx.Data.Models;
+using Lurnyx.Services.ServiceModels;
+
+namespace Lurnyx.Services.Interfaces
+{
+    /// <summary>
+    /// Defines the contract for the service layer that handles business logic for Training Ratings.
+    /// </summary>
+    public interface ITrainingRatingService
+    {
+       
+        /// <summary>
+        /// Retrieves a paginated list of all training ratings with ther details.
+        /// </summary>
+        /// <param name="pageNumber">The current page number.</param>
+        /// <param name="pageSize">The number of items per page.</param>
+        /// <param name="searchQuery">The text to search for in training titles.</param>
+        /// <param name="ratingFilter">The minimum average rating.</param>
+        /// <param name="categoryFilter">The name of the category to filter by.</param>
+        /// <returns>A paginated list of training rating view models.</returns>
+        Task<PaginatedList<TrainingRatingViewModel>> GetPaginatedAndFilteredWithDetailsAsync(
+            int pageNumber, int pageSize, string searchQuery, string ratingFilter, string categoryFilter);
+
+        /// <summary>
+        /// Retrieves a single training rating by its unique identifier, including its details.
+        /// </summary>
+        /// <param name="id">The ID of the training rating to retrieve.</param>
+        /// <returns>A <see cref="TrainingRatingViewModel"/> representing the training rating.</returns>
+        Task<TrainingRatingViewModel> GetTrainingRatingByIdAsync(int id);
+
+        /// <summary>
+        /// Retrieves a list of all training ratings with their details.
+        /// </summary>
+        /// <returns>A list of <see cref="TrainingRatingViewModel"/>.</returns>
+        Task<List<TrainingRatingViewModel>> GetAllTrainingRatingsAsync();
+
+        /// <summary>
+        /// Updates an existing training rating.
+        /// </summary>
+        /// <param name="model">The view model containing the updated training rating data.</param>
+        Task UpdateTrainingRatingAsync(TrainingRatingViewModel model);
+        
+        /// <summary>
+        /// Deletes a training rating.
+        /// </summary>
+        /// <param name="id">The ID of the training rating to delete.</param>
+        Task DeleteTrainingRatingAsync(int id);
+
+        /// <summary>
+        /// Creates a new training rating.or update an existing rating
+        /// </summary>
+        Task SubmitRatingAsync(int trainingId, int rating, string comment);
+
+    }
+}

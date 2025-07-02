@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.ServiceModels;
+using Lurnyx.WebApp.Models.UserViewModel;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -158,7 +160,7 @@ namespace Lurnyx.WebApp.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error loading training details for ID {TrainingId}", id);
+                _logger.LogError(ex, "Error loading training details.");
                 TempData["ToastError"] = "An unexpected error occurred while loading the training details.";
                 return RedirectToAction("BrowseTrainings");
             }
@@ -173,71 +175,132 @@ namespace Lurnyx.WebApp.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error loading training materials for ID {TrainingId}", id);
+                _logger.LogError(ex, "Error loading training materials.");
                 TempData["ToastError"] = "An unexpected error occurred while loading the training materials.";
                 return RedirectToAction("BrowseTrainings");
             }
         }
 
-        public IActionResult Ratings()
+        public async Task<IActionResult> Ratings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {
-            return View();
-        }
-
-        public IActionResult EditRatings()
-        {
-            return View();
-        }
-
-        public IActionResult UserProfile()
-        {
-            //Mock data
-            var profileImage = "/img/default-profile.jpg"; 
-
-            var userProfileImageUrl = ""; 
-
-            if (!string.IsNullOrWhiteSpace(userProfileImageUrl))
+            try
             {
-                profileImage = userProfileImageUrl;
+                var model = await _homeService.GetPaginatedRatingsAsync(page, Const.HorziontalCardPageSize, searchQuery, ratingFilter, categoryFilter);
+                return View(model);
             }
-
-            var model = new UserProfileViewModel
+            catch (Exception ex)
             {
-                FullName = $"{User.Identity.Name}",
-                Email = "example@lurnyx.com",
-                ContactNumber = "+63 912 345 6789",
-                OrganizationName = "Alliance Software Inc.",
-                ProfileImageUrl = profileImage,
-                TrainingsRated = 24,
-                TrainingsViewed = 156,
-                AverageRatingGiven = 4.2,
-                YearsAsMember = 2
-            };
-
-            return View(model);
+                _logger.LogError(ex, "Error fetching trainings for browsing.");
+                TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
+                return RedirectToAction(nameof(Dashboard));
+            }
         }
 
-        public IActionResult EditProfileInfo()
+        [HttpGet]
+        public async Task<IActionResult> EditRatings(int id)
         {
-            var model = new UserProfileViewModel
+            try
             {
-                FullName = $"{User.Identity.Name}",
-                Email = "example@lurnyx.com",
-                ContactNumber = "+63 912 345 6789",
-                OrganizationName = "Alliance Software Inc.",
-            };
-
-            return View(model);
+                var rating = await _trainingRatingService.GetTrainingRatingByIdAsync(id);
+                if (rating == null)
+                {
+                    TempData["ToastError"] = "Rating not found.";
+                    return RedirectToAction("Ratings");
+                }
+                return View(rating);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading rating for ID {RatingId}", id);
+                TempData["ToastError"] = "An unexpected error occurred while loading the rating.";
+                return RedirectToAction("Ratings");
+            }
         }
 
-        public IActionResult ChangePhoto()
+        [HttpPost]
+        public async Task<IActionResult> EditRatings(TrainingRatingViewModel model)
         {
-            var model = new UserProfileViewModel
+            try
             {
-                ProfileImageUrl = "/img/default-profile.jpg"
-            };
-
-            return View(model);
+                await _trainingRatingService.UpdateTrainingRatingAsync(model);
+                TempData["ToastSuccess"] = "Rating updated succesfully.";
+                return RedirectToAction("Ratings");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Error updating rating of {model.Training.Title}!");
+                TempData["ToastError"] = "An unexpected error occured while updating rating.";
+                return RedirectToAction("EditRatings", new { id = model.Id });
+            }
         }
+
+
+        [HttpPost]
+        public async Task<IActionResult> SubmitRatingAsync(int trainingId = 0, int ratingValue = 0, string comment = "")
+        {
+            try
+            {   
+                await _trainingRatingService.SubmitRatingAsync(trainingId, ratingValue, comment);
+                TempData["ToastSucess"] = "Rating submitted succesfully.";
+                return RedirectToAction("Training", new {id = trainingId});
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error submitting the rating");
+                TempData["ToastError"] = "An unexpected error occurred while submitting the rating.";
+                return RedirectToAction("Training");
+            }
+        }
+
+        // public IActionResult UserProfile()
+        // {
+        //     //Mock data
+        //     var profileImage = "/img/default-profile.jpg"; 
+
+        //     var userProfileImageUrl = ""; 
+
+        //     if (!string.IsNullOrWhiteSpace(userProfileImageUrl))
+        //     {
+        //         profileImage = userProfileImageUrl;
+        //     }
+
+        //     var model = new UserProfileViewModel
+        //     {
+        //         FullName = $"{User.Identity.Name}",
+        //         Email = "example@lurnyx.com",
+        //         ContactNumber = "+63 912 345 6789",
+        //         OrganizationName = "Alliance Software Inc.",
+        //         ProfileImageUrl = profileImage,
+        //         TrainingsRated = 24,
+        //         TrainingsViewed = 156,
+        //         AverageRatingGiven = 4.2,
+        //         YearsAsMember = 2
+        //     };
+
+        //     return View(model);
+        // }
+
+        // public IActionResult EditProfileInfo()
+        // {
+        //     var model = new UserProfileViewModel
+        //     {
+        //         FullName = $"{User.Identity.Name}",
+        //         Email = "example@lurnyx.com",
+        //         ContactNumber = "+63 912 345 6789",
+        //         OrganizationName = "Alliance Software Inc.",
+        //     };
+
+        //     return View(model);
+        // }
+
+        // public IActionResult ChangePhoto()
+        // {
+        //     var model = new UserProfileViewModel
+        //     {
+        //         ProfileImageUrl = "/img/default-profile.jpg"
+        //     };
+
+        //     return View(model);
+        // }
     }
 }

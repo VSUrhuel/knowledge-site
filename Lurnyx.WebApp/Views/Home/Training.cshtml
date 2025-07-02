@@ -1,4 +1,5 @@
-﻿@model Lurnyx.Services.ServiceModels.TrainingViewModel
+@using Lurnyx.Services.ServiceModels
+@model Lurnyx.Services.ServiceModels.TrainingViewModel
 @{
     ViewBag.LoginView = true;
     ViewData["Title"] = "Lurnyx Training";
@@ -198,7 +199,6 @@
         </div>
     </div>
 </div>
-
 <!-- Rating Modal -->
 <div id="ratingModal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
     <!-- Overlay -->
@@ -217,38 +217,40 @@
         </div>
 
         <!-- Rating Form -->
-        <form id="ratingForm" asp-action="SubmitRating" asp-controller="Home" method="post" >
+        <form id="ratingForm" asp-action="SubmitRating" asp-controller="Home" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" name="trainingId" value="@Model.Id" />
-            <input type="hidden" id="selectedRating" name="rating" value="0" />
+            <input type="hidden" name="ratingValue" id="ratingValue" value="@(Model.UserRating.HasExistingRating? Model.UserRating.ExistingRating : 0)" />
 
             <!-- Star Rating -->
             <div class="flex flex-col items-center gap-4 mb-6">
                 <div class="flex justify-center gap-2" id="starRating">
                     @for (int i = 1; i <= 5; i++)
                     {
-                        <svg class="w-10 h-10 text-gray-300 dark:text-gray-700 hover:scale-110 transition-transform duration-150 cursor-pointer rating-star"
+                        <svg class="w-10 h-10 @((Model.UserRating.HasExistingRating && i <= Model.UserRating.ExistingRating) ? "text-yellow-400" : "text-gray-300 dark:text-gray-700") hover:scale-110 transition-transform duration-150 cursor-pointer rating-star"
                              data-rating="@i" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                         </svg>
                     }
                 </div>
-                <p id="ratingText" class="text-sm text-gray-500 dark:text-gray-400">Tap to rate</p>
+                <p id="ratingText" class="text-sm text-gray-500 dark:text-gray-400">
+                    @(Model.UserRating.HasExistingRating ? "Update your rating" : "Tap to rate")
+                </p>
             </div>
 
             <!-- Review Comment -->
             <div class="mb-6">
-                <label for="reviewComment" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Your Review (Optional)</label>
-                <textarea id="reviewComment" name="comments" maxlength="500"
+                <label for="comment" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Your Review (Optional)</label>
+                <textarea name="comment" id="comment" asp-for="@Model.UserRating.Comments" maxlength="500"
                           class="w-full min-h-[100px] border border-gray-300 dark:border-gray-600 rounded-lg p-3 text-gray-900 dark:text-white dark:bg-gray-800 focus:ring-2 focus:ring-[#1f7a8c] focus:border-transparent resize-none transition-colors duration-200"
-                          placeholder="Share your experience..."></textarea>
-                <p id="charCount" class="text-xs text-gray-500 dark:text-gray-400 mt-1">0/500 characters</p>
+                          placeholder="Share your experience...">@Model.UserRating.ExistingComments</textarea>
+                <p id="charCount" class="text-xs text-gray-500 dark:text-gray-400 mt-1">@(Model.UserRating.ExistingComments?.Length ?? 0)/500 characters</p>
             </div>
 
             <!-- Submit Button -->
             <button type="submit" id="submitRatingButton"
                     class="w-full py-3 rounded-lg font-semibold bg-[#1F7A8C] hover:bg-[#2FA3BA] text-white dark:bg-[#022B3A] dark:hover:bg-[#1C4858] dark:text-[#BFDBF7] transition-colors">
-                Submit Rating
+                @(Model.UserRating.HasExistingRating ? "Update Rating" : "Submit Rating")
             </button>
         </form>
     </div>
@@ -267,179 +269,153 @@
 @section scripts {
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // Training state management
-            const trainingButton = document.getElementById('trainingButton');
-            const rateTrainingButton = document.getElementById('rateTrainingButton');
+            // Modal elements
             const ratingModal = document.getElementById('ratingModal');
             const closeRatingModal = document.getElementById('closeRatingModal');
-            const ratingStars = document.querySelectorAll('.rating-star');
-            const selectedRatingInput = document.getElementById('selectedRating');
+            const rateTrainingButton = document.getElementById('rateTrainingButton');
+
+            // Rating form elements
+            const stars = document.querySelectorAll('.rating-star');
             const ratingText = document.getElementById('ratingText');
-            const ratingForm = document.getElementById('ratingForm');
-            const reviewComment = document.getElementById('reviewComment');
+            const ratingValue = document.getElementById('ratingValue');
+            const reviewComment = document.getElementById('comment');
             const charCount = document.getElementById('charCount');
+            const ratingForm = document.getElementById('ratingForm');
             const successToast = document.getElementById('successToast');
 
-            // Check if training has already started
-            const trainingStarted = localStorage.getItem(`trainingStarted_@Model.Id`) === 'true';
+            // Training elements
+            const trainingButton = document.getElementById('trainingButton');
 
-            // Initialize UI based on training state
-            if (trainingStarted) {
-                updateUIForStartedTraining();
-                enableTopics();
-            }
-
-            // Training button click handler
-            trainingButton.addEventListener('click', function (e) {
-                if (!trainingStarted) {
-                    e.preventDefault();
-                    localStorage.setItem(`trainingStarted_@Model.Id`, 'true');
-                    updateUIForStartedTraining();
-                    enableTopics();
-                }
-            });
-
-            // Update UI when training starts
-            function updateUIForStartedTraining() {
-                trainingButton.innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
-                    View Topics`;
-            }
-
-            // Enable topics (make them clickable)
-            function enableTopics() {
-                const topics = document.querySelectorAll('[id^="topic-"]');
-                topics.forEach(topic => {
-                    topic.classList.remove('opacity-50', 'cursor-not-allowed');
-                    topic.classList.add('hover:border-[#1F7A8C]', 'dark:hover:border-[#1DE6D0]', 'cursor-pointer');
-
-                    topic.addEventListener('click', function() {
-                        const topicId = this.id.replace('topic-', '');
-                        window.location.href = '@Url.Action("TrainingMaterials", "Home")' + '?id=' + topicId;
-                    });
+            // Star rating interaction
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    ratingValue.value = rating;
+                    updateStars(rating);
+                    ratingText.textContent = `You rated this ${rating} star${rating > 1 ? 's' : ''}`;
                 });
-            }
 
-            // Rating modal functionality
-            rateTrainingButton.addEventListener('click', function () {
-                ratingModal.classList.remove('hidden');
+                star.addEventListener('mouseover', function() {
+                    const hoverRating = parseInt(this.getAttribute('data-rating'));
+                    updateStars(hoverRating, false);
+                });
             });
 
-            closeRatingModal.addEventListener('click', function () {
+            // Reset stars on mouseout of container
+            document.getElementById('starRating').addEventListener('mouseout', function() {
+                const currentRating = parseInt(ratingValue.value);
+                updateStars(currentRating || 0);
+            });
+
+            // Character count for comments
+            reviewComment.addEventListener('input', function() {
+                charCount.textContent = `${this.value.length}/500 characters`;
+            });
+
+            // Modal toggle
+            if (rateTrainingButton) {
+                rateTrainingButton.addEventListener('click', () => ratingModal.classList.remove('hidden'));
+            }
+            closeRatingModal.addEventListener('click', () => {
                 ratingModal.classList.add('hidden');
                 resetRatingForm();
             });
 
-            ratingModal.addEventListener('click', function (e) {
+            // Close modal when clicking outside
+            ratingModal.addEventListener('click', function(e) {
                 if (e.target === ratingModal) {
                     ratingModal.classList.add('hidden');
                     resetRatingForm();
                 }
             });
 
-            // Star rating interaction
-            ratingStars.forEach(star => {
-                star.addEventListener('click', function () {
-                    const rating = parseInt(this.getAttribute('data-rating'));
-                    selectedRatingInput.value = rating;
-
-                    // Update star display
-                    ratingStars.forEach((s, index) => {
-                        if (index < rating) {
-                            s.classList.add('text-yellow-400');
-                            s.classList.remove('text-gray-300', 'dark:text-gray-700');
-                        } else {
-                            s.classList.remove('text-yellow-400');
-                            s.classList.add('text-gray-300', 'dark:text-gray-700');
-                        }
-                    });
-
-                    // Update rating text
-                    const ratingTexts = [
-                        "Tap to rate",
-                        "Poor",
-                        "Fair",
-                        "Good",
-                        "Very Good",
-                        "Excellent"
-                    ];
-                    ratingText.textContent = ratingTexts[rating];
+            function updateStars(rating, persist = true) {
+                stars.forEach((star, index) => {
+                    if (index < rating) {
+                        star.classList.remove('text-gray-300', 'dark:text-gray-700');
+                        star.classList.add('text-yellow-400');
+                    } else {
+                        star.classList.remove('text-yellow-400');
+                        star.classList.add('text-gray-300', 'dark:text-gray-700');
+                    }
                 });
-            });
 
-            // Character count for review comment
-            reviewComment.addEventListener('input', function() {
-                const count = this.value.length;
-                charCount.textContent = `${count}/500 characters`;
-            });
+                if (persist) {
+                    ratingText.textContent = rating
+                        ? `You rated this ${rating} star${rating > 1 ? 's' : ''}`
+                        : 'Tap to rate';
+                } else {
+                    ratingText.textContent = rating
+                        ? `Rate this ${rating} star${rating > 1 ? 's' : ''}`
+                        : 'Tap to rate';
+                }
+            }
 
-          // Form submission handling
+            // Training state management
+            // if (trainingButton) {
+            //     Check if training has already started
+            //     const trainingStarted = localStorage.getItem(`trainingStarted_@Model.Id`) === 'true';
 
-
-            // Form submission
-            // ratingForm.addEventListener('submit', function(e) {
-            //     e.preventDefault();
-
-            //     if (selectedRatingInput.value === "0") {
-            //         alert("Please select a rating before submitting.");
-            //         return;
+            //     Initialize UI based on training state
+            //     if (trainingStarted) {
+            //         updateUIForStartedTraining();
+            //         enableTopics();
             //     }
 
-            //     Submit form via AJAX
-            //     const formData = new FormData(this);
-
-            //     fetch(this.action, {
-            //         method: 'POST',
-            //         body: formData,
-            //         headers: {
-            //             'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+            //     Training button click handler
+            //     trainingButton.addEventListener('click', function (e) {
+            //         if (!trainingStarted) {
+            //             e.preventDefault();
+            //             localStorage.setItem(`trainingStarted_@Model.Id`, 'true');
+            //             updateUIForStartedTraining();
+            //             enableTopics();
             //         }
-            //     })
-            //     .then(response => {
-            //         if (!response.ok) {
-            //             throw new Error('Network response was not ok');
-            //         }
-            //         return response.json();
-            //     })
-            //     .then(data => {
-            //         if (data.success) {
-            //             showSuccessToast();
-            //             ratingModal.classList.add('hidden');
-            //             resetRatingForm();
-            //             Optionally update the UI to reflect the new rating
-            //         } else {
-            //             alert("There was an error submitting your rating. Please try again.");
-            //         }
-            //     })
-            //     .catch(error => {
-            //         console.error('Error:', error);
-            //         alert("There was an error submitting your rating. Please try again.");
             //     });
-            // });
+            // }
 
-            // Show success toast
-            function showSuccessToast() {
-                successToast.classList.remove('hidden');
-                setTimeout(() => {
-                    successToast.classList.add('hidden');
-                }, 3000);
-            }
+            // function updateUIForStartedTraining() {
+            //     if (trainingButton) {
+            //         trainingButton.innerHTML = `
+            //             <svg xmlns="http:www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            //                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            //                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            //             </svg>
+            //             View Topics`;
+            //     }
+            // }
 
-            // Reset rating form
-            function resetRatingForm() {
-                selectedRatingInput.value = "0";
-                ratingText.textContent = "Tap to rate";
-                reviewComment.value = "";
-                charCount.textContent = "0/500 characters";
+            // function enableTopics() {
+            //     const topics = document.querySelectorAll('[id^="topic-"]');
+            //     topics.forEach(topic => {
+            //         topic.classList.remove('opacity-50', 'cursor-not-allowed');
+            //         topic.classList.add('hover:border-[#1F7A8C]', 'dark:hover:border-[#1DE6D0]', 'cursor-pointer');
 
-                ratingStars.forEach(star => {
-                    star.classList.remove('text-yellow-400');
-                    star.classList.add('text-gray-300', 'dark:text-gray-700');
-                });
-            }
+            //         topic.addEventListener('click', function() {
+            //             const topicId = this.id.replace('topic-', '');
+            //             window.location.href = '@Url.Action("TrainingMaterials", "Home")' + '?id=' + topicId;
+            //         });
+            //     });
+            // }
+
+            // function showSuccessToast() {
+            //     successToast.classList.remove('hidden');
+            //     setTimeout(() => {
+            //         successToast.classList.add('hidden');
+            //     }, 3000);
+            // }
+
+            // function resetRatingForm() {
+            //     const currentRating = parseInt(ratingValue.value);
+            //     if (currentRating === 0) {
+            //         ratingText.textContent = "Tap to rate";
+            //         stars.forEach(star => {
+            //             star.classList.remove('text-yellow-400');
+            //             star.classList.add('text-gray-300', 'dark:text-gray-700');
+            //         });
+            //     }
+            //     reviewComment.value = "";
+            //     charCount.textContent = "0/500 characters";
+            // }
         });
     </script>
 }

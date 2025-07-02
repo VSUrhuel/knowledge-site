@@ -1,4 +1,4 @@
-﻿@model Lurnyx.WebApp.Models.PaginationTrainingRatingViewModel
+﻿@model PaginationTrainingRatingsViewModel
 @{
     ViewBag.LoginView = true;
     ViewData["Title"] = "User Ratings";
@@ -31,7 +31,7 @@
             <div class="relative flex-grow">
                 <input type="text" name="searchQuery" placeholder="Search training..."
                        class="w-full h-12 px-4 pr-10 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white"
-                       value="@Model.SearchQuery">
+                       value="@Model.CurrentSearchQuery">
                 <div class="absolute right-3 top-3">
                     <svg class="w-6 h-6 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -61,9 +61,9 @@
             <div class="relative">
                 <select name="categoryFilter" class="h-12 px-4 pr-8 rounded-lg border border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
                     <option value="">Filter by Categories</option>
-                    @foreach (var category in Model.TrainingCategories)
+                    @foreach (var category in Model.AllCategories)
                     {
-                        <option value="@category" selected="@(Model.CategoryFilter == category)">@category</option>
+                        <option value="@category.Name" selected="@(Model.CurrentCategoryFilter == category.Name)">@category.Name</option>
                     }
                 </select>
                 <div class="absolute right-3 top-3 pointer-events-none">
@@ -78,76 +78,11 @@
                 Search
             </button>
         </div>
-        @* <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <!-- Filter Options -->
-            <div class="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-4">
-                <span class="text-sm font-medium text-gray-900 dark:text-white">Filter by:</span>
-
-                <!-- Search Input -->
-                <div class="relative w-full sm:w-52 md:w-60">
-                    <input type="text" placeholder="Search training"
-                        class="h-12 w-full px-4 pr-10 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white" />
-                    <div class="absolute right-3 top-3">
-                        <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- Rating Filter -->
-                <div class="relative w-full sm:w-44">
-                    <select
-                        class="h-12 w-full px-4 pr-8 rounded-lg border border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
-                        <option value="">Filter by ratings</option>
-                        <option value="5">5 Stars</option>
-                        <option value="4">4+ Stars</option>
-                        <option value="3">3+ Stars</option>
-                        <option value="2">2+ Stars</option>
-                        <option value="1">1+ Stars</option>
-                        <option value="0">0 (Unrated)</option>
-                    </select>
-                    <div class="absolute right-3 top-3 pointer-events-none">
-                        <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- Category Filter -->
-                <div class="relative w-full sm:w-48">
-                    <select
-                        class="h-12 w-full px-4 pr-8 rounded-lg border border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
-                        <option value="">Filter by category</option>
-                        @foreach(var category in Model.TrainingCategories)
-                        {
-                            <option value="@category">@category</option>
-                        }
-                    </select>
-                    <div class="absolute right-3 top-3 pointer-events-none">
-                        <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Results Count -->
-            <div class="text-sm text-left md:text-right text-gray-600 dark:text-blue-200">
-                Showing <span class="font-semibold text-gray-900 dark:text-white">@Math.Min(Model.CurrentPage * Model.PageSize, @Model.TrainingRatings.Count)</span> of <span class="font-semibold text-gray-900 dark:text-white">@Model.TrainingRatings.Count</span> ratings
-            </div>
-            <button type="submit" class="h-12 px-6 bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#2A8793] dark:hover:bg-[#3BADBC] text-white rounded-lg transition-colors cursor-pointer">
-                Search
-            </button>
-        </div> *@
     </form>
 
     <!-- Rating Cards Grid -->
     <div class="grid gap-6">
-        @if (!Model.TrainingRatings.Any())
+        @if (!Model.TrainingRatings.Items.Any())
         {
             <div class="text-center text-gray-500 dark:text-blue-200">
                 <p>No ratings found.</p>
@@ -155,7 +90,7 @@
         }
         else
         {
-            @foreach (var rating in Model.TrainingRatings)
+            @foreach (var rating in Model.TrainingRatings.Items)
             {
                 <div
                     class="flex flex-col md:flex-row items-center gap-3 sm:gap-4 bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 shadow-sm overflow-hidden p-4 sm:p-5 backdrop-blur-sm transition-all duration-200 hover:shadow-md hover:border-[#1F7A8C]/30">
@@ -228,41 +163,17 @@
         }
     </div>
 
-  @*   <!-- Pagination -->
-    <div class="flex justify-center items-center gap-2 mt-8">
-        <!-- Previous Button -->
-        <button id="prevPage"
-            class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            disabled>
-            <svg class="w-5 h-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-            </svg>
-        </button>
-
-        <!-- Page Numbers -->
-        <div id="pageNumbers" class="flex items-center gap-2">
-            <!-- Dynamic page numbers will be inserted here by JavaScript -->
-        </div>
-
-        <!-- Next Button -->
-        <button id="nextPage"
-            class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors">
-            <svg class="w-5 h-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-        </button>
-    </div> *@
      <!-- Pagination -->
-    @if (Model.TotalPages > 1)
+    @if (Model.TrainingRatings.Items != null )
     {
-        <div class="flex justify-center items-center gap-2 mb-8">
+        <div class="flex justify-center items-center gap-2 mb-8 mt-8">
             <!-- Previous Button -->
             <a asp-action="Ratings"
-               asp-route-searchQuery="@Model.SearchQuery"
-               asp-route-ratingFilter="@Model.RatingFilter"
-               asp-route-categoryFilter="@Model.CategoryFilter"
-               asp-route-page="@(Model.CurrentPage - 1)"
-               class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.CurrentPage == 1 ? "opacity-50 pointer-events-none" : "")">
+               asp-route-searchQuery="@Model.CurrentSearchQuery"
+               asp-route-ratingFilter="@Model.CurrentRatingFilter"
+               asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+               asp-route-page="@(Model.TrainingRatings.PageNumber - 1)"
+               class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.TrainingRatings.PageNumber == 1 ? "opacity-50 pointer-events-none" : "")">
                 <svg class="w-5 h-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                 </svg>
@@ -270,56 +181,57 @@
 
             <!-- First Page -->
             <a asp-action="Ratings"
-               asp-route-searchQuery="@Model.SearchQuery"
-               asp-route-ratingFilter="@Model.RatingFilter"
-               asp-route-categoryFilter="@Model.CategoryFilter"
+               asp-route-searchQuery="@Model.CurrentSearchQuery"
+               asp-route-ratingFilter="@Model.CurrentRatingFilter"
+               asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+               asp-route-page="@(Model.TrainingRatings.PageNumber - 1)"
                asp-route-page="1"
-               class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(Model.CurrentPage == 1 ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
+               class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(Model.TrainingRatings.PageNumber == 1 ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
                 1
             </a>
 
-            @if (Model.CurrentPage > 3)
+            @if (Model.TrainingRatings.PageNumber > 3)
             {
                 <span class="text-gray-500 dark:text-gray-400">...</span>
             }
 
-            @for (int i = Math.Max(2, Model.CurrentPage - 1); i <= Math.Min(Model.TotalPages - 1, Model.CurrentPage + 1); i++)
+            @for (int i = Math.Max(2, Model.TrainingRatings.PageNumber - 1); i <= Math.Min(Model.TrainingRatings.TotalPages - 1, Model.TrainingRatings.PageNumber + 1); i++)
             {
                 <a asp-action="Ratings"
-                   asp-route-searchQuery="@Model.SearchQuery"
-                   asp-route-ratingFilter="@Model.RatingFilter"
-                   asp-route-categoryFilter="@Model.CategoryFilter"
+                   asp-route-searchQuery="@Model.CurrentSearchQuery"
+                   asp-route-ratingFilter="@Model.CurrentRatingFilter"
+                   asp-route-categoryFilter="@Model.CurrentCategoryFilter"
                    asp-route-page="@i"
-                   class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.CurrentPage ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
+                   class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.TrainingRatings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
                     @i
                 </a>
             }
 
-            @if (Model.CurrentPage < Model.TotalPages - 2)
+            @if (Model.TrainingRatings.PageNumber < @Model.TrainingRatings.TotalPages - 2)
             {
                 <span class="text-gray-500 dark:text-gray-400">...</span>
             }
 
             <!-- Last Page -->
-            @if (Model.TotalPages > 1)
+            @if (@Model.TrainingRatings.TotalPages > 1)
             {
                 <a asp-action="Ratings"
-                   asp-route-searchQuery="@Model.SearchQuery"
-                   asp-route-ratingFilter="@Model.RatingFilter"
-                   asp-route-categoryFilter="@Model.CategoryFilter"
-                   asp-route-page="@Model.TotalPages"
-                   class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(Model.CurrentPage == Model.TotalPages ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
-                    @Model.TotalPages
+                   asp-route-searchQuery="@Model.CurrentSearchQuery"
+                   asp-route-ratingFilter="@Model.CurrentRatingFilter"
+                   asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+                   asp-route-page="@(Model.TrainingRatings.PageNumber - 1)"
+                   class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(Model.TrainingRatings.PageNumber == @Model.TrainingRatings.TotalPages ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
+                    @Model.TrainingRatings.TotalPages
                 </a>
             }
 
             <!-- Next Button -->
             <a asp-action="Ratings"
-               asp-route-searchQuery="@Model.SearchQuery"
-               asp-route-ratingFilter="@Model.RatingFilter"
-               asp-route-categoryFilter="@Model.CategoryFilter"
-               asp-route-page="@(Model.CurrentPage + 1)"
-               class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.CurrentPage == Model.TotalPages ? "opacity-50 pointer-events-none" : "")">
+               asp-route-searchQuery="@Model.CurrentSearchQuery"
+               asp-route-ratingFilter="@Model.CurrentRatingFilter"
+               asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+               asp-route-page="@(Model.TrainingRatings.PageNumber + 1)"
+               class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.TrainingRatings.PageNumber == @Model.TrainingRatings.TotalPages ? "opacity-50 pointer-events-none" : "")">
                 <svg class="w-5 h-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
@@ -329,65 +241,7 @@
 </div>
 
 @section Scripts {
-    @* <script>
-        // Pagination functionality
-        document.addEventListener('DOMContentLoaded', function () {
-            let currentPage = 1;
-            const totalPages = @Math.Ceiling(Model.Count() / 10.0);
-            const pageNumbersContainer = document.getElementById('pageNumbers');
-
-            function updatePagination() {
-                // Update previous/next buttons
-                document.getElementById('prevPage').disabled = currentPage === 1;
-                document.getElementById('nextPage').disabled = currentPage === totalPages;
-
-                // Generate page numbers
-                pageNumbersContainer.innerHTML = '';
-
-                // Always show first page
-                if (currentPage > 2) {
-                    pageNumbersContainer.innerHTML += `<button data-page="1" class="page-btn w-10 h-10 flex items-center justify-center rounded-lg ${1 === currentPage ? 'bg-blue-600 dark:bg-blue-800 text-white' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50'}">1 </button>${currentPage > 3 ? '<span class="text-gray-500 dark:text-gray-400">...</span>' : ''}`;
-                }
-
-                // Show pages around current page
-                const startPage = Math.max(2, currentPage - 1);
-                const endPage = Math.min(totalPages - 1, currentPage + 1);
-
-                for (let i = startPage; i <= endPage; i++) {
-                    pageNumbersContainer.innerHTML += `<button data-page="${i}" class="page-btn w-10 h-10 flex items-center justify-center rounded-lg ${i === currentPage ? 'bg-blue-600 dark:bg-blue-800 text-white' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50'}">${i}</button>`;
-                }
-
-                // Always show last page
-                if (currentPage < totalPages - 1) {
-                    pageNumbersContainer.innerHTML += `${currentPage < totalPages - 2 ? '<span class="text-gray-500 dark:text-gray-400">...</span>' : ''}
-                         <button data-page="${totalPages}" class="page-btn w-10 h-10 flex items-center justify-center rounded-lg ${totalPages === currentPage ? 'bg-blue-600 dark:bg-blue-800 text-white' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50'}">${totalPages}
-                         </button> `;
-                }
-            }
-
-            // Event delegation for pagination buttons
-            document.addEventListener('click', function (e) {
-                if (e.target.closest('#prevPage') && currentPage > 1) {
-                    currentPage--;
-                    updatePagination();
-                    // Here you would typically fetch data for the new page
-                }
-                else if (e.target.closest('#nextPage') && currentPage < totalPages) {
-                    currentPage++;
-                    updatePagination();
-                    // Here you would typically fetch data for the new page
-                }
-                else if (e.target.closest('.page-btn')) {
-                    currentPage = parseInt(e.target.closest('.page-btn').dataset.page);
-                    updatePagination();
-                    // Here you would typically fetch data for the new page
-                }
-            });
-
-            // Initialize pagination
-            updatePagination();
-        });
-    </script> *@
+    <partial name="_ToastError" /> 
 }
 @* @{
     ViewBag.LoginView = true;

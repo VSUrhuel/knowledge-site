@@ -67,9 +67,7 @@ namespace Lurnyx.WebApp
 
                 // Training Rating Mappings
                 CreateMap<TrainingRating, TrainingRatingViewModel>()
-                    .ForMember(dest => dest.Training, opt => opt.Ignore())
-                    .ForMember(dest => dest.CreatedByUser, opt => opt.MapFrom(src => src.CreatedByUser))
-                    .ForMember(dest => dest.CreatedByUser, opt => opt.MapFrom(src => src.CreatedByUser));
+                    .ForMember(dest => dest.Training, opt => opt.Ignore());
                 CreateMap<TrainingRatingViewModel, TrainingRating>()
                     .ForMember(dest => dest.Training, opt => opt.Ignore())
                     .ForMember(dest => dest.CreatedByUser, opt => opt.Ignore())

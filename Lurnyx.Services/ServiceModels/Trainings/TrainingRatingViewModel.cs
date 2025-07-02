@@ -6,14 +6,12 @@ namespace Lurnyx.Services.ServiceModels
         public int Rating { get; set; }
         public string Comments { get; set; }
         public int TrainingId { get; set; }
+        public bool HasExistingRating { get; set; }
 
         // Navigation Properties
         public virtual TrainingViewModel Training { get; set; }
 
-        // Metadata
-        public DateTime CreatedAt { get; set; }
-        public DateTime UpdatedAt { get; set; }
-        public UserViewModel CreatedByUser { get; set; }
-        public UserViewModel UpdatedByUser { get; set; }
+        public int ExistingRating { get; set; }
+        public string ExistingComments { get; set; }
     }
 }
