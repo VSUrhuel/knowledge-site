@@ -1,17 +1,17 @@
-﻿using Lurnyx.Data.Models;
+﻿using AutoMapper;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.Manager;
 using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Authentication;
 using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
-using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.WebApp.Controllers
 {
+    [AllowAnonymous]
     public class AccountController : ControllerBase<AccountController>
     {
         private readonly SessionManager _sessionManager;
@@ -26,12 +26,12 @@ namespace Lurnyx.WebApp.Controllers
         /// Initializes a new instance of the <see cref="AccountController"/> class.
         /// </summary>
         /// <param name="signInManager">The sign in manager.</param>
-        /// <param name="localizer">The localizer.</param>
-        /// <param name="userService">The user service.</param>
         /// <param name="httpContextAccessor">The HTTP context accessor.</param>
         /// <param name="loggerFactory">The logger factory.</param>
         /// <param name="configuration">The configuration.</param>
         /// <param name="mapper">The mapper.</param>
+        /// <param name="userService">The user service.</param>
+        /// <param name="emailService">The email service.</param>
         /// <param name="tokenValidationParametersFactory">The token validation parameters factory.</param>
         /// <param name="tokenProviderOptionsFactory">The token provider options factory.</param>
         public AccountController(
@@ -55,21 +55,18 @@ namespace Lurnyx.WebApp.Controllers
         }
 
         #region Registration
-
         [HttpGet]
-        [AllowAnonymous]
         public IActionResult Register()
         {
             return View();
         }
 
         [HttpPost]
-        [AllowAnonymous]
-        public IActionResult Register(UserViewModel model)
+        public async Task<IActionResult> Register(UserViewModel model)
         {
             try
             {
-                _userService.RegisterUser(model);
+                await _userService.RegisterUserAsync(model);
                 return RedirectToAction("Login", "Account");
             }
             catch(InvalidDataException ex)
@@ -81,7 +78,7 @@ namespace Lurnyx.WebApp.Controllers
                 this._logger.LogError(ex, ex.Message);
                 TempData["ErrorMessage"] = Resources.Messages.Errors.ServerError;
             }
-            return View();
+            return View(model);
         }
 
         #endregion
@@ -93,7 +90,6 @@ namespace Lurnyx.WebApp.Controllers
         /// </summary>
         /// <returns>Created response view</returns>
         [HttpGet]
-        [AllowAnonymous]
         public ActionResult Login()
         {
             TempData["returnUrl"] = System.Net.WebUtility.UrlDecode(HttpContext.Request.Query["ReturnUrl"]);
@@ -109,16 +105,13 @@ namespace Lurnyx.WebApp.Controllers
         /// <param name="returnUrl">The return URL.</param>
         /// <returns> Created response view </returns>
         [HttpPost]
-        [AllowAnonymous]
         public async Task<IActionResult> Login(LoginViewModel model, string returnUrl)
         {
             this._session.SetString("HasSession", "Exist");
 
-            // This variable will hold the user from the database if authentication is successful.
-            User user = null;
+            var user = await _userService.AuthenticateUserAsync(model.Email, model.Password);
 
-            var loginResult = _userService.AuthenticateUser(model.Email, model.Password, ref user);
-            if (loginResult == LoginResult.Success)
+            if (user != null)
             {
                 await this._signInManager.SignInAsync(user);
                 this._session.SetString("UserId", user.Id.ToString());
@@ -130,7 +123,7 @@ namespace Lurnyx.WebApp.Controllers
                 if (user.Role == UserRole.ADMIN)
                 {
                     // Redirect to the Admin area's dashboard.
-                    return RedirectToAction("Index", "User");
+                    return RedirectToAction("Index", "User", new { area = "Admin" });
                 }
                 else
                 {
@@ -141,7 +134,7 @@ namespace Lurnyx.WebApp.Controllers
             else
             {
                 TempData["ErrorMessage"] = "Incorrect Email or Password";
-                return View();
+                return View(model);
             }
         }
 
@@ -150,7 +143,6 @@ namespace Lurnyx.WebApp.Controllers
         /// Sign Out current account and return login view.
         /// </summary>
         /// <returns>Created response view</returns>
-        [AllowAnonymous]
         public async Task<IActionResult> SignOutUser()
         {
             await this._signInManager.SignOutAsync();
@@ -162,22 +154,20 @@ namespace Lurnyx.WebApp.Controllers
         #region Password Reset
 
         [HttpGet]
-        [AllowAnonymous]
         public IActionResult ForgotPassword()
         {
             return View();
         }
 
         [HttpPost]
-        [AllowAnonymous]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
         {
             if (ModelState.IsValid)
             {
-                var token = _userService.GeneratePasswordResetToken(model.Email);
+                var token = await _userService.GeneratePasswordResetTokenAsync(model.Email);
 
-                if (token != null)
+                if (!string.IsNullOrEmpty(token))
                 {
                     var resetLink = Url.Action("ResetPassword", "Account", new { token }, Request.Scheme);
                     var subject = "Reset Your Lurnyx Password";
@@ -194,14 +184,12 @@ namespace Lurnyx.WebApp.Controllers
         }
         
         [HttpGet]
-        [AllowAnonymous]
         public IActionResult ForgotPasswordConfirmation()
         {
             return View();
         }
 
         [HttpGet]
-        [AllowAnonymous]
         public IActionResult ResetPassword(string token)
         {
             if (string.IsNullOrWhiteSpace(token))
@@ -215,16 +203,15 @@ namespace Lurnyx.WebApp.Controllers
         }
 
         [HttpPost]
-        [AllowAnonymous]
         [ValidateAntiForgeryToken]
-        public IActionResult ResetPassword(ResetPasswordViewModel model)
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
         {
             if (!ModelState.IsValid)
             {
                 return View(model);
             }
 
-            var result = _userService.ResetPassword(model.Token, model.Password);
+            var result = await _userService.ResetPasswordAsync(model.Token, model.Password);
 
             if (result)
             {
@@ -239,20 +226,11 @@ namespace Lurnyx.WebApp.Controllers
         }
         
         [HttpGet]
-        [AllowAnonymous]
         public IActionResult ResetPasswordConfirmation()
         {
             return View();
         }
         
-        // This can be removed or repurposed for an authenticated user changing their own password.
-        // [HttpGet]
-        // [AllowAnonymous]
-        // public IActionResult ChangePassword()
-        // {
-        //     return View();
-        // }
-
         #endregion
     }
 }

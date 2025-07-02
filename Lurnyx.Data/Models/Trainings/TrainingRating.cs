@@ -1,6 +1,8 @@
+using Lurnyx.Data.Interfaces;
+
 namespace Lurnyx.Data.Models
 {
-    public class TrainingRating : SoftDeletableEntity
+    public class TrainingRating : SoftDeletableEntity, IEntity
     {
         public int Id { get; set; }
         public int Rating { get; set; }

@@ -1,6 +1,4 @@
 using Microsoft.AspNetCore.Http;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace Lurnyx.Services.Interfaces
 {
@@ -32,5 +30,11 @@ namespace Lurnyx.Services.Interfaces
         /// <param name="folder">The base folder path for the files.</param>
         /// <returns>A list of public URLs for the uploaded files.</returns>
         Task<List<string>> UploadFilesAsync(List<IFormFile> files, string folder);
+
+        /// <summary>
+        /// Deletes a file from storage based on its public URL.
+        /// </summary>
+        /// <param name="fileUrl">The public URL of the file to delete.</param>
+        Task DeleteFileAsync(string fileUrl);
     }
 }

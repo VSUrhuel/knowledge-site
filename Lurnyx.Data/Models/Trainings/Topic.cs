@@ -1,6 +1,12 @@
+using Lurnyx.Data.Interfaces;
+
 namespace Lurnyx.Data.Models
 {
-    public class Topic : SoftDeletableEntity
+    /// <summary>
+    /// Represents a single topic or lesson within a training course.
+    /// Implements IEntity to be compatible with the generic repository.
+    /// </summary>
+    public class Topic : SoftDeletableEntity, IEntity
     {
         public int Id { get; set; }
         public int Order { get; set; }

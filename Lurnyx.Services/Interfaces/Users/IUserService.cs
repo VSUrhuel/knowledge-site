@@ -1,0 +1,80 @@
+﻿using Lurnyx.Data.Models;
+using Lurnyx.Services.ServiceModels;
+
+namespace Lurnyx.Services.Interfaces
+{
+    /// <summary>
+    /// Defines the contract for the service layer that handles business logic for Users.
+    /// </summary>
+    public interface IUserService
+    {
+        /// <summary>
+        /// Registers a new user in the system.
+        /// </summary>
+        /// <param name="model">The view model containing the new user's data.</param>
+        Task RegisterUserAsync(UserViewModel model);
+
+        /// <summary>
+        /// Adds a new user, typically by an administrator.
+        /// </summary>
+        /// <param name="model">The view model containing the new user's data.</param>
+        Task AddNewUserAsync(UserViewModel model);
+
+        /// <summary>
+        /// Authenticates a user based on email and password.
+        /// </summary>
+        /// <param name="email">The user's email address.</param>
+        /// <param name="password">The user's password.</param>
+        /// <returns>The authenticated user's view model if successful; otherwise, null.</returns>
+        Task<User> AuthenticateUserAsync(string email, string password);
+
+        /// <summary>
+        /// Retrieves a paginated list of all users.
+        /// </summary>
+        /// <param name="pageNumber">The current page number.</param>
+        /// <param name="pageSize">The number of items per page.</param>
+        /// <returns>A paginated list of <see cref="UserViewModel"/>.</returns>
+        Task<PaginatedList<UserViewModel>> GetPaginatedUsersAsync(int pageNumber, int pageSize);
+
+        /// <summary>
+        /// Retrieves a single user by their unique identifier.
+        /// </summary>
+        /// <param name="id">The ID of the user to retrieve.</param>
+        /// <returns>A <see cref="UserViewModel"/> representing the user.</returns>
+        Task<UserViewModel> GetUserByIdAsync(int id);
+
+        /// <summary>
+        /// Retrieves a single user by their email address.
+        /// </summary>
+        /// <param name="email">The email of the user to retrieve.</param>
+        /// <returns>A <see cref="UserViewModel"/> representing the user, or null if not found.</returns>
+        Task<UserViewModel> GetUserByEmailAsync(string email);
+
+        /// <summary>
+        /// Updates an existing user's profile information.
+        /// </summary>
+        /// <param name="model">The view model containing the updated user data.</param>
+        Task UpdateUserAsync(UserViewModel model);
+
+        /// <summary>
+        /// Generates a password reset token for a user.
+        /// </summary>
+        /// <param name="email">The email of the user requesting a password reset.</param>
+        /// <returns>The generated password reset token.</returns>
+        Task<string> GeneratePasswordResetTokenAsync(string email);
+
+        /// <summary>
+        /// Resets a user's password using a valid reset token.
+        /// </summary>
+        /// <param name="token">The password reset token.</param>
+        /// <param name="newPassword">The new password for the user.</param>
+        /// <returns>True if the password was reset successfully; otherwise, false.</returns>
+        Task<bool> ResetPasswordAsync(string token, string newPassword);
+
+        /// <summary>
+        /// Deletes a user from the system.
+        /// </summary>
+        /// <param name="id">The ID of the user to delete.</param>
+        Task DeleteUserAsync(int id);
+    }
+}

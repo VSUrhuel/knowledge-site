@@ -1,9 +1,6 @@
 ﻿using AutoMapper;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
-using Lurnyx.Services.ServiceModels;
-using Lurnyx.WebApp.Models;
-using Lurnyx.WebApp.Models.UserViewModel;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -12,6 +9,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Lurnyx.WebApp.Controllers
 {
+    [Authorize(Roles = "SUPER_ADMIN,USER")]
     public class HomeController : ControllerBase<HomeController>
     {
         private readonly IHomeService _homeService;
@@ -45,7 +43,6 @@ namespace Lurnyx.WebApp.Controllers
             return View();
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         // Dashboard page with mock data. No database connection yet.
         public IActionResult Dashboard()
         {
@@ -136,45 +133,22 @@ namespace Lurnyx.WebApp.Controllers
             return View(model);
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public async Task<IActionResult> BrowseTrainings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {
             try
             {
-                var filteredTrainings = await _homeService.GetTrainingBySearchQueryAsync(searchQuery, ratingFilter, categoryFilter);
-                // Pagination
-                const int pageSize = Const.CardsPageSize;
-                var totalCount = filteredTrainings.Count;
-                var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
-
-                var paginatedTrainings = filteredTrainings
-                    .Skip((page - 1) * pageSize)
-                    .Take(pageSize)
-                    .ToList();
-
-                var model = new PaginationTrainingsViewModel
-                {
-                    Trainings = paginatedTrainings,
-                    CurrentPage = page,
-                    TotalPages = totalPages,
-                    SearchQuery = searchQuery,
-                    RatingFilter = ratingFilter,
-                    CategoryFilter = categoryFilter,
-                    TrainingCategories = _trainingCategoryService.GetAllTrainingCategories().Select(c => c.Name).ToList()
-                };
-
+                var model = await _homeService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize, searchQuery, ratingFilter, categoryFilter);
                 return View(model);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error fetching trainings");
-                TempData["ToastError"] ="An unexpected error occurred while feteching trainings.";
-                return RedirectToAction("Dashboard");
+                _logger.LogError(ex, "Error fetching trainings for browsing.");
+                TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
+                return RedirectToAction(nameof(Dashboard));
             }
         }
 
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public async Task<IActionResult> Training(int id)
         {
             try
@@ -190,7 +164,6 @@ namespace Lurnyx.WebApp.Controllers
             }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public async Task<IActionResult> TrainingMaterials(int id)
         {
             try
@@ -206,102 +179,16 @@ namespace Lurnyx.WebApp.Controllers
             }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
-        public async Task<IActionResult> Ratings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
+        public IActionResult Ratings()
         {
-            try
-            {
-                var ratings = await _homeService.GetRatingsBySearchQueryAsync(searchQuery, ratingFilter, categoryFilter);
-                // Pagination
-                const int pageSize = Const.CardsPageSize;
-                var totalCount = ratings.Count;
-                var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
-
-                var paginatedRatings = ratings
-                    .Skip((page - 1) * pageSize)
-                    .Take(pageSize)
-                    .ToList();
-
-                var model = new PaginationTrainingRatingViewModel
-                {
-                    TrainingRatings = paginatedRatings,
-                    CurrentPage = page,
-                    TotalPages = totalPages,
-                    SearchQuery = searchQuery,
-                    RatingFilter = ratingFilter,
-                    CategoryFilter = categoryFilter,
-                    TrainingCategories = _trainingCategoryService.GetAllTrainingCategories().Select(c => c.Name).ToList()
-                };
-
-                return View(model);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error loading ratings!");
-                TempData["ToastError"] = "An unexpected error occurred while loading the ratings.";
-                return RedirectToAction("Dashboard");
-            }
+            return View();
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
-        [HttpGet]
-        public async Task<IActionResult> EditRatings(int id)
+        public IActionResult EditRatings()
         {
-            try
-            {
-                var rating = await _trainingRatingService.GetTrainingRatingByIdAsync(id);
-                if (rating == null)
-                {
-                    TempData["ToastError"] = "Rating not found.";
-                    return RedirectToAction("Ratings");
-                }
-                return View(rating);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error loading rating for ID {RatingId}", id);
-                TempData["ToastError"] = "An unexpected error occurred while loading the rating.";
-                return RedirectToAction("Ratings");
-            }
+            return View();
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
-        [HttpPost]
-        public async Task<IActionResult> EditRatings(TrainingRatingViewModel model)
-        {
-            try
-            {
-                await _trainingRatingService.UpdateTrainingRatingAsync(model.TrainingId, model.Rating, model.Comments);
-                TempData["ToastSuccess"] = "Rating updated successfully.";
-                return RedirectToAction("Ratings");
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error updating rating for ID {RatingId}", model.Id);
-                TempData["ToastError"] = "An unexpected error occurred while updating the rating.";
-                return View(model);
-            }
-        }
-
-        [Authorize(Roles = "SUPER_ADMIN, USER")]
-        [HttpPost]
-        public async Task<IActionResult> SubmitRating(int trainingId, int rating, string comments)
-        {
-            try
-            {   
-                await _trainingRatingService.AddTrainingRatingAsync(trainingId, rating, comments);
-                TempData["ToastSuccess"] = "Rating submitted successfully.";
-                return RedirectToAction("Training", new { id = trainingId });
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error submitting rating for training ID {TrainingId}", trainingId);
-                TempData["ToastError"] = "An unexpected error occurred while submitting the rating.";
-                return RedirectToAction("Training", new { id = trainingId });
-            }
-        }
-
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult UserProfile()
         {
             //Mock data
@@ -330,7 +217,6 @@ namespace Lurnyx.WebApp.Controllers
             return View(model);
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult EditProfileInfo()
         {
             var model = new UserProfileViewModel
@@ -344,7 +230,6 @@ namespace Lurnyx.WebApp.Controllers
             return View(model);
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
         public IActionResult ChangePhoto()
         {
             var model = new UserProfileViewModel

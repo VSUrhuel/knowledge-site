@@ -7,11 +7,13 @@ using Lurnyx.Resources.Helpers;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
 namespace Lurnyx.Services.Services
 {
+    /// <summary>
+    /// Service for managing Trainings, aligned with the generic repository pattern.
+    /// </summary>
     public class TrainingService : ITrainingService
     {
         #region Fields and Constructor
@@ -20,7 +22,6 @@ namespace Lurnyx.Services.Services
         private readonly ITopicRepository _topicRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IFileStorageService _fileStorageService;
         private readonly int _currentUserId;
 
@@ -38,16 +39,38 @@ namespace Lurnyx.Services.Services
             _topicRepository = topicRepository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
-            _httpContextAccessor = httpContextAccessor;
             _fileStorageService = fileStorageService;
-            _currentUserId = GetCurrentUserId();
+            _currentUserId = GetCurrentUserId(httpContextAccessor);
+        }
+        #endregion
+
+        #region Helpers
+        private void EnsureUserIsAuthenticated()
+        {
+            if (_currentUserId == 0)
+            {
+                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
+            }
+        }
+
+        private static int GetCurrentUserId(IHttpContextAccessor httpContextAccessor)
+        {
+            var userIdClaim = httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
+            {
+                return 0; // Return 0 if not authenticated, will be caught by EnsureUserIsAuthenticated
+            }
+            return currentUserId;
         }
         #endregion
 
         #region Create
         public async Task AddTrainingAsync(TrainingViewModel model)
         {
-            if (await _repository.TrainingExistsAsync(model.Title))
+            EnsureUserIsAuthenticated();
+
+            var searchTitle = model.Title.ToUpper();
+            if (await _repository.ExistsAsync(t => t.Title.ToUpper() == searchTitle))
             {
                 throw new InvalidDataException(Resources.Messages.Errors.TrainingDoesExist);
             }
@@ -62,20 +85,29 @@ namespace Lurnyx.Services.Services
                 training.CoverImageUrl = imageUrl;
             }
 
-            training.CreatedAt = DateTime.UtcNow;
-            training.UpdatedAt = DateTime.UtcNow;
-            training.CreatedBy = _currentUserId;
-            training.UpdatedBy = _currentUserId;
-
-            await _repository.AddTrainingAsync(training);
+            // The repository now handles all audit properties.
+            await _repository.AddAsync(training, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
         }
         #endregion
 
         #region Read
+        public async Task<PaginatedList<TrainingViewModel>> GetPaginatedTrainingsAsync(int pageNumber, int pageSize)
+        {
+            // Call the repository method that performs pagination at the database level.
+            // Pass null for filters as we want all trainings for the admin panel.
+            var paginatedData = await _repository.GetPaginatedAndFilteredWithDetailsAsync(pageNumber, pageSize, null, null, null);
+
+            // Map the entity list to a view model list.
+            var viewModels = _mapper.Map<List<TrainingViewModel>>(paginatedData.Items);
+
+            // Create a new PaginatedList of the view model type.
+            return new PaginatedList<TrainingViewModel>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
+        }
+        
         public async Task<List<TrainingViewModel>> GetAllTrainingsAsync()
         {
-            var trainings = await _repository.GetTrainingsWithDetails().ToListAsync();
+            var trainings = await _repository.GetAllWithDetailsAsync();
             var viewModels = _mapper.Map<List<TrainingViewModel>>(trainings);
 
             foreach (var vm in viewModels)
@@ -93,7 +125,7 @@ namespace Lurnyx.Services.Services
 
         public async Task<TrainingViewModel> GetTrainingByIdAsync(int id)
         {
-            var training = await _repository.GetTrainingByIdWithDetailsAsync(id);
+            var training = await _repository.GetByIdWithDetailsAsync(id);
             var viewModel = _mapper.Map<TrainingViewModel>(training);
 
             if (training.Ratings != null && training.Ratings.Any())
@@ -102,16 +134,14 @@ namespace Lurnyx.Services.Services
                 viewModel.RatingCount = training.Ratings.Count;
             }
 
-            // Note: Assuming GetTrainingCategories() returns IQueryable
-            var categories = await _trainingCategoryRepository.GetTrainingCategories().ToListAsync();
+            var categories = await _trainingCategoryRepository.GetAllAsync();
             viewModel.CategoryList = _mapper.Map<List<TrainingCategoryViewModel>>(categories);
             return viewModel;
         }
 
         public async Task<TrainingViewModel> GetCreateViewModelAsync()
         {
-            // Note: Assuming GetTrainingCategories() returns IQueryable
-            var categories = await _trainingCategoryRepository.GetTrainingCategories().ToListAsync();
+            var categories = await _trainingCategoryRepository.GetAllAsync();
             return new TrainingViewModel
             {
                 CategoryList = _mapper.Map<List<TrainingCategoryViewModel>>(categories)
@@ -123,7 +153,8 @@ namespace Lurnyx.Services.Services
         #region Update
         public async Task UpdateTrainingAsync(TrainingViewModel model)
         {
-            var training = await _repository.GetTrainingByIdAsync(model.Id);
+            EnsureUserIsAuthenticated();
+            var training = await _repository.GetByIdAsync(model.Id);
 
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
@@ -134,16 +165,17 @@ namespace Lurnyx.Services.Services
             }
             
             _mapper.Map(model, training);
-            training.UpdatedAt = DateTime.UtcNow;
-            training.UpdatedBy = _currentUserId;
-
-            _repository.UpdateTraining(training);
+            
+            // The repository now handles all audit properties.
+            _repository.Update(training, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
         }
 
         public async Task IncrementViewCountAsync(int trainingId)
         {
-            await _repository.IncrementViewCountAsync(trainingId);
+            EnsureUserIsAuthenticated();
+            // The repository method now handles the update and audit fields
+            await _repository.IncrementViewCountAsync(trainingId, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
         }
         #endregion
@@ -151,31 +183,22 @@ namespace Lurnyx.Services.Services
         #region Delete
         public async Task DeleteTrainingAsync(int id)
         {
-            var training = await _repository.GetTrainingByIdWithDetailsAsync(id);
+            EnsureUserIsAuthenticated();
+            var training = await _repository.GetByIdWithDetailsAsync(id);
 
+            // Cascade delete to topics
             if (training.Topics != null && training.Topics.Any())
             {
                 foreach (var topic in training.Topics.ToList())
                 {
-                    // Note: Assuming ITopicRepository has an async DeleteTopicAsync method
-                    await _topicRepository.DeleteTopicAsync(topic.Id, _currentUserId);
+                    // The repository's DeleteAsync handles the soft delete and audit fields.
+                    await _topicRepository.DeleteAsync(topic.Id, _currentUserId);
                 }
             }
 
-            await _repository.DeleteTrainingAsync(id, _currentUserId);
+            // The repository's DeleteAsync handles the soft delete and audit fields.
+            await _repository.DeleteAsync(id, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
-        }
-        #endregion
-
-        #region Helpers
-        private int GetCurrentUserId()
-        {
-            var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
-            {
-                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-            }
-            return currentUserId;
         }
         #endregion
     }

@@ -1,24 +1,20 @@
 ﻿using AutoMapper;
-using Lurnyx.Services.Interfaces;
-using Lurnyx.WebApp.Models;
-using Lurnyx.WebApp.Mvc;
-using Microsoft.AspNetCore.Mvc;
 using Lurnyx.Resources.Constants;
-using UserViewModel = Lurnyx.Services.ServiceModels.UserViewModel;
+using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.ServiceModels;
+using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
 namespace Lurnyx.WebApp.Controllers.Admin
 {
+    [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
     public class UserController : ControllerBase<HomeController>
     {
         private readonly IUserService _userService;
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="httpContextAccessor"></param>
-        /// <param name="loggerFactory"></param>
-        /// <param name="configuration"></param>
-        /// <param name="localizer"></param>
-        /// <param name="mapper"></param>
         public UserController(IHttpContextAccessor httpContextAccessor,
                               ILoggerFactory loggerFactory,
                               IConfiguration configuration,
@@ -28,129 +24,146 @@ namespace Lurnyx.WebApp.Controllers.Admin
             _userService = userService;
         }
 
-        // GET: UserController
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        public IActionResult Index(int page = 1)
+        #region Create
+        public IActionResult Create()
+        {
+            return View(new UserViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(UserViewModel model)
         {
             try
             {
-                var users = _userService.GetUsersExceptSuperAdmin();
-
-                var paginatedUsers = users
-                .Skip((page - 1) * Const.PageSize)
-                .Take(Const.PageSize)
-                .ToList();
-
-                var model = new PaginationModel<UserViewModel>
-                {
-                    Items = paginatedUsers,
-                    CurrentPage = page,
-                    PageSize = Const.PageSize,
-                    TotalCount = users.Count()
-                };
+                await _userService.AddNewUserAsync(model);
+                TempData["ToastSuccess"] = "User created successfully.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
                 return View(model);
             }
             catch (Exception ex)
             {
-                TempData["ToastError"] = ex.Message;
+                _logger.LogError(ex, "Error creating new user.");
+                TempData["ToastError"] = "An unexpected error occurred while creating the user.";
+                return View(model);
+            }
+        }
+
+        #endregion
+
+        #region Read
+        public async Task<IActionResult> Index(int page = 1)
+        {
+            try
+            {
+                var paginatedUsers = await _userService.GetPaginatedUsersAsync(page, Const.PageSize);
+
+                return View(paginatedUsers);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching users for admin panel.");
+                TempData["ToastError"] = "An unexpected error occurred while fetching users.";
                 return RedirectToAction("Index");
             }
         }
 
-        // GET: UserController/Details/5
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        public IActionResult Details(int id)
+        public async Task<IActionResult> Details(int id)
         {
             try
             {
-                var user = _userService.GetUserById(id);
+                var user = await _userService.GetUserByIdAsync(id);
                 return View(user);
             }
-            catch (Exception ex)
+            catch (KeyNotFoundException)
             {
-                TempData["ToastError"] = ex.Message;
-                return RedirectToAction("Index");
-            }
-        }
-
-        // GET: UserController/Create
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        public IActionResult Create()
-        {
-            try
-            {
-                return View();
+                return NotFound();
             }
             catch (Exception ex)
             {
-                TempData["ToastError"] = ex.Message;
-                return RedirectToAction("Index");
-            }
-        }
-
-        // POST: UserController/Create
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        [HttpPost]
-        public IActionResult Create(UserViewModel model)
-        {
-            try
-            {
-                _userService.AddNewUser(model);
+                _logger.LogError(ex, "Error fetching details for User ID {UserId}", id);
+                TempData["ToastError"] = "An unexpected error occurred.";
                 return RedirectToAction(nameof(Index));
             }
-            catch (Exception ex)
-            {
-                TempData["ToastError"] = ex.Message;
-                return RedirectToAction("Index");
-            }
         }
 
-        // GET: UserController/Edit/5
-        [HttpGet]
-        public IActionResult Edit(int id)
+        #endregion
+
+        #region Update
+        public async Task<IActionResult> Edit(int id)
         {
             try
             {
-                var user = _userService.GetUserById(id);
+                var user = await _userService.GetUserByIdAsync(id);
                 return View(user);
             }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
             catch (Exception ex)
             {
-                TempData["ToastError"] = ex.Message;
-                return RedirectToAction("Index");
+                _logger.LogError(ex, "Error loading user for editing. ID: {UserId}", id);
+                TempData["ToastError"] = "An unexpected error occurred.";
+                return RedirectToAction(nameof(Index));
             }
         }
 
-        // POST: UserController/Edit/5
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
-        public IActionResult Edit(int id, UserViewModel userViewModel)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, UserViewModel userViewModel)
         {
+            if (id != userViewModel.Id)
+            {
+                return BadRequest();
+            }
+
             try
             {
-                _userService.UpdateUser(userViewModel);
-                return RedirectToAction(nameof(Details), new { id }); 
+                await _userService.UpdateUserAsync(userViewModel);
+                TempData["ToastSuccess"] = "User updated successfully.";
+                return RedirectToAction(nameof(Details), new { id });
             }
-            catch
+            catch (KeyNotFoundException)
             {
+                return NotFound();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating user. ID: {UserId}", id);
+                TempData["ToastError"] = "An unexpected error occurred while updating the user.";
                 return View(userViewModel);
             }
         }
 
-        // POST: UserController/Delete/5
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-        [HttpPost]
-        public IActionResult Delete(int id)
+        #endregion
+
+        #region Delete
+         [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
         {
             try
             {
-                _userService.DeleteUser(id);
-                return RedirectToAction(nameof(Index));
+                await _userService.DeleteUserAsync(id);
+                TempData["ToastSuccess"] = "User deleted successfully.";
             }
-            catch
+            catch (KeyNotFoundException)
             {
-                return View();
+                return NotFound();
             }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting user. ID: {UserId}", id);
+                TempData["ToastError"] = "An unexpected error occurred while deleting the user.";
+            }
+            return RedirectToAction(nameof(Index));
         }
+
+        #endregion
     }
 }

@@ -1,26 +1,34 @@
 using Lurnyx.Data.Models;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace Lurnyx.Data.Interfaces.Trainings
 {
-    public interface ITopicRepository
+    /// <summary>
+    /// Defines the contract for the topic repository.
+    /// Inherits common CRUD operations and adds specific methods for Topic.
+    /// </summary>
+    public interface ITopicRepository : IRepository<Topic>
     {
-        // Create
-        Task AddTopicAsync(Topic topic);
+        /// <summary>
+        /// Gets a paginated list of topics with their details.
+        /// </summary>
+        /// <param name="pageNumber">The current page number.</param>
+        /// <param name="pageSize">The number of items per page.</param>
+        /// <returns>A paginated list of topics.</returns>
+        Task<PaginatedList<Topic>> GetPaginatedWithDetailsAsync(int pageNumber, int pageSize);
 
-        // Read
-        IQueryable<Topic> GetTopics();
-        IQueryable<Topic> GetTopicsWithDetails();
-        Task<Topic> GetTopicByIdAsync(int id);
-        Task<Topic> GetTopicByIdWithDetailsAsync(int id);
-        Task<bool> TopicExistsAsync(string title);
+        /// <summary>
+        /// Gets all non-deleted topics with their associated details eagerly loaded.
+        /// </summary>
+        Task<List<Topic>> GetAllWithDetailsAsync();
 
-        // Update
-        void UpdateTopic(Topic topic);
-        Task IncrementViewCountAsync(int topicId);
+        /// <summary>
+        /// Gets a single topic by its ID with its associated details eagerly loaded.
+        /// </summary>
+        Task<Topic> GetByIdWithDetailsAsync(int id);
 
-        // Delete
-        Task DeleteTopicAsync(int topicId, int currentUserId);
+        /// <summary>
+        /// Increments the view count for a specific topic.
+        /// </summary>
+        Task IncrementViewCountAsync(int topicId, int currentUserId);
     }
 }
