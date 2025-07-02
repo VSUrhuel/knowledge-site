@@ -58,7 +58,7 @@ namespace Lurnyx.WebApp.Controllers
         [HttpGet]
         public IActionResult Register()
         {
-            ViewBag.LoginView = false; //To ensure hidden Header in View/Account/Components
+            ViewBag.LoginView = false;
             return View();
         }
 
