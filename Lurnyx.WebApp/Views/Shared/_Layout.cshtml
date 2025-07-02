@@ -1,17 +1,33 @@
 ﻿@using static Lurnyx.Resources.Views.Screen
+@{
+
+    var showHeader = ViewBag.LoginView == null || ViewBag.LoginView == true;
+}
 
 <!DOCTYPE html>
-<html lang="en" class="h-full @(Context.Request.Cookies["Theme"] == "Dark" ? "dark" : "")">
+<html lang="en" class="@(Context.Request.Cookies["Theme"] == "Dark" ? "dark" : "")"
+      data-theme="@(Context.Request.Cookies["Theme"]?.ToLower() ?? "light")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"]</title>
     <script>
-        // Critical theme init script (prevents flash)
-        const savedTheme = localStorage.getItem('color-theme');
-        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = savedTheme ? savedTheme === 'dark' : systemDark;
-        if (theme) document.documentElement.classList.add('dark');
+        // Immediately set theme before any rendering
+        (function() {
+            const storedTheme = localStorage.getItem('color-theme');
+            const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initialTheme = storedTheme ? storedTheme === 'dark' : systemDark;
+
+            // Set initial theme class BEFORE first paint
+            if (initialTheme) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+
+            // Store in HTML attribute for easy CSS access
+            document.documentElement.setAttribute('data-theme', initialTheme ? 'dark' : 'light');
+        })();
     </script>
 
      @await RenderSectionAsync("styles", required: false)
@@ -20,12 +36,13 @@
 </head>
 
 <body class="h-full m-0 p-0 dark:bg-[#0F1B2E] bg-white flex flex-col">
-    @if (ViewBag.LoginView == true)
+    @if (showHeader)
     {
         <header class="sticky top-0 z-50">
             <partial name="_Header" />
         </header>
     }
+
 
     <main class="flex-grow @(ViewBag.LoginView == true ? "pt-5" : "")">
         @RenderBody()

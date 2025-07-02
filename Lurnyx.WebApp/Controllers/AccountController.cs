@@ -58,12 +58,14 @@ namespace Lurnyx.WebApp.Controllers
         [HttpGet]
         public IActionResult Register()
         {
+            ViewBag.LoginView = false; //To ensure hidden Header in View/Account/Components
             return View();
         }
 
         [HttpPost]
         public async Task<IActionResult> Register(UserViewModel model)
         {
+            ViewBag.LoginView = false;
             try
             {
                 await _userService.RegisterUserAsync(model);
@@ -92,6 +94,7 @@ namespace Lurnyx.WebApp.Controllers
         [HttpGet]
         public ActionResult Login()
         {
+            ViewBag.LoginView = false;
             TempData["returnUrl"] = System.Net.WebUtility.UrlDecode(HttpContext.Request.Query["ReturnUrl"]);
             this._sessionManager.Clear();
             this._session.SetString("SessionId", System.Guid.NewGuid().ToString());
@@ -107,6 +110,7 @@ namespace Lurnyx.WebApp.Controllers
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model, string returnUrl)
         {
+            ViewBag.LoginView = false;
             this._session.SetString("HasSession", "Exist");
 
             var user = await _userService.AuthenticateUserAsync(model.Email, model.Password);
@@ -156,6 +160,7 @@ namespace Lurnyx.WebApp.Controllers
         [HttpGet]
         public IActionResult ForgotPassword()
         {
+            ViewBag.LoginView = false;
             return View();
         }
 
@@ -163,6 +168,7 @@ namespace Lurnyx.WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
         {
+            ViewBag.LoginView = false;
             if (ModelState.IsValid)
             {
                 var token = await _userService.GeneratePasswordResetTokenAsync(model.Email);
@@ -186,12 +192,14 @@ namespace Lurnyx.WebApp.Controllers
         [HttpGet]
         public IActionResult ForgotPasswordConfirmation()
         {
+            ViewBag.LoginView = false;
             return View();
         }
 
         [HttpGet]
         public IActionResult ResetPassword(string token)
         {
+            ViewBag.LoginView = false;
             if (string.IsNullOrWhiteSpace(token))
             {
                 TempData["ErrorMessage"] = "A valid token is required to reset your password.";
@@ -206,6 +214,7 @@ namespace Lurnyx.WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
         {
+            ViewBag.LoginView = false;
             if (!ModelState.IsValid)
             {
                 return View(model);
@@ -228,6 +237,7 @@ namespace Lurnyx.WebApp.Controllers
         [HttpGet]
         public IActionResult ResetPasswordConfirmation()
         {
+            ViewBag.LoginView = false;
             return View();
         }
         

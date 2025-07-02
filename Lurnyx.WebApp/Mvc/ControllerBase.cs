@@ -115,6 +115,9 @@ namespace Lurnyx.WebApp.Mvc
         /// <param name="context">context</param>
         public override void OnActionExecuting(ActionExecutingContext context)
         {
+            // Default to true (show header) for all authenticated pages
+            ViewBag.LoginView = true;
+            base.OnActionExecuting(context);
         }
 
         /// <summary>
