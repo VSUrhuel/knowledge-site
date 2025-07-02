@@ -2,7 +2,6 @@ using AutoMapper;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
-using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -12,9 +11,11 @@ namespace Lurnyx.WebApp.Controllers.Admin
     [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
     public class TrainingController : ControllerBase<HomeController>
     {
-        #region Fields & Constructor
         private readonly ITrainingService _trainingService;
 
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public TrainingController(
             IHttpContextAccessor httpContextAccessor,
             ILoggerFactory loggerFactory,
@@ -22,9 +23,8 @@ namespace Lurnyx.WebApp.Controllers.Admin
             ITrainingService trainingService,
             IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
-           _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
+            _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
         }
-        #endregion
 
         #region Create
         public async Task<IActionResult> Create()
@@ -82,27 +82,15 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                var trainings = await _trainingService.GetAllTrainingsAsync();
-                var paginatedTrainings = trainings
-                    .Skip((page - 1) * Const.CardsPageSize)
-                    .Take(Const.CardsPageSize)
-                    .ToList();
-
-                var model = new PaginationModel<TrainingViewModel>
-                {
-                    Items = paginatedTrainings,
-                    CurrentPage = page,
-                    PageSize = Const.CardsPageSize,
-                    TotalCount = trainings.Count
-                };
-
-                return View(model);
+                var paginatedTrainings = await _trainingService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize);
+                
+                return View(paginatedTrainings);
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading trainings index page.");
                 TempData["ToastError"] = "An unexpected error occurred while loading trainings.";
-                return RedirectToAction(nameof(Index), "Dashboard", new { area = "Admin" });
+                return RedirectToAction("Index", "User", new { area = "Admin" });
             }
         }
 

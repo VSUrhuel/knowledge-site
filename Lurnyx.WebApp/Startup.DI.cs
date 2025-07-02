@@ -1,6 +1,7 @@
 ﻿using Lurnyx.Data;
 using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Trainings;
+using Lurnyx.Data.Interfaces.Users;
 using Lurnyx.Data.Repositories;
 using Lurnyx.Infrastructure.Services;
 using Lurnyx.Services.Interfaces;
@@ -29,22 +30,25 @@ namespace Lurnyx.WebApp
             this._services.TryAddSingleton<TokenValidationParametersFactory>();
             this._services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-            // Application Services (Business Logic)
-            this._services.AddScoped<IUserService, UserService>();
-            this._services.AddScoped<ITrainingCategoryService, TrainingCategoryService>();
-            this._services.AddScoped<ITrainingService, TrainingService>();
-            this._services.AddScoped<ITopicService, TopicService>();
-            this._services.AddScoped<IHomeService, HomeService>();
-
-            // Infrastructure Services (External Concerns)
-            this._services.AddScoped<IEmailService, EmailService>();
-            this._services.AddScoped<IFileStorageService, SupabaseStorageService>();
-
             // Repositories
             this._services.AddScoped<IUserRepository, UserRepository>();
             this._services.AddScoped<ITrainingCategoryRepository, TrainingCategoryRepository>();
             this._services.AddScoped<ITrainingRepository, TrainingRepository>();
             this._services.AddScoped<ITopicRepository, TopicRepository>();
+            this._services.AddScoped<IPasswordResetTokenRepository, PasswordResetTokenRepository>(); 
+            this._services.AddScoped<IResourceMaterialRepository, ResourceMaterialRepository>();
+
+            // Application Services (Business Logic)
+            this._services.AddScoped<IHomeService, HomeService>();
+            this._services.AddScoped<IUserService, UserService>();
+            this._services.AddScoped<ITrainingCategoryService, TrainingCategoryService>();
+            this._services.AddScoped<ITrainingService, TrainingService>();
+            this._services.AddScoped<ITopicService, TopicService>();
+            this._services.AddScoped<IResourceMaterialService, ResourceMaterialService>();
+
+            // Infrastructure Services (External Concerns)
+            this._services.AddScoped<IEmailService, EmailService>();
+            this._services.AddScoped<IFileStorageService, SupabaseStorageService>();
 
             // Manager Class
             this._services.AddScoped<SignInManager>();
