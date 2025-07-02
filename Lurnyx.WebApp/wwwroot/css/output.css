@@ -785,6 +785,9 @@
   .h-100 {
     height: calc(var(--spacing) * 100);
   }
+  .h-\[32px\] {
+    height: 32px;
+  }
   .h-\[33px\] {
     height: 33px;
   }
@@ -904,6 +907,9 @@
   }
   .w-\[27px\] {
     width: 27px;
+  }
+  .w-\[32px\] {
+    width: 32px;
   }
   .w-\[80\%\] {
     width: 80%;
@@ -1294,6 +1300,10 @@
   .border-b-2 {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 2px;
+  }
+  .border-l {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 1px;
   }
   .border-dashed {
     --tw-border-style: dashed;
