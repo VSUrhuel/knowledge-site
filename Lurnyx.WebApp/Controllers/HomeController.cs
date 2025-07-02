@@ -43,6 +43,7 @@ namespace Lurnyx.WebApp.Controllers
         // Dashboard page with mock data. No database connection yet.
         public IActionResult Dashboard()
         {
+            
             var model = new DashboardViewModel
             {
                 Stats = new DashboardStats
@@ -132,6 +133,7 @@ namespace Lurnyx.WebApp.Controllers
 
         public async Task<IActionResult> BrowseTrainings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {
+            
             try
             {
                 var model = await _homeService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize, searchQuery, ratingFilter, categoryFilter);
@@ -148,6 +150,7 @@ namespace Lurnyx.WebApp.Controllers
 
         public async Task<IActionResult> Training(int id)
         {
+            
             try
             {
                 var training = await _trainingService.GetTrainingByIdAsync(id);
@@ -163,6 +166,7 @@ namespace Lurnyx.WebApp.Controllers
 
         public async Task<IActionResult> TrainingMaterials(int id)
         {
+            
             try
             {
                 var topic = await _topicService.GetTopicByIdAsync(id);
@@ -178,16 +182,19 @@ namespace Lurnyx.WebApp.Controllers
 
         public IActionResult Ratings()
         {
+            
             return View();
         }
 
         public IActionResult EditRatings()
         {
+            
             return View();
         }
 
         public IActionResult UserProfile()
         {
+            
             //Mock data
             var profileImage = "/img/default-profile.jpg"; 
 
@@ -216,6 +223,7 @@ namespace Lurnyx.WebApp.Controllers
 
         public IActionResult EditProfileInfo()
         {
+            
             var model = new UserProfileViewModel
             {
                 FullName = $"{User.Identity.Name}",
@@ -229,6 +237,7 @@ namespace Lurnyx.WebApp.Controllers
 
         public IActionResult ChangePhoto()
         {
+            
             var model = new UserProfileViewModel
             {
                 ProfileImageUrl = "/img/default-profile.jpg"
