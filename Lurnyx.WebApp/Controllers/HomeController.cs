@@ -252,55 +252,63 @@ namespace Lurnyx.WebApp.Controllers
             }
         }
 
-        // public IActionResult UserProfile()
-        // {
-        //     //Mock data
-        //     var profileImage = "/img/default-profile.jpg"; 
+        public async Task<IActionResult> UserProfile()
+        {
+            try
+            {
+                var user = await _homeService.GetCurrentUserDetailsAsync();
+                return View(user);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading user profile.");
+                TempData["ToastError"] = "An unexpected error occurred while loading the user profile.";
+                return RedirectToAction(nameof(Dashboard));
+            }
+        }
 
-        //     var userProfileImageUrl = ""; 
+        [HttpGet]
+        public async Task<IActionResult> EditProfileInfo()
+        {
+            try
+            {
+                var user = await _homeService.GetCurrentUserDetailsAsync();
+                return View(user);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating user profile.");
+                TempData["ToastError"] = "An unexpected error occurred while updating the profile.";
+                return RedirectToAction(nameof(UserProfile));
+            }
+        }
 
-        //     if (!string.IsNullOrWhiteSpace(userProfileImageUrl))
-        //     {
-        //         profileImage = userProfileImageUrl;
-        //     }
 
-        //     var model = new UserProfileViewModel
-        //     {
-        //         FullName = $"{User.Identity.Name}",
-        //         Email = "example@lurnyx.com",
-        //         ContactNumber = "+63 912 345 6789",
-        //         OrganizationName = "Alliance Software Inc.",
-        //         ProfileImageUrl = profileImage,
-        //         TrainingsRated = 24,
-        //         TrainingsViewed = 156,
-        //         AverageRatingGiven = 4.2,
-        //         YearsAsMember = 2
-        //     };
+        [HttpPost]
+        public async Task<IActionResult> EditProfileInfo(UserViewModel userViewModel)
+        {
+            try
+            {
+                await _homeService.UpdateUserDetailsAsync(userViewModel);
+                TempData["ToastSuccess"] = "Profile updated successfully.";
+                return RedirectToAction(nameof(UserProfile));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating user profile.");
+                TempData["ToastError"] = "An unexpected error occurred while updating the profile.";
+                return RedirectToAction(nameof(UserProfile));
+            }
+        }
 
-        //     return View(model);
-        // }
+        public IActionResult ChangePhoto()
+        {
+            var model = new UserProfileViewModel
+            {
+                ProfileImageUrl = "/img/default-profile.jpg"
+            };
 
-        // public IActionResult EditProfileInfo()
-        // {
-        //     var model = new UserProfileViewModel
-        //     {
-        //         FullName = $"{User.Identity.Name}",
-        //         Email = "example@lurnyx.com",
-        //         ContactNumber = "+63 912 345 6789",
-        //         OrganizationName = "Alliance Software Inc.",
-        //     };
-
-        //     return View(model);
-        // }
-
-        // public IActionResult ChangePhoto()
-        // {
-        //     var model = new UserProfileViewModel
-        //     {
-        //         ProfileImageUrl = "/img/default-profile.jpg"
-        //     };
-
-        //     return View(model);
-        // }
+            return View(model);
+        }
     }
 }
