@@ -163,6 +163,8 @@ namespace Lurnyx.Services.Services
             foreach (var training in trainingCategory.Trainings)
             {
                 training.TrainingCategoryId = null;
+                // IMPORTANT: The training categroy was also assigned to NULL, to ensure that it will be unlink. Without this, the training category is only soft deleted, not unlink fully.
+                training.TrainingCategory = null;
                 // The repository's Update method will handle the audit fields.
                 _trainingRepository.Update(training, _currentUserId);
             }

@@ -170,6 +170,10 @@
             document.getElementById('popupModal').classList.remove('hidden');
             document.getElementById('modalBackdrop').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
+            document.querySelectorAll('.dropdown-menu').forEach(m => {
+                m.classList.add('hidden');
+            });
+
         }
 
         function hideModal() {
