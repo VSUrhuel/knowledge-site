@@ -107,10 +107,7 @@ namespace Lurnyx.Services.Services
 
             // 2. Manually map the paginated list's contents to the view model type.
             var trainingRatingViewModels = _mapper.Map<List<TrainingRatingViewModel>>(paginatedRatings.Items);
-            foreach(var vm in trainingRatingViewModels)
-            {
-                vm.Training = _mapper.Map<TrainingViewModel>(await _trainingRepository.GetByIdWithDetailsAsync(vm.TrainingId));
-            }
+
             var paginatedViewModels = new PaginatedList<TrainingRatingViewModel>(
                 trainingRatingViewModels,
                 paginatedRatings.TotalCount,

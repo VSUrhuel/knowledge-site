@@ -23,6 +23,7 @@ namespace Lurnyx.Data.Repositories
             return this.GetDbSet<TrainingRating>()
                         .Where(tr => tr.DeletedAt == null)
                         .Include(tr => tr.Training)
+                            .ThenInclude(tr => tr!.TrainingCategory)
                         .Include(tr => tr.CreatedByUser)
                         .Include(tr => tr.UpdatedByUser)
                         .AsNoTracking(); // Use AsNoTracking for read-only queries to improve performance.

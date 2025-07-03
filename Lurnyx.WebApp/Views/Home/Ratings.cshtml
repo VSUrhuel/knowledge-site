@@ -30,28 +30,33 @@
             <!-- Search Input -->
             <div class="relative flex-grow">
                 <input type="text" name="searchQuery" placeholder="Search training..."
-                       class="w-full h-12 px-4 pr-10 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white"
-                       value="@Model.CurrentSearchQuery">
+                    class="w-full h-12 px-4 pr-10 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white"
+                    value="@Model.CurrentSearchQuery">
                 <div class="absolute right-3 top-3">
-                    <svg class="w-6 h-6 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    <svg class="w-6 h-6 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                     </svg>
                 </div>
             </div>
 
             <!-- Filter by Ratings -->
             <div class="relative">
-                <select name="ratingFilter" class="h-12 px-4 pr-8 rounded-lg border border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
+                <select name="ratingFilter"
+                    class="h-12 px-4 pr-8 rounded-lg border border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
                     <option value="">Filter by ratings</option>
-                    <option value="5">5 Stars</option>
-                    <option value="4">4+ Stars</option>
-                    <option value="3">3+ Stars</option>
-                    <option value="2">2+ Stars</option>
-                    <option value="1">1+ Stars</option>
-                    <option value="0">0 (Unrated)</option>
+                    @for (int i = 5; i >= 1; i--)
+                    {
+                        <option value="@i" selected="@(Model.CurrentRatingFilter == i.ToString())">
+                            @(i == 5 ? $"{i} Stars" : $"{i}+ Stars")
+                        </option>
+                    }
                 </select>
+
                 <div class="absolute right-3 top-3 pointer-events-none">
-                    <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                     </svg>
                 </div>
@@ -59,22 +64,26 @@
 
             <!-- Filter by Categories -->
             <div class="relative">
-                <select name="categoryFilter" class="h-12 px-4 pr-8 rounded-lg border border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
+                <select name="categoryFilter"
+                    class="h-12 px-4 pr-8 rounded-lg border border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
                     <option value="">Filter by Categories</option>
                     @foreach (var category in Model.AllCategories)
                     {
-                        <option value="@category.Name" selected="@(Model.CurrentCategoryFilter == category.Name)">@category.Name</option>
+                        <option value="@category.Name" selected="@(Model.CurrentCategoryFilter == category.Name)">
+                            @category.Name</option>
                     }
                 </select>
                 <div class="absolute right-3 top-3 pointer-events-none">
-                    <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                     </svg>
                 </div>
             </div>
 
             <!-- Search Button -->
-            <button type="submit" class="h-12 px-6 bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#2A8793] dark:hover:bg-[#3BADBC] text-white rounded-lg transition-colors cursor-pointer">
+            <button type="submit"
+                class="h-12 px-6 bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#2A8793] dark:hover:bg-[#3BADBC] text-white rounded-lg transition-colors cursor-pointer">
                 Search
             </button>
         </div>
@@ -97,8 +106,8 @@
                     <!-- Course Image -->
                     <div
                         class="w-full md:w-64 h-64 md:h-auto rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
-                        <img src="@(rating.Training.CoverImageUrl ?? "~/img/placeholder_img/react-training-2.svg")"
-                            alt="@rating.Training.Title"
+                        <img src="@(rating.Training?.CoverImageUrl ?? "~/img/placeholder_img/react-training-2.svg")"
+                            alt="@rating.Training?.Title"
                             class="object-cover w-full h-full transform hover:scale-105 transition-transform duration-300"
                             loading="lazy" />
                     </div>
@@ -115,9 +124,6 @@
                                     class="text-[#022b3a] dark:text-white text-xs sm:text-sm font-normal">@rating.Training.TrainingCategory.Name</span>
                             </div>
                         </div>
-
-                        <!-- Author -->
-                        <p class="text-sm text-gray-600 dark:text-blue-200 -mt-1">by @rating.Training?.Author</p>
 
                         <!-- Star Rating -->
                         <div class="flex items-center gap-1  rating-group -mt-1">
@@ -163,85 +169,45 @@
         }
     </div>
 
-     <!-- Pagination -->
-    @if (Model.TrainingRatings.Items != null )
+    <!-- Pagination -->
+    @if (Model.TrainingRatings.Items != null)
     {
-        <div class="flex justify-center items-center gap-2 mb-8 mt-8">
+        <div class="flex justify-center items-center gap-2 my-8 mt-8">
             <!-- Previous Button -->
-            <a asp-action="Ratings"
-               asp-route-searchQuery="@Model.CurrentSearchQuery"
-               asp-route-ratingFilter="@Model.CurrentRatingFilter"
-               asp-route-categoryFilter="@Model.CurrentCategoryFilter"
-               asp-route-page="@(Model.TrainingRatings.PageNumber - 1)"
-               class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.TrainingRatings.PageNumber == 1 ? "opacity-50 pointer-events-none" : "")">
+            <a asp-action="Ratings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+                asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+                asp-route-page="@(Model.TrainingRatings.PageNumber - 1)"
+                class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.TrainingRatings.HasPreviousPage ? "" : "opacity-50 pointer-events-none")">
                 <svg class="w-5 h-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                 </svg>
             </a>
 
-            <!-- First Page -->
-            <a asp-action="Ratings"
-               asp-route-searchQuery="@Model.CurrentSearchQuery"
-               asp-route-ratingFilter="@Model.CurrentRatingFilter"
-               asp-route-categoryFilter="@Model.CurrentCategoryFilter"
-               asp-route-page="@(Model.TrainingRatings.PageNumber - 1)"
-               asp-route-page="1"
-               class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(Model.TrainingRatings.PageNumber == 1 ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
-                1
-            </a>
-
-            @if (Model.TrainingRatings.PageNumber > 3)
+            @for (int i = 1; i <= Model.TrainingRatings.TotalPages; i++)
             {
-                <span class="text-gray-500 dark:text-gray-400">...</span>
-            }
-
-            @for (int i = Math.Max(2, Model.TrainingRatings.PageNumber - 1); i <= Math.Min(Model.TrainingRatings.TotalPages - 1, Model.TrainingRatings.PageNumber + 1); i++)
-            {
-                <a asp-action="Ratings"
-                   asp-route-searchQuery="@Model.CurrentSearchQuery"
-                   asp-route-ratingFilter="@Model.CurrentRatingFilter"
-                   asp-route-categoryFilter="@Model.CurrentCategoryFilter"
-                   asp-route-page="@i"
-                   class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.TrainingRatings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
+                <a asp-action="Ratings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+                    asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+                    asp-route-page="@i"
+                    class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.TrainingRatings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
                     @i
                 </a>
             }
 
-            @if (Model.TrainingRatings.PageNumber < @Model.TrainingRatings.TotalPages - 2)
-            {
-                <span class="text-gray-500 dark:text-gray-400">...</span>
-            }
-
-            <!-- Last Page -->
-            @if (@Model.TrainingRatings.TotalPages > 1)
-            {
-                <a asp-action="Ratings"
-                   asp-route-searchQuery="@Model.CurrentSearchQuery"
-                   asp-route-ratingFilter="@Model.CurrentRatingFilter"
-                   asp-route-categoryFilter="@Model.CurrentCategoryFilter"
-                   asp-route-page="@(Model.TrainingRatings.PageNumber - 1)"
-                   class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(Model.TrainingRatings.PageNumber == @Model.TrainingRatings.TotalPages ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
-                    @Model.TrainingRatings.TotalPages
-                </a>
-            }
-
             <!-- Next Button -->
-            <a asp-action="Ratings"
-               asp-route-searchQuery="@Model.CurrentSearchQuery"
-               asp-route-ratingFilter="@Model.CurrentRatingFilter"
-               asp-route-categoryFilter="@Model.CurrentCategoryFilter"
-               asp-route-page="@(Model.TrainingRatings.PageNumber + 1)"
-               class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.TrainingRatings.PageNumber == @Model.TrainingRatings.TotalPages ? "opacity-50 pointer-events-none" : "")">
+            <a asp-action="Ratings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+                asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+                asp-route-page="@(Model.TrainingRatings.PageNumber + 1)"
+                class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.TrainingRatings.HasNextPage ? "" : "opacity-50 pointer-events-none")">
                 <svg class="w-5 h-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
             </a>
-           </div>
-        }
+        </div>
+    }
 </div>
 
 @section Scripts {
-    <partial name="_ToastError" /> 
+    <partial name="_ToastError" />
 }
 @* @{
     ViewBag.LoginView = true;

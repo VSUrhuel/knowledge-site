@@ -88,17 +88,17 @@ namespace Lurnyx.Services.Services
         public async Task SubmitRatingAsync(int trainingId, int rating, string comment)
         {
             EnsureUserIsAuthenticated();
-            try
+            
+            var ratings = await GetTrainingRatingsByCurrentUser();
+            var rate = ratings.Where(tr => tr.TrainingId == trainingId).FirstOrDefault();
+            if(rate != null)
             {
-                var ratings = await GetTrainingRatingsByCurrentUser();
-                var rate = ratings.Where(tr => tr.TrainingId == trainingId).FirstOrDefault();
-   
                 rate.Rating = rating;
                 rate.Comments = comment;
                 await UpdateTrainingRatingAsync(rate);
                 return;
             }
-            catch (NullReferenceException)
+            else 
             {
                 var newRating = new TrainingRating();
                 newRating.TrainingId = trainingId;
@@ -124,12 +124,7 @@ namespace Lurnyx.Services.Services
                 pageNumber, pageSize, searchQuery, ratingFilter, categoryFilter, _currentUserId);
 
             var trainingRatingViewModels = _mapper.Map<List<TrainingRatingViewModel>>(paginatedRatings.Items);
-
-            foreach (var vm in trainingRatingViewModels)
-            {
-                vm.Training = _mapper.Map<TrainingViewModel>(await _trainingRepository.GetByIdWithDetailsAsync(vm.TrainingId));
-            }
-
+           
             return new PaginatedList<TrainingRatingViewModel>(
                 trainingRatingViewModels,
                 paginatedRatings.TotalCount,
