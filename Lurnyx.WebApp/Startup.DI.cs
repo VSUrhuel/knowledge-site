@@ -1,4 +1,4 @@
-﻿using Lurnyx.Data;
+using Lurnyx.Data;
 using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Interfaces.Users;
@@ -37,6 +37,7 @@ namespace Lurnyx.WebApp
             this._services.AddScoped<ITopicRepository, TopicRepository>();
             this._services.AddScoped<IPasswordResetTokenRepository, PasswordResetTokenRepository>(); 
             this._services.AddScoped<IResourceMaterialRepository, ResourceMaterialRepository>();
+            this._services.AddScoped<ITrainingRatingRepository, TrainingRatingRepository>();
 
             // Application Services (Business Logic)
             this._services.AddScoped<IHomeService, HomeService>();
@@ -45,6 +46,7 @@ namespace Lurnyx.WebApp
             this._services.AddScoped<ITrainingService, TrainingService>();
             this._services.AddScoped<ITopicService, TopicService>();
             this._services.AddScoped<IResourceMaterialService, ResourceMaterialService>();
+            this._services.AddScoped<ITrainingRatingService, TrainingRatingService>();
 
             // Infrastructure Services (External Concerns)
             this._services.AddScoped<IEmailService, EmailService>();

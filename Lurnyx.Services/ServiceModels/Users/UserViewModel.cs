@@ -34,7 +34,9 @@ namespace Lurnyx.Services.ServiceModels
         [Display(Name = "Confirm Password")]
         [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
         public string ConfirmPassword { get; set; }
-        
+
+        public string ProfileImageUrl { get; set; } = "~/img/avatar.png";
+
 
         public int? CreatedBy { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;  

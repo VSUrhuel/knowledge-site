@@ -64,6 +64,13 @@ namespace Lurnyx.WebApp
 
                 // Resource Material Mappings
                 CreateMap<ResourceMaterial, ResourceMaterialViewModel>().ReverseMap();
+
+                // Training Rating Mappings
+                CreateMap<TrainingRating, TrainingRatingViewModel>();
+                CreateMap<TrainingRatingViewModel, TrainingRating>()
+                    .ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
+                    .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
+                    .ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(_ => DateTime.UtcNow));
             }
         }
     }
