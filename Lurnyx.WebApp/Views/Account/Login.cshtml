@@ -166,9 +166,9 @@
 
             <!-- Carousel Indicators -->
             <div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex space-x-4" id="carousel-indicators">
-                <div class="w-2 h-2 bg-[#488e9d] rounded-full cursor-pointer indicator-dot" data-index="0"></div>
-                <div class="w-2 h-2 bg-white rounded-full cursor-pointer indicator-dot" data-index="1"></div>
-                <div class="w-2 h-2 bg-white rounded-full cursor-pointer indicator-dot" data-index="2"></div>
+                <div class="w-2 h-2 bg-[#488e9d] dark:bg-[#60ffec] rounded-full cursor-pointer indicator-dot" data-index="0"></div>
+                <div class="w-2 h-2 bg-gray-400 dark:bg-gray-600 rounded-full cursor-pointer indicator-dot" data-index="1"></div>
+                <div class="w-2 h-2 bg-gray-400 dark:bg-gray-600 rounded-full cursor-pointer indicator-dot" data-index="2"></div>
             </div>
         </div>
     </div>
@@ -211,13 +211,20 @@
             const totalSlides = 3;
             let interval;
 
+            // Theme-aware color update function
+            const updateIndicatorColors = () => {
+                const isDark = document.documentElement.classList.contains('dark');
+                const activeColor = isDark ? '#60ffec' : '#488e9d';
+                const inactiveColor = isDark ? 'rgb(75, 85, 99)' : 'rgb(156, 163, 175)';
+
+                indicators.forEach((dot, index) => {
+                    dot.style.backgroundColor = index === currentIndex ? activeColor : inactiveColor;
+                });
+            };
+
             function updateCarousel() {
                 carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-                // Update indicator
-                indicators.forEach((dot, index) => {
-                    dot.style.backgroundColor = index === currentIndex ? '#488e9d' : 'white';
-                });
+                updateIndicatorColors();
             }
 
             function nextSlide() {
@@ -240,8 +247,17 @@
                 });
             });
 
+            // Initialize with correct colors
+            updateIndicatorColors();
+
+            // Watch for theme changes
+            const observer = new MutationObserver(updateIndicatorColors);
+            observer.observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['class']
+            });
+
             // Start the carousel
             startCarousel();
-        });
-    </script>
+        });    </script>
 }

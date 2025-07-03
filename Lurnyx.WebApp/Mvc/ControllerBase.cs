@@ -1,12 +1,6 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Localization;
-using Microsoft.Extensions.Logging;
-using System;
-using System.Linq;
 using System.Security.Claims;
 using System.Text;
 
@@ -115,6 +109,9 @@ namespace Lurnyx.WebApp.Mvc
         /// <param name="context">context</param>
         public override void OnActionExecuting(ActionExecutingContext context)
         {
+            // Default to true (show header) for all authenticated pages
+            ViewBag.LoginView = true;
+            base.OnActionExecuting(context);
         }
 
         /// <summary>
