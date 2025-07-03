@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Http;
 
 namespace Lurnyx.Services.ServiceModels
@@ -12,38 +11,27 @@ namespace Lurnyx.Services.ServiceModels
         public int Id { get; set; }
 
         [Display(Name = "Resource Name")]
-        [AllowNull]
         public string Name { get; set; }
 
-        [StringLength(15)]
         [Display(Name = "Details")]
-        [AllowNull]
-        // e.g., "1 page", "2 slides", "01:10:32"
-        public string Metadata { get; set; } 
+        public string Metadata { get; set; } // e.g., "1 page", "1 diagram"
 
         [Display(Name = "Download URL")]
-        [AllowNull]
         public string FileAccessUrl { get; set; }
 
         [Display(Name = "File Type")]
-        [AllowNull]
-        // e.g., PDF, PNG, PPTX
-        public string FileType { get; set; }
+        public string FileType { get; set; } // e.g., PDF, PNG, PPTX
 
         [Display(Name = "File Size (bytes)")]
-        [AllowNull]
         public long FileSize { get; set; }
 
+        public int TopicId { get; set; }
 
         // The file validation is done in the view.
         [Display(Name = "File")]
         [DataType(DataType.Upload)]
-        [AllowNull]
         public IFormFile File { get; set; }
 
         public bool IsMarkedForDeletion { get; set; }
-
-        // Navigation properties
-        public int TopicId { get; set; }
     }
 }

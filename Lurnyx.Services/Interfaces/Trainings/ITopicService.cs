@@ -58,10 +58,10 @@ namespace Lurnyx.Services.Interfaces
         Task<List<TopicViewModel>> GetTopicsByTrainingIdAsync(int trainingId);
 
         /// <summary>
-        /// Updates a topic's properties and manages its associated resource files (add/delete).
+        /// Updates an existing topic.
         /// </summary>
-        /// <param name="model">The view model containing the topic data and file modifications.</param>
-        Task UpdateTopicAndResourcesAsync(TopicViewModel model);
+        /// <param name="model">The view model containing the updated topic data.</param>
+        Task UpdateTopicAsync(TopicViewModel model);
 
         /// <summary>
         /// Increments the view count of a specific topic.

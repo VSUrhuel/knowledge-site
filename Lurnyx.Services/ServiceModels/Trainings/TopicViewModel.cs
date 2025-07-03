@@ -1,12 +1,10 @@
 using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Lurnyx.Services.ServiceModels
 {
     public class TopicViewModel
     {
-        [AllowNull]
         public int Id { get; set; }
 
         [Display(Name = "Order Number")]
@@ -28,23 +26,17 @@ namespace Lurnyx.Services.ServiceModels
         [Range(1, int.MaxValue, ErrorMessage = "Duration must be a positive number.")]
         [Required(ErrorMessage = "Duration is required.")]
         public int DurationInMinutes { get; set; }
-
-        [AllowNull]
         public string CoverImageUrl { get; set; } = string.Empty;
 
         // The file validation is done in the view.
         [Display(Name = "Image File")]
         [DataType(DataType.Upload)]
-        [AllowNull]
         public IFormFile ImageFile { get; set; }
-        
-        public int ViewCount { get; set; }
 
         [Display(Name = "Training")]
-        [AllowNull]
         public int TrainingId { get; set; }
+        public int ViewCount { get; set; }
 
-        // Auditable Fields
         [Display(Name = "Updated At ")]
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
@@ -53,15 +45,8 @@ namespace Lurnyx.Services.ServiceModels
 
         // Navigation Properties
         public virtual UserViewModel UpdatedByUser { get; set; }
-        
         public virtual TrainingViewModel Training { get; set; }
-
-        public List<TrainingViewModel> TrainingList { get; set; } = new();
-        
-        public List<ResourceMaterialViewModel> ResourceMaterials { get; set; } = new();
-
-        [Display(Name = "Add New Files")]
-        [AllowNull]
-        public List<NewResourceInputViewModel> NewResources { get; set; } = new();
+        public List<TrainingViewModel> TrainingList { get; set; } = new List<TrainingViewModel>();
+        public List<ResourceMaterialViewModel> ResourceMaterials { get; set; } = null;
     }
 }

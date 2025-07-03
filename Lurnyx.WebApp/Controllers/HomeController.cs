@@ -198,6 +198,8 @@ namespace Lurnyx.WebApp.Controllers
                 TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
                 return RedirectToAction(nameof(Dashboard));
             }
+
+            return View();
         }
 
         [HttpGet]
@@ -214,6 +216,7 @@ namespace Lurnyx.WebApp.Controllers
                 TempData["ToastError"] = "An unexpected error occurred while loading the rating.";
                 return RedirectToAction("Ratings");
             }  
+            return View();
         }
 
         [HttpPost]
