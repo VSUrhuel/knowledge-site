@@ -785,6 +785,9 @@
   .h-100 {
     height: calc(var(--spacing) * 100);
   }
+  .h-\[26px\] {
+    height: 26px;
+  }
   .h-\[32px\] {
     height: 32px;
   }
@@ -1397,6 +1400,33 @@
   .bg-\[\#7370ff\]\/10 {
     background-color: color-mix(in oklab, #7370ff 10%, transparent);
   }
+  .bg-\[\#111111\] {
+    background-color: #111111;
+  }
+  .bg-\[\#BEBEBE\] {
+    background-color: #BEBEBE;
+  }
+  .bg-\[\#DADADA\] {
+    background-color: #DADADA;
+  }
+  .bg-\[\#E4E4E4\] {
+    background-color: #E4E4E4;
+  }
+  .bg-\[\#EFECEC\] {
+    background-color: #EFECEC;
+  }
+  .bg-\[\#F3F3F3\] {
+    background-color: #F3F3F3;
+  }
+  .bg-\[\#F5ECEC\] {
+    background-color: #F5ECEC;
+  }
+  .bg-\[\#F9F9F9\] {
+    background-color: #F9F9F9;
+  }
+  .bg-\[\#FAFAFA\] {
+    background-color: #FAFAFA;
+  }
   .bg-\[\#bfdbf7\] {
     background-color: #bfdbf7;
   }
@@ -1917,9 +1947,6 @@
   }
   .text-slate-500 {
     color: var(--color-slate-500);
-  }
-  .text-teal-300 {
-    color: var(--color-teal-300);
   }
   .text-teal-500 {
     color: var(--color-teal-500);
@@ -3696,6 +3723,13 @@
     &:where(.dark, .dark *) {
       &:focus {
         --tw-ring-color: #2FA3BA;
+      }
+    }
+  }
+  .dark\:focus\:ring-\[\#022B3A\] {
+    &:where(.dark, .dark *) {
+      &:focus {
+        --tw-ring-color: #022B3A;
       }
     }
   }

@@ -476,9 +476,9 @@
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
             <div>
                 <div class="flex items-center text-lg text-gray-500 dark:text-gray-400 mb-2">
-                    <a href="@Url.Action("BrowseTrainings", "Home")" class="hover:text-teal-300 dark:hover:text-[#1DE6D0] transition-colors">Browse Trainings</a>
+                    <a href="@Url.Action("BrowseTrainings", "Home")" class="hover:text-blue-600 dark:hover:text-[#1DE6D0] transition-colors">Browse Trainings</a>
                     <span class="mx-2">/</span>
-                    <span class="text-teal-300 dark:text-[#1DE6D0]">@Model.Title</span>
+                    <span class="text-[#022B3A] dark:text-[#1DE6D0] font-semibold">@Model.Title</span>
                 </div>
                 <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Training Details</h1>
             </div>
@@ -539,7 +539,7 @@
                         <div class="flex flex-col items-start gap-4">
                             <div class="flex flex-col sm:flex-row gap-4 w-full">
                                 <a id="trainingButton" href="#topics"
-                                        class="flex-1 bg-[#1F7A8C] dark:bg-[#022B3A] text-white dark:text-[#BFDBF7] px-6 py-3 rounded-lg font-semibold flex items-center justify-center cursor-pointer hover:bg-[#2FA3BA] dark:hover:bg-[#1C4858] transition-colors">
+                                   class="flex-1 bg-[#1F7A8C] dark:bg-[#022B3A] text-white dark:text-[#BFDBF7] px-6 py-3 rounded-lg font-semibold flex items-center justify-center cursor-pointer hover:bg-[#2FA3BA] dark:hover:bg-[#1C4858] transition-colors">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none"
                                          viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -559,9 +559,9 @@
                                     Rate Training
                                 </button>
                             </div>
-                            <!-- On Going indicator -->
+                            <!-- On Going indicator - now with fixed height -->
                             <div id="ongoingIndicator"
-                                 class="hidden bg-green-100 dark:bg-green-900/30 rounded-full px-4 py-1">
+                                 class="h-[26px] invisible bg-green-100 dark:bg-green-900/30 rounded-full px-4 py-1">
                                 <span class="text-green-800 dark:text-green-200 text-sm font-medium flex items-center gap-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
@@ -708,6 +708,15 @@
             <input type="hidden" id="selectedRating" value="0" />
         </div>
 
+        <!-- Review Text Box -->
+        <div class="mt-6">
+            <label for="reviewText" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Your Review (Optional)</label>
+            <textarea id="reviewText" name="reviewText" rows="4" maxlength="1000"
+                      class="w-full px-3 py-2 text-gray-700 dark:text-gray-300 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] dark:focus:ring-[#022B3A] bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600"
+                      placeholder="Share your thoughts about this training..."></textarea>
+            <p id="charCount" class="text-xs text-gray-500 dark:text-gray-400 mt-1">0/1000 characters</p>
+        </div>
+        
         <!-- Submit Button -->
         <button id="submitRating"
                 class="mt-8 w-full py-3 rounded-lg font-semibold bg-[#1F7A8C] hover:bg-[#2FA3BA] text-white dark:bg-[#022B3A] dark:hover:bg-[#1C4858] dark:text-[#BFDBF7] transition-colors">
@@ -728,6 +737,10 @@
             const selectedRatingInput = document.getElementById('selectedRating');
             const ratingText = document.getElementById('ratingText');
             const submitRatingButton = document.getElementById('submitRating');
+
+            // Character count elements
+            const reviewText = document.getElementById('reviewText');
+            const charCount = document.getElementById('charCount');
 
             // Check if training has already started
             const trainingStarted = localStorage.getItem('trainingStarted') === 'true';
@@ -763,7 +776,8 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                     </svg>
                     View Topics`;
-                ongoingIndicator.classList.remove('hidden');
+                ongoingIndicator.classList.remove('invisible');
+                ongoingIndicator.classList.add('visible');
             }
 
             // Enable topics (make them clickable)
@@ -849,6 +863,15 @@
                 }
             });
 
+            // Character count functionality
+            function updateCharCount() {
+                const count = reviewText.value.length;
+                charCount.textContent = `${count}/1000 characters`;
+            }
+
+            reviewText.addEventListener('input', updateCharCount);
+            updateCharCount(); // Initialize
+
             submitRatingButton.addEventListener('click', function () {
                 const rating = selectedRatingInput.value;
 
@@ -876,11 +899,14 @@
 
                 selectedRatingInput.value = "0";
                 ratingText.textContent = "Tap to rate";
+                reviewText.value = "";
+                updateCharCount();
 
                 // Here you would typically send the rating to your server
                 console.log("Rating submitted:", {
                     trainingId: '@Model.Id',
-                    rating: rating
+                    rating: rating,
+                    review: reviewText.value
                 });
             });
         });
