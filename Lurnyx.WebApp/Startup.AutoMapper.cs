@@ -59,7 +59,8 @@ namespace Lurnyx.WebApp
                 CreateMap<TopicViewModel, Topic>()
                     .ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
                     .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-                    .ForMember(dest => dest.CoverImageUrl, opt => opt.Ignore());
+                    .ForMember(dest => dest.CoverImageUrl, opt => opt.Ignore())
+                    .ForMember(dest => dest.ResourceMaterials, opt => opt.Ignore());
                 CreateMap<Topic, TopicViewModel>();
 
                 // Resource Material Mappings
