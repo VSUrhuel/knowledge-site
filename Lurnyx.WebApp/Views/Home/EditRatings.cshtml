@@ -23,11 +23,11 @@
         <!-- Breadcrumb -->
         <div class="h-16 border-b border-gray-300 dark:border-white/20 flex items-center text-base font-normal text-lg">
             <a asp-controller="Home" asp-action="Ratings"
-               class="text-gray-500 dark:text-gray-400 flex items-center space-x-2 hover:text-teal-300 dark:hover:text-[#1DE6D0] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 rounded">
+               class="text-gray-500 dark:text-gray-400 flex items-center space-x-2 hover:text-blue-600 dark:hover:text-[#1DE6D0] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 rounded">
                 <span>My Ratings</span>
             </a>
             <span class="text-slate-500 dark:text-gray-400 mx-2">/</span>
-            <span class="text-teal-500 dark:text-[#1DE6D0]">Edit Your Rating</span>
+            <span class="text-[#022B3A] dark:text-[#1DE6D0] font-semibold">Edit Your Rating</span>
         </div>
 
 
@@ -74,35 +74,35 @@
 
             <!-- Rating & Review Section -->
             <div class="lg:col-span-3">
-                <div class="bg-white dark:bg-teal-900/20 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm space-y-4 sm:space-y-6 transition-all duration-200 hover:shadow-md">
-                    <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">Your Rating & Review</h3>
+                <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-white/10 p-6 shadow-sm space-y-6 transition-all">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Your Rating & Review</h3>
 
                     <!-- Editable Star Rating -->
-                    <div>
-                        <label class="block text-[#64748b] dark:text-blue-200 mb-2 sm:mb-3">Overall Rating</label>
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <div class="flex gap-1 sm:gap-2 flex-shrink-0">
+                    <div class="flex flex-col items-start gap-4">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Overall Rating</label>
+                        <div class="flex items-center gap-4">
+                            <div class="flex gap-2" id="starRating">
                                 @for (int i = 1; i <= 5; i++)
                                 {
-                                    <button type="button" class="star-wrapper cursor-pointer w-6 h-6 sm:w-8 sm:h-8 relative focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 rounded-full" data-star="@i" aria-label="Rate @i star">
-                                        <img src="~/img/star-rating-empty.svg" class="w-full h-full star-empty dark:invert dark:opacity-70" alt="Empty star" />
-                                        <img src="~/img/star-rating-filled.svg"
-                                             class="w-full h-full star-filled absolute top-0 left-0 hidden dark:invert" alt="Filled star" />
-                                    </button>
+                                    <svg class="w-10 h-10 text-gray-300 dark:text-gray-700 hover:scale-110 transition-transform duration-150 cursor-pointer rating-star"
+                                         data-rating="@i" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                    </svg>
                                 }
                             </div>
-                            <span class="text-xl sm:text-2xl font-medium text-gray-700 dark:text-white rating-value">5.0</span>
+                            <span class="text-2xl font-medium text-gray-900 dark:text-white rating-value">5.0</span>
                         </div>
-                        <p class="text-xs sm:text-sm text-[#64748b] dark:text-blue-200 mt-1 sm:mt-2">Click on the stars to rate this course</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Click on the stars to rate this course</p>
+                        <input type="hidden" id="selectedRating" value="5" />
                     </div>
 
                     <!-- Review -->
                     <div>
-                        <label for="reviewText" class="block text-[#64748b] dark:text-blue-200 mb-2 sm:mb-3">Your Review</label>
-                        <textarea id="reviewText" maxlength="1000"
-                                  class="w-full min-h-[120px] sm:min-h-[160px] border border-gray-300 dark:border-white/20 rounded-lg p-3 sm:p-4 text-gray-900 dark:text-white dark:bg-gray-800/30 focus:ring-2 focus:ring-[#1f7a8c] focus:border-transparent resize-none transition-colors duration-200"
-                                  placeholder="Share your experience...">Excellent course with practical examples. Really helped me understand advanced React concepts and best practices. The instructor explains complex topics in a clear and engaging way.</textarea>
-                        <p id="charCount" class="text-xs sm:text-sm text-[#64748b] dark:text-blue-200 mt-1 sm:mt-2">0/1000 characters</p>
+                        <label for="reviewText" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Your Review</label>
+                        <textarea id="reviewText" name="reviewText" rows="4" maxlength="1000"
+                                  class="w-full px-3 py-2 text-gray-700 dark:text-gray-300 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] dark:focus:ring-[#022B3A] bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600"
+                                  placeholder="Share your thoughts about this training...">Excellent course with practical examples. Really helped me understand advanced React concepts and best practices. The instructor explains complex topics in a clear and engaging way.</textarea>
+                        <p id="charCount" class="text-xs text-gray-500 dark:text-gray-400 mt-1">0/1000 characters</p>
                     </div>
                 </div>
             </div>
@@ -131,19 +131,25 @@
 @section Scripts {
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Rating Stars
-            const starWrappers = document.querySelectorAll('.star-wrapper');
+            // Rating Stars - Updated for SVG stars
+            const stars = document.querySelectorAll('.rating-star');
             const ratingValue = document.querySelector('.rating-value');
-            let currentRating = 5;
+            const selectedRating = document.getElementById('selectedRating');
+            let currentRating = parseInt(selectedRating.value);
 
-            starWrappers.forEach(star => {
+            // Initialize stars
+            updateStars(currentRating);
+
+            stars.forEach(star => {
                 star.addEventListener('click', (e) => {
-                    currentRating = parseInt(star.dataset.star);
+                    currentRating = parseInt(star.dataset.rating);
+                    selectedRating.value = currentRating;
                     updateStars(currentRating);
+                    ratingValue.textContent = `${currentRating}.0`;
                 });
 
                 star.addEventListener('mouseover', (e) => {
-                    const hoverRating = parseInt(star.dataset.star);
+                    const hoverRating = parseInt(star.dataset.rating);
                     highlightStars(hoverRating);
                 });
 
@@ -153,34 +159,27 @@
             });
 
             function updateStars(rating) {
-                starWrappers.forEach((star, index) => {
+                stars.forEach((star, index) => {
                     const starIndex = index + 1;
-                    const empty = star.querySelector('.star-empty');
-                    const filled = star.querySelector('.star-filled');
-
                     if (starIndex <= rating) {
-                        empty.classList.add('hidden');
-                        filled.classList.remove('hidden');
+                        star.classList.remove('text-gray-300', 'dark:text-gray-700');
+                        star.classList.add('text-yellow-400');
                     } else {
-                        empty.classList.remove('hidden');
-                        filled.classList.add('hidden');
+                        star.classList.remove('text-yellow-400');
+                        star.classList.add('text-gray-300', 'dark:text-gray-700');
                     }
                 });
-                ratingValue.textContent = `${rating}.0`;
             }
 
             function highlightStars(rating) {
-                starWrappers.forEach((star, index) => {
+                stars.forEach((star, index) => {
                     const starIndex = index + 1;
-                    const empty = star.querySelector('.star-empty');
-                    const filled = star.querySelector('.star-filled');
-
                     if (starIndex <= rating) {
-                        empty.classList.add('hidden');
-                        filled.classList.remove('hidden');
+                        star.classList.remove('text-gray-300', 'dark:text-gray-700');
+                        star.classList.add('text-yellow-400');
                     } else {
-                        empty.classList.remove('hidden');
-                        filled.classList.add('hidden');
+                        star.classList.remove('text-yellow-400');
+                        star.classList.add('text-gray-300', 'dark:text-gray-700');
                     }
                 });
             }
