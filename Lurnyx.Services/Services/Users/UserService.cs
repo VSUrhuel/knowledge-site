@@ -2,6 +2,8 @@
 using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Users;
 using Lurnyx.Data.Models;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Resources.Helpers;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.Manager;
 using Lurnyx.Services.ServiceModels;
@@ -17,22 +19,27 @@ namespace Lurnyx.Services.Services
     {
         private readonly IUserRepository _repository;
         private readonly IPasswordResetTokenRepository _tokenRepository;
+        private readonly IFileStorageService _fileStorageService;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly int _currentUserId;
 
         public UserService(
             IUserRepository repository,
             IPasswordResetTokenRepository tokenRepository,
             IUnitOfWork unitOfWork,
+            IFileStorageService fileStorageService,
             IMapper mapper,
             IHttpContextAccessor httpContextAccessor)
         {
             _repository = repository;
             _tokenRepository = tokenRepository;
+            _fileStorageService = fileStorageService;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _currentUserId = GetCurrentUserId();
         }
 
         #region Helpers
@@ -93,6 +100,17 @@ namespace Lurnyx.Services.Services
 
             await _repository.AddAsync(user, currentUserId);
             await _unitOfWork.SaveChangesAsync();
+        }
+
+        
+        public async Task<UserViewModel> GetCurrentUserDetailsAsync()
+        {
+            var user = await _repository.GetByIdAsync(_currentUserId);
+            if (user == null)
+            {
+                throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist);
+            }
+            return _mapper.Map<UserViewModel>(user);
         }
         #endregion
 
@@ -184,6 +202,39 @@ namespace Lurnyx.Services.Services
             
             await _unitOfWork.SaveChangesAsync();
             return true;
+        }
+
+        public async Task UpdateUserDetailsAsync(UserViewModel model)
+        {
+            // Get the existing user
+            var existingUser = await _repository.GetByIdAsync(_currentUserId);
+            if (existingUser == null)
+            {
+                throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist);
+            }
+            // Map the updated properties
+            existingUser.FirstName = model.FirstName;
+            existingUser.LastName = model.LastName;
+            existingUser.Email = model.Email;
+
+            await _unitOfWork.SaveChangesAsync();
+        }
+
+        public async Task UpdateUserProfilePhotoAsync(UserViewModel model)
+        {
+            // Get the existing user
+            var existingUser = await _repository.GetByIdAsync(model.Id);
+
+            if (model.ImageFile != null || model.ImageFile.Length > 0)
+            {
+                // Upload the new image and get the URL
+                var imageUrl = await _fileStorageService.UploadImageAsync(
+                    model.ImageFile, Enums.FolderName.UserProfileImages.GetDescription());
+                existingUser.ProfileImageUrl = imageUrl;
+            }
+
+            _repository.Update(existingUser, _currentUserId);
+            await _unitOfWork.SaveChangesAsync();
         }
         #endregion
 

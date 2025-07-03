@@ -16,6 +16,7 @@ namespace Lurnyx.WebApp.Controllers
     {
         private readonly IHomeService _homeService;
         private readonly ITrainingService _trainingService;
+        private readonly IUserService _userService;
         private readonly ITopicService _topicService;
         private readonly ITrainingCategoryService _trainingCategoryService;
         private readonly ITrainingRatingService _trainingRatingService;
@@ -28,6 +29,7 @@ namespace Lurnyx.WebApp.Controllers
                             IHttpContextAccessor httpContextAccessor,
                             ILoggerFactory loggerFactory,
                             IConfiguration configuration,
+                            IUserService userService,
                             IMapper mapper = null)
             : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
@@ -35,6 +37,7 @@ namespace Lurnyx.WebApp.Controllers
             _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
             _topicService = topicService ?? throw new ArgumentNullException(nameof(topicService));
             _trainingCategoryService = trainingCategoryService ?? throw new ArgumentNullException(nameof(trainingCategoryService));
+            _userService = userService ?? throw new ArgumentNullException(nameof(userService));
             _trainingRatingService = trainingRatingService ?? throw new ArgumentNullException(nameof(trainingRatingService));
         }
 
@@ -255,7 +258,7 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                var user = await _homeService.GetCurrentUserDetailsAsync();
+                var user = await _userService.GetCurrentUserDetailsAsync();
                 return View(user);
             }
             catch (Exception ex)
@@ -271,7 +274,7 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                var user = await _homeService.GetCurrentUserDetailsAsync();
+                var user = await _userService.GetCurrentUserDetailsAsync();
                 return View(user);
             }
             catch (Exception ex)
@@ -288,7 +291,7 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                await _homeService.UpdateUserDetailsAsync(userViewModel);
+                await _userService.UpdateUserDetailsAsync(userViewModel);
                 TempData["ToastSuccess"] = "Profile updated successfully.";
                 return RedirectToAction(nameof(UserProfile));
             }
@@ -305,7 +308,7 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                var user = await _homeService.GetCurrentUserDetailsAsync();
+                var user = await _userService.GetCurrentUserDetailsAsync();
                 return View(user);
             }
             catch (Exception ex)
@@ -321,7 +324,7 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                 await _homeService.UpdateUserProfilePhotoAsync(model);
+                 await _userService.UpdateUserProfilePhotoAsync(model);
                 TempData["ToastSuccess"] = "Profile photo updated successfully.";
                 return RedirectToAction(nameof(UserProfile));
             }

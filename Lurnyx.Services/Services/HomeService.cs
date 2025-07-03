@@ -26,7 +26,6 @@ namespace Lurnyx.Services.Services
         private readonly IFileStorageService _fileStorageService;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
-        private readonly IUnitOfWork _uniitOfWork;
         private readonly int _currentUserId;
 
         public HomeService(
@@ -36,7 +35,6 @@ namespace Lurnyx.Services.Services
             IUserRepository userRepository,
             IFileStorageService fileStorageService,
             IHttpContextAccessor httpContextAccessor,
-            IUnitOfWork uniitOfWork,
             IMapper mapper)
         {
             _trainingRepository = trainingRepository ?? throw new ArgumentNullException(nameof(trainingRepository));
@@ -45,7 +43,6 @@ namespace Lurnyx.Services.Services
             _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
             _fileStorageService = fileStorageService ?? throw new ArgumentNullException(nameof(fileStorageService));
             _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-            _uniitOfWork = uniitOfWork ?? throw new ArgumentNullException(nameof(uniitOfWork));
             _httpContextAccessor = httpContextAccessor;
             _currentUserId = GetCurrentUserId(_httpContextAccessor);
         }
@@ -135,50 +132,7 @@ namespace Lurnyx.Services.Services
             return viewModel;
         }
 
-        public async Task<UserViewModel> GetCurrentUserDetailsAsync()
-        {
-            var user = await _userRepository.GetByIdAsync(_currentUserId);
-            if (user == null)
-            {
-                throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist);
-            }
-            return _mapper.Map<UserViewModel>(user);
-        }
         #endregion
 
-        #region Update
-        public async Task UpdateUserDetailsAsync(UserViewModel model)
-        {
-            // Get the existing user
-            var existingUser = await _userRepository.GetByIdAsync(_currentUserId);
-            if (existingUser == null)
-            {
-                throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist);
-            }
-            // Map the updated properties
-            existingUser.FirstName = model.FirstName;
-            existingUser.LastName = model.LastName;
-            existingUser.Email = model.Email;
-
-            await _uniitOfWork.SaveChangesAsync();
-        }
-
-        public async Task UpdateUserProfilePhotoAsync(UserViewModel model)
-        {
-            // Get the existing user
-            var existingUser = await _userRepository.GetByIdAsync(model.Id);
-
-            if (model.ImageFile != null || model.ImageFile.Length > 0)
-            {
-                // Upload the new image and get the URL
-                var imageUrl = await _fileStorageService.UploadImageAsync(
-                    model.ImageFile, Enums.FolderName.UserProfileImages.GetDescription());
-                existingUser.ProfileImageUrl = imageUrl;
-            }
-
-            _userRepository.Update(existingUser, _currentUserId);
-            await _uniitOfWork.SaveChangesAsync();
-        }
-        #endregion
     }
 }

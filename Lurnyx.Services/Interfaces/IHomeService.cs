@@ -31,9 +31,5 @@ namespace Lurnyx.Services.Interfaces
         /// <returns>A view model containing the paginated list of ratings and filter data.</returns>
         Task<PaginationTrainingRatingsViewModel> GetPaginatedRatingsAsync(
             int pageNumber, int pageSize, string searchQuery, string ratingFilter, string categoryFilter);
-
-        Task<UserViewModel> GetCurrentUserDetailsAsync();
-        Task UpdateUserDetailsAsync(UserViewModel model);
-        Task UpdateUserProfilePhotoAsync(UserViewModel model);
     }
 }
