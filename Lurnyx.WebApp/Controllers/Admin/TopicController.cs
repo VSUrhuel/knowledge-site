@@ -55,6 +55,14 @@ namespace Lurnyx.WebApp.Controllers.Admin
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(TopicViewModel model)
         {
+            if (!ModelState.IsValid)
+            {
+                var freshVm = await _topicService.GetCreateViewModelAsync(model.TrainingId);
+                model.Training = freshVm.Training;
+                model.TrainingList = freshVm.TrainingList;
+                return View(model);
+            }
+
             try
             {
                 await _topicService.AddTopicAsync(model);
@@ -71,11 +79,10 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 TempData["ToastError"] = "An unexpected error occurred while creating the topic.";
             }
 
-            var errorVm = await _topicService.GetCreateViewModelAsync(model.TrainingId);
-            model.TrainingList = errorVm.TrainingList;
+            var trainingForError = await _trainingService.GetTrainingByIdAsync(model.TrainingId);
+            model.Training = trainingForError;
             return View(model);
         }
-
         #endregion
 
         #region Read
@@ -145,19 +152,27 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 return BadRequest();
             }
 
+            if (!ModelState.IsValid)
+            {
+                // Repopulate the necessary dropdowns if validation fails.
+                var vm = await _topicService.GetTopicByIdAsync(id);
+                model.TrainingList = vm.TrainingList;
+                return View(model);
+            }
+
             try
             {
-                await _topicService.UpdateTopicAndResourcesAsync(model);
+                await _topicService.UpdateTopicAsync(model);
                 TempData["ToastSuccess"] = "Topic updated successfully.";
-                return RedirectToAction(nameof(Details), new { id = model.Id });
-            }
-            catch (KeyNotFoundException)
-            {
-                return NotFound();
+                return RedirectToAction(nameof(Index));
             }
             catch (InvalidDataException ex)
             {
                 TempData["ToastError"] = ex.Message;
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
             }
             catch (Exception ex)
             {
@@ -167,10 +182,8 @@ namespace Lurnyx.WebApp.Controllers.Admin
             
             var errorVm = await _topicService.GetTopicByIdAsync(id);
             model.TrainingList = errorVm.TrainingList;
-            model.ResourceMaterials = errorVm.ResourceMaterials;
             return View(model);
         }
-        
         #endregion
 
         #region Delete

@@ -8,18 +8,10 @@ namespace Lurnyx.Services.Interfaces
     public interface IResourceMaterialService
     {
         /// <summary>
-        /// Adds multiple new resource materials to a topic, including uploading all associated files.
+        /// Adds a new resource material to a topic, including uploading the associated file.
         /// </summary>
-        /// <param name="models">A list of view models, each containing resource material data and a file.</param>
-        Task AddMultipleResourceMaterialsAsync(List<ResourceMaterialViewModel> models);
-
-
-        /// <summary>
-        /// Adds multiple new resource materials to a topic from a list of URLs.
-        /// </summary>
-        /// <param name="topicId">The ID of the parent topic these resources will belong to.</param>
-        /// <param name="resources">A list of input models, each containing a URL and its associated metadata.</param>
-        Task AddMultipleResourceUrlsAsync(int topicId, List<NewResourceInputViewModel> resources);
+        /// <param name="model">The view model containing the new resource material's data and file.</param>
+        Task AddResourceMaterialAsync(ResourceMaterialViewModel model);
 
         /// <summary>
         /// Retrieves a single resource material by its ID.
@@ -36,9 +28,9 @@ namespace Lurnyx.Services.Interfaces
         Task<List<ResourceMaterialViewModel>> GetResourceMaterialsByTopicIdAsync(int topicId);
 
         /// <summary>
-        /// Deletes multiple resource materials, including their associated files from storage.
+        /// Deletes a resource material, including its associated file from storage.
         /// </summary>
-        /// <param name="ids">A list of IDs of the resource materials to delete.</param>
-        Task DeleteMultipleResourceMaterialsAsync(List<int> ids);
+        /// <param name="id">The ID of the resource material to delete.</param>
+        Task DeleteResourceMaterialAsync(int id);
     }
 }
