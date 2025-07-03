@@ -4,7 +4,7 @@
     ViewData["Title"] = "View Training Category";
 }
 
-<div class="max-w-7xl mx-auto p-6 bg-white rounded-2xl shadow-md">
+<div class="max-w-7xl mx-auto p-6 bg-white rounded-2xl shadow-sm">
     <!-- Header -->
     <div class="flex justify-between items-center mb-6 w-full">
         <h1 class="text-3xl font-bold text-[#022b3a] mb-6">@Model.Name</h1>
@@ -33,7 +33,7 @@
                 <i class="fa-solid fa-book-open text-6xl text-[#022b3a]"></i>
             </div>
             <span class="text-5xl font-bold text-[#022b3a] mb-2">@Model.TrainingCount</span>
-            <span class="text-lg text-[#022b3a]/80 font-medium">TRAININGS</span>
+            <span class="text-lg text-[#022b3a]/80 font-medium">@(Model.TrainingCount < 2 ? "TRAINING" : "TRAININGS")</span>
         </div>
 
         <!-- Topics Card -->
@@ -42,7 +42,7 @@
                 <i class="fa-solid fa-file text-6xl text-[#022b3a]"></i>
             </div>
             <span class="text-5xl font-bold text-[#022b3a] mb-2">@Model.TopicCount</span>
-            <span class="text-lg text-[#022b3a] font-medium">TOPICS</span>
+            <span class="text-lg text-[#022b3a] font-medium">@(Model.TopicCount < 2 ? "TOPIC" : "TOPICS")</span>
         </div>
     </div>
 
@@ -93,7 +93,6 @@
                                 <h4 class="text-lg font-semibold text-[#022b3a]">@training.Title</h4>
                                 <p class="text-sm text-[#022b3a]/70">@training.Description</p>
                             </div>
-
                         </div>
                     </a>
                 }

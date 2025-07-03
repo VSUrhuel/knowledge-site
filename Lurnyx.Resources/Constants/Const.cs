@@ -21,12 +21,17 @@
         public const string System = "sys";
 
         /// <summary>
-        /// System
+        /// Number of rows per page for a table
         /// </summary>
         public const int PageSize = 10;
 
         /// <summary>
-        /// System
+        /// Number of cards per page for wide card
+        /// </summary>
+        public const int HorziontalCardPageSize = 4;
+
+        /// <summary>
+        /// Number of cards per page for standard card size
         /// </summary>
         public const int CardsPageSize = 6;
 
