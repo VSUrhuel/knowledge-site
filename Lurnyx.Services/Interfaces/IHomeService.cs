@@ -34,5 +34,6 @@ namespace Lurnyx.Services.Interfaces
 
         Task<UserViewModel> GetCurrentUserDetailsAsync();
         Task UpdateUserDetailsAsync(UserViewModel model);
+        Task UpdateUserProfilePhotoAsync(UserViewModel model);
     }
 }

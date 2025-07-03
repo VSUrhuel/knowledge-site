@@ -48,7 +48,7 @@ namespace Lurnyx.WebApp.Controllers
         // Dashboard page with mock data. No database connection yet.
         public IActionResult Dashboard()
         {
-            
+
             var model = new DashboardViewModel
             {
                 Stats = new DashboardStats
@@ -138,7 +138,7 @@ namespace Lurnyx.WebApp.Controllers
 
         public async Task<IActionResult> BrowseTrainings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {
-            
+
             try
             {
                 var model = await _homeService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize, searchQuery, ratingFilter, categoryFilter);
@@ -155,7 +155,7 @@ namespace Lurnyx.WebApp.Controllers
 
         public async Task<IActionResult> Training(int id)
         {
-            
+
             try
             {
                 var training = await _trainingService.GetTrainingByIdAsync(id);
@@ -171,7 +171,7 @@ namespace Lurnyx.WebApp.Controllers
 
         public async Task<IActionResult> TrainingMaterials(int id)
         {
-            
+
             try
             {
                 var topic = await _topicService.GetTopicByIdAsync(id);
@@ -198,8 +198,6 @@ namespace Lurnyx.WebApp.Controllers
                 TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
                 return RedirectToAction(nameof(Dashboard));
             }
-
-            return View();
         }
 
         [HttpGet]
@@ -215,8 +213,7 @@ namespace Lurnyx.WebApp.Controllers
                 _logger.LogError(ex, "Error loading rating for ID {RatingId}", id);
                 TempData["ToastError"] = "An unexpected error occurred while loading the rating.";
                 return RedirectToAction("Ratings");
-            }  
-            return View();
+            }
         }
 
         [HttpPost]
@@ -235,16 +232,16 @@ namespace Lurnyx.WebApp.Controllers
                 return RedirectToAction("EditRatings", new { id = model.Id });
             }
         }
-          
+
 
         [HttpPost]
         public async Task<IActionResult> SubmitRatingAsync(int trainingId = 0, int ratingValue = 0, string comment = "")
         {
             try
-            {   
+            {
                 await _trainingRatingService.SubmitRatingAsync(trainingId, ratingValue, comment);
                 TempData["ToastSucess"] = "Rating submitted succesfully.";
-                return RedirectToAction("Training", new {id = trainingId});
+                return RedirectToAction("Training", new { id = trainingId });
             }
             catch (Exception ex)
             {
@@ -303,15 +300,37 @@ namespace Lurnyx.WebApp.Controllers
             }
         }
 
-        public IActionResult ChangePhoto()
+        [HttpGet]
+        public async Task<IActionResult> ChangePhoto()
         {
-            
-            var model = new UserProfileViewModel
+            try
             {
-                ProfileImageUrl = "/img/default-profile.jpg"
-            };
+                var user = await _homeService.GetCurrentUserDetailsAsync();
+                return View(user);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading change photo page.");
+                TempData["ToastError"] = "An unexpected error occurred while loading the change photo page.";
+                return RedirectToAction(nameof(UserProfile));
+            }
+        }
 
-            return View(model);
+        [HttpPost]
+        public async Task<IActionResult> ChangePhoto(UserViewModel model)
+        {
+            try
+            {
+                 await _homeService.UpdateUserProfilePhotoAsync(model);
+                TempData["ToastSuccess"] = "Profile photo updated successfully.";
+                return RedirectToAction(nameof(UserProfile));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error changing profile photo.");
+                TempData["ToastError"] = "An unexpected error occurred while changing the profile photo.";
+                return RedirectToAction(nameof(ChangePhoto));
+            }
         }
     }
 }

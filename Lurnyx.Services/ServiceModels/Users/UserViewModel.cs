@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.Services.ServiceModels
@@ -36,7 +37,7 @@ namespace Lurnyx.Services.ServiceModels
         public string ConfirmPassword { get; set; }
 
         public string ProfileImageUrl { get; set; } = "~/img/avatar.png";
-
+        public IFormFile ImageFile { get; set; }
 
         public int? CreatedBy { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;  

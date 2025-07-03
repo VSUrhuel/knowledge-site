@@ -1,4 +1,4 @@
-@{
+﻿@{
     ViewData["Title"] = "User Ratings";
 }
 
@@ -89,7 +89,7 @@
 
     <!-- Rating Cards Grid -->
     <div class="grid gap-6">
-        @if (!Model.TrainingRatings.Items.Any())
+        @if (Model.TrainingRatings.Items.Count == 0)
         {
             <div class="text-center text-gray-500 dark:text-blue-200">
                 <p>No ratings found.</p>

@@ -3,6 +3,8 @@ using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Interfaces.Users;
 using Lurnyx.Data.Models;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Resources.Helpers;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Models;
@@ -21,6 +23,7 @@ namespace Lurnyx.Services.Services
         private readonly ITrainingRatingRepository _trainingRatingRepository;
         private readonly ITrainingCategoryRepository _categoryRepository;
         private readonly IUserRepository _userRepository;
+        private readonly IFileStorageService _fileStorageService;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IUnitOfWork _uniitOfWork;
@@ -31,6 +34,7 @@ namespace Lurnyx.Services.Services
             ITrainingRatingRepository trainingRatingRepository,
             ITrainingCategoryRepository categoryRepository,
             IUserRepository userRepository,
+            IFileStorageService fileStorageService,
             IHttpContextAccessor httpContextAccessor,
             IUnitOfWork uniitOfWork,
             IMapper mapper)
@@ -39,6 +43,7 @@ namespace Lurnyx.Services.Services
             _trainingRatingRepository = trainingRatingRepository ?? throw new ArgumentNullException(nameof(trainingRatingRepository));
             _categoryRepository = categoryRepository ?? throw new ArgumentNullException(nameof(categoryRepository));
             _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
+            _fileStorageService = fileStorageService ?? throw new ArgumentNullException(nameof(fileStorageService));
             _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
             _uniitOfWork = uniitOfWork ?? throw new ArgumentNullException(nameof(uniitOfWork));
             _httpContextAccessor = httpContextAccessor;
@@ -155,6 +160,23 @@ namespace Lurnyx.Services.Services
             existingUser.LastName = model.LastName;
             existingUser.Email = model.Email;
 
+            await _uniitOfWork.SaveChangesAsync();
+        }
+
+        public async Task UpdateUserProfilePhotoAsync(UserViewModel model)
+        {
+            // Get the existing user
+            var existingUser = await _userRepository.GetByIdAsync(model.Id);
+
+            if (model.ImageFile != null || model.ImageFile.Length > 0)
+            {
+                // Upload the new image and get the URL
+                var imageUrl = await _fileStorageService.UploadImageAsync(
+                    model.ImageFile, Enums.FolderName.UserProfileImages.GetDescription());
+                existingUser.ProfileImageUrl = imageUrl;
+            }
+
+            _userRepository.Update(existingUser, _currentUserId);
             await _uniitOfWork.SaveChangesAsync();
         }
         #endregion
