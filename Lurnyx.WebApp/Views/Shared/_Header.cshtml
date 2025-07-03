@@ -2,78 +2,63 @@
 @inject IHttpContextAccessor HttpContextAccessor
 @{
     var profileImageUrl = User.Claims.FirstOrDefault(c => c.Type == "profile_image_url")?.Value;
-    var finalImageUrl = string.IsNullOrEmpty(profileImageUrl) ? Url.Content("~/img/profile-logo.png") :
-    Url.Content(profileImageUrl);
+    var finalImageUrl = string.IsNullOrEmpty(profileImageUrl) ? Url.Content("~/img/profile-logo.png") : Url.Content(profileImageUrl);
 }
 
-@section styles {
-    <link rel="stylesheet" href="~/css/output.css?v=1.0.0" />
-}
-
-<header
-    class="bg-white dark:bg-[rgba(2,43,58,0.06)] h-[72px] fixed top-0 left-0 right-0 z-50 shadow-md w-full dark:backdrop-blur-[5.7px] dark:bg-opacity-5 transition-all duration-300 border-b border-gray-200 dark:border-gray-700">
+<header class="bg-white dark:bg-[rgba(2,43,58,0.06)] h-[72px] fixed top-0 left-0 right-0 z-50 shadow-md w-full dark:backdrop-blur-[5.7px] dark:bg-opacity-5 transition-all duration-300 border-b border-gray-200 dark:border-gray-700">
     <div class="max-w-[1920px] mx-auto h-full px-8">
         <div class="flex items-center justify-between h-full relative">
             <!-- Logo - Far Left -->
             <div class="flex-shrink-0">
                 <img src="~/img/HeaderLogoNewLightMode.svg" alt="Lurnyx Logo"
-                    class="h-[74px] w-[194px] cursor-pointer object-contain dark:hidden"
-                    onclick="window.location.href = '@Url.Action("Dashboard", "Home")'" />
+                     class="h-[74px] w-[194px] cursor-pointer object-contain dark:hidden"
+                     onclick="window.location.href = '@Url.Action("Dashboard", "Home")'" />
                 <img src="~/img/HeaderLogoDarkMode.svg" alt="Lurnyx Logo"
-                    class="h-[74px] w-[194px] cursor-pointer hidden dark:block"
-                    onclick="window.location.href = '@Url.Action("Dashboard", "Home")'" />
+                     class="h-[74px] w-[194px] cursor-pointer hidden dark:block"
+                     onclick="window.location.href = '@Url.Action("Dashboard", "Home")'" />
             </div>
 
-            <!-- Navigation - Perfectly Centered -->
+            <!-- Navigation - Centered with Theme Toggle -->
             <nav class="absolute left-1/2 transform -translate-x-1/2 flex items-center space-x-10">
                 <a asp-action="Dashboard" asp-controller="Home"
-                    class="@(ViewContext.RouteData.Values["Action"].ToString() == "Dashboard" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "Dashboard" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     Dashboard
                 </a>
                 <a asp-action="BrowseTrainings" asp-controller="Home"
-                    class="@(ViewContext.RouteData.Values["Action"].ToString() == "BrowseTrainings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "BrowseTrainings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     Browse Trainings
                 </a>
                 <a asp-action="Ratings" asp-controller="Home"
-                    class="@(ViewContext.RouteData.Values["Action"].ToString() == "Ratings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "Ratings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     My Ratings
                 </a>
                 <a asp-action="UserProfile" asp-controller="Home"
-                    class="@(ViewContext.RouteData.Values["Action"].ToString() == "UserProfile" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "UserProfile" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     Profile
                 </a>
+
+                <!-- Theme Toggle Button - Right after Profile link -->
+                <button id="theme-toggle" type="button"
+                        class="text-gray-700 dark:text-gray-300 p-2 ml-2 hover:scale-110 transition-all duration-200 cursor-pointer">
+                    <img id="theme-toggle-light-icon" src="~/img/theme-dark-icon.svg" class="w-[32px] h-[32px] hidden" alt="Dark Mode">
+                    <img id="theme-toggle-dark-icon" src="~/img/theme-light-icon.svg" class="w-[32px] h-[32px] hidden" alt="Light Mode">
+                </button>
             </nav>
-
-
 
             <!-- User Profile - Far Right -->
             <div class="flex-shrink-0 flex items-center space-x-3">
-                <button id="theme-toggle" type="button"
-                    class="text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg p-2.5">
-                    <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                    </svg>
-                    <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
-                            fill-rule="evenodd" clip-rule="evenodd"></path>
-                    </svg>
-                </button>
                 <div class="cursor-pointer relative" id="profileDropdown">
                     <img src="@finalImageUrl" alt="Profile Photo"
-                        class="w-10 h-10 rounded-full object-cover border-2 border-gray-300 dark:border-[#bfdbf7] hover:border-teal-300 dark:hover:border-[#bfdbf7] transition-colors duration-200" />
+                         class="w-10 h-10 rounded-full object-cover border-2 border-gray-300 dark:border-[#bfdbf7] hover:border-teal-300 dark:hover:border-[#bfdbf7] transition-colors duration-200" />
 
                     <!-- Dropdown Menu -->
                     <div class="hidden absolute right-0 top-12 mt-2 w-48 bg-white dark:bg-[#0F1B2E] rounded-md shadow-lg py-1 z-50"
-                        id="dropdownContent">
-                        <div
-                            class="block px-4 py-2 text-sm text-gray-700 dark:text-[#bfdbf7] hover:bg-gray-100 dark:hover:bg-[#1e293b]">
+                         id="dropdownContent">
+                        <div class="block px-4 py-2 text-sm text-gray-700 dark:text-[#bfdbf7] hover:bg-gray-100 dark:hover:bg-[#1e293b]">
                             <a asp-action="SignOutUser" asp-controller="Account" class="flex items-center">
                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                                          d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
                                     </path>
                                 </svg>
                                 Logout
@@ -91,60 +76,48 @@
 
 <!-- Spacer for fixed header -->
 <div class="h-[72px]"></div>
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        // Profile dropdown toggle
         const profileDropdown = document.getElementById('profileDropdown');
         const dropdownContent = document.getElementById('dropdownContent');
-
-        // Profile dropdown toggle
         if (profileDropdown && dropdownContent) {
             profileDropdown.addEventListener('click', function (e) {
                 e.stopPropagation();
                 dropdownContent.classList.toggle('hidden');
             });
-
-            // Close dropdown when clicking outside
             document.addEventListener('click', function () {
                 dropdownContent.classList.add('hidden');
             });
         }
 
-        // Dark/Light mode toggle functionality
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+        // Theme toggle functionality
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+            const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
 
-        if (themeToggleBtn) {
-            // Function to set the theme
-            const setTheme = (isDark) => {
-                if (isDark) {
-                    document.documentElement.classList.add('dark');
-                    themeToggleLightIcon.classList.remove('hidden');
-                    themeToggleDarkIcon.classList.add('hidden');
-                    localStorage.setItem('color-theme', 'dark');
-                } else {
-                    document.documentElement.classList.remove('dark');
-                    themeToggleLightIcon.classList.add('hidden');
-                    themeToggleDarkIcon.classList.remove('hidden');
-                    localStorage.setItem('color-theme', 'light');
-                }
-            };
+            if (themeToggleBtn) {
+                // Get current theme from HTML attribute
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const isDark = currentTheme === 'dark';
 
-            // Initialize theme based on localStorage or system preference
-            const storedTheme = localStorage.getItem('color-theme');
-            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                // Initialize icons
+                themeToggleLightIcon.classList.toggle('hidden', !isDark);
+                themeToggleDarkIcon.classList.toggle('hidden', isDark);
 
-            if (storedTheme) {
-                setTheme(storedTheme === 'dark');
-            } else {
-                setTheme(systemPrefersDark);
+                themeToggleBtn.addEventListener('click', () => {
+                    const newIsDark = !document.documentElement.classList.contains('dark');
+
+                    // Update UI immediately
+                    document.documentElement.classList.toggle('dark', newIsDark);
+                    themeToggleLightIcon.classList.toggle('hidden', !newIsDark);
+                    themeToggleDarkIcon.classList.toggle('hidden', newIsDark);
+                    document.documentElement.setAttribute('data-theme', newIsDark ? 'dark' : 'light');
+
+                    // Persist preference
+                    localStorage.setItem('color-theme', newIsDark ? 'dark' : 'light');
+                });
             }
-
-            // Toggle theme on button click
-            themeToggleBtn.addEventListener('click', function () {
-                const isDark = document.documentElement.classList.contains('dark');
-                setTheme(!isDark);
-            });
-        }
     });
 </script>

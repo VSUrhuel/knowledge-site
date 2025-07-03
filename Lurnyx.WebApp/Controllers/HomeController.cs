@@ -48,6 +48,7 @@ namespace Lurnyx.WebApp.Controllers
         // Dashboard page with mock data. No database connection yet.
         public IActionResult Dashboard()
         {
+            
             var model = new DashboardViewModel
             {
                 Stats = new DashboardStats
@@ -137,6 +138,7 @@ namespace Lurnyx.WebApp.Controllers
 
         public async Task<IActionResult> BrowseTrainings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {
+            
             try
             {
                 var model = await _homeService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize, searchQuery, ratingFilter, categoryFilter);
@@ -153,6 +155,7 @@ namespace Lurnyx.WebApp.Controllers
 
         public async Task<IActionResult> Training(int id)
         {
+            
             try
             {
                 var training = await _trainingService.GetTrainingByIdAsync(id);
@@ -168,6 +171,7 @@ namespace Lurnyx.WebApp.Controllers
 
         public async Task<IActionResult> TrainingMaterials(int id)
         {
+            
             try
             {
                 var topic = await _topicService.GetTopicByIdAsync(id);
@@ -194,6 +198,8 @@ namespace Lurnyx.WebApp.Controllers
                 TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
                 return RedirectToAction(nameof(Dashboard));
             }
+
+            return View();
         }
 
         [HttpGet]
@@ -214,7 +220,8 @@ namespace Lurnyx.WebApp.Controllers
                 _logger.LogError(ex, "Error loading rating for ID {RatingId}", id);
                 TempData["ToastError"] = "An unexpected error occurred while loading the rating.";
                 return RedirectToAction("Ratings");
-            }
+            }  
+            return View();
         }
 
         [HttpPost]
@@ -233,7 +240,7 @@ namespace Lurnyx.WebApp.Controllers
                 return RedirectToAction("EditRatings", new { id = model.Id });
             }
         }
-
+          
 
         [HttpPost]
         public async Task<IActionResult> SubmitRatingAsync(int trainingId = 0, int ratingValue = 0, string comment = "")
@@ -303,6 +310,7 @@ namespace Lurnyx.WebApp.Controllers
 
         public IActionResult ChangePhoto()
         {
+            
             var model = new UserProfileViewModel
             {
                 ProfileImageUrl = "/img/default-profile.jpg"
