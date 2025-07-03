@@ -85,6 +85,7 @@
                                 <button
                                     class="bg-white/90 rounded-full w-8 h-8 flex items-center justify-center shadow-sm hover:bg-gray-100 transition-colors dropdown-button"
                                     data-dropdown="dropdownMenu-@training.Id">
+                                    @* This design is actually better than the previous one, it's minimalist style, thus retained *@
                                     <i class="fas fa-ellipsis-v text-gray-600"></i>
                                 </button>
                                 <div id="dropdownMenu-@training.Id"
@@ -117,7 +118,7 @@
                                 </div>
                                 <div class="text-center">
                                     <p class="text-xl font-bold text-gray-800">@training.Topics.Count</p>
-                                    <p class="text-xs text-gray-500">@(training.Topics.Count == 1 ? "Topic" : "Topics")</p>
+                                    <p class="text-xs text-gray-500">@(training.Topics.Count < 2 ? "Topic" : "Topics")</p>
                                 </div>
                             </div>
                             <p class="text-sm text-gray-600 line-clamp-2 mb-4 flex-grow">@training.Description</p>

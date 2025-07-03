@@ -83,7 +83,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                var paginatedTopics = await _topicService.GetPaginatedTopicsAsync(page, Const.CardsPageSize);
+                var paginatedTopics = await _topicService.GetPaginatedTopicsAsync(page, Const.HorziontalCardPageSize);
 
                 return View(paginatedTopics);
             }

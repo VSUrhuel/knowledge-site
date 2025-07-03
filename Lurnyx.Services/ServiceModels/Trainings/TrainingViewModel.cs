@@ -1,3 +1,4 @@
+using Lurnyx.Data.Models;
 using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
@@ -29,7 +30,7 @@ namespace Lurnyx.Services.ServiceModels
         [Display(Name = "Training Difficulty")]
         [Required(ErrorMessage = "Training Difficulty is required.")]
         public TrainingDifficulty Difficulty { get; set; }
-        
+
         [Display(Name = "Featured")]
         public bool IsFeatured { get; set; }
 
@@ -67,9 +68,10 @@ namespace Lurnyx.Services.ServiceModels
         public int? TrainingCategoryId { get; set; }
 
         public virtual TrainingCategoryViewModel TrainingCategory { get; set; }
-        
+
         public List<TrainingCategoryViewModel> CategoryList { get; set; } = new List<TrainingCategoryViewModel>();
 
         public List<TopicViewModel> Topics { get; set; } = new List<TopicViewModel>();
+        public TrainingRatingViewModel UserRating { get; set; }
     }
 }
