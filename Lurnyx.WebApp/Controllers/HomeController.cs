@@ -202,11 +202,6 @@ namespace Lurnyx.WebApp.Controllers
             try
             {
                 var rating = await _trainingRatingService.GetTrainingRatingByIdAsync(id);
-                if (rating == null)
-                {
-                    TempData["ToastError"] = "Rating not found.";
-                    return RedirectToAction("Ratings");
-                }
                 return View(rating);
             }
             catch (Exception ex)

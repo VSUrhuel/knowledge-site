@@ -60,7 +60,7 @@
 
                 <!-- Training details -->
                 <div class="w-full md:w-2/3">
-                    <div class="flex flex-col h-full justify-between">
+                    <div class="flex flex-col h-full justify-start gap-3">
                         <div>
                             <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">@Model.Title</h1>
                             <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">by @Model.Author</p>
@@ -79,6 +79,10 @@
                             </div>
                         </div>
 
+                        <!-- Assuming the training is ongoing -->
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="bg-[#caffda] text-[#4db16f] dark:text-[#00551c] px-3 py-1 rounded-full text-sm font-medium">Ongoing</span>
+                        </div>
                         <!-- Action buttons -->
                         <div class="flex flex-col items-start gap-4">
                             <div class="flex flex-col sm:flex-row gap-4 w-full">
@@ -95,7 +99,7 @@
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.539-1.118l1.518-4.674a1 1 0 00-.364-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
                                     </svg>
-                                    Rate Training
+                                    @(@Model.UserRating.HasExistingRating ? "Update Rating" : "Rate Training")
                                 </button>
                             </div>
                         </div>
@@ -157,7 +161,7 @@
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Topics</h2>
                     <span class="text-sm text-gray-500 dark:text-gray-400">
-                        @Model.Topics.Count @(Model.Topics.Count == 1 ? "topic" : "topics")
+                        @Model.Topics.Count @(Model.Topics.Count < 2 ? "topic" : "topics")
                     </span>
                 </div>
 
@@ -174,26 +178,26 @@
                 else
                 {
                     <div class="grid gap-4">
-                        @foreach (var topic in Model.Topics)
-                        {
-                            <div id="topic-@topic.Id" class="bg-white dark:bg-gray-800/40 rounded-lg border border-gray-200 dark:border-white/20 p-6 transition-colors opacity-50 cursor-not-allowed">
-                                <div class="flex justify-between items-start">
-                                    <div>
-                                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">@topic.Title</h3>
-                                        <p class="text-gray-600 dark:text-[#BFDBF7] mt-1">@topic.Description</p>
-                                    </div>
-                                    <div class="flex items-center gap-4">
-                                        <span class="text-sm text-gray-500 dark:text-gray-400">
-                                            @formattedDuration(topic.DurationInMinutes)
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                        </svg>
-                                    </div>
+                    @foreach (var topic in Model.Topics)
+                    {
+                        <a href="@Url.Action("TrainingMaterials", "Home",new {id = @topic.Id})" id="topic-@topic.Id" class="block bg-white dark:bg-gray-800/40 rounded-lg border border-gray-200 dark:border-white/20 p-6 transition-all hover:border-gray-300 dark:hover:border-white/40 hover:shadow-sm hover:opacity-100 opacity-50 cursor-pointer">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">@topic.Title</h3>
+                                    <p class="text-gray-600 dark:text-[#BFDBF7] mt-1">@topic.Description</p>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="text-sm text-gray-500 dark:text-gray-400">
+                                        @formattedDuration(topic.DurationInMinutes)
+                                    </span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                    </svg>
                                 </div>
                             </div>
-                        }
-                    </div>
+                        </a>
+                    }
+                </div>
                 }
             </div>
         </div>
@@ -205,10 +209,10 @@
     <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
 
     <!-- Modal Box -->
-    <div class="relative z-10 bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-white/10 px-6 py-8 sm:p-8 w-full max-w-sm mx-4 transition-all">
+    <div class="relative z-10 bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-white/10 px-6 py-8 sm:p-8 w-full max-w-md mx-4 transition-all">
         <!-- Header -->
         <div class="flex items-center justify-between mb-6">
-            <h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Rate this Training</h3>
+            <h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">@(@Model.UserRating.HasExistingRating ? "Update Rating" : "Rate Training")</h3>
             <button id="closeRatingModal" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
