@@ -76,5 +76,22 @@ namespace Lurnyx.Services.Interfaces
         /// </summary>
         /// <param name="id">The ID of the user to delete.</param>
         Task DeleteUserAsync(int id);
+
+        /// <summary>
+        /// Retrieves the details of the currently logged-in user.
+        /// </summary>
+        Task<UserViewModel> GetCurrentUserDetailsAsync();
+
+        /// <summary>
+        /// Updates the details of the currently logged-in user.
+        /// </summary>
+        /// <param name="model">The view model containing the updated user data.</param>
+        Task UpdateUserDetailsAsync(UserViewModel model);
+
+        /// <summary>
+        /// Updates the profile photo of the currently logged-in user.
+        /// </summary>
+        /// <param name="model">The view model containing the new profile photo data.</param
+        Task UpdateUserProfilePhotoAsync(UserViewModel model);
     }
 }

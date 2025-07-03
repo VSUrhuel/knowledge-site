@@ -3,6 +3,8 @@ using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Interfaces.Users;
 using Lurnyx.Data.Models;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Resources.Helpers;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Models;
@@ -21,9 +23,9 @@ namespace Lurnyx.Services.Services
         private readonly ITrainingRatingRepository _trainingRatingRepository;
         private readonly ITrainingCategoryRepository _categoryRepository;
         private readonly IUserRepository _userRepository;
+        private readonly IFileStorageService _fileStorageService;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
-        private readonly IUnitOfWork _uniitOfWork;
         private readonly int _currentUserId;
 
         public HomeService(
@@ -31,16 +33,16 @@ namespace Lurnyx.Services.Services
             ITrainingRatingRepository trainingRatingRepository,
             ITrainingCategoryRepository categoryRepository,
             IUserRepository userRepository,
+            IFileStorageService fileStorageService,
             IHttpContextAccessor httpContextAccessor,
-            IUnitOfWork uniitOfWork,
             IMapper mapper)
         {
             _trainingRepository = trainingRepository ?? throw new ArgumentNullException(nameof(trainingRepository));
             _trainingRatingRepository = trainingRatingRepository ?? throw new ArgumentNullException(nameof(trainingRatingRepository));
             _categoryRepository = categoryRepository ?? throw new ArgumentNullException(nameof(categoryRepository));
             _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
+            _fileStorageService = fileStorageService ?? throw new ArgumentNullException(nameof(fileStorageService));
             _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-            _uniitOfWork = uniitOfWork ?? throw new ArgumentNullException(nameof(uniitOfWork));
             _httpContextAccessor = httpContextAccessor;
             _currentUserId = GetCurrentUserId(_httpContextAccessor);
         }
@@ -130,33 +132,7 @@ namespace Lurnyx.Services.Services
             return viewModel;
         }
 
-        public async Task<UserViewModel> GetCurrentUserDetailsAsync()
-        {
-            var user = await _userRepository.GetByIdAsync(_currentUserId);
-            if (user == null)
-            {
-                throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist);
-            }
-            return _mapper.Map<UserViewModel>(user);
-        }
         #endregion
 
-        #region Update
-        public async Task UpdateUserDetailsAsync(UserViewModel model)
-        {
-            // Get the existing user
-            var existingUser = await _userRepository.GetByIdAsync(_currentUserId);
-            if (existingUser == null)
-            {
-                throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist);
-            }
-            // Map the updated properties
-            existingUser.FirstName = model.FirstName;
-            existingUser.LastName = model.LastName;
-            existingUser.Email = model.Email;
-
-            await _uniitOfWork.SaveChangesAsync();
-        }
-        #endregion
     }
 }
