@@ -133,18 +133,13 @@ namespace Lurnyx.WebApp.Controllers.Admin
             {
                 await _trainingCategoryService.UpdateTrainingCategoryAsync(trainingCategory);
                 TempData["ToastSuccess"] = $"Category '{trainingCategory.Name}' updated successfully";
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Details), new { id = trainingCategory.Id });
             }
             catch (KeyNotFoundException)
             {
                 return NotFound();
             }
-            catch (InvalidDataException ex)
-            {
-                TempData["ToastError"] = ex.Message;
-                return View(trainingCategory);
-            }
-            catch(Exception ex) 
+            catch (Exception ex)
             {
                 this._logger.LogError(ex, "Error updating training category.");
                 TempData["ToastError"] = Resources.Messages.Errors.GenericError;
