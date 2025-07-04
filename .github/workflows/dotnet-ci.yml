@@ -4,12 +4,9 @@ name: .NET Build CI
 # TRIGGERS
 # This section defines when the workflow will run.
 on:
-  # Run on pushes to the 'main' branch
-  push:
-    branches: ["main"]
   # Run on any pull request that targets the 'dev' branch
   pull_request:
-    branches: ["dev"]
+    branches: ["main", "dev"]
 
 # JOBS
 # A workflow is made up of one or more jobs that can run in sequence or in parallel.
