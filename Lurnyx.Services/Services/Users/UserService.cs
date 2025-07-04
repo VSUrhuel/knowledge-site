@@ -204,7 +204,7 @@ namespace Lurnyx.Services.Services
             return true;
         }
 
-        public async Task UpdateUserDetailsAsync(UserViewModel model)
+        public async Task<User> UpdateUserDetailsAsync(UserViewModel model)
         {
             // Get the existing user
             var existingUser = await _repository.GetByIdAsync(_currentUserId);
@@ -218,9 +218,11 @@ namespace Lurnyx.Services.Services
             existingUser.Email = model.Email;
 
             await _unitOfWork.SaveChangesAsync();
+
+            return existingUser; 
         }
 
-        public async Task UpdateUserProfilePhotoAsync(UserViewModel model)
+        public async Task<User> UpdateUserProfilePhotoAsync(UserViewModel model)
         {
             // Get the existing user
             var existingUser = await _repository.GetByIdAsync(model.Id);
@@ -235,6 +237,8 @@ namespace Lurnyx.Services.Services
 
             _repository.Update(existingUser, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
+            
+            return existingUser;
         }
         #endregion
 
