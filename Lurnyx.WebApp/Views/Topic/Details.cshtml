@@ -8,15 +8,17 @@
     <!-- Header -->
     <div class="flex justify-between items-center p-6">
         <h1 class="text-2xl font-bold text-[#022b3a]">Topic Details</h1>
-        <a href="@Url.Action("Index")" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors flex items-center">
-            <i class="fas fa-arrow-left mr-2"></i>
-            Back to Topic List
+        <a href="@Url.Action("Index")"
+            class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors flex items-center">
+            View Topic List
         </a>
     </div>
 
     <!-- Hero Image with Gradient Overlay -->
     <div class="relative">
-        <img class="w-full h-72 object-cover" src="@(!string.IsNullOrEmpty(Model.CoverImageUrl) ? Model.CoverImageUrl : "https://placehold.co/939x291/EBF4F6/022B3A?text=No+Image")" alt="Cover image for @Model.Title" />
+        <img class="w-full h-72 object-cover"
+            src="@(!string.IsNullOrEmpty(Model.CoverImageUrl) ? Model.CoverImageUrl : "https://placehold.co/939x291/EBF4F6/022B3A?text=No+Image")"
+            alt="Cover image for @Model.Title" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
 
         <!-- Title and Tags -->
@@ -24,13 +26,13 @@
             @if (Model.Training != null)
             {
                 <div class="flex flex-wrap gap-2">
-                    <div class="flex items-center bg-[#bfdbf7]/90 rounded-md px-3 py-1">
+                    <div class="flex items-center bg-[#bfdbf7]/90 rounded-md px-3 py-3">
                         <i class="fa-solid fa-layer-group w-5 text-center mr-2 text-[#022b3a]"></i>
                         <span class="text-sm font-medium text-[#022b3a]">@Model.Training.Title</span>
                     </div>
                     @if (Model.Training.TrainingCategory != null)
                     {
-                        <div class="flex items-center bg-[#1f7a8c]/90 rounded-md px-3 py-1">
+                        <div class="flex items-center bg-[#1f7a8c]/90 rounded-md px-3 py-3">
                             <i class="fa-solid fa-chalkboard-user w-5 text-center mr-2 text-white"></i>
                             <span class="text-sm font-medium text-white">@Model.Training.TrainingCategory.Name</span>
                         </div>
@@ -46,25 +48,31 @@
         @if (Model.UpdatedByUser != null)
         {
             <div class="w-14 h-14 bg-gray-200 rounded-full flex items-center justify-center">
-                 <span class="text-xl font-bold text-gray-500">@Model.UpdatedByUser.FirstName.FirstOrDefault()@Model.UpdatedByUser.LastName.FirstOrDefault()</span>
+                <span
+                    class="text-xl font-bold text-gray-500">@Model.UpdatedByUser.FirstName.FirstOrDefault()@Model.UpdatedByUser.LastName.FirstOrDefault()</span>
             </div>
             <div>
-                <p class="text-base font-medium text-gray-900">@Model.UpdatedByUser.FirstName @Model.UpdatedByUser.LastName</p>
-                <p class="text-sm font-light text-gray-600">Updated: @Model.UpdatedAt.ToString("MMMM dd, yyyy")</p>
+                <p class="text-base font-medium text-gray-900">@Model.UpdatedByUser.FirstName @Model.UpdatedByUser.LastName
+                </p>
+                <!-- Aligning the date format based on HLD document -->
+                <p class="text-sm font-light text-gray-600">Updated: @Model.UpdatedAt.ToString("MM/dd/yyyy")</p>
             </div>
         }
         <div class="ml-auto flex items-center text-gray-600">
-            <i class="fas fa-paperclip h-5 w-5 mr-1"></i>
-            <span class="text-sm">@Model.ResourceMaterials.Count Attachment(s)</span>
+            <i class="fas fa-paperclip h-4 w-4 mr-1"></i>
+            <span class="text-sm">@Model.ResourceMaterials.Count @(@Model.ResourceMaterials.Count < 2 ? "Attachment" :
+                                "Attachments")</span>
         </div>
     </div>
 
     <!-- Tab Navigation -->
     <div class="flex border-b">
-        <button id="overviewTab" onclick="showTab('overview')" class="flex-1 py-4 font-semibold text-center text-gray-700 border-b-2 border-[#022b3a]">
+        <button id="overviewTab" onclick="showTab('overview')"
+            class="flex-1 py-4 font-semibold text-center text-gray-700 border-b-2 border-[#022b3a]">
             Overview
         </button>
-        <button id="resourcesTab" onclick="showTab('resources')" class="flex-1 py-4 font-semibold text-center text-gray-500 hover:text-gray-700 transition-colors">
+        <button id="resourcesTab" onclick="showTab('resources')"
+            class="flex-1 py-4 font-semibold text-center text-gray-500 hover:text-gray-700 transition-colors">
             Resources
         </button>
     </div>
@@ -102,18 +110,20 @@
                         @foreach (var resource in group)
                         {
                             <div class="flex items-center border border-gray-200 rounded-lg p-3">
-                                 <div class="w-12 h-12 bg-gray-100 rounded flex items-center justify-center mr-4">
+                                <div class="w-12 h-12 bg-gray-100 rounded flex items-center justify-center mr-4">
                                     <i class="@GetIconForFileType(resource.FileType) text-2xl text-gray-500"></i>
                                 </div>
                                 <div class="flex-1">
                                     <p class="text-sm font-medium text-gray-800">@resource.Name</p>
                                     <p class="text-xs text-gray-500">@FormatFileSize(resource.FileSize)</p>
                                 </div>
-                                <div class="flex gap-2">
-                                    <a href="@resource.FileAccessUrl" target="_blank" class="text-gray-500 hover:text-blue-600" title="View/Open">
+                                <div class="flex gap-4 mr-2">
+                                    <a href="@resource.FileAccessUrl" target="_blank" class="text-gray-500 hover:text-blue-600"
+                                        title="View/Open">
                                         <i class="fas fa-external-link-alt"></i>
                                     </a>
-                                    <a href="@resource.FileAccessUrl" download="@resource.Name" class="text-gray-500 hover:text-green-600" title="Download">
+                                    <a href="@resource.FileAccessUrl" download="@resource.Name"
+                                        class="text-gray-500 hover:text-green-600" title="Download">
                                         <i class="fas fa-download"></i>
                                     </a>
                                 </div>
@@ -148,36 +158,36 @@
 }
 
 @section Scripts {
-<script>
-    function showTab(tabName) {
-        const overviewTab = document.getElementById('overviewTab');
-        const resourcesTab = document.getElementById('resourcesTab');
-        const overviewContent = document.getElementById('overviewContent');
-        const resourcesContent = document.getElementById('resourcesContent');
+    <script>
+        function showTab(tabName) {
+            const overviewTab = document.getElementById('overviewTab');
+            const resourcesTab = document.getElementById('resourcesTab');
+            const overviewContent = document.getElementById('overviewContent');
+            const resourcesContent = document.getElementById('resourcesContent');
 
-        const activeClasses = ['text-gray-700', 'border-b-2', 'border-[#022b3a]'];
-        const inactiveClasses = ['text-gray-500', 'hover:text-gray-700'];
+            const activeClasses = ['text-gray-700', 'border-b-2', 'border-[#022b3a]'];
+            const inactiveClasses = ['text-gray-500', 'hover:text-gray-700'];
 
-        if (tabName === 'overview') {
-            overviewTab.classList.remove(...inactiveClasses);
-            overviewTab.classList.add(...activeClasses);
-            resourcesTab.classList.remove(...activeClasses);
-            resourcesTab.classList.add(...inactiveClasses);
-            overviewContent.classList.remove('hidden');
-            resourcesContent.classList.add('hidden');
-        } else {
-            resourcesTab.classList.remove(...inactiveClasses);
-            resourcesTab.classList.add(...activeClasses);
-            overviewTab.classList.remove(...activeClasses);
-            overviewTab.classList.add(...inactiveClasses);
-            resourcesContent.classList.remove('hidden');
-            overviewContent.classList.add('hidden');
+            if (tabName === 'overview') {
+                overviewTab.classList.remove(...inactiveClasses);
+                overviewTab.classList.add(...activeClasses);
+                resourcesTab.classList.remove(...activeClasses);
+                resourcesTab.classList.add(...inactiveClasses);
+                overviewContent.classList.remove('hidden');
+                resourcesContent.classList.add('hidden');
+            } else {
+                resourcesTab.classList.remove(...inactiveClasses);
+                resourcesTab.classList.add(...activeClasses);
+                overviewTab.classList.remove(...activeClasses);
+                overviewTab.classList.add(...inactiveClasses);
+                resourcesContent.classList.remove('hidden');
+                overviewContent.classList.add('hidden');
+            }
         }
-    }
 
-    // Set initial state
-    document.addEventListener('DOMContentLoaded', () => {
-        showTab('overview');
-    });
-</script>
+        // Set initial state
+        document.addEventListener('DOMContentLoaded', () => {
+            showTab('overview');
+        });
+    </script>
 }

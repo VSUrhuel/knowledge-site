@@ -1,11 +1,5 @@
-﻿using System.IO;
-using Lurnyx.Data;
-using Lurnyx.WebApp;
+﻿using Lurnyx.WebApp;
 using Lurnyx.WebApp.Extensions.Configuration;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
 
 var appBuilder = WebApplication.CreateBuilder(new WebApplicationOptions
 {
@@ -27,6 +21,8 @@ var configurer = new StartupConfigurer(appBuilder.Configuration);
 configurer.ConfigureServices(appBuilder.Services);
 
 var app = appBuilder.Build();
+// 404 error handling
+app.UseStatusCodePagesWithReExecute("/html/404.html");
 
 app.UseAuthentication();
 app.UseAuthorization();

@@ -1,23 +1,47 @@
 ﻿@using static Lurnyx.Resources.Views.Screen
+@{
+    var showHeader = ViewBag?.LoginView == null || ViewBag?.LoginView == true;
+}
 
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en" class="@(Context.Request.Cookies["Theme"] == "Dark" ? "dark" : "")"
+      data-theme="@(Context.Request.Cookies["Theme"]?.ToLower() ?? "light")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"]</title>
+    <script>
+        // Immediately set theme before any rendering
+        (function() {
+            const storedTheme = localStorage.getItem('color-theme');
+            const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initialTheme = storedTheme ? storedTheme === 'dark' : systemDark;
+
+            // Set initial theme class BEFORE first paint
+            if (initialTheme) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+
+            // Store in HTML attribute for easy CSS access
+            document.documentElement.setAttribute('data-theme', initialTheme ? 'dark' : 'light');
+        })();
+    </script>
+
+     @await RenderSectionAsync("styles", required: false)
+
     <link rel="stylesheet" href="~/css/output.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
-    @RenderSection("Styles", required: false)
 </head>
 
-<body class="h-full m-0 p-0 dark:bg-[#0F1B2E] bg-white flex flex-col">
-    @if (ViewBag.LoginView == true)
+<body class="h-full m-0 p-0 dark:bg-[#0F1B2E] bg-[#F9F9F9] flex flex-col">
+    @if (showHeader)
     {
         <header class="sticky top-0 z-50">
             <partial name="_Header" />
         </header>
     }
+
 
     <main class="flex-grow @(ViewBag.LoginView == true ? "pt-5" : "")">
         @RenderBody()

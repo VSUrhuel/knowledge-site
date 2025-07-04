@@ -1,28 +1,24 @@
-﻿@model PaginationModel<Lurnyx.Services.ServiceModels.UserViewModel>
+﻿@using Lurnyx.Data.Models
+@using Lurnyx.Services.ServiceModels
 @using static Lurnyx.Resources.Constants.Enums
-@using Lurnyx.WebApp.Models
+
+@model PaginatedList<UserViewModel>
 @{
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
     ViewData["Title"] = "User Accounts";
 }
 
-
 <!-- Backdrop Blur Overlay -->
 <div id="modalBackdrop" class="hidden fixed inset-0 backdrop-blur-xs z-40"></div>
-
 <!-- Delete Confirmation Modal -->
-<div id="popupModal" tabindex="-1" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+<div id="popupModal" tabindex="-1" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" data-modal-backdrop="static">
     <div class="relative w-full max-w-lg">
         <div class="relative bg-white rounded-xl shadow-xl p-6">
             <!-- Modal Header -->
             <div class="flex items-center justify-between mb-4">
                 <h1 class="text-2xl font-bold text-gray-800">Delete User</h1>
-                <button type="button" onclick="hideModal()"
-                    class="text-gray-400 hover:text-gray-500 rounded-full p-1 hover:bg-gray-100 transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+                <button type="button" onclick="hideModal()" class="text-gray-400 hover:text-gray-500 rounded-full p-1 hover:bg-gray-100 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
             </div>
 
@@ -30,44 +26,24 @@
             <div class="space-y-4">
                 <div class="flex flex-col items-center text-center">
                     <div class="p-3 bg-red-100 rounded-full mb-3">
-                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                        </svg>
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
                     </div>
                     <h3 class="text-xl font-medium text-gray-800">Are you sure?</h3>
-
-                    <p class="text-gray-600 text-lg">You are about to delete the user "<span id="userToDelete"
-                            class="font-bold text-gray-800"></span>". This action cannot be undone.</p>
+                    <p class="text-gray-600 text-lg">You are about to delete the user "<span id="userToDelete" class="font-bold text-gray-800"></span>". This action cannot be undone.</p>
                 </div>
 
                 <!-- User Details Card -->
                 <div class="border border-gray-200 rounded-lg p-4 space-y-3 bg-gray-50">
-                    <div class="flex justify-between">
-                        <span class="text-sm font-medium text-gray-600">User ID:</span>
-                        <span id="userIdDisplay" class="text-sm font-semibold text-gray-800">USER-09</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-sm font-medium text-gray-600">Email:</span>
-                        <span id="userEmailDisplay" class="text-sm font-semibold text-gray-800">johndoe@gmail.com</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-sm font-medium text-gray-600">Role:</span>
-                        <span id="userRoleDisplay" class="text-sm font-semibold text-gray-800">Admin</span>
-                    </div>
+                    <div class="flex justify-between"><span class="text-sm font-medium text-gray-600">User ID:</span><span id="userIdDisplay" class="text-sm font-semibold text-gray-800"></span></div>
+                    <div class="flex justify-between"><span class="text-sm font-medium text-gray-600">Email:</span><span id="userEmailDisplay" class="text-sm font-semibold text-gray-800"></span></div>
+                    <div class="flex justify-between"><span class="text-sm font-medium text-gray-600">Role:</span><span id="userRoleDisplay" class="text-sm font-semibold text-gray-800"></span></div>
                 </div>
 
                 <!-- Action Buttons -->
-                <form id="deleteForm" method="POST" action="@Url.Action("Delete", "User")" class="flex gap-3 mt-6">
+                <form id="deleteForm" method="POST" asp-action="Delete" asp-controller="User" class="flex gap-3 mt-6">
                     <input type="hidden" id="userId" name="id" value="" />
-                    <button type="button" onclick="hideModal()"
-                        class="flex-1 py-2.5 px-4 text-sm font-medium text-gray-700 bg-white rounded-lg border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all">
-                        Cancel
-                    </button>
-                    <button type="submit"
-                        class="flex-1 py-2.5 px-4 text-sm font-medium text-white bg-red-600 rounded-lg border border-transparent hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-all">
-                        Delete User
-                    </button>
+                    <button type="button" onclick="hideModal()" class="flex-1 py-2.5 px-4 text-sm font-medium text-gray-700 bg-white rounded-lg border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 px-4 text-sm font-medium text-white bg-red-600 rounded-lg border border-transparent hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-all">Delete User</button>
                 </form>
             </div>
         </div>
@@ -79,14 +55,10 @@
     <!-- Page Heading -->
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold text-gray-800">User Management</h1>
-        <button id="userMenuButton"
-            class="group flex items-center focus:outline-none transition-transform hover:scale-105">
-            <a href="@Url.Action("Create", "User")"
-                class="flex items-center bg-[#1F7A8C] text-white px-5 py-2.5 rounded-lg shadow-md hover:bg-[#195b69] transition-all duration-300 hover:shadow-lg font-bold">
-                <i class="fas fa-plus mr-2"></i>
-                Add User
-            </a>
-        </button>
+        <a asp-action="Create" asp-controller="User" class="group flex items-center bg-[#1F7A8C] text-white px-5 py-2.5 rounded-lg shadow-md hover:bg-[#195b69] transition-all duration-300 hover:shadow-lg font-bold">
+            <i class="fas fa-plus mr-2"></i>
+            Add User
+        </a>
     </div>
 </div>
 
@@ -94,19 +66,16 @@
     <table class="min-w-full divide-y divide-gray-200">
         <thead class="bg-gray-50">
             <tr>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">First Name
-                </th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Name
-                </th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">First Name</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Name</th>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Modified Date
-                </th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Modified Date</th>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
             </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200 overflow-visible z-0">
-            @if (Model != null && Model.Items != null && Model.Items.Any())
+            @if (Model != null && Model.Items.Any())
             {
                 @foreach (var user in Model.Items)
                 {
@@ -115,127 +84,102 @@
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">@user.LastName</td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@user.Email</td>
                         <td class="px-6 py-4 whitespace-nowrap">
-                            <span
-                                class="@(user.Role == UserRole.SUPER_ADMIN ? "badge-super-admin" : user.Role == UserRole.ADMIN ? "badge-admin " : "badge-user") px-2 py-1 rounded-full text-xs font-medium">
+                            <span class="@(user.Role == UserRole.SUPER_ADMIN ? "badge-super-admin" : user.Role == UserRole.ADMIN ? "badge-admin " : "badge-user") px-2 py-1 rounded-full text-xs font-medium">
                                 @user.Role.ToString().Replace("_", " ").ToLower()
                             </span>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@user.UpdatedAt.ToString("MM/dd/yyyy")
-                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@user.UpdatedAt.ToString("MM/dd/yyyy")</td>
                         <td class="px-6 py-4 overflow-visible relative">
                             <div class="relative inline-block text-left">
                                 <div>
-                                    <button type="button" onclick="toggleDropdown(this)"
-                                        class="inline-flex items-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <button type="button" onclick="toggleDropdown(this)" class="inline-flex items-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                         Actions
-                                        <svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"
-                                            aria-hidden="true">
-                                            <path fill-rule="evenodd"
-                                                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                                                clip-rule="evenodd" />
-                                        </svg>
+                                        <svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
                                     </button>
                                 </div>
-
-                                <div id="dropdownMenu"
-                                    class="hidden absolute right-0 z-50 mt-2 w-auto origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+                                <!-- 
+                                    FIX: Changed id="dropdownMenu" to class="dropdown-menu" 
+                                    to avoid duplicate IDs in the HTML, which is invalid.
+                                -->
+                                <div class="dropdown-menu hidden absolute right-0 z-50 mt-2 w-auto origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
                                     <div class="py-1" role="none">
-                                        <a href="@Url.Action("Details", new { id = user.Id })"
-                                            class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                            <i class="fas fa-eye mr-3 text-gray-500 w-4 text-center"></i> View
-                                        </a>
-                                        <a href="@Url.Action("Edit", new { id = user.Id })"
-                                            class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                            <i class="fas fa-edit mr-3 text-blue-500 w-4 text-center"></i> Edit
-                                        </a>
-                                        <button type="button"
-                                            onclick="showDeleteModal('@user.Id', '@user.FirstName @user.LastName', 'USER-@user.Id.ToString("00")', '@user.Email', '@user.Role')"
-                                            class="flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
-                                            <i class="fas fa-trash-alt mr-3 w-4 text-center"></i> Delete
-                                        </button>
+                                        <a asp-action="Details" asp-route-id="@user.Id" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"><i class="fas fa-eye mr-3 text-gray-500 w-4 text-center"></i> View</a>
+                                        <a asp-action="Edit" asp-route-id="@user.Id" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"><i class="fas fa-edit mr-3 text-blue-500 w-4 text-center"></i> Edit</a>
+                                        <button type="button" onclick="showDeleteModal('@user.Id', '@user.FirstName @user.LastName', 'USER-@user.Id.ToString("00")', '@user.Email', '@user.Role')" class="flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-gray-100"><i class="fas fa-trash-alt mr-3 w-4 text-center"></i> Delete</button>
                                     </div>
                                 </div>
                             </div>
                         </td>
-
                     </tr>
                 }
             }
             else
             {
                 <tr>
-                    <td colspan="7" class="px-6 py-4 text-center text-sm text-gray-500">No users found</td>
+                    <td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500">No users found</td>
                 </tr>
             }
         </tbody>
     </table>
-    @{
-        var paginationInfo = new PaginationInfo
-        {
-            CurrentPage = Model.CurrentPage,
-            PageSize = Model.PageSize,
-            TotalCount = Model.TotalCount,
-        };
-    }
-
-    <partial name="_Pagination" model="paginationInfo" />
+    
+    <!-- Pass the Model directly to the partial view -->
+    <partial name="_Pagination" model="Model" />
 </div>
 
-<script>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ToastError" />
 
-    // JavaScript functions remain the same
-    function toggleDropdown(button) {
-        document.querySelectorAll('#dropdownMenu').forEach(menu => {
-            if (!menu.classList.contains('hidden')) {
-                menu.classList.add('hidden');
-            }
-        });
+    <script>
+        // FIX: Updated the toggleDropdown function to be more robust.
+        function toggleDropdown(button) {
+            // Find the specific dropdown menu related to the clicked button.
+            const dropdownContainer = button.closest('.relative.inline-block');
+            const menu = dropdownContainer.querySelector('.dropdown-menu');
 
-        // Toggle current dropdown
-        const menu = button.closest('.relative').querySelector('#dropdownMenu');
-        menu.classList.remove('hidden');
-    }
+            // Check if the menu is currently hidden.
+            const isHidden = menu.classList.contains('hidden');
 
-    document.addEventListener('click', function (e) {
-        if (!e.target.closest('.relative')) {
-            document.querySelectorAll('#dropdownMenu').forEach(menu => {
-                menu.classList.add('hidden');
-                document.getElementById('modalBackdrop').classList.add('hidden');
+            // First, close all other open dropdowns on the page.
+            document.querySelectorAll('.dropdown-menu').forEach(m => {
+                m.classList.add('hidden');
             });
-        }
-    });
 
-    function showDeleteModal(userId, fullName, userIdDisplay, email, role) {
-        document.getElementById('userToDelete').textContent = fullName;
-        document.getElementById('userId').value = userId;
-        document.getElementById('userIdDisplay').textContent = userIdDisplay;
-        document.getElementById('userEmailDisplay').textContent = email;
-        document.getElementById('userRoleDisplay').textContent = role;
-        document.getElementById('popupModal').classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        document.querySelectorAll('#dropdownMenu').forEach(menu => {
-            if (!menu.classList.contains('hidden')) {
-                menu.classList.add('hidden');
+            // If the menu was hidden, show it. This creates the toggle effect.
+            if (isHidden) {
+                menu.classList.remove('hidden');
+            }
+        }
+
+        // This listener closes any open dropdown when you click outside of it.
+        document.addEventListener('click', function (e) {
+            // If the click was not inside a dropdown container, close all menus.
+            if (!e.target.closest('.relative.inline-block')) {
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    menu.classList.add('hidden');
+                });
             }
         });
-        document.getElementById('modalBackdrop').classList.remove('hidden');
-    }
 
-    function hideModal() {
-        document.getElementById('popupModal').classList.add('hidden');
-        document.getElementById('modalBackdrop').classList.add('hidden');
-        document.body.style.overflow = '';
-    }
+        function showDeleteModal(userId, fullName, userIdDisplay, email, role) {
+            document.getElementById('userToDelete').textContent = fullName;
+            document.getElementById('userId').value = userId;
+            document.getElementById('userIdDisplay').textContent = userIdDisplay;
+            document.getElementById('userEmailDisplay').textContent = email;
+            document.getElementById('userRoleDisplay').textContent = role;
+            document.getElementById('popupModal').classList.remove('hidden');
+            document.getElementById('modalBackdrop').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            document.querySelectorAll('.dropdown-menu').forEach(m => {
+                m.classList.add('hidden');
+            });
 
-    document.getElementById('popupModal').addEventListener('click', function (event) {
-        if (event.target === this) {
-            hideModal();
         }
-    });
 
-
-    @section Scripts {
-       <partial name="_ValidationScriptsPartial" />
-       <partial name="_ToastError" />
-    }
-</script>
+        function hideModal() {
+            document.getElementById('popupModal').classList.add('hidden');
+            document.getElementById('modalBackdrop').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    </script>
+}

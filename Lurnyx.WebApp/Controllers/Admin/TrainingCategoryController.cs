@@ -2,10 +2,9 @@ using AutoMapper;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
-using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
@@ -34,8 +33,9 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 var trainingCat = new TrainingCategoryViewModel();
                 return View(trainingCat);
             }
-            catch 
+            catch (Exception ex)
             {
+                _logger.LogError(ex, "Error navigating to create training category page.");
                 TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
@@ -47,7 +47,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                await _trainingCategoryService.AddTrainingCategory(trainingCategory);
+                await _trainingCategoryService.AddTrainingCategoryAsync(trainingCategory);
                 TempData["ToastSuccess"] = $"Category '{trainingCategory.Name}' created successfully";
                 return RedirectToAction(nameof(Index));
             }
@@ -68,43 +68,36 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
 
         #region Read
-        public IActionResult Index(int page = 1)
+        public async Task<IActionResult> Index(int page = 1)
         {
             try
             {
-                var trainingCategories = _trainingCategoryService.GetAllTrainingCategories();
-                var paginatedTrainingCategories = trainingCategories.Skip((page - 1) * Const.CardsPageSize).Take(Const.CardsPageSize).ToList();
-
-                var model = new PaginationModel<TrainingCategoryViewModel>
-                {
-                    Items = paginatedTrainingCategories,
-                    CurrentPage = page,
-                    PageSize = Const.CardsPageSize,
-                    TotalCount = trainingCategories.Count()
-                };
-                return View(model);
+                var paginatedData = await _trainingCategoryService.GetPaginatedTrainingCategoriesAsync(page, Const.CardsPageSize);
+                
+                return View(paginatedData);
             }
-            catch
+            catch (Exception ex)
             {
+                _logger.LogError(ex, "Error fetching training categories.");
                 TempData["ToastError"] = Resources.Messages.Errors.GenericError;
-                return RedirectToAction("Index");
+                return RedirectToAction("Index", "User", new { area = "Admin" });
             }
         }
 
-        public IActionResult Details(int id)
+        public async Task<IActionResult> Details(int id)
         {
             try
             {
-                var trainingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
+                var trainingCategory = await _trainingCategoryService.GetTrainingCategoryByIdAsync(id);
                 return View(trainingCategory);
             }
-            catch (InvalidDataException ex)
+            catch (KeyNotFoundException)
             {
-                TempData["ToastError"] = ex.Message;
-                return RedirectToAction(nameof(Index));
+                return NotFound();
             }
-            catch
+            catch (Exception ex)
             {
+                _logger.LogError(ex, $"Error fetching details for training category ID {id}.");
                 TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }   
@@ -113,21 +106,21 @@ namespace Lurnyx.WebApp.Controllers.Admin
         #endregion
 
         #region Update
-        public IActionResult Edit(int id)
+        public async Task<IActionResult> Edit(int id)
         {
             try
             {
-                var trainingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
+                var trainingCategory = await _trainingCategoryService.GetTrainingCategoryByIdAsync(id);
                 return View(trainingCategory);
             }
-            catch (InvalidDataException ex)
+            catch (KeyNotFoundException)
             {
-                TempData["ToastError"] = ex.Message;
-                return RedirectToAction(nameof(Index));
+                return NotFound();
             }
-            catch 
+            catch (Exception ex)
             {
-                TempData["ToastError"] = "Error occured. Please try again later";
+                _logger.LogError(ex, $"Error loading edit page for training category ID {id}.");
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -138,16 +131,18 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                // The service call is now awaited.
-                await _trainingCategoryService.UpdateTrainingCategory(trainingCategory);
+                await _trainingCategoryService.UpdateTrainingCategoryAsync(trainingCategory);
                 TempData["ToastSuccess"] = $"Category '{trainingCategory.Name}' updated successfully";
                 return RedirectToAction(nameof(Index));
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
             }
             catch (InvalidDataException ex)
             {
                 TempData["ToastError"] = ex.Message;
-                // Return to the view with the model to show validation errors.
-                return View(trainingCategory); 
+                return View(trainingCategory);
             }
             catch(Exception ex) 
             {
@@ -160,30 +155,27 @@ namespace Lurnyx.WebApp.Controllers.Admin
         #endregion
 
         #region Delete
-        [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
             try
             {
-                var existingCategory = _trainingCategoryService.GetTrainingCategoryById(id);
-                _trainingCategoryService.DeleteTrainingCategory(id); 
+                var existingCategory = await _trainingCategoryService.GetTrainingCategoryByIdAsync(id);
+                await _trainingCategoryService.DeleteTrainingCategoryAsync(id); 
                 TempData["ToastSuccess"] = $"Category '{existingCategory.Name}' deleted successfully";
-                return RedirectToAction(nameof(Index));
             }
-            catch (InvalidDataException ex)
+            catch (KeyNotFoundException)
             {
-                TempData["ToastError"] = ex.Message;
-                return RedirectToAction(nameof(Index));
+                return NotFound();
             }
-            catch
+            catch (Exception ex)
             {
+                _logger.LogError(ex, $"Error deleting training category ID {id}.");
                 TempData["ToastError"] = Resources.Messages.Errors.GenericError;
-                return RedirectToAction(nameof(Index));
             }
+            return RedirectToAction(nameof(Index));
         }
-
         #endregion
     }
 }

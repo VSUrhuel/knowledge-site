@@ -2,7 +2,6 @@ using AutoMapper;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
-using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -12,32 +11,42 @@ namespace Lurnyx.WebApp.Controllers.Admin
     [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
     public class TopicController : ControllerBase<HomeController>
     {
-        #region Fields and Constructor
         private readonly ITopicService _topicService;
+        private readonly ITrainingService _trainingService; 
 
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public TopicController(
             IHttpContextAccessor httpContextAccessor,
             ILoggerFactory loggerFactory,
             IConfiguration configuration,
             ITopicService topicService,
+            ITrainingService trainingService, 
             IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
             _topicService = topicService ?? throw new ArgumentNullException(nameof(topicService));
+            _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService)); 
         }
-        #endregion
 
         #region Create
-        public async Task<IActionResult> Create()
+        public async Task<IActionResult> Create(int trainingId = 0)
         {
             try
             {
-                var vm = await _topicService.GetCreateViewModelAsync();
+                var vm = await _topicService.GetCreateViewModelAsync(trainingId);
                 return View(vm);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error loading the create topic form.");
+                _logger.LogError(ex, "Error loading the create topic form for Training ID {TrainingId}.", trainingId);
                 TempData["ToastError"] = "An unexpected error occurred.";
+                // If the user was trying to create a topic for a specific training, redirect there.
+                if (trainingId > 0)
+                {
+                    return RedirectToAction("Details", "Training", new { id = trainingId });
+                }
+                // Otherwise, go back to the main topic list.
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -48,8 +57,9 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             if (!ModelState.IsValid)
             {
-                var createViewModel = await _topicService.GetCreateViewModelAsync();
-                model.TrainingList = createViewModel.TrainingList;
+                var freshVm = await _topicService.GetCreateViewModelAsync(model.TrainingId);
+                model.Training = freshVm.Training;
+                model.TrainingList = freshVm.TrainingList;
                 return View(model);
             }
 
@@ -65,12 +75,12 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error creating topic.");
+                _logger.LogError(ex, "Error creating topic for Training ID {TrainingId}.", model.TrainingId);
                 TempData["ToastError"] = "An unexpected error occurred while creating the topic.";
             }
 
-            var vm = await _topicService.GetCreateViewModelAsync();
-            model.TrainingList = vm.TrainingList;
+            var trainingForError = await _trainingService.GetTrainingByIdAsync(model.TrainingId);
+            model.Training = trainingForError;
             return View(model);
         }
         #endregion
@@ -80,27 +90,15 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                var topics = await _topicService.GetAllTopicsAsync();
-                var paginatedTopics = topics
-                    .Skip((page - 1) * Const.CardsPageSize)
-                    .Take(Const.CardsPageSize)
-                    .ToList();
+                var paginatedTopics = await _topicService.GetPaginatedTopicsAsync(page, Const.HorziontalCardPageSize);
 
-                var model = new PaginationModel<TopicViewModel>
-                {
-                    Items = paginatedTopics,
-                    CurrentPage = page,
-                    PageSize = Const.CardsPageSize,
-                    TotalCount = topics.Count
-                };
-
-                return View(model);
+                return View(paginatedTopics);
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading topics index page.");
                 TempData["ToastError"] = "An unexpected error occurred while loading topics.";
-                return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
+                return RedirectToAction("Index", "User", new { area = "Admin" });
             }
         }
 
@@ -108,16 +106,13 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                // Increment view count before fetching the topic details
                 await _topicService.IncrementViewCountAsync(id);
-                
                 var topic = await _topicService.GetTopicByIdAsync(id);
-                if (topic == null)
-                {
-                    TempData["ToastError"] = "Topic not found.";
-                    return RedirectToAction(nameof(Index));
-                }
                 return View(topic);
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
             }
             catch (Exception ex)
             {
@@ -134,12 +129,11 @@ namespace Lurnyx.WebApp.Controllers.Admin
             try
             {
                 var topic = await _topicService.GetTopicByIdAsync(id);
-                if (topic == null)
-                {
-                    TempData["ToastError"] = "Topic not found.";
-                    return RedirectToAction(nameof(Index));
-                }
                 return View(topic);
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
             }
             catch (Exception ex)
             {
@@ -160,8 +154,9 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
             if (!ModelState.IsValid)
             {
-                var createViewModel = await _topicService.GetCreateViewModelAsync();
-                model.TrainingList = createViewModel.TrainingList;
+                // Repopulate the necessary dropdowns if validation fails.
+                var vm = await _topicService.GetTopicByIdAsync(id);
+                model.TrainingList = vm.TrainingList;
                 return View(model);
             }
 
@@ -185,16 +180,16 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 TempData["ToastError"] = "An unexpected error occurred while updating the topic.";
             }
             
-            var vm = await _topicService.GetCreateViewModelAsync();
-            model.TrainingList = vm.TrainingList;
+            var errorVm = await _topicService.GetTopicByIdAsync(id);
+            model.TrainingList = errorVm.TrainingList;
             return View(model);
         }
         #endregion
 
         #region Delete
-        [HttpPost, ActionName("Delete")]
+        [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> DeleteConfirmed(int id, int trainingId)
         {
             try
             {

@@ -1,8 +1,9 @@
-﻿using static Lurnyx.Resources.Constants.Enums;
+﻿using Lurnyx.Data.Interfaces;
+using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.Data.Models
 {
-    public partial class User : SoftDeletableEntity
+    public partial class User : SoftDeletableEntity, IEntity
     {   
         public int Id { get; set; }
         public string Email { get; set; } = string.Empty;

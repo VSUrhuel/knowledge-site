@@ -1,6 +1,12 @@
+using Lurnyx.Data.Interfaces;
+
 namespace Lurnyx.Data.Models
 {
-    public class ResourceMaterial : SoftDeletableEntity
+    /// <summary>
+    /// Represents a single resource material in a topic.
+    /// Implements IEntity to be compatible with the generic repository.
+    /// </summary>
+    public class ResourceMaterial : SoftDeletableEntity, IEntity
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;

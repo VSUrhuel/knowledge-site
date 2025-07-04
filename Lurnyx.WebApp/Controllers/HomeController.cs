@@ -1,19 +1,49 @@
 ﻿using AutoMapper;
+using Lurnyx.Data.Models;
+using Lurnyx.Resources.Constants;
+using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.ServiceModels;
+using Lurnyx.WebApp.Authentication;
 using Lurnyx.WebApp.Models.UserViewModel;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
+
 namespace Lurnyx.WebApp.Controllers
 {
+    [Authorize(Roles = "SUPER_ADMIN,USER")]
     public class HomeController : ControllerBase<HomeController>
     {
-        public HomeController(IHttpContextAccessor httpContextAccessor,
-                             ILoggerFactory loggerFactory,
-                             IConfiguration configuration,
-                             IMapper mapper = null)
+        private readonly IHomeService _homeService;
+        private readonly ITrainingService _trainingService;
+        private readonly IUserService _userService;
+        private readonly ITopicService _topicService;
+        private readonly ITrainingCategoryService _trainingCategoryService;
+        private readonly ITrainingRatingService _trainingRatingService;
+        private readonly SignInManager _signInManager;
+
+        public HomeController(
+                            IHomeService homeService,
+                            ITrainingService trainingService,
+                            ITopicService topicService,
+                            ITrainingCategoryService trainingCategoryService,
+                            ITrainingRatingService trainingRatingService,
+                            IHttpContextAccessor httpContextAccessor,
+                            ILoggerFactory loggerFactory,
+                            IConfiguration configuration,
+                            IUserService userService,
+                            SignInManager signInManager,
+                            IMapper mapper = null)
             : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
+            _homeService = homeService ?? throw new ArgumentNullException(nameof(homeService));
+            _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
+            _topicService = topicService ?? throw new ArgumentNullException(nameof(topicService));
+            _trainingCategoryService = trainingCategoryService ?? throw new ArgumentNullException(nameof(trainingCategoryService));
+            _userService = userService ?? throw new ArgumentNullException(nameof(userService));
+            _trainingRatingService = trainingRatingService ?? throw new ArgumentNullException(nameof(trainingRatingService));
+            _signInManager = signInManager ?? throw new ArgumentNullException(nameof(signInManager)); 
         }
 
         // Public landing page (future use)
@@ -23,11 +53,10 @@ namespace Lurnyx.WebApp.Controllers
             return View();
         }
 
-        // Protected Views (Require Login)
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
-        // Dashboard page with mock data
+        // Dashboard page with mock data. No database connection yet.
         public IActionResult Dashboard()
         {
+
             var model = new DashboardViewModel
             {
                 Stats = new DashboardStats
@@ -40,36 +69,36 @@ namespace Lurnyx.WebApp.Controllers
                     MostViewedTrainingViews = "1,247 views"
                 },
                 RecentActivities = new List<RecentActivity>
-        {
-            new RecentActivity
-            {
-                Action = "Downloaded",
-                Training = "\"Advanced JavaScript\"",
-                TimeAgo = "2 hours ago",
-                Icon = "downloadwhite.svg"
-            },
-            new RecentActivity
-            {
-                Action = "Rated",
-                Training = "\"Python Basics\" - 5 stars",
-                TimeAgo = "1 day ago",
-                Icon = "starwhite.svg"
-            },
-            new RecentActivity
-            {
-                Action = "Started",
-                Training = "\"Machine Learning Intro\"",
-                TimeAgo = "3 days ago",
-                Icon = "play.svg"
-            },
-            new RecentActivity
-            {
-                Action = "Completed",
-                Training = "\"CSS Grid Layout\"",
-                TimeAgo = "1 week ago",
-                Icon = "completecookie.svg"
-            }
-        },
+                {
+                    new RecentActivity
+                    {
+                        Action = "Downloaded",
+                        Training = "\"Advanced JavaScript\"",
+                        TimeAgo = "2 hours ago",
+                        Icon = "downloadwhite.svg"
+                    },
+                    new RecentActivity
+                    {
+                        Action = "Rated",
+                        Training = "\"Python Basics\" - 5 stars",
+                        TimeAgo = "1 day ago",
+                        Icon = "starwhite.svg"
+                    },
+                    new RecentActivity
+                    {
+                        Action = "Started",
+                        Training = "\"Machine Learning Intro\"",
+                        TimeAgo = "3 days ago",
+                        Icon = "play.svg"
+                    },
+                    new RecentActivity
+                    {
+                        Action = "Completed",
+                        Training = "\"CSS Grid Layout\"",
+                        TimeAgo = "1 week ago",
+                        Icon = "completecookie.svg"
+                    }
+                },
                 Progress = new LearningProgress
                 {
                     CompletionRate = 87,
@@ -77,294 +106,241 @@ namespace Lurnyx.WebApp.Controllers
                     AverageRating = 4.6
                 },
                 SuggestedTrainings = new List<SuggestedTraining>
+                {
+                    new SuggestedTraining
+                    {
+                        Title = "Advanced React Patterns",
+                        Description = "Master advanced React concepts and design patterns for scalable applications including context API, hooks, and performance optimization techniques.",
+                        ImageUrl = "react-training.svg",
+                        Rating = 4.8,
+                        ReviewCount = 324
+                    },
+                    new SuggestedTraining
+                    {
+                        Title = "Data Science with Python",
+                        Description = "Complete guide to data analysis, visualization, and machine learning with Python including pandas, numpy, scikit-learn, matplotlib, seaborn, and TensorFlow for deep learning applications.",
+                        ImageUrl = "python-training.svg",
+                        Rating = 4.9,
+                        ReviewCount = 189
+                    },
+                    new SuggestedTraining
+                    {
+                        Title = "Flutter Mobile Development",
+                        Description = "Build beautiful cross-platform mobile apps with Flutter and Dart including state management, animations, and platform-specific integrations.",
+                        ImageUrl = "flutter-training.svg",
+                        Rating = 4.7,
+                        ReviewCount = 156
+                    },
+                    new SuggestedTraining
+                    {
+                        Title = "AWS Cloud Fundamentals",
+                        Description = "Learn cloud computing essentials with Amazon Web Services from scratch including EC2, S3, Lambda, RDS, VPC, IAM, and CloudFormation services with hands-on labs.",
+                        ImageUrl = "aws-training.svg",
+                        Rating = 4.6,
+                        ReviewCount = 203
+                    }
+                }
+            };
+            return View(model);
+        }
+
+        public async Task<IActionResult> BrowseTrainings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {
-            new SuggestedTraining
+
+            try
             {
-                Title = "Advanced React Patterns",
-                Description = "Master advanced React concepts and design patterns for scalable applications including context API, hooks, and performance optimization techniques.",
-                ImageUrl = "react-training.svg",
-                Rating = 4.8,
-                ReviewCount = 324
-            },
-            new SuggestedTraining
+                var model = await _homeService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize, searchQuery, ratingFilter, categoryFilter);
+                return View(model);
+            }
+            catch (Exception ex)
             {
-                Title = "Data Science with Python",
-                Description = "Complete guide to data analysis, visualization, and machine learning with Python including pandas, numpy, scikit-learn, matplotlib, seaborn, and TensorFlow for deep learning applications.",
-                ImageUrl = "python-training.svg",
-                Rating = 4.9,
-                ReviewCount = 189
-            },
-            new SuggestedTraining
-            {
-                Title = "Flutter Mobile Development",
-                Description = "Build beautiful cross-platform mobile apps with Flutter and Dart including state management, animations, and platform-specific integrations.",
-                ImageUrl = "flutter-training.svg",
-                Rating = 4.7,
-                ReviewCount = 156
-            },
-            new SuggestedTraining
-            {
-                Title = "AWS Cloud Fundamentals",
-                Description = "Learn cloud computing essentials with Amazon Web Services from scratch including EC2, S3, Lambda, RDS, VPC, IAM, and CloudFormation services with hands-on labs.",
-                ImageUrl = "aws-training.svg",
-                Rating = 4.6,
-                ReviewCount = 203
+                _logger.LogError(ex, "Error fetching trainings for browsing.");
+                TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
+                return RedirectToAction(nameof(Dashboard));
             }
         }
-            };
-
-            return View(model);
-        }
 
 
-
-
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
-        // Browse Trainings page with mock data
-        public IActionResult BrowseTrainings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
+        public async Task<IActionResult> Training(int id)
         {
-            // Generate mock data
-            var allTrainings = GenerateMockTrainings();
 
-            // Apply filters
-            var filteredTrainings = allTrainings
-                .Where(t => string.IsNullOrEmpty(searchQuery) ||
-                            t.Title.Contains(searchQuery, StringComparison.OrdinalIgnoreCase) ||
-                            t.Instructor.Contains(searchQuery, StringComparison.OrdinalIgnoreCase) ||
-                            t.Description.Contains(searchQuery, StringComparison.OrdinalIgnoreCase))
-                .Where(t => string.IsNullOrEmpty(ratingFilter) ||
-                            (ratingFilter == "5" && t.Rating >= 5) ||
-                            (ratingFilter == "4" && t.Rating >= 4) ||
-                            (ratingFilter == "3" && t.Rating >= 3))
-                .Where(t => string.IsNullOrEmpty(categoryFilter) ||
-                            t.Category.Equals(categoryFilter, StringComparison.OrdinalIgnoreCase))
-                .ToList();
-
-            // Pagination
-            const int pageSize = 6;
-            var totalCount = filteredTrainings.Count;
-            var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
-
-            var paginatedTrainings = filteredTrainings
-                .Skip((page - 1) * pageSize)
-                .Take(pageSize)
-                .ToList();
-
-            var model = new BrowseTrainingsViewModel
+            try
             {
-                Trainings = paginatedTrainings,
-                CurrentPage = page,
-                TotalPages = totalPages,
-                SearchQuery = searchQuery,
-                RatingFilter = ratingFilter,
-                CategoryFilter = categoryFilter
-            };
-
-            return View(model);
+                var training = await _trainingService.GetTrainingByIdAsync(id);
+                return View(training);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading training details.");
+                TempData["ToastError"] = "An unexpected error occurred while loading the training details.";
+                return RedirectToAction("BrowseTrainings");
+            }
         }
 
-        private List<TrainingCard> GenerateMockTrainings()
+        public async Task<IActionResult> TrainingMaterials(int id)
         {
-            return new List<TrainingCard>
-    {
-        new TrainingCard {
-            Id = 1,
-            Title = "Advanced React Development",
-            Instructor = "John Smith",
-            Category = "Web Development",
-            Status = "On Going",
-            ImageUrl = "react-training-2.svg",
-            Rating = 4.8,
-            ReviewCount = 324,
-            Description = "Master React hooks, context API, and advanced state management techniques."
-        },
-        new TrainingCard {
-            Id = 2,
-            Title = "Machine Learning Fundamentals",
-            Instructor = "Sarah Johnson",
-            Category = "Data Science",
-            Status = "",
-            ImageUrl = "python-training.svg",
-            Rating = 4.9,
-            ReviewCount = 189,
-            Description = "Introduction to machine learning algorithms and Python implementations."
-        },
-        new TrainingCard {
-            Id = 3,
-            Title = "UX/UI Design Mastery",
-            Instructor = "Mike Davis",
-            Category = "Design",
-            Status = "",
-            ImageUrl = "ui-ux-training.svg",
-            Rating = 4.7,
-            ReviewCount = 156,
-            Description = "Learn user-centered design principles and modern UI techniques."
-        },
-        new TrainingCard {
-            Id = 4,
-            Title = "Digital Marketing Strategy",
-            Instructor = "Emily Chen",
-            Category = "Marketing",
-            Status = "",
-            ImageUrl = "marketing-training.svg",
-            Rating = 4.5,
-            ReviewCount = 98,
-            Description = "Comprehensive digital marketing course covering SEO, social media, and analytics."
-        },
-        new TrainingCard {
-            Id = 5,
-            Title = "AWS Cloud Architecture",
-            Instructor = "David Wilson",
-            Category = "Cloud Computing",
-            Status = "",
-            ImageUrl = "aws-cloud-training.svg",
-            Rating = 4.6,
-            ReviewCount = 203,
-            Description = "Design and deploy scalable applications on AWS cloud infrastructure."
-        },
-        new TrainingCard {
-            Id = 6,
-            Title = "Ethical Hacking Basics",
-            Instructor = "Alex Rodriguez",
-            Category = "Cybersecurity",
-            Status = "",
-            ImageUrl = "cybersecurity-training.svg",
-            Rating = 4.8,
-            ReviewCount = 145,
-            Description = "Introduction to penetration testing and security best practices."
-        },
-        new TrainingCard {
-            Id = 7,
-            Title = "Node.js Backend Development",
-            Instructor = "Chris Taylor",
-            Category = "Web Development",
-            Status = "New",
-            ImageUrl = "nodejs-training.svg",
-            Rating = 4.7,
-            ReviewCount = 112,
-            Description = "Build scalable backend services with Node.js and Express."
-        },
-        new TrainingCard {
-            Id = 8,
-            Title = "Data Visualization with Python",
-            Instructor = "Maria Garcia",
-            Category = "Data Science",
-            Status = "",
-            ImageUrl = "data-viz-training.svg",
-            Rating = 4.9,
-            ReviewCount = 87,
-            Description = "Create stunning visualizations with Matplotlib, Seaborn, and Plotly."
-        },
-        new TrainingCard {
-            Id = 9,
-            Title = "Mobile App Design",
-            Instructor = "James Wilson",
-            Category = "Design",
-            Status = "",
-            ImageUrl = "mobile-design-training.svg",
-            Rating = 4.6,
-            ReviewCount = 76,
-            Description = "Design principles for iOS and Android mobile applications."
-        },
-        new TrainingCard {
-            Id = 10,
-            Title = "Content Marketing",
-            Instructor = "Lisa Brown",
-            Category = "Marketing",
-            Status = "",
-            ImageUrl = "content-marketing-training.svg",
-            Rating = 4.4,
-            ReviewCount = 65,
-            Description = "Create engaging content that drives traffic and conversions."
-        },
-        new TrainingCard {
-            Id = 11,
-            Title = "Google Cloud Fundamentals",
-            Instructor = "Robert Kim",
-            Category = "Cloud Computing",
-            Status = "",
-            ImageUrl = "gcp-training.svg",
-            Rating = 4.5,
-            ReviewCount = 92,
-            Description = "Introduction to Google Cloud Platform services and architecture."
-        },
-        new TrainingCard {
-            Id = 12,
-            Title = "Network Security Essentials",
-            Instructor = "Patricia Lee",
-            Category = "Cybersecurity",
-            Status = "",
-            ImageUrl = "network-security-training.svg",
-            Rating = 4.7,
-            ReviewCount = 118,
-            Description = "Protect networks from threats and vulnerabilities."
-        },
-        new TrainingCard {
-            Id = 13,
-            Title = "Vue.js Frontend Development",
-            Instructor = "Thomas Clark",
-            Category = "Web Development",
-            Status = "",
-            ImageUrl = "vuejs-training.svg",
-            Rating = 4.8,
-            ReviewCount = 134,
-            Description = "Build modern web applications with Vue.js framework."
-        },
-        new TrainingCard {
-            Id = 14,
-            Title = "Deep Learning with Python",
-            Instructor = "Jennifer Adams",
-            Category = "Data Science",
-            Status = "",
-            ImageUrl = "deep-learning-training.svg",
-            Rating = 4.9,
-            ReviewCount = 156,
-            Description = "Implement neural networks using TensorFlow and Keras."
-        },
-        new TrainingCard {
-            Id = 15,
-            Title = "Advanced CSS Techniques",
-            Instructor = "Daniel White",
-            Category = "Web Development",
-            Status = "",
-            ImageUrl = "css-training.svg",
-            Rating = 4.6,
-            ReviewCount = 89,
-            Description = "Master CSS Grid, Flexbox, and modern layout techniques."
-        }
-    };
+
+            try
+            {
+                var topic = await _topicService.GetTopicByIdAsync(id);
+                return View(topic);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading training materials.");  
+                TempData["ToastError"] = "An unexpected error occurred while loading the training materials.";
+                return RedirectToAction("BrowseTrainings");
+            }
         }
 
-
-
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
-        public IActionResult Training()
+        public async Task<IActionResult> Ratings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {
-            return View();
+            try
+            {
+                var model = await _homeService.GetPaginatedRatingsAsync(page, Const.HorziontalCardPageSize, searchQuery, ratingFilter, categoryFilter);
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching trainings for browsing.");
+                TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
+                return RedirectToAction(nameof(Dashboard));
+            }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
-        public IActionResult TrainingMaterials()
+        [HttpGet]
+        public async Task<IActionResult> EditRatings(int id)
         {
-            return View();
+            try
+            {
+                var rating = await _trainingRatingService.GetTrainingRatingByIdAsync(id);
+                return View(rating);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading rating for ID {RatingId}", id);
+                TempData["ToastError"] = "An unexpected error occurred while loading the rating.";
+                return RedirectToAction("Ratings");
+            }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
-        public IActionResult Ratings()
+        [HttpPost]
+        public async Task<IActionResult> EditRatings(TrainingRatingViewModel model)
         {
-            return View();
+            try
+            {
+                await _trainingRatingService.UpdateTrainingRatingAsync(model);
+                TempData["ToastSuccess"] = "Rating updated succesfully.";
+                return RedirectToAction("Ratings");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Error updating rating of {model.Training.Title}!");
+                TempData["ToastError"] = "An unexpected error occured while updating rating.";
+                return RedirectToAction("EditRatings", new { id = model.Id });
+            }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
-        public IActionResult EditRatings()
+
+        [HttpPost]
+        public async Task<IActionResult> SubmitRatingAsync(int trainingId = 0, int ratingValue = 0, string comment = "")
         {
-            return View();
+            try
+            {
+                await _trainingRatingService.SubmitRatingAsync(trainingId, ratingValue, comment);
+                TempData["ToastSucess"] = "Rating submitted succesfully.";
+                return RedirectToAction("Training", new { id = trainingId });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error submitting the rating");
+                TempData["ToastError"] = "An unexpected error occurred while submitting the rating.";
+                return RedirectToAction("Training");
+            }
         }
 
-        [Authorize(Roles = "SUPER_ADMIN,USER")]
-        public IActionResult UserProfile()
+        public async Task<IActionResult> UserProfile()
         {
-            return View();
+            try
+            {
+                var user = await _userService.GetCurrentUserDetailsAsync();
+                return View(user);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading user profile.");
+                TempData["ToastError"] = "An unexpected error occurred while loading the user profile.";
+                return RedirectToAction(nameof(Dashboard));
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> EditProfileInfo()
+        {
+            try
+            {
+                var user = await _userService.GetCurrentUserDetailsAsync();
+                return View(user);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating user profile.");
+                TempData["ToastError"] = "An unexpected error occurred while updating the profile.";
+                return RedirectToAction(nameof(UserProfile));
+            }
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> EditProfileInfo(UserViewModel userViewModel)
+        {
+            try
+            {
+                User updatedUser = await _userService.UpdateUserDetailsAsync(userViewModel);
+                await _signInManager.RefreshSignInAsync(updatedUser);
+                TempData["ToastSuccess"] = "Profile updated successfully.";
+                return RedirectToAction(nameof(UserProfile));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating user profile.");
+                TempData["ToastError"] = "An unexpected error occurred while updating the profile.";
+                return RedirectToAction(nameof(UserProfile));
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ChangePhoto()
+        {
+            try
+            {
+                var user = await _userService.GetCurrentUserDetailsAsync();
+                return View(user);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading change photo page.");
+                TempData["ToastError"] = "An unexpected error occurred while loading the change photo page.";
+                return RedirectToAction(nameof(UserProfile));
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ChangePhoto(UserViewModel model)
+        {
+            try
+            {
+                User updatedUser = await _userService.UpdateUserProfilePhotoAsync(model);
+                await _signInManager.RefreshSignInAsync(updatedUser);
+                TempData["ToastSuccess"] = "Profile photo updated successfully.";
+                return RedirectToAction(nameof(UserProfile));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error changing profile photo.");
+                TempData["ToastError"] = "An unexpected error occurred while changing the profile photo.";
+                return RedirectToAction(nameof(ChangePhoto));
+            }
         }
     }
 }

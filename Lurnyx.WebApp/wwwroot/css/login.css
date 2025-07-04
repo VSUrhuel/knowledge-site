@@ -36,3 +36,20 @@
         border-bottom-right-radius: .3rem;
     }
 }
+
+/* Ensure the container doesn't block clicks */
+.login-container, .register-container {
+    position: relative;
+    pointer-events: none; /* This allows clicks to pass through to children */
+}
+
+    /* Enable pointer events specifically for interactive elements */
+    .login-container > *, .register-container > * {
+        pointer-events: auto;
+    }
+
+/* Special rule for the theme toggle */
+#login-theme-toggle {
+    pointer-events: auto !important;
+    z-index: 1000 !important;
+}
