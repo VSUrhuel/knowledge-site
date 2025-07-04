@@ -343,5 +343,10 @@ namespace Lurnyx.WebApp.Controllers
                 return RedirectToAction(nameof(ChangePhoto));
             }
         }
+
+        public IActionResult ChangePassword()
+        {
+            return View();
+        }
     }
 }
