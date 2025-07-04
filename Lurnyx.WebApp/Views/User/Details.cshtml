@@ -24,19 +24,23 @@
                 <img class="w-full h-28 object-cover" src="~/img/avatar.png" alt="User Avatar">
 
             </div>
-           
+
         </div>
 
 
         <!-- User Info Section -->
         <div class="px-6  pb-6">
             <!-- User ID and Actions -->
-
             <div class="flex space-x-2 mb-4 justify-end">
-                <a href="@Url.Action("Edit", new { id = Model.Id })">
-                    <i class="fa-solid fa-pen-to-square text-lg"></i>
+                <a href="@Url.Action("Edit", "User", new { id = @Model.Id })"
+                    class="text-sm font-medium bg-[#1F7A8C] text-white py-2.5 px-5 rounded-lg flex items-center cursor-pointer hover:bg-[#2FA3BA] transition-colors duration-200 shadow-md hover:shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24
+                    24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    Edit User
                 </a>
-
             </div>
 
 
@@ -90,8 +94,8 @@
                     </div>
                 </div>
 
-              
-                
+
+
             </div>
 
 
