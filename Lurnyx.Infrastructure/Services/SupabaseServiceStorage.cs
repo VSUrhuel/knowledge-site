@@ -31,56 +31,8 @@ namespace Lurnyx.Infrastructure.Services
             _fileBucketName = configuration["Supabase:FileBucketName"] ?? throw new ArgumentNullException(nameof(configuration), "Supabase FileBucketName cannot be null.");
         }
 
-        /// <summary>
-        /// Uploads an image file to the specified folder within the Supabase storage bucket.
-        /// </summary>
-        /// <param name="file">The image file to upload.</param>
-        /// <param name="folder">The folder path within the bucket where the image will be stored.</param>
-        /// <returns>The public URL of the uploaded image.</returns>
-        /// <exception cref="ArgumentException">Thrown if the file is invalid or exceeds size limits.</exception>
-        /// <exception cref="Exception">Thrown if the upload fails or the public URL cannot be retrieved.</exception>
 
-        public async Task<string> UploadImageAsync(IFormFile file, string folder)
-        {
-            FileHelper.ValidateFile(file, MaxImageSize, AllowedImageExtensions, AllowedImageMimeTypes, Errors.InvalidImage);
-            return await UploadAsync(file, _imageBucketName, folder);
-        }
-
-
-        /// <summary>
-        /// Uploads a file to the specified folder within the Supabase storage bucket.
-        /// </summary>
-        /// <param name="file">The file to upload.</param>
-        /// <param name="folder">The folder path within the bucket where the file will be stored.</param>
-        /// <returns>The public URL of the uploaded file.</returns>
-        /// <exception cref="ArgumentException">Thrown if the file is invalid or exceeds size limits.</exception>
-        /// <exception cref="Exception">Thrown if the upload fails or the public URL cannot be retrieved.</exception>
-        public async Task<string> UploadFileAsync(IFormFile file, string folder)
-        {
-            FileHelper.ValidateFile(file, MaxFileSize, AllowedFileExtensions, AllowedFileMimeTypes, Errors.InvalidFile);
-            return await UploadAsync(file, _fileBucketName, folder);
-        }
-
-        /// <summary>
-        /// Uploads a list of files to the specified folder within the Supabase storage bucket.
-        /// </summary>
-        /// <param name="files">The list of files to upload.</param>
-        /// <param name="folder">The folder path within the bucket where the files will be stored.</param>
-        /// <returns>A list of public URLs of the uploaded files.</returns>
-        /// <exception cref="ArgumentException">Thrown if any of the files are invalid or exceeds size limits.</exception>
-        /// <exception cref="Exception">Thrown if any of the uploads fail or the public URL cannot be retrieved.</exception>
-        public async Task<List<string>> UploadFilesAsync(List<IFormFile> files, string folder)
-        {
-            var urls = new List<string>();
-            foreach (var file in files)
-            {
-                urls.Add(await UploadFileAsync(file, folder));
-            }
-            return urls;
-        }
-
-
-
+        #region Helpers
         /// <summary>
         /// Uploads the specified file to the specified bucket within the Supabase storage using the specified folder path.
         /// </summary>
@@ -127,7 +79,55 @@ namespace Lurnyx.Infrastructure.Services
 
             return publicUrl;
         }
-        
+
+        #endregion
+
+        #region Upload
+        /// <summary>
+        /// Uploads an image file to the specified folder within the Supabase storage bucket.
+        /// </summary>
+        /// <param name="file">The image file to upload.</param>
+        /// <param name="folder">The folder path within the bucket where the image will be stored.</param>
+        /// <returns>The public URL of the uploaded image.</returns>
+        /// <exception cref="ArgumentException">Thrown if the file is invalid or exceeds size limits.</exception>
+        /// <exception cref="Exception">Thrown if the upload fails or the public URL cannot be retrieved.</exception>
+
+        public async Task<string> UploadImageAsync(IFormFile file, string folder)
+        {
+            FileHelper.ValidateFile(file, MaxImageSize, AllowedImageExtensions, AllowedImageMimeTypes, Errors.InvalidImage);
+
+            return await UploadAsync(file, _imageBucketName, folder);
+        }
+
+
+        /// <summary>
+        /// Uploads a file to the specified folder within the Supabase storage bucket.
+        /// </summary>
+        /// <param name="file">The file to upload.</param>
+        /// <param name="folder">The folder path within the bucket where the file will be stored.</param>
+        /// <returns>The public URL of the uploaded file.</returns>
+        /// <exception cref="ArgumentException">Thrown if the file is invalid or exceeds size limits.</exception>
+        /// <exception cref="Exception">Thrown if the upload fails or the public URL cannot be retrieved.</exception>
+        public async Task<string> UploadFileAsync(IFormFile file, string folder)
+        {
+            FileHelper.ValidateFile(file, MaxFileSize, AllowedFileExtensions, AllowedFileMimeTypes, Errors.InvalidFile);
+
+            return await UploadAsync(file, _fileBucketName, folder);
+        }
+
+        #endregion
+
+        #region Delete
+        /// <summary>
+        /// Deletes an image from Supabase storage using its public URL.
+        /// </summary>
+        /// <param name="imageUrl">The public URL of the image to delete.</param>
+        public async Task DeleteImageAsync(string imageUrl)
+        {
+            await DeleteFileAsync(imageUrl);
+        }
+
+
         /// <summary>
         /// Deletes a file from Supabase storage using its public URL.
         /// </summary>
@@ -136,7 +136,6 @@ namespace Lurnyx.Infrastructure.Services
         /// If the URL is invalid or parsing fails, the method logs a message and returns without performing any deletion.
         /// </remarks>
         /// <exception cref="Exception">Thrown if the Supabase client initialization or deletion process encounters an error.</exception>
-
         public async Task DeleteFileAsync(string fileUrl)
         {
             if (string.IsNullOrEmpty(fileUrl))
@@ -158,5 +157,7 @@ namespace Lurnyx.Infrastructure.Services
             var bucket = client.Storage.From(bucketName);
             await bucket.Remove(new List<string> { filePath });
         }
+
+        #endregion
     }
 }

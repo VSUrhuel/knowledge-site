@@ -5,6 +5,7 @@ using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
@@ -56,11 +57,17 @@ namespace Lurnyx.WebApp.Controllers.Admin
         #endregion
 
         #region Read
-        public async Task<IActionResult> Index(int page = 1)
+        public async Task<IActionResult> Index(string searchQuery, string userRoleFilter, int page = 1)
         {
             try
             {
-                var paginatedUsers = await _userService.GetPaginatedUsersAsync(page, Const.PageSize);
+                Enum.TryParse<UserRole>(userRoleFilter, true, out var roleEnum);
+
+                // Pass the filters to the service
+                var paginatedUsers = await _userService.GetPaginatedUsersAsync(page, Const.PageSize, searchQuery, roleEnum);
+
+                ViewData["CurrentSearch"] = searchQuery;
+                ViewData["CurrentRoleFilter"] = userRoleFilter;
 
                 return View(paginatedUsers);
             }

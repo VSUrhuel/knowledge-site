@@ -20,14 +20,9 @@ namespace Lurnyx.Services.Interfaces
         /// </summary>
         /// <param name="pageNumber">The current page number.</param>
         /// <param name="pageSize">The number of items per page.</param>
+        /// <param name="searchQuery">The search query to filter categories.</param>
         /// <returns>A paginated list of training category view models.</returns>
-        Task<PaginatedList<TrainingCategoryViewModel>> GetPaginatedTrainingCategoriesAsync(int pageNumber, int pageSize);
-
-        /// <summary>
-        /// Retrieves all training categories with their related training and topic counts.
-        /// </summary>
-        /// <returns>A list of training category view models.</returns>
-        Task<List<TrainingCategoryViewModel>> GetAllTrainingCategoriesAsync();
+        Task<PaginatedList<TrainingCategoryViewModel>> GetPaginatedTrainingCategoriesAsync(int pageNumber, int pageSize, string searchQuery);
 
         /// <summary>
         /// Retrieves a single training category by its ID.

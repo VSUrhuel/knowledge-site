@@ -61,6 +61,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Create
+        /// <inheritdoc />
         public async Task AddTrainingCategoryAsync(TrainingCategoryViewModel model)
         {
             EnsureUserIsAuthenticated();
@@ -87,41 +88,26 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Read
-        public async Task<PaginatedList<TrainingCategoryViewModel>> GetPaginatedTrainingCategoriesAsync(int pageNumber, int pageSize)
+        /// <inheritdoc />
+        public async Task<PaginatedList<TrainingCategoryViewModel>> GetPaginatedTrainingCategoriesAsync(int pageNumber, int pageSize, string searchQuery)
         {
-            // 1. Get the paginated data from the repository.
-            var paginatedData = await _repository.GetPaginatedWithDetailsAsync(pageNumber, pageSize);
+            var paginatedData = await _repository.GetPaginatedWithDetailsAsync(pageNumber, pageSize, searchQuery);
 
-            // 2. Map the entity list to a view model list.
             var viewModels = _mapper.Map<List<TrainingCategoryViewModel>>(paginatedData.Items);
 
-            // 3. Calculate counts for each view model.
             foreach (var vm in viewModels)
             {
                 var originalCategory = paginatedData.Items.First(c => c.Id == vm.Id);
+                
                 vm.TrainingCount = originalCategory.Trainings?.Count ?? 0;
+
                 vm.TopicCount = originalCategory.Trainings?.Sum(t => t.Topics?.Count ?? 0) ?? 0;
             }
-
-            // 4. Create a new PaginatedList of the view model type.
+            
             return new PaginatedList<TrainingCategoryViewModel>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
         }
         
-        public async Task<List<TrainingCategoryViewModel>> GetAllTrainingCategoriesAsync()
-        {
-            var trainingCategories = await _repository.GetAllWithDetailsAsync();
-            var viewModels = _mapper.Map<List<TrainingCategoryViewModel>>(trainingCategories);
-
-            foreach (var vm in viewModels)
-            {
-                var originalCategory = trainingCategories.First(c => c.Id == vm.Id);
-                vm.TrainingCount = originalCategory.Trainings?.Count ?? 0;
-                vm.TopicCount = originalCategory.Trainings?.Sum(t => t.Topics?.Count ?? 0) ?? 0;
-            }
-
-            return viewModels;
-        }
-
+        /// <inheritdoc />
         public async Task<TrainingCategoryViewModel> GetTrainingCategoryByIdAsync(int id)
         {
             var trainingCategory = await _repository.GetByIdWithDetailsAsync(id);
@@ -134,19 +120,32 @@ namespace Lurnyx.Services.Services
         }
         #endregion
 
-        #region Update
+       #region Update
+        /// <inheritdoc />
         public async Task UpdateTrainingCategoryAsync(TrainingCategoryViewModel model)
         {
             EnsureUserIsAuthenticated();
             var trainingCategory = await _repository.GetByIdAsync(model.Id);
 
-            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            if (trainingCategory == null)
             {
-                var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TrainingCategoryImages.GetDescription());
-                trainingCategory.CoverImageUrl = imageUrl;
+                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
             }
 
+            var oldImageUrl = trainingCategory.CoverImageUrl;
+
             _mapper.Map(model, trainingCategory);
+
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                var newImageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TrainingCategoryImages.GetDescription());
+                trainingCategory.CoverImageUrl = newImageUrl;
+            }
+
+            if (oldImageUrl != trainingCategory.CoverImageUrl && !string.IsNullOrEmpty(oldImageUrl))
+            {
+                await _fileStorageService.DeleteImageAsync(oldImageUrl);
+            }
 
             _repository.Update(trainingCategory, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
@@ -159,20 +158,28 @@ namespace Lurnyx.Services.Services
             EnsureUserIsAuthenticated();
             var trainingCategory = await _repository.GetByIdWithDetailsAsync(id);
 
+            if (trainingCategory == null)
+            {
+                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingCategoryDoesNotExist);
+            }
+
+            var imageUrlToDelete = trainingCategory.CoverImageUrl;
+
             // Unlink all trainings from this category.
             foreach (var training in trainingCategory.Trainings)
             {
                 training.TrainingCategoryId = null;
-                // IMPORTANT: The training categroy was also assigned to NULL, to ensure that it will be unlink. Without this, the training category is only soft deleted, not unlink fully.
-                training.TrainingCategory = null;
-                // The repository's Update method will handle the audit fields.
+                training.TrainingCategory = null; 
                 _trainingRepository.Update(training, _currentUserId);
             }
 
-            // The repository's DeleteAsync handles the soft delete and audit fields.
             await _repository.DeleteAsync(id, _currentUserId);
-            
             await _unitOfWork.SaveChangesAsync();
+
+            if (!string.IsNullOrEmpty(imageUrlToDelete))
+            {
+                await _fileStorageService.DeleteImageAsync(imageUrlToDelete);
+            }
         }
         #endregion
     }

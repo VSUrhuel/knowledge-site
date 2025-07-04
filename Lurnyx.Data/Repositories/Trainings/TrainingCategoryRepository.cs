@@ -29,16 +29,16 @@ namespace Lurnyx.Data.Repositories
         }
 
         /// <inheritdoc />
-        public async Task<PaginatedList<TrainingCategory>> GetPaginatedWithDetailsAsync(int pageNumber, int pageSize)
+        public async Task<PaginatedList<TrainingCategory>> GetPaginatedWithDetailsAsync(int pageNumber, int pageSize, string searchQuery)
         {
             var query = GetQueryWithDetails();
-            return await PaginatedList<TrainingCategory>.CreateAsync(query, pageNumber, pageSize);
-        }
 
-        /// <inheritdoc />
-        public async Task<List<TrainingCategory>> GetAllWithDetailsAsync()
-        {
-            return await GetQueryWithDetails().ToListAsync();
+            if (!string.IsNullOrEmpty(searchQuery))
+            {
+                query = query.Where(t => t.Name.Contains(searchQuery));
+            }
+
+            return await PaginatedList<TrainingCategory>.CreateAsync(query, pageNumber, pageSize);
         }
 
         /// <inheritdoc />

@@ -126,13 +126,12 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Read
-        public async Task<PaginatedList<TopicViewModel>> GetPaginatedTopicsAsync(int pageNumber, int pageSize)
+        public async Task<PaginatedList<TopicViewModel>> GetPaginatedTopicsAsync(int pageNumber, int pageSize, string searchQuery, int? trainingCategoryId, int? trainingId)
         {
-            var paginatedData = await _topicRepository.GetPaginatedWithDetailsAsync(pageNumber, pageSize);
+            var paginatedData = await _topicRepository.GetPaginatedWithDetailsAsync(pageNumber, pageSize, searchQuery, trainingCategoryId, trainingId);
             var viewModels = _mapper.Map<List<TopicViewModel>>(paginatedData.Items);
             return new PaginatedList<TopicViewModel>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
         }
-
         public async Task<TopicViewModel> GetTopicByIdAsync(int id)
         {
             var topic = await _topicRepository.GetByIdWithDetailsAsync(id);
@@ -142,20 +141,6 @@ namespace Lurnyx.Services.Services
             vm.TrainingList = _mapper.Map<List<TrainingViewModel>>(trainings);
 
             return vm;
-        }
-
-        public async Task<List<TopicViewModel>> GetAllTopicsAsync()
-        {
-            var topics = await _topicRepository.GetAllWithDetailsAsync();
-            return _mapper.Map<List<TopicViewModel>>(topics);
-        }
-        
-        public async Task<List<TopicViewModel>> GetTopicsByTrainingIdAsync(int trainingId)
-        {
-            var topics = await _topicRepository.GetAllWithDetailsAsync();
-            var filteredTopics = topics.Where(t => t.TrainingId == trainingId).ToList();
-            
-            return _mapper.Map<List<TopicViewModel>>(filteredTopics);
         }
 
         public async Task<TopicViewModel> GetCreateViewModelAsync(int trainingId)
@@ -192,6 +177,8 @@ namespace Lurnyx.Services.Services
 
             // Step 1: Get the topic from the database.
             var topic = await _topicRepository.GetByIdAsync(model.Id);
+            var oldImageUrl = topic.CoverImageUrl;
+
             if (topic == null)
             {
                 throw new KeyNotFoundException(Resources.Messages.Errors.TopicDoesNotExist);
@@ -220,15 +207,16 @@ namespace Lurnyx.Services.Services
             }
 
             // Step 5: Add new resources that were uploaded.
-             if (model.NewResources != null && model.NewResources.Any())
+            if (model.NewResources != null && model.NewResources.Any())
             {
                 // Process items that are FILE uploads
                 var filesToUpload = model.NewResources
                     .Where(r => r.File != null && r.File.Length > 0)
-                    .Select(r => new ResourceMaterialViewModel {
+                    .Select(r => new ResourceMaterialViewModel
+                    {
                         TopicId = model.Id,
                         File = r.File,
-                        Metadata = r.Metadata 
+                        Metadata = r.Metadata
                     }).ToList();
 
                 if (filesToUpload.Any())
@@ -250,6 +238,11 @@ namespace Lurnyx.Services.Services
 
             // Step 6: Save all changes to the database in one go.
             await _unitOfWork.SaveChangesAsync();
+            
+             if (!string.IsNullOrEmpty(oldImageUrl) && oldImageUrl != topic.CoverImageUrl)
+            {
+                await _fileStorageService.DeleteImageAsync(oldImageUrl);
+            }
         }
 
          public async Task IncrementViewCountAsync(int topicId)
@@ -265,10 +258,11 @@ namespace Lurnyx.Services.Services
         {
             EnsureUserIsAuthenticated();
             var topic = await _topicRepository.GetByIdWithDetailsAsync(id);
+            var imageUrlToDelete = topic.CoverImageUrl;
 
             if (topic == null)
             {
-                throw new KeyNotFoundException("Topic not found.");
+                throw new KeyNotFoundException(Resources.Messages.Errors.TopicDoesNotExist);
             }
 
             // Check if there are any associated resources to delete
@@ -276,7 +270,7 @@ namespace Lurnyx.Services.Services
             {
                 // 1. Get the IDs of all resources associated with this topic.
                 var resourceIdsToDelete = topic.ResourceMaterials.Select(m => m.Id).ToList();
-                
+
                 // 2. Call the service that handles both physical file deletion and DB record deletion.
                 await _resourceMaterialService.DeleteMultipleResourceMaterialsAsync(resourceIdsToDelete);
             }
@@ -286,6 +280,11 @@ namespace Lurnyx.Services.Services
 
             // 4. Save all changes (topic and resource deletions) in a single transaction.
             await _unitOfWork.SaveChangesAsync();
+            
+            if (!string.IsNullOrEmpty(imageUrlToDelete))
+            {
+                await _fileStorageService.DeleteImageAsync(imageUrlToDelete);
+            }
         }
         #endregion
     }

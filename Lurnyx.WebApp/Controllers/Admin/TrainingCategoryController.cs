@@ -54,25 +54,27 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (InvalidDataException ex)
             {
                 TempData["ToastError"] = ex.Message;
-                return View(trainingCategory); 
             }
             catch (Exception ex)
             {
                 this._logger.LogError(ex, "Error creating training category.");
                 TempData["ToastError"] = Resources.Messages.Errors.GenericError;
-                return View(trainingCategory);
             }
+
+            return View(trainingCategory);
         }
 
         #endregion
 
 
         #region Read
-        public async Task<IActionResult> Index(int page = 1)
+        public async Task<IActionResult> Index(string searchQuery, int page = 1)
         {
             try
             {
-                var paginatedData = await _trainingCategoryService.GetPaginatedTrainingCategoriesAsync(page, Const.CardsPageSize);
+                var paginatedData = await _trainingCategoryService.GetPaginatedTrainingCategoriesAsync(page, Const.CardsPageSize, searchQuery);
+                
+                ViewData["CurrentFilter"] = searchQuery;
                 
                 return View(paginatedData);
             }
@@ -117,12 +119,17 @@ namespace Lurnyx.WebApp.Controllers.Admin
             {
                 return NotFound();
             }
+            catch (InvalidDataException ex)
+            {
+                TempData["ToastError"] = ex.Message;
+            }
             catch (Exception ex)
             {
                 _logger.LogError(ex, $"Error loading edit page for training category ID {id}.");
                 TempData["ToastError"] = Resources.Messages.Errors.GenericError;
-                return RedirectToAction(nameof(Index));
             }
+
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]

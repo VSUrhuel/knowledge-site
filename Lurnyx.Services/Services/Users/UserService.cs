@@ -81,7 +81,7 @@ namespace Lurnyx.Services.Services
             // Now update the user with their own ID as the creator.
             user.CreatedBy = user.Id;
             user.UpdatedBy = user.Id;
-            _repository.Update(user, user.Id); // Pass user.Id as currentUserId
+            _repository.Update(user, user.Id); 
             await _unitOfWork.SaveChangesAsync();
         }
 
@@ -110,11 +110,13 @@ namespace Lurnyx.Services.Services
             {
                 throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist);
             }
+
             return _mapper.Map<UserViewModel>(user);
         }
         #endregion
 
         #region Read
+        /// <inheritdoc />
         public async Task<User> AuthenticateUserAsync(string email, string password)
         {
             var user = await _repository.GetByEmailAsync(email);
@@ -122,30 +124,31 @@ namespace Lurnyx.Services.Services
             {
                 return _mapper.Map<User>(user);
             }
+
             return null;
         }
 
-        public async Task<PaginatedList<UserViewModel>> GetPaginatedUsersAsync(int pageNumber, int pageSize)
+        /// <inheritdoc />
+        public async Task<PaginatedList<UserViewModel>> GetPaginatedUsersAsync(int pageNumber, int pageSize, string searchQuery, Enums.UserRole roleFilter)
         {
-            var paginatedUsers = await _repository.GetPaginatedAsync(pageNumber, pageSize);
+            var paginatedUsers = await _repository.GetPaginatedAsync(pageNumber, pageSize, searchQuery, roleFilter);
             var userViewModels = _mapper.Map<List<UserViewModel>>(paginatedUsers.Items);
+
             return new PaginatedList<UserViewModel>(userViewModels, paginatedUsers.TotalCount, paginatedUsers.PageNumber, pageSize);
         }
 
+        /// <inheritdoc />
         public async Task<UserViewModel> GetUserByIdAsync(int id)
         {
             var user = await _repository.GetByIdAsync(id);
+
             return _mapper.Map<UserViewModel>(user);
         }
 
-        public async Task<UserViewModel> GetUserByEmailAsync(string email)
-        {
-            var user = await _repository.GetByEmailAsync(email);
-            return _mapper.Map<UserViewModel>(user);
-        }
         #endregion
 
         #region Update
+        /// <inheritdoc />
         public async Task UpdateUserAsync(UserViewModel model)
         {
             var currentUserId = GetCurrentUserId();
@@ -158,6 +161,7 @@ namespace Lurnyx.Services.Services
             await _unitOfWork.SaveChangesAsync();
         }
 
+        /// <inheritdoc />
         public async Task<string> GeneratePasswordResetTokenAsync(string email)
         {
             var user = await _repository.GetByEmailAsync(email);
@@ -180,6 +184,7 @@ namespace Lurnyx.Services.Services
             return token;
         }
 
+        /// <inheritdoc />
         public async Task<bool> ResetPasswordAsync(string token, string newPassword)
         {
             var passwordResetToken = await _tokenRepository.GetByTokenAsync(token);
@@ -195,61 +200,82 @@ namespace Lurnyx.Services.Services
             }
 
             user.Password = PasswordManager.HashPassword(newPassword);
-            _repository.Update(user, user.Id); // User is the one performing this action on their own account.
+            _repository.Update(user, user.Id); 
 
             // "Use" the token by soft-deleting it.
             await _tokenRepository.DeleteAsync(passwordResetToken.Id, user.Id);
-            
             await _unitOfWork.SaveChangesAsync();
+
             return true;
         }
 
-        public async Task<User> UpdateUserDetailsAsync(UserViewModel model)
+        /// <inheritdoc />
+        public async Task<User> UpdateCurrentUserProfileAsync(UserViewModel model)
         {
-            // Get the existing user
-            var existingUser = await _repository.GetByIdAsync(_currentUserId);
-            if (existingUser == null)
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
+
+            var userToUpdate = await _repository.GetByIdAsync(currentUserId);
+            if (userToUpdate == null)
             {
                 throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist);
             }
-            // Map the updated properties
-            existingUser.FirstName = model.FirstName;
-            existingUser.LastName = model.LastName;
-            existingUser.Email = model.Email;
 
-            await _unitOfWork.SaveChangesAsync();
+            userToUpdate.FirstName = model.FirstName ?? userToUpdate.FirstName;
+            userToUpdate.LastName = model.LastName ?? userToUpdate.LastName;
+            userToUpdate.Email = model.Email ?? userToUpdate.Email;
 
-            return existingUser; 
-        }
-
-        public async Task<User> UpdateUserProfilePhotoAsync(UserViewModel model)
-        {
-            // Get the existing user
-            var existingUser = await _repository.GetByIdAsync(model.Id);
-
-            if (model.ImageFile != null || model.ImageFile.Length > 0)
+            // Handle the image file upload if one exists
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
-                // Upload the new image and get the URL
-                var imageUrl = await _fileStorageService.UploadImageAsync(
-                    model.ImageFile, Enums.FolderName.UserProfileImages.GetDescription());
-                existingUser.ProfileImageUrl = imageUrl;
-            }
+                // Store the old image URL before it gets overwritten
+                var oldImageUrl = userToUpdate.ProfileImageUrl;
 
-            _repository.Update(existingUser, _currentUserId);
+                // Upload the new image and get its URL
+                var newImageUrl = await _fileStorageService.UploadImageAsync(
+                    model.ImageFile, Enums.FolderName.UserProfileImages.GetDescription());
+
+                // Update the user's profile image URL with the new one
+                userToUpdate.ProfileImageUrl = newImageUrl;
+                
+                // If an old image existed, delete it from storage
+                if (!string.IsNullOrEmpty(oldImageUrl))
+                {
+                    await _fileStorageService.DeleteImageAsync(oldImageUrl);
+                }
+            }   
+
+            // Save all changes to the database
+            _repository.Update(userToUpdate, currentUserId);
             await _unitOfWork.SaveChangesAsync();
-            
-            return existingUser;
+
+            return userToUpdate;
         }
+
         #endregion
 
         #region Delete
+        /// <inheritdoc />
         public async Task DeleteUserAsync(int id)
         {
             var currentUserId = GetCurrentUserId();
             EnsureUserIsAuthenticated(currentUserId);
 
+            var userToDelete = await _repository.GetByIdAsync(id);
+            if (userToDelete == null)
+            {
+                throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist); 
+            }
+
+            var imageUrlToDelete = userToDelete.ProfileImageUrl;
+
             await _repository.DeleteAsync(id, currentUserId);
             await _unitOfWork.SaveChangesAsync();
+
+            if (!string.IsNullOrEmpty(imageUrlToDelete))
+            {
+                await _fileStorageService.DeleteImageAsync(imageUrlToDelete);
+            }
         }
         #endregion
     }
