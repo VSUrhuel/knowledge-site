@@ -86,12 +86,12 @@ namespace Lurnyx.Services.Interfaces
         /// Updates the details of the currently logged-in user.
         /// </summary>
         /// <param name="model">The view model containing the updated user data.</param>
-        Task UpdateUserDetailsAsync(UserViewModel model);
+        Task<User> UpdateUserDetailsAsync(UserViewModel model);
 
         /// <summary>
         /// Updates the profile photo of the currently logged-in user.
         /// </summary>
         /// <param name="model">The view model containing the new profile photo data.</param
-        Task UpdateUserProfilePhotoAsync(UserViewModel model);
+        Task<User> UpdateUserProfilePhotoAsync(UserViewModel model);
     }
 }

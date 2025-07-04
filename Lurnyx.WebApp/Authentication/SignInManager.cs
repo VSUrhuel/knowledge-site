@@ -54,7 +54,8 @@ namespace Lurnyx.WebApp.Authentication
             ClaimsIdentity claimsIdentity = null;
             User userData = new User();
 
-            user.loginResult = LoginResult.Success;//TODO this._accountService.AuthenticateUser(username, password, ref userData);
+            user.loginResult = LoginResult.Success;
+            // TODO this._accountService.AuthenticateUser(username, password, ref userData);
 
             if (user.loginResult == LoginResult.Failed)
             {
@@ -89,6 +90,7 @@ namespace Lurnyx.WebApp.Authentication
             {
                 claims.Add(new Claim("profile_image_url", user.ProfileImageUrl, ClaimValueTypes.String, Const.Issuer));
             }
+
             return new ClaimsIdentity(claims, Const.AuthenticationScheme);
         }
 
@@ -99,8 +101,10 @@ namespace Lurnyx.WebApp.Authentication
         /// <returns>Created claims principal</returns>
         public IPrincipal CreateClaimsPrincipal(ClaimsIdentity identity)
         {
-            var identities = new List<ClaimsIdentity>();
-            identities.Add(identity);
+            var identities = new List<ClaimsIdentity>
+            {
+                identity
+            };
             return this.CreateClaimsPrincipal(identities);
         }
 
@@ -114,6 +118,23 @@ namespace Lurnyx.WebApp.Authentication
             var principal = new ClaimsPrincipal(identities);
             return principal;
         }
+
+        /// <summary>
+        /// Signs out the current user and signs them back in with updated claims.
+        /// This is useful after a user profile has been updated.
+        /// </summary>
+        /// <param name="user">The user object with updated information.</param>
+        public async Task RefreshSignInAsync(User user)
+        {
+            // Get the authentication properties from the current sign-in context
+            var authResult = await _httpContextAccessor.HttpContext.AuthenticateAsync(Const.AuthenticationScheme);
+            
+            // Check if the user was authenticated and get their properties (like IsPersistent)
+            var authProperties = authResult?.Properties ?? new AuthenticationProperties();
+
+            // Sign the user in again with the updated claims and original properties
+            await SignInAsync(user, authProperties.IsPersistent);
+}
 
         /// <summary>
         /// Signs in user asynchronously

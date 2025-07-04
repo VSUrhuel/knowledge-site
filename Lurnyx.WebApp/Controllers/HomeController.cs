@@ -1,12 +1,13 @@
 ﻿using AutoMapper;
+using Lurnyx.Data.Models;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
+using Lurnyx.WebApp.Authentication;
 using Lurnyx.WebApp.Models.UserViewModel;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 
 
 namespace Lurnyx.WebApp.Controllers
@@ -20,6 +21,8 @@ namespace Lurnyx.WebApp.Controllers
         private readonly ITopicService _topicService;
         private readonly ITrainingCategoryService _trainingCategoryService;
         private readonly ITrainingRatingService _trainingRatingService;
+        private readonly SignInManager _signInManager;
+
         public HomeController(
                             IHomeService homeService,
                             ITrainingService trainingService,
@@ -30,6 +33,7 @@ namespace Lurnyx.WebApp.Controllers
                             ILoggerFactory loggerFactory,
                             IConfiguration configuration,
                             IUserService userService,
+                            SignInManager signInManager,
                             IMapper mapper = null)
             : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
@@ -39,6 +43,7 @@ namespace Lurnyx.WebApp.Controllers
             _trainingCategoryService = trainingCategoryService ?? throw new ArgumentNullException(nameof(trainingCategoryService));
             _userService = userService ?? throw new ArgumentNullException(nameof(userService));
             _trainingRatingService = trainingRatingService ?? throw new ArgumentNullException(nameof(trainingRatingService));
+            _signInManager = signInManager ?? throw new ArgumentNullException(nameof(signInManager)); 
         }
 
         // Public landing page (future use)
@@ -182,7 +187,7 @@ namespace Lurnyx.WebApp.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error loading training materials.");
+                _logger.LogError(ex, "Error loading training materials.");  
                 TempData["ToastError"] = "An unexpected error occurred while loading the training materials.";
                 return RedirectToAction("BrowseTrainings");
             }
@@ -201,8 +206,6 @@ namespace Lurnyx.WebApp.Controllers
                 TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
                 return RedirectToAction(nameof(Dashboard));
             }
-
-            return View();
         }
 
         [HttpGet]
@@ -293,7 +296,8 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                await _userService.UpdateUserDetailsAsync(userViewModel);
+                User updatedUser = await _userService.UpdateUserDetailsAsync(userViewModel);
+                await _signInManager.RefreshSignInAsync(updatedUser);
                 TempData["ToastSuccess"] = "Profile updated successfully.";
                 return RedirectToAction(nameof(UserProfile));
             }
@@ -326,7 +330,8 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                 await _userService.UpdateUserProfilePhotoAsync(model);
+                User updatedUser = await _userService.UpdateUserProfilePhotoAsync(model);
+                await _signInManager.RefreshSignInAsync(updatedUser);
                 TempData["ToastSuccess"] = "Profile photo updated successfully.";
                 return RedirectToAction(nameof(UserProfile));
             }
