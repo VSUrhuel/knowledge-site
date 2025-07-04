@@ -15,7 +15,6 @@ namespace Lurnyx.WebApp.Controllers
     [Authorize(Roles = "SUPER_ADMIN,USER")]
     public class HomeController : ControllerBase<HomeController>
     {
-        private readonly IHomeService _homeService;
         private readonly ITrainingService _trainingService;
         private readonly IUserService _userService;
         private readonly ITopicService _topicService;
@@ -24,7 +23,6 @@ namespace Lurnyx.WebApp.Controllers
         private readonly SignInManager _signInManager;
 
         public HomeController(
-                            IHomeService homeService,
                             ITrainingService trainingService,
                             ITopicService topicService,
                             ITrainingCategoryService trainingCategoryService,
@@ -37,7 +35,6 @@ namespace Lurnyx.WebApp.Controllers
                             IMapper mapper = null)
             : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
-            _homeService = homeService ?? throw new ArgumentNullException(nameof(homeService));
             _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
             _topicService = topicService ?? throw new ArgumentNullException(nameof(topicService));
             _trainingCategoryService = trainingCategoryService ?? throw new ArgumentNullException(nameof(trainingCategoryService));
@@ -146,20 +143,23 @@ namespace Lurnyx.WebApp.Controllers
 
         public async Task<IActionResult> BrowseTrainings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {
-
             try
             {
-                var model = await _homeService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize, searchQuery, ratingFilter, categoryFilter);
+                int.TryParse(ratingFilter, out var rating);
+                int.TryParse(categoryFilter, out var category);
+                var ratingValue = string.IsNullOrEmpty(ratingFilter) ? (int?)null : rating;
+                var categoryValue = string.IsNullOrEmpty(categoryFilter) ? (int?)null : category;
+
+                var model = await _trainingService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize, searchQuery, categoryValue, ratingValue);
                 return View(model);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error fetching trainings for browsing.");
+                _logger.LogError(ex, "Error fetching trainings for Browse.");
                 TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
                 return RedirectToAction(nameof(Dashboard));
             }
         }
-
 
         public async Task<IActionResult> Training(int id)
         {
@@ -197,13 +197,14 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                var model = await _homeService.GetPaginatedRatingsAsync(page, Const.HorziontalCardPageSize, searchQuery, ratingFilter, categoryFilter);
+                // FIX: Replaced non-existent _homeService with the correct _trainingRatingService
+                var model = await _trainingRatingService.GetPaginatedAndFilteredWithDetailsAsync(page, Const.HorziontalCardPageSize, searchQuery, ratingFilter, categoryFilter);
                 return View(model);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error fetching trainings for browsing.");
-                TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
+                _logger.LogError(ex, "Error fetching ratings.");
+                TempData["ToastError"] = "An unexpected error occurred while fetching ratings.";
                 return RedirectToAction(nameof(Dashboard));
             }
         }
@@ -296,7 +297,7 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                User updatedUser = await _userService.UpdateUserDetailsAsync(userViewModel);
+                User updatedUser = await _userService.UpdateCurrentUserProfileAsync(userViewModel);
                 await _signInManager.RefreshSignInAsync(updatedUser);
                 TempData["ToastSuccess"] = "Profile updated successfully.";
                 return RedirectToAction(nameof(UserProfile));
@@ -330,7 +331,7 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                User updatedUser = await _userService.UpdateUserProfilePhotoAsync(model);
+                User updatedUser = await _userService.UpdateCurrentUserProfileAsync(model);
                 await _signInManager.RefreshSignInAsync(updatedUser);
                 TempData["ToastSuccess"] = "Profile photo updated successfully.";
                 return RedirectToAction(nameof(UserProfile));

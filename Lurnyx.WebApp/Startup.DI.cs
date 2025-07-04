@@ -40,7 +40,6 @@ namespace Lurnyx.WebApp
             this._services.AddScoped<ITrainingRatingRepository, TrainingRatingRepository>();
 
             // Application Services (Business Logic)
-            this._services.AddScoped<IHomeService, HomeService>();
             this._services.AddScoped<IUserService, UserService>();
             this._services.AddScoped<ITrainingCategoryService, TrainingCategoryService>();
             this._services.AddScoped<ITrainingService, TrainingService>();

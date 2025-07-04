@@ -5,6 +5,7 @@ using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Lurnyx.WebApp.Controllers.Admin
 {
@@ -78,12 +79,26 @@ namespace Lurnyx.WebApp.Controllers.Admin
         #endregion
 
         #region Read
-        public async Task<IActionResult> Index(int page = 1)
+        public async Task<IActionResult> Index(string searchQuery, int? categoryId, int? rating, int page = 1)
         {
             try
             {
-                var paginatedTrainings = await _trainingService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize);
+                // Pass all filter parameters to the service
+                var paginatedTrainings = await _trainingService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize, searchQuery, categoryId, rating);
+
+                // Populate ViewData for filter dropdowns
+                ViewData["TrainingCategories"] = await _trainingService.GetTrainingCategoriesAsSelectListAsync(categoryId);
+                ViewData["Ratings"] = new SelectList(
+                    new[] {
+                        new { Value = 1, Text = "1 Star & Up" },
+                        new { Value = 2, Text = "2 Stars & Up" },
+                        new { Value = 3, Text = "3 Stars & Up" },
+                        new { Value = 4, Text = "4 Stars & Up" },
+                        new { Value = 5, Text = "5 Stars" },
+                    }, "Value", "Text", rating);
                 
+                ViewData["CurrentSearch"] = searchQuery;
+
                 return View(paginatedTrainings);
             }
             catch (Exception ex)

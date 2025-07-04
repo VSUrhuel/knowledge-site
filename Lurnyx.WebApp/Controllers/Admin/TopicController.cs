@@ -79,11 +79,19 @@ namespace Lurnyx.WebApp.Controllers.Admin
         #endregion
 
         #region Read
-        public async Task<IActionResult> Index(int page = 1)
+        public async Task<IActionResult> Index(int page = 1, string searchQuery = null, int? trainingCategoryId = null, int? trainingId = null)
         {
             try
             {
-                var paginatedTopics = await _topicService.GetPaginatedTopicsAsync(page, Const.HorziontalCardPageSize);
+                // Get the paginated list of topics based on the filter criteria
+                var paginatedTopics = await _topicService.GetPaginatedTopicsAsync(page, Const.HorziontalCardPageSize, searchQuery, trainingCategoryId, trainingId);
+
+                // Populate filter dropdowns
+                ViewData["TrainingCategories"] = await _trainingService.GetTrainingCategoriesAsSelectListAsync(trainingCategoryId);
+                ViewData["Trainings"] = await _trainingService.GetTrainingsAsSelectListAsync(trainingId);
+                
+                // Pass search query back to the view to maintain state
+                ViewData["CurrentFilter"] = searchQuery;
 
                 return View(paginatedTopics);
             }

@@ -17,12 +17,26 @@ namespace Lurnyx.Data.Repositories
         }
 
         /// <inheritdoc />
-        public async Task<PaginatedList<User>> GetPaginatedAsync(int pageNumber, int pageSize)
+        public async Task<PaginatedList<User>> GetPaginatedAsync(int pageNumber, int pageSize, string searchQuery, UserRole roleFilter)
         {
             var query = this.GetDbSet<User>()
                             .Where(u => u.DeletedAt == null)
                             .Where(u => u.Role != UserRole.SUPER_ADMIN)
                             .AsNoTracking();
+
+            if (!string.IsNullOrEmpty(searchQuery))
+            {
+                query = query.Where(u =>
+                    (u.FirstName != null && u.FirstName.Contains(searchQuery)) ||
+                    (u.LastName != null && u.LastName.Contains(searchQuery)) ||
+                    u.Email.Contains(searchQuery)
+                );
+            }
+
+             if (roleFilter != default)
+            {
+                query = query.Where(u => u.Role == roleFilter);
+            }
 
             return await PaginatedList<User>.CreateAsync(query, pageNumber, pageSize);
         }

@@ -115,21 +115,6 @@ namespace Lurnyx.Services.Services
 
         #endregion
 
-        #region Read
-        public async Task<ResourceMaterialViewModel> GetResourceMaterialByIdAsync(int id)
-        {
-            var material = await _repository.GetByIdAsync(id);
-            return _mapper.Map<ResourceMaterialViewModel>(material);
-        }
-
-        public async Task<List<ResourceMaterialViewModel>> GetResourceMaterialsByTopicIdAsync(int topicId)
-        {
-            var allMaterials = await _repository.GetAllAsync();
-            var topicMaterials = allMaterials.Where(m => m.TopicId == topicId).ToList();
-            return _mapper.Map<List<ResourceMaterialViewModel>>(topicMaterials);
-        }
-        #endregion
-
         #region Delete
         public async Task DeleteMultipleResourceMaterialsAsync(List<int> ids)
         {

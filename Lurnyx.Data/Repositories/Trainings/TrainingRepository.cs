@@ -30,35 +30,31 @@ namespace Lurnyx.Data.Repositories
                        .AsNoTracking(); // Use AsNoTracking for read-only queries to improve performance.
         }
 
-                /// <inheritdoc />
+        /// <inheritdoc />
         public async Task<PaginatedList<Training>> GetPaginatedAndFilteredWithDetailsAsync(
-            int pageNumber, int pageSize, string searchQuery, string ratingFilter, string categoryFilter)
+        int pageNumber, int pageSize, string searchQuery, int? categoryId, int? rating)
         {
             var query = GetQueryWithDetails();
 
-            // Apply filters at the database level
+            // Apply search query filter
             if (!string.IsNullOrEmpty(searchQuery))
             {
                 query = query.Where(t => t.Title.Contains(searchQuery));
             }
 
-            if (!string.IsNullOrEmpty(ratingFilter) && int.TryParse(ratingFilter, out var minRating))
+            // Apply category filter using the ID
+            if (categoryId.HasValue)
             {
-                query = query.Where(t => t.Ratings!.Any() && t.Ratings!.Average(r => r.Rating) >= minRating);
+                query = query.Where(t => t.TrainingCategoryId == categoryId.Value);
             }
 
-            if (!string.IsNullOrEmpty(categoryFilter))
+            // Apply rating filter by calculating the average from the navigation property
+            if (rating.HasValue)
             {
-                query = query.Where(t => t.TrainingCategory != null && t.TrainingCategory.Name == categoryFilter);
+                query = query.Where(t => t.Ratings!.Any() && t.Ratings!.Average(r => r.Rating) >= rating.Value);
             }
 
             return await PaginatedList<Training>.CreateAsync(query, pageNumber, pageSize);
-        }
-
-        /// <inheritdoc />
-        public async Task<List<Training>> GetAllWithDetailsAsync()
-        {
-            return await GetQueryWithDetails().ToListAsync();
         }
 
         /// <inheritdoc />

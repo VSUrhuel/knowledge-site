@@ -1,4 +1,5 @@
 ﻿using Lurnyx.Data.Models;
+using Lurnyx.Resources.Constants;
 using Lurnyx.Services.ServiceModels;
 
 namespace Lurnyx.Services.Interfaces
@@ -33,8 +34,10 @@ namespace Lurnyx.Services.Interfaces
         /// </summary>
         /// <param name="pageNumber">The current page number.</param>
         /// <param name="pageSize">The number of items per page.</param>
+        /// <param name="searchQuery">The search query to filter users.</param>
+        /// <param name="roleFilter">The role to filter users by.</param>
         /// <returns>A paginated list of <see cref="UserViewModel"/>.</returns>
-        Task<PaginatedList<UserViewModel>> GetPaginatedUsersAsync(int pageNumber, int pageSize);
+        Task<PaginatedList<UserViewModel>> GetPaginatedUsersAsync(int pageNumber, int pageSize, string searchQuery, Enums.UserRole roleFilter);
 
         /// <summary>
         /// Retrieves a single user by their unique identifier.
@@ -42,13 +45,6 @@ namespace Lurnyx.Services.Interfaces
         /// <param name="id">The ID of the user to retrieve.</param>
         /// <returns>A <see cref="UserViewModel"/> representing the user.</returns>
         Task<UserViewModel> GetUserByIdAsync(int id);
-
-        /// <summary>
-        /// Retrieves a single user by their email address.
-        /// </summary>
-        /// <param name="email">The email of the user to retrieve.</param>
-        /// <returns>A <see cref="UserViewModel"/> representing the user, or null if not found.</returns>
-        Task<UserViewModel> GetUserByEmailAsync(string email);
 
         /// <summary>
         /// Updates an existing user's profile information.
@@ -86,12 +82,7 @@ namespace Lurnyx.Services.Interfaces
         /// Updates the details of the currently logged-in user.
         /// </summary>
         /// <param name="model">The view model containing the updated user data.</param>
-        Task<User> UpdateUserDetailsAsync(UserViewModel model);
-
-        /// <summary>
-        /// Updates the profile photo of the currently logged-in user.
-        /// </summary>
-        /// <param name="model">The view model containing the new profile photo data.</param
-        Task<User> UpdateUserProfilePhotoAsync(UserViewModel model);
+        /// <returns>The updated <see cref="User"/> object.</returns>
+        Task<User> UpdateCurrentUserProfileAsync(UserViewModel model);
     }
 }

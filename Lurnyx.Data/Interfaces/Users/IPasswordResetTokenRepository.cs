@@ -9,7 +9,7 @@ namespace Lurnyx.Data.Interfaces.Users
         /// <summary>
         /// Retrieves a password reset token by its token string.
         /// </summary>
-        /// <param name="token">The token string to search for.</param>
+        /// <param name="token">The token string.</param>
         /// <returns>The token entity if found and valid; otherwise, null.</returns>
         Task<PasswordResetToken?> GetByTokenAsync(string token);
     }

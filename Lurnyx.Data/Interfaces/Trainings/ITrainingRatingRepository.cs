@@ -2,7 +2,7 @@ using Lurnyx.Data.Models;
 
 namespace Lurnyx.Data.Interfaces.Trainings
 {
-     /// <summary>
+    /// <summary>
     /// Defines the contract for the training rating repository.
     /// Inherits common CRUD operations and adds specific methods for TrainingRating.
     /// </summary>
@@ -22,15 +22,24 @@ namespace Lurnyx.Data.Interfaces.Trainings
             int pageNumber, int pageSize, string searchQuery, string ratingFilter, string categoryFilter, int currentUserId);
 
         /// <summary>
-        /// Gets all non-deleted training ratings with their associated details eagerly loaded.
-        /// </summary>
-        Task<List<TrainingRating>> GetAllWithDetailsAsync();
-
-        /// <summary>
         /// Gets a single training rating by its ID with its associated details eagerly loaded.
         /// </summary>
         /// <param name="id">The ID of the training rating.</param>
+        /// <returns>The training rating with its details.</returns>
         Task<TrainingRating> GetByIdWithDetailsAsync(int id);
+
+        /// <summary>
+        /// Finds a training rating by its user ID and training ID.
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="trainingId"></param>
+        Task<TrainingRating> FindByUserAndTrainingAsync(int userId, int trainingId);
         
+        /// <summary>
+        /// Gets all ratings for a specific training.
+        /// </summary>
+        /// <param name="trainingId">The ID of the training.</param>
+        /// <returns>A list of ratings for the specified training.</returns>
+        Task<List<TrainingRating>> GetAllByTrainingIdAsync(int trainingId);
     }
 }   

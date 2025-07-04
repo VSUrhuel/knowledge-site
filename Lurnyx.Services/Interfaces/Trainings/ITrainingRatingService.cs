@@ -8,6 +8,11 @@ namespace Lurnyx.Services.Interfaces
     /// </summary>
     public interface ITrainingRatingService
     {
+
+        /// <summary>
+        /// Creates a new training rating.or update an existing rating
+        /// </summary>
+        Task SubmitRatingAsync(int trainingId, int rating, string comment);
        
         /// <summary>
         /// Retrieves a paginated list of all training ratings with ther details.
@@ -29,10 +34,11 @@ namespace Lurnyx.Services.Interfaces
         Task<TrainingRatingViewModel> GetTrainingRatingByIdAsync(int id);
 
         /// <summary>
-        /// Retrieves a list of all training ratings with their details.
+        /// Retrieves a summary of ratings for a specific training, including the average, count, and the current user's rating.
         /// </summary>
-        /// <returns>A list of <see cref="TrainingRatingViewModel"/>.</returns>
-        Task<List<TrainingRatingViewModel>> GetAllTrainingRatingsAsync();
+        /// <param name="trainingId">The ID of the training.</param>
+        /// <returns>A view model containing the rating summary.</returns>
+        Task<TrainingRatingSummaryViewModel> GetRatingSummaryForTrainingAsync(int trainingId);
 
         /// <summary>
         /// Updates an existing training rating.
@@ -45,11 +51,5 @@ namespace Lurnyx.Services.Interfaces
         /// </summary>
         /// <param name="id">The ID of the training rating to delete.</param>
         Task DeleteTrainingRatingAsync(int id);
-
-        /// <summary>
-        /// Creates a new training rating.or update an existing rating
-        /// </summary>
-        Task SubmitRatingAsync(int trainingId, int rating, string comment);
-
     }
 }

@@ -52,16 +52,10 @@ namespace Lurnyx.Data.Repositories
 
             if (currentUserId > 0)
             {
-                query = query.Where(tr => tr.UpdatedBy == currentUserId);
+                query = query.Where(tr => tr.CreatedBy == currentUserId);
             }
 
             return await PaginatedList<TrainingRating>.CreateAsync(query, pageNumber, pageSize);
-        }
-
-        /// <inheritdoc />
-        public async Task<List<TrainingRating>> GetAllWithDetailsAsync()
-        {
-            return await this.GetQueryWithDetails().ToListAsync();
         }
 
         /// <inheritdoc />
@@ -70,6 +64,21 @@ namespace Lurnyx.Data.Repositories
             var trainingRating = await GetQueryWithDetails()
                                             .FirstOrDefaultAsync(tr => tr.Id == id);
             return trainingRating ?? throw new InvalidOperationException(Resources.Messages.Errors.RatingDoesNotExist);
+        }
+
+        /// <inheritdoc />
+        public async Task<TrainingRating> FindByUserAndTrainingAsync(int userId, int trainingId)
+        {
+            return await this.GetDbSet<TrainingRating>()
+                                .FirstOrDefaultAsync(tr => tr.CreatedBy == userId && tr.TrainingId == trainingId && tr.DeletedAt == null) ?? new TrainingRating();
+        }
+
+        /// <inheritdoc />
+        public async Task<List<TrainingRating>> GetAllByTrainingIdAsync(int trainingId)
+        {
+            return await this.GetDbSet<TrainingRating>()
+                                .Where(r => r.TrainingId == trainingId && r.DeletedAt == null)
+                                .ToListAsync();
         }
     }
 }
