@@ -13,11 +13,11 @@
     function addResource(type) {
         const container = document.getElementById('resourceUploadContainer');
         const index = resourceIndex++;
-        const fileInputId = `ResourceMaterials_${index}__File`;
+        const fileInputId = `NewResources_${index}__File`;
         const errorSpanId = `error_span_${index}`;
 
         let acceptTypes = "";
-        let maxSizeMB = 10; // Default max size for all files
+        let maxSizeMB = 10; 
         let isUrl = type.toUpperCase() === 'URL';
 
         if (!isUrl) {
@@ -30,7 +30,6 @@
                     break;
                 case 'PNG':
                     acceptTypes = ".png,image/png";
-                    // MODIFIED: Removed the line that set maxSizeMB to 2 for PNGs.
                     break;
                 case 'MP4':
                     acceptTypes = ".mp4,video/mp4";
@@ -38,15 +37,23 @@
             }
         }
 
+        // Generate name field only for URLs, not for files
+        const nameFieldHtml = isUrl 
+            ? `<div>
+                   <label for="NewResources_${index}__Name" class="block text-sm font-medium text-gray-700 mb-1">Resource Name</label>
+                   <input type="text" name="NewResources[${index}].Name" id="NewResources_${index}__Name" class="block w-full rounded-md bg-white py-2 px-3 text-sm text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20" placeholder="e.g., Intro to C Programming">
+               </div>` 
+            : '';
+
         // Conditionally generate either a file input or a URL input.
         const fileOrUrlInputHtml = isUrl
             ? `<div>
-                   <label for="ResourceMaterials_${index}__FileAccessUrl" class="block text-sm font-medium text-gray-700 mb-1">Video URL</label>
-                   <input type="url" name="ResourceMaterials[${index}].FileAccessUrl" id="ResourceMaterials_${index}__FileAccessUrl" class="block w-full rounded-md bg-white py-2 px-3 text-sm text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20" placeholder="Paste video link here (e.g., YouTube)">
+                   <label for="NewResources_${index}__Url" class="block text-sm font-medium text-gray-700 mb-1">Video URL</label>
+                   <input type="url" name="NewResources[${index}].Url" id="NewResources_${index}__Url" class="block w-full rounded-md bg-white py-2 px-3 text-sm text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20" placeholder="Paste video link here (e.g., YouTube)">
                </div>`
             : `<div>
                    <label for="${fileInputId}" class="block text-sm font-medium text-gray-700 mb-1">File (Max ${maxSizeMB}MB)</label>
-                   <input type="file" name="ResourceMaterials[${index}].File" id="${fileInputId}" accept="${acceptTypes}"
+                   <input type="file" name="NewResources[${index}].File" id="${fileInputId}" accept="${acceptTypes}"
                           onchange="validateResourceFile(this, ${maxSizeMB}, '${errorSpanId}')" 
                           class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                    <span id="${errorSpanId}" class="text-red-600 text-xs mt-1 hidden"></span>
@@ -61,16 +68,11 @@
                     </button>
                 </div>
                 
-                <input type="hidden" name="ResourceMaterials[${index}].FileType" value="${type}" />
-                
                 <div class="space-y-4">
+                    ${nameFieldHtml}
                     <div>
-                        <label for="ResourceMaterials_${index}__Name" class="block text-sm font-medium text-gray-700 mb-1">Resource Name</label>
-                        <input type="text" name="ResourceMaterials[${index}].Name" id="ResourceMaterials_${index}__Name" class="block w-full rounded-md bg-white py-2 px-3 text-sm text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20" placeholder="e.g., Intro to C">
-                    </div>
-                    <div>
-                        <label for="ResourceMaterials_${index}__Metadata" class="block text-sm font-medium text-gray-700 mb-1">Metadata</label>
-                        <input type="text" name="ResourceMaterials_${index}__Metadata" id="ResourceMaterials_${index}__Metadata" class="block w-full rounded-md bg-white py-2 px-3 text-sm text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20" placeholder="e.g., 15 pg, 10:32 mins">
+                        <label for="NewResources_${index}__Metadata" class="block text-sm font-medium text-gray-700 mb-1">Metadata (Optional)</label>
+                        <input type="text" name="NewResources[${index}].Metadata" id="NewResources_${index}__Metadata" class="block w-full rounded-md bg-white py-2 px-3 text-sm text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20" placeholder="e.g., 1 slide, 2 pages, 01:10:32">
                     </div>
                     ${fileOrUrlInputHtml}
                 </div>

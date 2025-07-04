@@ -221,7 +221,7 @@ namespace Lurnyx.WebApp.Controllers
                 _logger.LogError(ex, "Error loading rating for ID {RatingId}", id);
                 TempData["ToastError"] = "An unexpected error occurred while loading the rating.";
                 return RedirectToAction("Ratings");
-            }
+            }  
         }
 
         [HttpPost]

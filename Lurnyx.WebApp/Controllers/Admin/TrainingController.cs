@@ -155,11 +155,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             {
                 await _trainingService.UpdateTrainingAsync(model);
                 TempData["ToastSuccess"] = "Training updated successfully.";
-                return RedirectToAction(nameof(Index));
-            }
-            catch (InvalidDataException ex)
-            {
-                TempData["ToastError"] = ex.Message;
+                return RedirectToAction(nameof(Details), new { id = model.Id });
             }
             catch (KeyNotFoundException)
             {
@@ -169,11 +165,11 @@ namespace Lurnyx.WebApp.Controllers.Admin
             {
                 _logger.LogError(ex, "Error updating training. ID: {TrainingId}", model.Id);
                 TempData["ToastError"] = "An unexpected error occurred while updating the training.";
-            }
 
-            var errorVm = await _trainingService.GetCreateViewModelAsync();
-            model.CategoryList = errorVm.CategoryList;
-            return View(model);
+                var errorVm = await _trainingService.GetCreateViewModelAsync();
+                model.CategoryList = errorVm.CategoryList;
+                return View(model);
+            }
         }
         #endregion
 
