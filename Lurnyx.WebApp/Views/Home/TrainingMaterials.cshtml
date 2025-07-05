@@ -4,7 +4,7 @@
     ViewData["Title"] = "Lurnyx Training Materials";
 
     // Get the previous page URL from the referrer header
-    string previousPageUrl = Context.Request.Headers["Referer"].ToString();
+    string previousPageUrl = Context.Request.Headers["Referrer"].ToString();
     string defaultBackUrl = Url.Action("Training", "Home");
 
     // Check if the referrer contains "Training" (case insensitive)

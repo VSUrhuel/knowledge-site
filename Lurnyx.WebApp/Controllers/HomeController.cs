@@ -4,6 +4,7 @@ using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Authentication;
+using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Models.UserViewModel;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
@@ -145,17 +146,44 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                int.TryParse(ratingFilter, out var rating);
-                int.TryParse(categoryFilter, out var category);
-                var ratingValue = string.IsNullOrEmpty(ratingFilter) ? (int?)null : rating;
-                var categoryValue = string.IsNullOrEmpty(categoryFilter) ? (int?)null : category;
+                // 1. Fetch all categories to populate the filter dropdown and to find the ID of the selected category.
+                var createViewModel = await _trainingService.GetCreateViewModelAsync();
+                var allCategories = createViewModel.CategoryList;
 
-                var model = await _trainingService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize, searchQuery, categoryValue, ratingValue);
+                // 2. Determine the integer ID for the selected category name (string).
+                // The repository expects an ID, but the form submits a name.
+                int? categoryId = null;
+                if (!string.IsNullOrEmpty(categoryFilter))
+                {
+                    var selectedCategory = allCategories.FirstOrDefault(c => c.Name.Equals(categoryFilter, StringComparison.OrdinalIgnoreCase));
+                    if (selectedCategory != null)
+                    {
+                        categoryId = selectedCategory.Id;
+                    }
+                }
+
+                // 3. Parse the rating filter value.
+                int.TryParse(ratingFilter, out var rating);
+                var ratingValue = string.IsNullOrEmpty(ratingFilter) ? (int?)null : rating;
+
+                // 4. Fetch the paginated list of trainings from the service using the resolved filters.
+                var paginatedTrainings = await _trainingService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize, searchQuery, categoryId, ratingValue);
+
+                // 5. Construct the final view model that the view expects (@model PaginationTrainingsViewModel).
+                var model = new PaginationTrainingsViewModel
+                {
+                    Trainings = paginatedTrainings,
+                    AllCategories = allCategories,
+                    CurrentSearchQuery = searchQuery,
+                    CurrentRatingFilter = ratingFilter,
+                    CurrentCategoryFilter = categoryFilter 
+                };
+
                 return View(model);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error fetching trainings for Browse.");
+                _logger.LogError(ex, "Error fetching trainings for Browse action.");
                 TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
                 return RedirectToAction(nameof(Dashboard));
             }
@@ -197,8 +225,23 @@ namespace Lurnyx.WebApp.Controllers
         {
             try
             {
-                // FIX: Replaced non-existent _homeService with the correct _trainingRatingService
-                var model = await _trainingRatingService.GetPaginatedAndFilteredWithDetailsAsync(page, Const.HorziontalCardPageSize, searchQuery, ratingFilter, categoryFilter);
+                // 1. Fetch the paginated list of ratings for the current user.
+                var paginatedRatings = await _trainingRatingService.GetPaginatedAndFilteredWithDetailsAsync(page, Const.HorizontalCardPageSize, searchQuery, ratingFilter, categoryFilter);
+
+                // 2. Fetch all categories to populate the filter dropdown.
+                var createViewModel = await _trainingService.GetCreateViewModelAsync();
+                var allCategories = createViewModel.CategoryList;
+
+                // 3. Construct the final view model that the Ratings view expects.
+                var model = new PaginationTrainingRatingsViewModel
+                {
+                    TrainingRatings = paginatedRatings,
+                    AllCategories = allCategories,
+                    CurrentSearchQuery = searchQuery,
+                    CurrentRatingFilter = ratingFilter,
+                    CurrentCategoryFilter = categoryFilter
+                };
+
                 return View(model);
             }
             catch (Exception ex)
@@ -231,33 +274,44 @@ namespace Lurnyx.WebApp.Controllers
             try
             {
                 await _trainingRatingService.UpdateTrainingRatingAsync(model);
-                TempData["ToastSuccess"] = "Rating updated succesfully.";
+                TempData["ToastSuccess"] = "Rating updated successfully.";
                 return RedirectToAction("Ratings");
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, $"Error updating rating of {model.Training.Title}!");
-                TempData["ToastError"] = "An unexpected error occured while updating rating.";
+                TempData["ToastError"] = "An unexpected error occurred while updating rating.";
                 return RedirectToAction("EditRatings", new { id = model.Id });
             }
         }
 
 
         [HttpPost]
-        public async Task<IActionResult> SubmitRatingAsync(int trainingId = 0, int ratingValue = 0, string comment = "")
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SubmitRating(int trainingId, int ratingValue, string comment)
         {
             try
             {
+                if (trainingId <= 0)
+                {
+                    TempData["ToastError"] = "Could not submit rating for an invalid training.";
+                    return RedirectToAction(nameof(BrowseTrainings));
+                }
+
                 await _trainingRatingService.SubmitRatingAsync(trainingId, ratingValue, comment);
-                TempData["ToastSucess"] = "Rating submitted succesfully.";
-                return RedirectToAction("Training", new { id = trainingId });
+                TempData["ToastSuccess"] = "Rating submitted successfully.";
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error submitting the rating");
+                _logger.LogError(ex, "Error submitting the rating for Training ID {TrainingId}", trainingId);
                 TempData["ToastError"] = "An unexpected error occurred while submitting the rating.";
-                return RedirectToAction("Training");
             }
+            
+            return RedirectToAction("Training", new { id = trainingId });
         }
 
         public async Task<IActionResult> UserProfile()

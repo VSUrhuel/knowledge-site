@@ -145,16 +145,20 @@ namespace Lurnyx.Services.Services
         {
             EnsureUserIsAuthenticated();
 
-            // Fetching by ID is more direct than GetByIdWithDetailsAsync if not all details are needed for the update.
             var trainingRating = await _repository.GetByIdAsync(model.Id);
 
-            // Only allow a user to update their own rating
+            if (trainingRating == null)
+            {
+                throw new KeyNotFoundException(Resources.Messages.Errors.RatingDoesNotExist);
+            }
+
             if (trainingRating.CreatedBy != _currentUserId)
             {
                 throw new UnauthorizedAccessException("You can only update your own ratings.");
             }
 
-            _mapper.Map(model, trainingRating);
+            trainingRating.Rating = model.Rating;
+            trainingRating.Comments = model.Comments;
 
             _repository.Update(trainingRating, _currentUserId);
             await _unitOfWork.SaveChangesAsync();

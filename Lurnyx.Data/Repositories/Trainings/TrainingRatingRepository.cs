@@ -67,10 +67,10 @@ namespace Lurnyx.Data.Repositories
         }
 
         /// <inheritdoc />
-        public async Task<TrainingRating> FindByUserAndTrainingAsync(int userId, int trainingId)
+        public async Task<TrainingRating?> FindByUserAndTrainingAsync(int userId, int trainingId)
         {
             return await this.GetDbSet<TrainingRating>()
-                                .FirstOrDefaultAsync(tr => tr.CreatedBy == userId && tr.TrainingId == trainingId && tr.DeletedAt == null) ?? new TrainingRating();
+                                .FirstOrDefaultAsync(tr => tr.CreatedBy == userId && tr.TrainingId == trainingId && tr.DeletedAt == null);
         }
 
         /// <inheritdoc />
