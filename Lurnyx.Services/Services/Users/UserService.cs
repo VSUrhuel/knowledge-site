@@ -251,6 +251,30 @@ namespace Lurnyx.Services.Services
 
             return userToUpdate;
         }
+        
+        /// <inheritdoc />
+        public async Task<bool> ChangePasswordAsync(string currentPassword, string newPassword)
+        {
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
+
+            var user = await _repository.GetByIdAsync(currentUserId);
+            if (user == null)
+            {
+                return false;
+            }
+
+            if (!PasswordManager.VerifyPassword(currentPassword, user.Password))
+            {
+                return false;
+            }
+
+            user.Password = PasswordManager.HashPassword(newPassword);
+            _repository.Update(user, currentUserId);
+            await _unitOfWork.SaveChangesAsync();
+
+            return true;
+        }
 
         #endregion
 
@@ -264,7 +288,7 @@ namespace Lurnyx.Services.Services
             var userToDelete = await _repository.GetByIdAsync(id);
             if (userToDelete == null)
             {
-                throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist); 
+                throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist);
             }
 
             var imageUrlToDelete = userToDelete.ProfileImageUrl;

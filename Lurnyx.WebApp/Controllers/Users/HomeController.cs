@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Lurnyx.Data.Models;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
@@ -42,13 +41,6 @@ namespace Lurnyx.WebApp.Controllers
             _userService = userService ?? throw new ArgumentNullException(nameof(userService));
             _trainingRatingService = trainingRatingService ?? throw new ArgumentNullException(nameof(trainingRatingService));
             _signInManager = signInManager ?? throw new ArgumentNullException(nameof(signInManager)); 
-        }
-
-        // Public landing page (future use)
-        [AllowAnonymous]
-        public IActionResult Index()
-        {
-            return View();
         }
 
         // Dashboard page with mock data. No database connection yet.
@@ -312,95 +304,6 @@ namespace Lurnyx.WebApp.Controllers
             }
             
             return RedirectToAction("Training", new { id = trainingId });
-        }
-
-        public async Task<IActionResult> UserProfile()
-        {
-            try
-            {
-                var user = await _userService.GetCurrentUserDetailsAsync();
-                return View(user);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error loading user profile.");
-                TempData["ToastError"] = "An unexpected error occurred while loading the user profile.";
-                return RedirectToAction(nameof(Dashboard));
-            }
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> EditProfileInfo()
-        {
-            try
-            {
-                var user = await _userService.GetCurrentUserDetailsAsync();
-                return View(user);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error updating user profile.");
-                TempData["ToastError"] = "An unexpected error occurred while updating the profile.";
-                return RedirectToAction(nameof(UserProfile));
-            }
-        }
-
-
-        [HttpPost]
-        public async Task<IActionResult> EditProfileInfo(UserViewModel userViewModel)
-        {
-            try
-            {
-                User updatedUser = await _userService.UpdateCurrentUserProfileAsync(userViewModel);
-                await _signInManager.RefreshSignInAsync(updatedUser);
-                TempData["ToastSuccess"] = "Profile updated successfully.";
-                return RedirectToAction(nameof(UserProfile));
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error updating user profile.");
-                TempData["ToastError"] = "An unexpected error occurred while updating the profile.";
-                return RedirectToAction(nameof(UserProfile));
-            }
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> ChangePhoto()
-        {
-            try
-            {
-                var user = await _userService.GetCurrentUserDetailsAsync();
-                return View(user);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error loading change photo page.");
-                TempData["ToastError"] = "An unexpected error occurred while loading the change photo page.";
-                return RedirectToAction(nameof(UserProfile));
-            }
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> ChangePhoto(UserViewModel model)
-        {
-            try
-            {
-                User updatedUser = await _userService.UpdateCurrentUserProfileAsync(model);
-                await _signInManager.RefreshSignInAsync(updatedUser);
-                TempData["ToastSuccess"] = "Profile photo updated successfully.";
-                return RedirectToAction(nameof(UserProfile));
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error changing profile photo.");
-                TempData["ToastError"] = "An unexpected error occurred while changing the profile photo.";
-                return RedirectToAction(nameof(ChangePhoto));
-            }
-        }
-
-        public IActionResult ChangePassword()
-        {
-            return View();
         }
     }
 }

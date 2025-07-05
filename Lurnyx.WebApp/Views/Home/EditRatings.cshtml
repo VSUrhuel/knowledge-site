@@ -19,7 +19,7 @@
     <div class="container mx-auto mt-6 px-4 sm:px-6 pb-12 space-y-6 sm:space-y-8 dark:text-gray-100">
         <!-- Breadcrumb -->
         <div class="h-16 border-b border-gray-300 dark:border-white/20 flex items-center text-base font-normal text-lg">
-            <a asp-controller="Home" asp-action="Ratings"
+            <a asp-controller="UserProfile" asp-action="Ratings"
                 class="text-gray-500 dark:text-gray-400 flex items-center space-x-2 hover:text-teal-300 dark:hover:text-[#1DE6D0] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 rounded">
                 <span>My Ratings</span>
             </a>
@@ -35,7 +35,7 @@
         </div>
 
         <!-- Form for Editing Rating -->
-        <form asp-action="EditRatings" asp-controller="Home" method="post"
+        <form asp-action="EditRatings" asp-controller="UserProfile" method="post"
             class="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8">
             <input type="hidden" asp-for="Id" />
             <input type="hidden" asp-for="TrainingId" />
@@ -138,7 +138,7 @@
 
             <!-- Action Buttons -->
             <div class="flex flex-col sm:flex-row justify-end gap-3 sm:gap-4 mt-6 sm:mt-8 lg:col-span-5">
-                <a asp-controller="Home" asp-action="Ratings"
+                <a asp-controller="UserProfile" asp-action="Ratings"
                     class="px-4 sm:px-6 py-2 sm:py-3 border border-gray-300 dark:border-white/20 rounded-lg text-gray-700 dark:text-white text-sm sm:text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                         aria-hidden="true">
