@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
@@ -90,11 +90,11 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 ViewData["TrainingCategories"] = await _trainingService.GetTrainingCategoriesAsSelectListAsync(categoryId);
                 ViewData["Ratings"] = new SelectList(
                     new[] {
-                        new { Value = 1, Text = "1 Star & Up" },
-                        new { Value = 2, Text = "2 Stars & Up" },
-                        new { Value = 3, Text = "3 Stars & Up" },
-                        new { Value = 4, Text = "4 Stars & Up" },
-                        new { Value = 5, Text = "5 Stars" },
+                        new { Value = 1, Text = "1+ Star Rating" },
+                        new { Value = 2, Text = "2+ Stars Rating" },
+                        new { Value = 3, Text = "3+ Stars Rating" },
+                        new { Value = 4, Text = "4+ Stars Rating" },
+                        new { Value = 5, Text = "5+ Stars Rating" }
                     }, "Value", "Text", rating);
                 
                 ViewData["CurrentSearch"] = searchQuery;
