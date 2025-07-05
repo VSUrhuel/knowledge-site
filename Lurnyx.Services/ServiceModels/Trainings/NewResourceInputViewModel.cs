@@ -13,14 +13,14 @@ namespace Lurnyx.Services.ServiceModels
         public string Name { get; set; }
         
         [AllowNull]
-        public IFormFile File { get; set; } = null;
+        public IFormFile File { get; set; }
 
         [Url]
         [AllowNull]
-        public string Url { get; set; } = "";
+        public string Url { get; set; }
 
         [StringLength(15)]
         [AllowNull]
-        public string Metadata { get; set; } = null;
+        public string Metadata { get; set; }
     }
 }

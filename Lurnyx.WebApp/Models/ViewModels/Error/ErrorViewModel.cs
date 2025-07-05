@@ -1,5 +1,3 @@
-using System;
-
 namespace Lurnyx.WebApp.Models
 {
     public class ErrorViewModel

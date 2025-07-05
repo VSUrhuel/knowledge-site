@@ -84,7 +84,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             try
             {
                 // Get the paginated list of topics based on the filter criteria
-                var paginatedTopics = await _topicService.GetPaginatedTopicsAsync(page, Const.HorziontalCardPageSize, searchQuery, trainingCategoryId, trainingId);
+                var paginatedTopics = await _topicService.GetPaginatedTopicsAsync(page, Const.HorizontalCardPageSize, searchQuery, trainingCategoryId, trainingId);
 
                 // Populate filter dropdowns
                 ViewData["TrainingCategories"] = await _trainingService.GetTrainingCategoriesAsSelectListAsync(trainingCategoryId);

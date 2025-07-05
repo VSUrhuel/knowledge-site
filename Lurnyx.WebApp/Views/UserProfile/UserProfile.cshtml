@@ -1,4 +1,3 @@
-<!-- Replace your current UserProfile.cshtml with this version -->
 @model Lurnyx.Services.ServiceModels.UserViewModel
 @{
     ViewData["Title"] = "User Profile";
@@ -40,7 +39,7 @@
                         </svg>
                         Profile Information
                     </h2>
-                    <a asp-controller="Home" asp-action="EditProfileInfo"
+                    <a asp-controller="UserProfile" asp-action="EditProfileInfo"
                        class="flex items-center bg-[#1F7A8C] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#166575] cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 dark:focus:ring-offset-gray-800">
                         <img src="~/img/edit-button.svg" class="w-4 h-4 mr-2" alt="Edit icon" />
                         Edit
@@ -105,7 +104,7 @@
                         <span class="text-sm text-gray-500 dark:text-black">No Image</span>
                     }
                 </div>
-                <a asp-controller="Home" asp-action="ChangePhoto"
+                <a asp-controller="UserProfile" asp-action="ChangePhoto"
                    class="flex items-center bg-[#1F7A8C] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#166575] mb-2 cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 dark:focus:ring-offset-gray-800">
                     <img src="~/img/change-photo-button.svg" class="w-4 h-4 mr-2" alt="Change photo icon" />
                     Change Photo
@@ -122,7 +121,7 @@
                         </svg>
                         Password
                     </h2>
-                    <a asp-controller="Home" asp-action="ChangePassword"
+                    <a asp-controller="UserProfile" asp-action="ChangePassword"
                        class="flex items-center bg-[#1F7A8C] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#166575] cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 dark:focus:ring-offset-gray-800">
                         <img src="~/img/edit-button.svg" class="w-4 h-4 mr-2" alt="Edit icon" />
                         Change Password
@@ -134,12 +133,6 @@
                         <div class="w-full mt-1 p-3 border border-gray-200 rounded-md bg-gray-50 text-base text-black dark:text-white dark:bg-gray-800/10 dark:border-white/30 transition-colors duration-200 flex items-center gap-2">
                             <span>************</span>
                         </div>
-                        <p class="text-xs text-gray-500 dark:text-gray-300 mt-1 flex items-center gap-1">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            Last changed 3 months ago
-                        </p>
                     </div>
                 </div>
             </div>

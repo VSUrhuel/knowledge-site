@@ -1,7 +1,5 @@
-using Lurnyx.Data.Models;
 using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
-using System.Diagnostics.CodeAnalysis;
 using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.Services.ServiceModels
@@ -40,6 +38,11 @@ namespace Lurnyx.Services.ServiceModels
 
         [Display(Name = "Rating Count")]
         [Range(0, int.MaxValue, ErrorMessage = "Rating count cannot be a negative number.")]
+        public int RatingCount { get; set; } = 0;
+
+        [Display(Name = "Average Rating")]
+        [Range(0.0, 5.0, ErrorMessage = "Average rating must be between 0.0 and 5.0.")]
+        public double AverageRating { get; set; } = 0.0;
 
         public string Author { get; set; } = string.Empty;
 
@@ -50,18 +53,11 @@ namespace Lurnyx.Services.ServiceModels
         [Display(Name = "Created At")]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-
         [Display(Name = "Updated By")]
         [Range(1, int.MaxValue, ErrorMessage = "Updated By must be a valid user ID.")]
         public int? UpdatedBy { get; set; }
         [Display(Name = "Updated At")]
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
-
-        public int RatingCount { get; set; } = 0;
-
-        [Display(Name = "Average Rating")]
-        [Range(0.0, 5.0, ErrorMessage = "Average rating must be between 0.0 and 5.0.")]
-        public double AverageRating { get; set; } = 0.0;
 
         // Foreign Key & Navigation Properties
         [Display(Name = "Training Category")]

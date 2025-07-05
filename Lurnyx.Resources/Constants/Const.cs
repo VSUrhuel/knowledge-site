@@ -28,7 +28,7 @@
         /// <summary>
         /// Number of cards per page for wide card
         /// </summary>
-        public const int HorziontalCardPageSize = 4;
+        public const int HorizontalCardPageSize = 4;
 
         /// <summary>
         /// Number of cards per page for standard card size
