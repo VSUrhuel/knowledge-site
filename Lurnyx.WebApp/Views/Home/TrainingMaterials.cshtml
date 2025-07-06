@@ -162,27 +162,13 @@
                                 <div class="flex justify-between items-start">
                                     <div class="flex items-center gap-4">
                                         @{
-                                            var icon = resource.FileType switch
-                                            {
-                                                "PDF" => "pdf-icon.svg",
-                                                "PPPT" or "PPTX" => "ppt-icon.svg",
-                                                "MP4" => "video-icon.svg",
-                                                "JPG" or "PNG" or "WEBP" => "png-icons.svg",
-                                                _ => "other-files-icon.svg"
-                                            };
+                                            var icon = @GetIconForFileType(@resource.FileType);
                                         }
                                         <img src="~/img/trainingmaterials_img/@icon" alt="@resource.FileType" class="h-10 w-10" />
                                         <div>
                                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white">@resource.Name</h3>
                                             <p class="text-gray-600 dark:text-gray-400">
-                                                @if (resource.FileType != "external")
-                                                {
-                                                    <span>@((resource.FileSize / 1024f / 1024f).ToString("0.0")) MB</span>
-                                                }
-                                                else
-                                                {
-                                                    <span>@resource.FileType.ToUpper()</span>
-                                                }
+                                               @FormatFileSize(resource.FileSize)
                                             </p>
                                         </div>
                                     </div>
@@ -193,16 +179,17 @@
                                 </div>
 
                                 <div class="flex gap-3 mt-4">
-                                    <button onclick="window.open('@resource.FileAccessUrl', '_blank')"
-                                            class="flex-1 bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 px-4 hover:bg-[#2FA3BA] dark:hover:bg-[#A0C4E0] transition-colors">
+                                    <a  href="@resource.FileAccessUrl" target="_blank"
+                                            class="flex-1 bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 px-auto mx-auto hover:bg-[#2FA3BA] dark:hover:bg-[#A0C4E0] transition-colors text-center">
                                         View
-                                    </button>
+                                    </a>
                                     @if (resource.FileType != "URL")
                                     {
-                                        <button onclick="downloadResource('@resource.Id')"
-                                                class="flex-1 border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+                                        <a  href="@resource.FileAccessUrl" download="@resource.Name"
+                                        title="Download"
+                                                class="flex-1 border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors text-center">
                                             Download
-                                        </button>
+                                        </a>
                                     }
                                 </div>
                             </div>
@@ -231,25 +218,31 @@
 </div>
 
 @section scripts {
-    <script>
-        function downloadResource(resourceId) {
-            // In a real implementation, this would trigger a download
-            console.log(`Downloading resource ${resourceId}`);
-            alert('Download functionality would be implemented here');
-        }
-
-        // Add click handlers for static UI buttons
-        document.querySelectorAll('.border button').forEach(button => {
-            button.addEventListener('click', function() {
-                if (this.textContent.includes('View') || this.textContent.includes('Watch')) {
-                    alert('This would open the resource for viewing');
-                } else if (this.textContent.includes('Download')) {
-                    alert('This would initiate a download');
-                }
-            });
-        });
-    </script>
+  
 }
+
+
+@functions {
+    private string FormatFileSize(long bytes)
+    {
+        if (bytes == 0) return "0 Bytes";
+        var i = (int)Math.Floor(Math.Log(bytes) / Math.Log(1024));
+        return string.Concat(Math.Round(bytes / Math.Pow(1024, i), 2), " ", new[] { "Bytes", "KB", "MB", "GB", "TB" }[i]);
+    }
+
+    private string GetIconForFileType(string fileType)
+    {
+        return fileType?.ToUpper() switch
+        {
+             "PDF" => "pdf-icon.svg",
+            "PPPT" or "PPTX" => "ppt-icon.svg",
+            "MP4" => "video-icon.svg",
+            "JPG" or "PNG" or "WEBP" => "png-icons.svg",
+            _ => "link-icon.svg"
+        };
+    }
+}
+
 
 
 

@@ -62,30 +62,26 @@
     </div>
 
     <!-- Info Sections -->
-    <div class="space-y-4">
-        <!-- Category ID -->
-        <div class="bg-white/90 rounded-xl border border-[#bfdbf7] p-5 flex items-center gap-4">
-            <div class="w-8 h-8 border-2 border-gray-500 rounded-sm"></div>
-            <div>
-                <p class="text-xs text-black/70 font-medium uppercase">CATEGORY ID</p>
-                <p class="text-lg text-black/70 font-bold">CAT-@Model.Id.ToString("D3")</p>
-            </div>
-        </div>
-
-        <!-- Dates -->
-        <div class="bg-white/90 rounded-xl border border-[#bfdbf7] p-5 flex items-center gap-4">
+    <div class="flex gap-3 justify-between">
+        <!-- Created Date -->
+        <div class="bg-white/90 w-full rounded-xl border border-[#bfdbf7] p-5 flex items-center gap-4">
             <div class="w-8 h-8 rounded-sm items-center flex justify-center">
                 <i class="fa-regular fa-calendar text-gray-500 text-3xl"></i>
             </div>
-            <div class="flex-1 grid grid-cols-2">
-                <div>
-                    <p class="text-xs text-black/70 font-medium uppercase">Created at:</p>
-                    <p class="text-lg text-black/70 font-bold">@Model.CreatedAt.ToString("MM/dd/yyyy")</p>
-                </div>
-                <div>
-                    <p class="text-xs text-black/70 font-medium uppercase">Modified at:</p>
-                    <p class="text-lg text-black/70 font-bold">@Model.UpdatedAt.ToString("MM/dd/yyyy")</p>
-                </div>
+            <div>
+                <p class="text-xs text-black/70 font-medium uppercase">Created at:</p>
+                <p class="text-lg text-black/70 font-bold">@Model.CreatedAt.ToString("MM/dd/yyyy")</p>
+            </div>
+        </div>
+
+        <!-- MOdifed Date -->
+        <div class="bg-white/90 w-full rounded-xl border border-[#bfdbf7] p-5 flex items-center gap-4">
+            <div class="w-8 h-8 rounded-sm items-center flex justify-center">
+                <i class="fa-regular fa-calendar text-gray-500 text-3xl"></i>
+            </div>
+            <div>              
+                <p class="text-xs text-black/70 font-medium uppercase">Modified at:</p>
+                <p class="text-lg text-black/70 font-bold">@Model.UpdatedAt.ToString("MM/dd/yyyy")</p>
             </div>
         </div>
     </div>

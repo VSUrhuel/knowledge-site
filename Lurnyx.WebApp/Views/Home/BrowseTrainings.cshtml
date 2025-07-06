@@ -35,12 +35,12 @@
 
             <!-- Filter by Ratings -->
             <div class="relative">
-                <select name="ratingFilter" class="h-12 px-4 pr-8 rounded-lg border border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
+                <select name="ratingFilter" class="h-11 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full shadow-sm bg-white text-gray-700 transition-all duration-200 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
                     <option value="">Filter by Ratings</option>
-                    <option value="5" selected="@(Model.CurrentRatingFilter == "5")">5 Stars</option>
-                    <option value="4" selected="@(Model.CurrentRatingFilter == "4")">4+ Stars</option>
-                    <option value="3" selected="@(Model.CurrentRatingFilter == "3")">3+ Stars</option>
-                    <option value="2" selected="@(Model.CurrentRatingFilter == "2")">2+ Stars</option>
+                    <option value="5" selected="@(Model.CurrentRatingFilter == "5")">5 Stars Rating</option>
+                    <option value="4" selected="@(Model.CurrentRatingFilter == "4")">4+ Stars Rating</option>
+                    <option value="3" selected="@(Model.CurrentRatingFilter == "3")">3+ Stars Rating</option>
+                    <option value="2" selected="@(Model.CurrentRatingFilter == "2")">2+ Stars Rating</option>
                 </select>
                 <div class="absolute right-3 top-3 pointer-events-none">
                     <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -51,7 +51,7 @@
 
             <!-- Filter by Categories -->
             <div class="relative">
-                <select name="categoryFilter" class="h-12 px-4 pr-8 rounded-lg border border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
+                <select name="categoryFilter" class="h-11 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full shadow-sm bg-white text-gray-700 transition-all duration-200 dark:border-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/50 dark:text-white">
                     <option value="">Filter by Categories</option>
                     @foreach (var category in Model.AllCategories)
                     {

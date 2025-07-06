@@ -9,7 +9,7 @@ namespace Lurnyx.Services.ServiceModels
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Title is required.")]
-        [StringLength(200, MinimumLength = 2, ErrorMessage = "Title must be between 2 and 200 characters.")]
+        [StringLength(100, MinimumLength = 2, ErrorMessage = "Title must be between 2 and 100 characters.")]
         public string Title { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Description is required.")]

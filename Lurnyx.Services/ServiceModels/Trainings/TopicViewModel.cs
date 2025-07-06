@@ -15,12 +15,12 @@ namespace Lurnyx.Services.ServiceModels
         public int Order { get; set; }
 
         [Display(Name = "Topic Title")]
-        [StringLength(200, MinimumLength = 2, ErrorMessage = "Title must be between 2 and 200 characters.")]
+        [StringLength(100, MinimumLength = 2, ErrorMessage = "Title must be between 2 and 100 characters.")]
         [Required(ErrorMessage = "Title is required.")]
         public string Title { get; set; } = string.Empty;
 
         [Display(Name = "Description")]
-        [StringLength(1000, MinimumLength = 10, ErrorMessage = "Description must be between 10 and 1000 characters.")]
+        [StringLength(500, MinimumLength = 10, ErrorMessage = "Description must be between 10 and 500 characters.")]
         [Required(ErrorMessage = "Description is required.")]
         public string Description { get; set; }
 
