@@ -32,6 +32,7 @@
                     <input asp-for="Title"
                         class="block w-full rounded-lg bg-white py-3 px-4 text-base text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20"
                         placeholder="Enter topic title">
+                    <p class="text-right text-xs text-gray-700"><span id="titleCharCount">0</span>/100</p>
                     <span asp-validation-for="Title" class="text-red-600 text-sm"></span>
                 </div>
 
@@ -41,7 +42,11 @@
                     <textarea asp-for="Description" rows="4"
                         class="block w-full rounded-lg bg-white py-3 px-4 text-base text-gray-900 placeholder:text-gray-400 border border-gray-300 focus:border-[#022B3A] focus:ring-2 focus:ring-[#022B3A]/20"
                         placeholder="Enter topic description"></textarea>
+                    <p class="text-right text-xs text-gray-700">
+                        <span id="charCount">0</span>/500
+                    </p>
                     <span asp-validation-for="Description" class="text-red-600 text-sm"></span>
+
                 </div>
 
                 <!-- Training Selection -->
@@ -201,4 +206,5 @@
 
     @await Html.PartialAsync("_ImageValidationScriptPartial")
     @await Html.PartialAsync("_FileValidationScriptPartial")
+    @await Html.PartialAsync("_TrainingTextFieldValidation")
 }

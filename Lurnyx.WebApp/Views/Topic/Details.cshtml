@@ -59,8 +59,7 @@
         @if (Model.UpdatedByUser != null)
         {
             <div class="w-14 h-14 bg-gray-200 rounded-full flex items-center justify-center">
-                <span
-                    class="text-xl font-bold text-gray-500">@Model.UpdatedByUser.FirstName.FirstOrDefault()@Model.UpdatedByUser.LastName.FirstOrDefault()</span>
+                <img class="w-full object-cover rounded-full" src=@(!string.IsNullOrEmpty(Model.UpdatedByUser?.ProfileImageUrl) ? Model.UpdatedByUser?.ProfileImageUrl : Url.Content("~/img/avatar.png")) alt="User Avatar">
             </div>
             <div>
                 <p class="text-base font-medium text-gray-900">@Model.UpdatedByUser.FirstName @Model.UpdatedByUser.LastName
