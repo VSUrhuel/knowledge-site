@@ -20,7 +20,7 @@
         <!-- Breadcrumb -->
         <div class="h-16 border-b border-gray-300 dark:border-white/20 flex items-center text-base font-normal text-lg">
             <a asp-controller="Home" asp-action="Ratings"
-               class="hover:text-blue-600 dark:hover:text-[#1DE6D0] transition-colors">
+                class="hover:text-blue-600 dark:hover:text-[#1DE6D0] transition-colors">
                 <span>My Ratings</span>
             </a>
             <span class="text-slate-500 dark:text-gray-400 mx-2">/</span>
@@ -35,7 +35,7 @@
         </div>
 
         <!-- Form for Editing Rating -->
-        <form asp-action="EditRatings" asp-controller="UserProfile" method="post"
+        <form asp-action="EditRatings" asp-controller="Home" method="post"
             class="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8">
             <input type="hidden" asp-for="Id" />
             <input type="hidden" asp-for="TrainingId" />
@@ -59,7 +59,7 @@
                         <div class="w-full space-y-2 sm:space-y-3">
                             <span
                                 class="inline-block px-3 py-1 bg-[#bfe5f0] dark:bg-[#1F7A8C] text-[#022b3a] dark:text-white text-sm rounded-full font-medium">
-                                @Model.Training?.TrainingCategory.Name
+                                @(Model.Training?.TrainingCategory?.Name ?? "Unassigned")
                             </span>
                             <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mt-1 sm:mt-2">
                                 @Model.Training?.Title</h2>

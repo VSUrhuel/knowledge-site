@@ -10,14 +10,17 @@ namespace Lurnyx.Services.ServiceModels
 
         [Required(ErrorMessage = "Email is required.")]
         [EmailAddress(ErrorMessage = "Invalid email address format.")]
+        [StringLength(100, ErrorMessage = "Email cannot be longer than 100 characters.")]
         [Display(Name = "Email Address")]
         public string Email { get; set; }
 
         [Required(ErrorMessage = "First Name is required.")]
+        [StringLength(50, ErrorMessage = "First Name cannot be longer than 50 characters.")]
         [Display(Name = "First Name")]
         public string FirstName { get; set; }
 
         [Required(ErrorMessage = "Last Name is required.")]
+        [StringLength(50, ErrorMessage = "Last Name cannot be longer than 50 characters.")]
         [Display(Name = "Last Name")]
         public string LastName { get; set; }
         

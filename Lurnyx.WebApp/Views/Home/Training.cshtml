@@ -42,10 +42,10 @@
                 </div>
                 <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Training Details</h1>
             </div>
-            <a href="@defaultBackUrl" class="text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white">
+            <button onclick="window.history.back()" class="text-gray-600 dark:text-gray-300 hover:cursor-pointer hover:text-gray-800 dark:hover:text-white">
                 <img src="~/img/backbutton.svg" alt="Back Button" class="h-[33px] w-[27px] dark:hidden" />
                 <img src="~/img/backbuttondark.svg" alt="Back Button" class="h-[33px] w-[27px] hidden dark:block" />
-            </a>
+            </button>
         </div>
 
         <!-- Main content -->
@@ -54,7 +54,7 @@
             <div class="flex flex-col md:flex-row gap-8 mb-8">
                 <!-- Training image -->
                 <div class="w-full md:w-1/3">
-                    <img src="@Model.CoverImageUrl" alt="@Model.Title"
+                    <img src="@(!string.IsNullOrEmpty(Model.CoverImageUrl) ? Model.CoverImageUrl : "https://placehold.co/400x400/EBF4F6/022B3A?text=No+Image")" alt="@Model.Title"
                          class="w-full h-64 object-cover rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300" />
                 </div>
 
@@ -68,7 +68,7 @@
                             <!-- Meta information -->
                             <div class="flex flex-wrap items-center gap-4 mb-2">
                                 <span class="bg-blue-100 dark:bg-[#022B3A] text-blue-800 dark:text-[#BFDBF7] text-sm font-medium px-4 py-1 rounded-full">
-                                    @Model.TrainingCategory.Name
+                                    @(Model.TrainingCategory?.Name ?? "Unassigned") 
                                 </span>
                                 <div class="flex items-center text-gray-600 dark:text-white">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -180,22 +180,35 @@
                     <div class="grid gap-4">
                     @foreach (var topic in Model.Topics)
                     {
-                        <a href="@Url.Action("TrainingMaterials", "Home",new {id = @topic.Id})" id="topic-@topic.Id" class="block bg-white dark:bg-gray-800/40 rounded-lg border border-gray-200 dark:border-white/20 p-6 transition-all hover:border-gray-300 dark:hover:border-white/40 hover:shadow-sm hover:opacity-100 opacity-50 cursor-pointer">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">@topic.Title</h3>
-                                    <p class="text-gray-600 dark:text-[#BFDBF7] mt-1">@topic.Description</p>
+                            <a href="@Url.Action("TrainingMaterials", "Home", new { id = @topic.Id })" id="topic-@topic.Id"
+                                class="group block bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 transition-all hover:border-primary-500 dark:hover:border-primary-400 hover:shadow-md hover:opacity-100 opacity-90 cursor-pointer active:scale-[0.98]">
+                                <div class="flex justify-between items-start gap-4">
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white truncate">@topic.Title
+                                        </h3>
+                                        <p class="text-gray-600 dark:text-gray-300 mt-2 line-clamp-2">@topic.Description</p>
+                                    </div>
+                                    <div class="flex items-center gap-3 shrink-0">
+                                        <span
+                                            class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700/60 px-2.5 py-1 rounded-full">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            @formattedDuration(topic.DurationInMinutes)
+                                        </span>
+                                        <span
+                                            class="text-gray-300 dark:text-gray-600 group-hover:text-primary-500 dark:group-hover:text-primary-400 transition-colors">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </span>
+                                    </div>
                                 </div>
-                                <div class="flex items-center gap-4">
-                                    <span class="text-sm text-gray-500 dark:text-gray-400">
-                                        @formattedDuration(topic.DurationInMinutes)
-                                    </span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </a>
+                            </a>
                     }
                 </div>
                 }
@@ -231,7 +244,7 @@
                 <div class="flex justify-center gap-2" id="starRating">
                     @for (int i = 1; i <= 5; i++)
                     {
-                        <svg class="w-10 h-10 @((Model.UserRating.HasExistingRating && i <= Model.UserRating.ExistingRating) ? "text-yellow-400" : "text-gray-300 dark:text-gray-700") hover:scale-110 transition-transform duration-150 cursor-pointer rating-star"
+                        <svg class="w-10 h-10 @((Model.UserRating.HasExistingRating && i <= Model.UserRating.Rating) ? "text-yellow-400" : "text-gray-300 dark:text-gray-700") hover:scale-110 transition-transform duration-150 cursor-pointer rating-star"
                              data-rating="@i" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                         </svg>
@@ -260,18 +273,8 @@
     </div>
 </div>
 
-<!-- Success Toast -->
-<div id="successToast" class="fixed bottom-4 right-4 z-50 hidden">
-    <div class="bg-green-500 text-white px-4 py-3 rounded-lg shadow-lg flex items-center">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-        </svg>
-        <span>Rating submitted successfully!</span>
-    </div>
-</div>
 
 @section scripts {
-    <partial name="_ToastError" />
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Modal elements
