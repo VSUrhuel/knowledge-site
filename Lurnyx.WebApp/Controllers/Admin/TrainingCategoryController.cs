@@ -30,7 +30,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                var trainingCat = new TrainingCategoryViewModel();
+                var trainingCat = new TrainingCategoryDto();
                 return View(trainingCat);
             }
             catch (Exception ex)
@@ -43,7 +43,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(TrainingCategoryViewModel trainingCategory)
+        public async Task<IActionResult> Create(TrainingCategoryDto trainingCategory)
         {
             try
             {
@@ -134,7 +134,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(TrainingCategoryViewModel trainingCategory)
+        public async Task<IActionResult> Edit(TrainingCategoryDto trainingCategory)
         {
             try
             {

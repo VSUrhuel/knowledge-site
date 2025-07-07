@@ -63,7 +63,7 @@ namespace Lurnyx.WebApp.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Register(UserViewModel model)
+        public async Task<IActionResult> Register(UserDto model)
         {
             ViewBag.LoginView = false;
             try

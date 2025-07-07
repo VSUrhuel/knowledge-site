@@ -1,4 +1,4 @@
-﻿namespace Lurnyx.WebApp.Models.UserViewModel
+﻿namespace Lurnyx.WebApp.Models.UserDto
 {
     public class LearningProgress
     {

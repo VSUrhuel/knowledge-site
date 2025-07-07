@@ -92,31 +92,31 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Read
-        public async Task<PaginatedList<TrainingRatingViewModel>> GetPaginatedAndFilteredWithDetailsAsync(
+        public async Task<PaginatedList<TrainingRatingDto>> GetPaginatedAndFilteredWithDetailsAsync(
             int pageNumber, int pageSize, string searchQuery, string ratingFilter, string categoryFilter)
         {
             var paginatedRatings = await _repository.GetPaginatedAndFilteredWithDetailsAsync(
                 pageNumber, pageSize, searchQuery, ratingFilter, categoryFilter, _currentUserId); 
 
-            var trainingRatingViewModels = _mapper.Map<List<TrainingRatingViewModel>>(paginatedRatings.Items);
+            var trainingRatingViewModels = _mapper.Map<List<TrainingRatingDto>>(paginatedRatings.Items);
            
-            return new PaginatedList<TrainingRatingViewModel>(
+            return new PaginatedList<TrainingRatingDto>(
                 trainingRatingViewModels,
                 paginatedRatings.TotalCount,
                 paginatedRatings.PageNumber,
                 pageSize);
         }
 
-        public async Task<TrainingRatingViewModel> GetTrainingRatingByIdAsync(int id)
+        public async Task<TrainingRatingDto> GetTrainingRatingByIdAsync(int id)
         {
             var trainingRating = await _repository.GetByIdWithDetailsAsync(id);
             
-            return _mapper.Map<TrainingRatingViewModel>(trainingRating);
+            return _mapper.Map<TrainingRatingDto>(trainingRating);
         }
         
-        public async Task<TrainingRatingSummaryViewModel> GetRatingSummaryForTrainingAsync(int trainingId)
+        public async Task<TrainingRatingSummaryDto> GetRatingSummaryForTrainingAsync(int trainingId)
         {
-            var summary = new TrainingRatingSummaryViewModel();
+            var summary = new TrainingRatingSummaryDto();
             
             var ratings = await _repository.GetAllByTrainingIdAsync(trainingId);
 
@@ -128,20 +128,21 @@ namespace Lurnyx.Services.Services
                 var userRatingEntity = ratings.FirstOrDefault(r => r.CreatedBy == _currentUserId);
                 if (userRatingEntity != null)
                 {
-                    summary.UserRating = _mapper.Map<TrainingRatingViewModel>(userRatingEntity);
+                    summary.UserRating = _mapper.Map<TrainingRatingDto>(userRatingEntity);
                     summary.UserRating.HasExistingRating = true;
                 }
             }
 
             // If UserRating is still null, it means no rating exists for the current user.
-            summary.UserRating ??= new TrainingRatingViewModel { HasExistingRating = false, TrainingId = trainingId };
+            summary.UserRating ??= new TrainingRatingDto { HasExistingRating = false, TrainingId = trainingId };
 
             return summary;
         }
+        
         #endregion
 
         #region Update
-        public async Task UpdateTrainingRatingAsync(TrainingRatingViewModel model)
+        public async Task UpdateTrainingRatingAsync(TrainingRatingDto model)
         {
             EnsureUserIsAuthenticated();
 

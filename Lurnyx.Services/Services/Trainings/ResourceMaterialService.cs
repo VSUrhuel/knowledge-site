@@ -64,7 +64,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Create
-        public async Task AddMultipleResourceMaterialsAsync(List<ResourceMaterialViewModel> models)
+        public async Task AddMultipleResourceMaterialsAsync(List<ResourceMaterialDto> models)
         {
             EnsureUserIsAuthenticated();
 
@@ -92,19 +92,19 @@ namespace Lurnyx.Services.Services
             }
         }
 
-        public async Task AddMultipleResourceUrlsAsync(int topicId, List<NewResourceInputViewModel> resources)
+        public async Task AddMultipleResourceUrlsAsync(int topicId, List<ResourceMaterialDto> resources)
         {
             EnsureUserIsAuthenticated();
 
             foreach (var resource in resources)
             {
-                if (string.IsNullOrEmpty(resource.Url)) continue;
+                if (string.IsNullOrEmpty(resource.FileAccessUrl)) continue;
 
                 var material = new ResourceMaterial
                 {
                     TopicId = topicId,
-                    Name = !string.IsNullOrEmpty(resource.Name) ? resource.Name : resource.Url,
-                    FileAccessUrl = resource.Url,
+                    Name = !string.IsNullOrEmpty(resource.Name) ? resource.Name : resource.FileAccessUrl,
+                    FileAccessUrl = resource.FileAccessUrl,
                     FileType = "URL",
                     Metadata = resource.Metadata,
                     FileSize = null

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Lurnyx.WebApp.Models.ViewModels
+namespace Lurnyx.WebApp.Models
 {
     /// <summary>
     /// View model for the change password form.

@@ -13,12 +13,12 @@ namespace Lurnyx.WebApp.Models
         /// The paginated list of trainings. This object contains the items for the
         /// current page and all pagination metadata (TotalPages, HasNextPage, etc.).
         /// </summary>
-        public PaginatedList<TrainingViewModel> Trainings { get; set; }
+        public PaginatedList<TrainingDto> Trainings { get; set; }
 
         /// <summary>
         /// The list of all available categories to populate the filter dropdown.
         /// </summary>
-        public List<TrainingCategoryViewModel> AllCategories { get; set; } = new List<TrainingCategoryViewModel>();
+        public List<TrainingCategoryDto> AllCategories { get; set; } = new List<TrainingCategoryDto>();
 
         /// <summary>
         /// The current search query, used to repopulate the search box.

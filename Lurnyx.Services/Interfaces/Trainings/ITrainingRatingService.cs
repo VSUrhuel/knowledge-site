@@ -23,28 +23,28 @@ namespace Lurnyx.Services.Interfaces
         /// <param name="ratingFilter">The minimum average rating.</param>
         /// <param name="categoryFilter">The name of the category to filter by.</param>
         /// <returns>A paginated list of training rating view models.</returns>
-        Task<PaginatedList<TrainingRatingViewModel>> GetPaginatedAndFilteredWithDetailsAsync(
+        Task<PaginatedList<TrainingRatingDto>> GetPaginatedAndFilteredWithDetailsAsync(
             int pageNumber, int pageSize, string searchQuery, string ratingFilter, string categoryFilter);
 
         /// <summary>
         /// Retrieves a single training rating by its unique identifier, including its details.
         /// </summary>
         /// <param name="id">The ID of the training rating to retrieve.</param>
-        /// <returns>A <see cref="TrainingRatingViewModel"/> representing the training rating.</returns>
-        Task<TrainingRatingViewModel> GetTrainingRatingByIdAsync(int id);
+        /// <returns>A <see cref="TrainingRatingDto"/> representing the training rating.</returns>
+        Task<TrainingRatingDto> GetTrainingRatingByIdAsync(int id);
 
         /// <summary>
         /// Retrieves a summary of ratings for a specific training, including the average, count, and the current user's rating.
         /// </summary>
         /// <param name="trainingId">The ID of the training.</param>
         /// <returns>A view model containing the rating summary.</returns>
-        Task<TrainingRatingSummaryViewModel> GetRatingSummaryForTrainingAsync(int trainingId);
+        Task<TrainingRatingSummaryDto> GetRatingSummaryForTrainingAsync(int trainingId);
 
         /// <summary>
         /// Updates an existing training rating.
         /// </summary>
         /// <param name="model">The view model containing the updated training rating data.</param>
-        Task UpdateTrainingRatingAsync(TrainingRatingViewModel model);
+        Task UpdateTrainingRatingAsync(TrainingRatingDto model);
         
         /// <summary>
         /// Deletes a training rating.

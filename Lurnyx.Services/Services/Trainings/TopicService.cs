@@ -68,7 +68,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Create
-        public async Task AddTopicAsync(TopicViewModel model)
+        public async Task AddTopicAsync(TopicDto model)
         {
             EnsureUserIsAuthenticated();
 
@@ -97,7 +97,7 @@ namespace Lurnyx.Services.Services
                 // Process items that are FILE uploads
                 var filesToUpload = model.NewResources
                     .Where(r => r.File != null && r.File.Length > 0)
-                    .Select(r => new ResourceMaterialViewModel {
+                    .Select(r => new ResourceMaterialDto {
                         TopicId = topic.Id, 
                         File = r.File,
                         Metadata = r.Metadata
@@ -110,7 +110,7 @@ namespace Lurnyx.Services.Services
 
                 // Process items that are URL submissions
                 var urlsToAdd = model.NewResources
-                    .Where(r => !string.IsNullOrEmpty(r.Url))
+                    .Where(r => !string.IsNullOrEmpty(r.FileAccessUrl))
                     .ToList();
 
                 if (urlsToAdd.Any())
@@ -126,29 +126,29 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Read
-        public async Task<PaginatedList<TopicViewModel>> GetPaginatedTopicsAsync(int pageNumber, int pageSize, string searchQuery, int? trainingCategoryId, int? trainingId)
+        public async Task<PaginatedList<TopicDto>> GetPaginatedTopicsAsync(int pageNumber, int pageSize, string searchQuery, int? trainingCategoryId, int? trainingId)
         {
             var paginatedData = await _topicRepository.GetPaginatedWithDetailsAsync(pageNumber, pageSize, searchQuery, trainingCategoryId, trainingId);
-            var viewModels = _mapper.Map<List<TopicViewModel>>(paginatedData.Items);
-            return new PaginatedList<TopicViewModel>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
+            var viewModels = _mapper.Map<List<TopicDto>>(paginatedData.Items);
+            return new PaginatedList<TopicDto>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
         }
-        public async Task<TopicViewModel> GetTopicByIdAsync(int id)
+        public async Task<TopicDto> GetTopicByIdAsync(int id)
         {
             var topic = await _topicRepository.GetByIdWithDetailsAsync(id);
-            var vm = _mapper.Map<TopicViewModel>(topic);
+            var vm = _mapper.Map<TopicDto>(topic);
 
             var trainings = await _trainingRepository.GetAllAsync();
-            vm.TrainingList = _mapper.Map<List<TrainingViewModel>>(trainings);
+            vm.TrainingList = _mapper.Map<List<TrainingDto>>(trainings);
 
             return vm;
         }
 
-        public async Task<TopicViewModel> GetCreateViewModelAsync(int trainingId)
+        public async Task<TopicDto> GetCreateViewModelAsync(int trainingId)
         {
             var allTrainings = await _trainingRepository.GetAllAsync();
-            var trainingList = _mapper.Map<List<TrainingViewModel>>(allTrainings);
+            var trainingList = _mapper.Map<List<TrainingDto>>(allTrainings);
 
-            var viewModel = new TopicViewModel
+            var viewModel = new TopicDto
             {
                 TrainingList = trainingList,
                 TrainingId = trainingId
@@ -157,7 +157,7 @@ namespace Lurnyx.Services.Services
             if (trainingId > 0)
             {
                 var selectedTraining = allTrainings.FirstOrDefault(t => t.Id == trainingId);
-                viewModel.Training = _mapper.Map<TrainingViewModel>(selectedTraining);
+                viewModel.Training = _mapper.Map<TrainingDto>(selectedTraining);
             }
             
             return viewModel;
@@ -171,7 +171,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Update
-        public async Task UpdateTopicAndResourcesAsync(TopicViewModel model)
+        public async Task UpdateTopicAndResourcesAsync(TopicDto model)
         {
             EnsureUserIsAuthenticated();
 
@@ -212,7 +212,7 @@ namespace Lurnyx.Services.Services
                 // Process items that are FILE uploads
                 var filesToUpload = model.NewResources
                     .Where(r => r.File != null && r.File.Length > 0)
-                    .Select(r => new ResourceMaterialViewModel
+                    .Select(r => new ResourceMaterialDto
                     {
                         TopicId = model.Id,
                         File = r.File,
@@ -226,7 +226,7 @@ namespace Lurnyx.Services.Services
 
                 // Process items that are URL submissions
                 var urlsToAdd = model.NewResources
-                    .Where(r => !string.IsNullOrEmpty(r.Url))
+                    .Where(r => !string.IsNullOrEmpty(r.FileAccessUrl))
                     .ToList();
 
                 if (urlsToAdd.Any())

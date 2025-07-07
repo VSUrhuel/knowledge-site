@@ -62,7 +62,7 @@ namespace Lurnyx.Services.Services
 
         #region Create
         /// <inheritdoc />
-        public async Task AddTrainingCategoryAsync(TrainingCategoryViewModel model)
+        public async Task AddTrainingCategoryAsync(TrainingCategoryDto model)
         {
             EnsureUserIsAuthenticated();
 
@@ -89,11 +89,11 @@ namespace Lurnyx.Services.Services
 
         #region Read
         /// <inheritdoc />
-        public async Task<PaginatedList<TrainingCategoryViewModel>> GetPaginatedTrainingCategoriesAsync(int pageNumber, int pageSize, string searchQuery)
+        public async Task<PaginatedList<TrainingCategoryDto>> GetPaginatedTrainingCategoriesAsync(int pageNumber, int pageSize, string searchQuery)
         {
             var paginatedData = await _repository.GetPaginatedWithDetailsAsync(pageNumber, pageSize, searchQuery);
 
-            var viewModels = _mapper.Map<List<TrainingCategoryViewModel>>(paginatedData.Items);
+            var viewModels = _mapper.Map<List<TrainingCategoryDto>>(paginatedData.Items);
 
             foreach (var vm in viewModels)
             {
@@ -104,14 +104,14 @@ namespace Lurnyx.Services.Services
                 vm.TopicCount = originalCategory.Trainings?.Sum(t => t.Topics?.Count ?? 0) ?? 0;
             }
             
-            return new PaginatedList<TrainingCategoryViewModel>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
+            return new PaginatedList<TrainingCategoryDto>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
         }
         
         /// <inheritdoc />
-        public async Task<TrainingCategoryViewModel> GetTrainingCategoryByIdAsync(int id)
+        public async Task<TrainingCategoryDto> GetTrainingCategoryByIdAsync(int id)
         {
             var trainingCategory = await _repository.GetByIdWithDetailsAsync(id);
-            var viewModel = _mapper.Map<TrainingCategoryViewModel>(trainingCategory);
+            var viewModel = _mapper.Map<TrainingCategoryDto>(trainingCategory);
 
             viewModel.TrainingCount = trainingCategory.Trainings?.Count ?? 0;
             viewModel.TopicCount = trainingCategory.Trainings?.Sum(t => t.Topics?.Count ?? 0) ?? 0;
@@ -122,7 +122,7 @@ namespace Lurnyx.Services.Services
 
        #region Update
         /// <inheritdoc />
-        public async Task UpdateTrainingCategoryAsync(TrainingCategoryViewModel model)
+        public async Task UpdateTrainingCategoryAsync(TrainingCategoryDto model)
         {
             EnsureUserIsAuthenticated();
             var trainingCategory = await _repository.GetByIdAsync(model.Id);
