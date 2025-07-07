@@ -118,7 +118,7 @@
             {
                 <div class="w-full bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
                     <div class="relative">
-                        <img class="w-full h-48 object-cover" src="@(Url.Content(category.CoverImageUrl ?? "https://placehold.co/400x250"))" alt="@category.Name" />
+                        <img class="w-full h-48 object-cover" src="@(Url.Content(category.CoverImageUrl ?? "https://placehold.co/400x250?text=No+Image"))" alt="Cover image for @category.Name" />
                         <div class="absolute top-3 right-3">
                             <button class="bg-white/90 rounded-full w-8 h-8 flex items-center justify-center shadow-sm hover:bg-gray-100 transition-colors dropdown-button" data-dropdown="dropdownMenu-@category.Id">
                                 <i class="fas fa-ellipsis-v text-gray-600"></i>
@@ -133,11 +133,11 @@
                     <div class="px-5 pt-3 flex justify-start space-x-5 border-t border-gray-200">
                         <div class="text-center">
                             <p class="text-2xl font-bold text-gray-800">@category.TrainingCount</p>
-                            <p class="text-xs text-gray-500 uppercase tracking-wider">@(category.TrainingCount == 1 ? "Training" : "Trainings")</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider">@(category.TrainingCount < 2 ? "Training" : "Trainings")</p>
                         </div>
                         <div class="text-center">
                             <p class="text-2xl font-bold text-gray-800">@category.TopicCount</p>
-                            <p class="text-xs text-gray-500 uppercase tracking-wider">@(category.TopicCount == 1 ? "Topic" : "Topics")</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider">@(category.TopicCount < 2 ? "Topic" : "Topics")</p>
                         </div>
                     </div>
                     <div class="px-5 py-4">

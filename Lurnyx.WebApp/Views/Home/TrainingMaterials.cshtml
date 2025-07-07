@@ -2,20 +2,6 @@
 @{
     
     ViewData["Title"] = "Lurnyx Training Materials";
-
-    // Get the previous page URL from the referrer header
-    string previousPageUrl = Context.Request.Headers["Referrer"].ToString();
-    string defaultBackUrl = Url.Action("Training", "Home");
-
-    // Check if the referrer contains "Training" (case insensitive)
-    if (!string.IsNullOrEmpty(previousPageUrl))
-    {
-        // If coming from Training page, keep that as the back URL
-        if (previousPageUrl.IndexOf("Training", StringComparison.OrdinalIgnoreCase) >= 0)
-        {
-            defaultBackUrl = previousPageUrl;
-        }
-    }
 }
 
 @section styles {
@@ -36,7 +22,7 @@
         <!-- Header with breadcrumb navigation -->
         <div class="flex items-center justify-between p-6">
             <div class="flex items-center text-lg text-gray-500 dark:text-gray-400">
-                 <a href="@Url.Action("BrowseTrainings", "Home", new { id = Model.TrainingId })" class="hover:text-blue-600 dark:hover:text-[#1DE6D0] transition-colors">Trainings</a>
+                 <a href="@Url.Action("BrowseTrainings", "Home")" class="hover:text-blue-600 dark:hover:text-[#1DE6D0] transition-colors">Trainings</a>
                 <span class="mx-2">/</span>
                 <a href="@Url.Action("Training", "Home", new { id = Model.TrainingId })" class="hover:text-blue-600 dark:hover:text-[#1DE6D0] transition-colors">@Model.Training.Title</a>
                 <span class="mx-2">/</span>
@@ -44,11 +30,11 @@
             </div>
 
             <!-- Back button -->
-            <a href="@defaultBackUrl"
-               class="text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white">
+            <button onclick="window.history.back()"
+               class="text-gray-600 dark:text-gray-300 hover:text-gray-800 hover:cursor-pointer dark:hover:text-white">
                 <img src="~/img/backbutton.svg" alt="Back Button" class="h-[33px] w-[27px] dark:hidden" />
                 <img src="~/img/backbuttondark.svg" alt="Back Button" class="h-[33px] w-[27px] hidden dark:block" />
-            </a>
+            </button>
         </div>
 
         <!-- Main content -->

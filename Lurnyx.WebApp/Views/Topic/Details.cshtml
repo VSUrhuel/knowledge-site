@@ -17,7 +17,7 @@
     <!-- Hero Image with Gradient Overlay -->
     <div class="relative">
         <img class="w-full h-72 object-cover"
-            src="@(!string.IsNullOrEmpty(Model.CoverImageUrl) ? Model.CoverImageUrl : "https://placehold.co/939x291/EBF4F6/022B3A?text=No+Image")"
+            src="@(!string.IsNullOrEmpty(Model.CoverImageUrl) ? Model.CoverImageUrl : "https://placehold.co/384x288?text=No+Image")"
             alt="Cover image for @Model.Title" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
         <div class="absolute bottom-4 right-4">
@@ -59,7 +59,9 @@
         @if (Model.UpdatedByUser != null)
         {
             <div class="w-14 h-14 bg-gray-200 rounded-full flex items-center justify-center">
-                <img class="w-full object-cover rounded-full" src=@(!string.IsNullOrEmpty(Model.UpdatedByUser?.ProfileImageUrl) ? Model.UpdatedByUser?.ProfileImageUrl : Url.Content("~/img/avatar.png")) alt="User Avatar">
+                <img class="w-full object-cover rounded-full"
+                    src=@(!string.IsNullOrEmpty(Model.UpdatedByUser?.ProfileImageUrl) ? Model.UpdatedByUser?.ProfileImageUrl
+                                    : Url.Content("~/img/avatar.png")) alt="User Avatar">
             </div>
             <div>
                 <p class="text-base font-medium text-gray-900">@Model.UpdatedByUser.FirstName @Model.UpdatedByUser.LastName

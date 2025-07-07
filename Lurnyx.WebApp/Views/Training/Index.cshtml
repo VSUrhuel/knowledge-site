@@ -74,22 +74,21 @@
         <div class="flex flex-col md:flex-row gap-4 items-end">
             <div class="relative flex-grow w-full md:w-auto">
                 <div class="relative">
-                    <input type="text" id="searchQuery" name="searchQuery"
-                        placeholder="Search by training title..."
-                           class="h-11 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full shadow-sm bg-white text-gray-700 transition-all duration-200"
+                    <input type="text" id="searchQuery" name="searchQuery" placeholder="Search by training title..."
+                        class="h-11 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full shadow-sm bg-white text-gray-700 transition-all duration-200"
                         value="@ViewData["CurrentSearch"]">
                 </div>
                 <div class="absolute right-3 top-3">
                     <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                 </div>
             </div>
 
             <div class="relative w-full md:w-auto">
                 <select id="categoryId" name="categoryId" asp-items="@(ViewData["TrainingCategories"] as SelectList)"
-                        class="h-11 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full shadow-sm bg-white text-gray-700 transition-all duration-200">
+                    class="h-11 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full shadow-sm bg-white text-gray-700 transition-all duration-200">
                     <option value="">All Categories</option>
                 </select>
                 <div class="absolute right-3 top-3 pointer-events-none">
@@ -97,11 +96,11 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                     </svg>
                 </div>
-                </div>
+            </div>
 
             <div class="relative w-full md:w-auto">
                 <select id="rating" name="rating" asp-items="@(ViewData["Ratings"] as SelectList)"
-                        class="h-11 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full shadow-sm bg-white text-gray-700 transition-all duration-200">
+                    class="h-11 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full shadow-sm bg-white text-gray-700 transition-all duration-200">
                     <option value="">All Ratings</option>
                 </select>
                 <div class="absolute right-3 top-3 pointer-events-none">
@@ -131,7 +130,7 @@
                         class="w-full h-full bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col">
                         <div class="relative">
                             <img class="w-full h-48 object-cover"
-                                src="@(Url.Content(training.CoverImageUrl ?? "https://placehold.co/400x250/EBF4F6/022B3A?text=No+Image"))"
+                                src="@(Url.Content(training.CoverImageUrl ?? "https://placehold.co/400x250?text=No+Image"))"
                                 alt="Cover for @training.Title" />
                             <div class="absolute top-3 right-3">
                                 <button

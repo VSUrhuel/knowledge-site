@@ -18,7 +18,7 @@
     <!-- Hero Image -->
     <div class="relative pb-0 rounded-xl overflow-hidden shadow-md">
         <img class="w-full h-60 object-cover"
-            src="@(!string.IsNullOrEmpty(Model.CoverImageUrl) ? Model.CoverImageUrl : "https://placehold.co/902x237")"
+            src="@(!string.IsNullOrEmpty(Model.CoverImageUrl) ? Model.CoverImageUrl : "https://placehold.co/902x237?text=No+Image")"
             alt="@Model.Name" />
         <div class="absolute bottom-4 right-4">
             <a href="@Url.Action("Edit", "TrainingCategory", new { id = @Model.Id })"
@@ -79,7 +79,7 @@
             <div class="w-8 h-8 rounded-sm items-center flex justify-center">
                 <i class="fa-regular fa-calendar text-gray-500 text-3xl"></i>
             </div>
-            <div>              
+            <div>
                 <p class="text-xs text-black/70 font-medium uppercase">Modified at:</p>
                 <p class="text-lg text-black/70 font-bold">@Model.UpdatedAt.ToString("MM/dd/yyyy")</p>
             </div>
