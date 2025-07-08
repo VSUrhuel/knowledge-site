@@ -12,12 +12,12 @@ namespace Lurnyx.WebApp.Models
         /// <summary>
         /// The list of training ratings for the current page.
         /// </summary>
-        public PaginatedList<TrainingRatingViewModel> TrainingRatings { get; set; }
+        public PaginatedList<TrainingRatingDto> TrainingRatings { get; set; }
 
         /// <summary>
         /// The list of all available training categories for filtering.
         /// </summary>
-        public List<TrainingCategoryViewModel> AllCategories { get; set; } = new List<TrainingCategoryViewModel>();
+        public List<TrainingCategoryDto> AllCategories { get; set; } = new List<TrainingCategoryDto>();
 
         /// <summary>
         /// The current search query used for filtering training ratings.

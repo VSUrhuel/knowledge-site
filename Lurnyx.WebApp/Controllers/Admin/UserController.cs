@@ -28,12 +28,12 @@ namespace Lurnyx.WebApp.Controllers.Admin
         #region Create
         public IActionResult Create()
         {
-            return View(new UserViewModel());
+            return View(new UserDto());
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(UserViewModel model)
+        public async Task<IActionResult> Create(UserDto model)
         {
             try
             {
@@ -122,7 +122,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, UserViewModel userViewModel)
+        public async Task<IActionResult> Edit(int id, UserDto userViewModel)
         {
             if (id != userViewModel.Id)
             {

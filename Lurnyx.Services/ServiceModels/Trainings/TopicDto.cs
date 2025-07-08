@@ -4,27 +4,22 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Lurnyx.Services.ServiceModels
 {
-    public class TopicViewModel
+    public class TopicDto
     {
-        [AllowNull]
         public int Id { get; set; }
 
-        [Display(Name = "Order Number")]
         [Range(1, int.MaxValue, ErrorMessage = "Order must be a positive number.")]
         [Required(ErrorMessage = "Order number is required.")]
         public int Order { get; set; }
 
-        [Display(Name = "Topic Title")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "Title must be between 2 and 100 characters.")]
         [Required(ErrorMessage = "Title is required.")]
         public string Title { get; set; } = string.Empty;
 
-        [Display(Name = "Description")]
         [StringLength(500, MinimumLength = 10, ErrorMessage = "Description must be between 10 and 500 characters.")]
         [Required(ErrorMessage = "Description is required.")]
         public string Description { get; set; }
 
-        [Display(Name = "Duration (in minutes)")]
         [Range(1, int.MaxValue, ErrorMessage = "Duration must be a positive number.")]
         [Required(ErrorMessage = "Duration is required.")]
         public int DurationInMinutes { get; set; }
@@ -33,35 +28,35 @@ namespace Lurnyx.Services.ServiceModels
         public string CoverImageUrl { get; set; } = string.Empty;
 
         // The file validation is done in the view.
-        [Display(Name = "Image File")]
         [DataType(DataType.Upload)]
         [AllowNull]
         public IFormFile ImageFile { get; set; }
-        
+
         public int ViewCount { get; set; }
 
-        [Display(Name = "Training")]
         [AllowNull]
         public int TrainingId { get; set; }
 
-        // Auditable Fields
-        [Display(Name = "Updated At ")]
-        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+        #region Navigation Properties
+        public virtual UserDto UpdatedByUser { get; set; }
 
-        [Display(Name = "Created At")]
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public virtual TrainingDto Training { get; set; }
 
-        // Navigation Properties
-        public virtual UserViewModel UpdatedByUser { get; set; }
-        
-        public virtual TrainingViewModel Training { get; set; }
+        public List<TrainingDto> TrainingList { get; set; }
 
-        public List<TrainingViewModel> TrainingList { get; set; } = new();
-        
-        public List<ResourceMaterialViewModel> ResourceMaterials { get; set; } = new();
+        public List<ResourceMaterialDto> ResourceMaterials { get; set; }
 
-        [Display(Name = "Add New Files")]
         [AllowNull]
-        public List<NewResourceInputViewModel> NewResources { get; set; } = new();
+        public List<ResourceMaterialDto> NewResources { get; set; }
+
+        #endregion
+        
+        #region Auditable Fields
+        public int CreatedBy { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public int UpdatedBy { get; set; }
+        public DateTime UpdatedAt { get; set; }
+
+        #endregion
     }
 }

@@ -63,7 +63,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Create
-        public async Task RegisterUserAsync(UserViewModel model)
+        public async Task RegisterUserAsync(UserDto model)
         {
             if (await _repository.ExistsAsync(u => u.Email == model.Email))
             {
@@ -85,7 +85,7 @@ namespace Lurnyx.Services.Services
             await _unitOfWork.SaveChangesAsync();
         }
 
-        public async Task AddNewUserAsync(UserViewModel model)
+        public async Task AddNewUserAsync(UserDto model)
         {
             var currentUserId = GetCurrentUserId();
             EnsureUserIsAuthenticated(currentUserId);
@@ -103,7 +103,7 @@ namespace Lurnyx.Services.Services
         }
 
         
-        public async Task<UserViewModel> GetCurrentUserDetailsAsync()
+        public async Task<UserDto> GetCurrentUserDetailsAsync()
         {
             var user = await _repository.GetByIdAsync(_currentUserId);
             if (user == null)
@@ -111,7 +111,7 @@ namespace Lurnyx.Services.Services
                 throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist);
             }
 
-            return _mapper.Map<UserViewModel>(user);
+            return _mapper.Map<UserDto>(user);
         }
         #endregion
 
@@ -129,27 +129,27 @@ namespace Lurnyx.Services.Services
         }
 
         /// <inheritdoc />
-        public async Task<PaginatedList<UserViewModel>> GetPaginatedUsersAsync(int pageNumber, int pageSize, string searchQuery, Enums.UserRole roleFilter)
+        public async Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(int pageNumber, int pageSize, string searchQuery, Enums.UserRole roleFilter)
         {
             var paginatedUsers = await _repository.GetPaginatedAsync(pageNumber, pageSize, searchQuery, roleFilter);
-            var userViewModels = _mapper.Map<List<UserViewModel>>(paginatedUsers.Items);
+            var userViewModels = _mapper.Map<List<UserDto>>(paginatedUsers.Items);
 
-            return new PaginatedList<UserViewModel>(userViewModels, paginatedUsers.TotalCount, paginatedUsers.PageNumber, pageSize);
+            return new PaginatedList<UserDto>(userViewModels, paginatedUsers.TotalCount, paginatedUsers.PageNumber, pageSize);
         }
 
         /// <inheritdoc />
-        public async Task<UserViewModel> GetUserByIdAsync(int id)
+        public async Task<UserDto> GetUserByIdAsync(int id)
         {
             var user = await _repository.GetByIdAsync(id);
 
-            return _mapper.Map<UserViewModel>(user);
+            return _mapper.Map<UserDto>(user);
         }
 
         #endregion
 
         #region Update
         /// <inheritdoc />
-        public async Task UpdateUserAsync(UserViewModel model)
+        public async Task UpdateUserAsync(UserDto model)
         {
             var currentUserId = GetCurrentUserId();
             EnsureUserIsAuthenticated(currentUserId);
@@ -210,7 +210,7 @@ namespace Lurnyx.Services.Services
         }
 
         /// <inheritdoc />
-        public async Task<User> UpdateCurrentUserProfileAsync(UserViewModel model)
+        public async Task<User> UpdateCurrentUserProfileAsync(UserDto model)
         {
             var currentUserId = GetCurrentUserId();
             EnsureUserIsAuthenticated(currentUserId);

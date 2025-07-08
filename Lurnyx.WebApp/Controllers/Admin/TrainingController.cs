@@ -45,7 +45,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-         public async Task<IActionResult> Create(TrainingViewModel training)
+         public async Task<IActionResult> Create(TrainingDto training)
         {
             if (!ModelState.IsValid)
             {
@@ -152,7 +152,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, TrainingViewModel model)
+        public async Task<IActionResult> Edit(int id, TrainingDto model)
         {
             if (id != model.Id)
             {

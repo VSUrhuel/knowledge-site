@@ -13,13 +13,13 @@ namespace Lurnyx.Services.Interfaces
         /// Registers a new user in the system.
         /// </summary>
         /// <param name="model">The view model containing the new user's data.</param>
-        Task RegisterUserAsync(UserViewModel model);
+        Task RegisterUserAsync(UserDto model);
 
         /// <summary>
         /// Adds a new user, typically by an administrator.
         /// </summary>
         /// <param name="model">The view model containing the new user's data.</param>
-        Task AddNewUserAsync(UserViewModel model);
+        Task AddNewUserAsync(UserDto model);
 
         /// <summary>
         /// Generates a password reset token for a user.
@@ -43,33 +43,33 @@ namespace Lurnyx.Services.Interfaces
         /// <param name="pageSize">The number of items per page.</param>
         /// <param name="searchQuery">The search query to filter users.</param>
         /// <param name="roleFilter">The role to filter users by.</param>
-        /// <returns>A paginated list of <see cref="UserViewModel"/>.</returns>
-        Task<PaginatedList<UserViewModel>> GetPaginatedUsersAsync(int pageNumber, int pageSize, string searchQuery, Enums.UserRole roleFilter);
+        /// <returns>A paginated list of <see cref="UserDto"/>.</returns>
+        Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(int pageNumber, int pageSize, string searchQuery, Enums.UserRole roleFilter);
 
         /// <summary>
         /// Retrieves a single user by their unique identifier.
         /// </summary>
         /// <param name="id">The ID of the user to retrieve.</param>
-        /// <returns>A <see cref="UserViewModel"/> representing the user.</returns>
-        Task<UserViewModel> GetUserByIdAsync(int id);
+        /// <returns>A <see cref="UserDto"/> representing the user.</returns>
+        Task<UserDto> GetUserByIdAsync(int id);
 
         /// <summary>
         /// Retrieves the details of the currently logged-in user.
         /// </summary>
-        Task<UserViewModel> GetCurrentUserDetailsAsync();
+        Task<UserDto> GetCurrentUserDetailsAsync();
 
         /// <summary>
         /// Updates an existing user's profile information.
         /// </summary>
         /// <param name="model">The view model containing the updated user data.</param>
-        Task UpdateUserAsync(UserViewModel model);
+        Task UpdateUserAsync(UserDto model);
 
         /// <summary>
         /// Updates the details of the currently logged-in user.
         /// </summary>
         /// <param name="model">The view model containing the updated user data.</param>
         /// <returns>The updated <see cref="User"/> object.</returns>
-        Task<User> UpdateCurrentUserProfileAsync(UserViewModel model);
+        Task<User> UpdateCurrentUserProfileAsync(UserDto model);
 
         /// <summary>
         /// Resets a user's password using a valid reset token.

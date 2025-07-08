@@ -3,7 +3,7 @@ using Lurnyx.Data.Models;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Authentication;
-using Lurnyx.WebApp.Models.ViewModels;
+using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -63,7 +63,7 @@ namespace Lurnyx.WebApp.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EditProfileInfo(UserViewModel userViewModel)
+        public async Task<IActionResult> EditProfileInfo(UserDto userViewModel)
         {
             try
             {
@@ -98,7 +98,7 @@ namespace Lurnyx.WebApp.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ChangePhoto(UserViewModel model)
+        public async Task<IActionResult> ChangePhoto(UserDto model)
         {
             try
             {

@@ -53,7 +53,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(TopicViewModel model)
+        public async Task<IActionResult> Create(TopicDto model)
         {
             try
             {
@@ -146,7 +146,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, TopicViewModel model)
+        public async Task<IActionResult> Edit(int id, TopicDto model)
         {
             if (id != model.Id)
             {

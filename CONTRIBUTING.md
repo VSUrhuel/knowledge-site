@@ -15,15 +15,19 @@ We will follow the standard Microsoft C# naming conventions.
 Use `PascalCase` for all public members, types, and classes.
 
 - **Classes, Structs, Enums, Records:**
+
   ```csharp
   public class TrainingService { }
   public enum UserRole { }
   ```
+
 - **Methods & Properties:**
+
   ```csharp
   public int TrainingId { get; set; }
   public async Task<User> GetUserByIdAsync(int id) { }
   ```
+
 - **Constants (`public const`, `public static readonly`):**
   ```csharp
   public const int DefaultPageSize = 20;
@@ -34,7 +38,7 @@ Use `PascalCase` for all public members, types, and classes.
 Use `camelCase` for local variables and method parameters.
 
 ```csharp
-public void UpdateUser(int userId, UserViewModel updatedUser)
+public void UpdateUser(int userId, UserDto updatedUser)
 {
     var userFromDb = _repository.GetUserById(userId);
     // ...
@@ -92,10 +96,16 @@ public async Task<bool> SaveChangesAsync()
 
 ### 3.2. Folder Naming
 
-- All folder names should use `PascalCase` (e.g., `Controllers`, `ViewModels`, `Services`).
-- **ViewModels:** ViewModels in the `Lurnyx.WebApp` project should be organized into sub-folders corresponding to the controller that uses them.
-  - `Lurnyx.WebApp/Models/AccountViewModels/LoginViewModel.cs`
-  - `Lurnyx.WebApp/Models/TrainingViewModels/TrainingDetailViewModel.cs`
+- All folder names should use `PascalCase` (e.g., `Controllers`, `Services`, `Dto`).
+
+- **ViewModels:** These are specific to the UI and live in the `Lurnyx.WebApp` project. They should be organized into sub-folders based on their feature or controller.
+
+  - `Lurnyx.WebApp/Models/ViewModels/Auth/LoginViewModel.cs`
+  - `Lurnyx.WebApp/Models/ViewModels/Users/ChangePasswordViewModel.cs`
+
+- **Data Transfer Objects (DTOs):** These are used to transfer data to and from the service layer. They live in the `Lurnyx.Services` project.
+  - `Lurnyx.Services/ServiceModels/Users/UserDto.cs`
+  - `Lurnyx.Services/ServiceModels/Trainings/TrainingDto.cs`
 
 ---
 
@@ -129,14 +139,15 @@ public async Task<bool> SaveChangesAsync()
 
 ### 4.4. Controllers
 
-- Controllers should be "thin." Their only job is to handle the web request, call a service to do the real work, and return a view or response.
-- **No business logic** should be placed directly in a controller. All logic must be delegated to the `Lurnyx.Services` layer.
-- Controllers should receive and return **ViewModel** objects, never the raw database entities from `Lurnyx.Data.Models`.
+- Controllers should be "thin." Their job is to handle web requests, call a service, and return a response.
+- **No business logic** should be in controllers. Delegate all logic to the `Lurnyx.Services` layer.
+- Controllers receive and return **ViewModel** objects to the Views.
+- When communicating with services, controllers are responsible for mapping ViewModels to DTOs (for sending data) and mapping DTOs to ViewModels (for displaying data).
 
 ### 4.5. Services
 
-- The `Lurnyx.Services` project contains all the business logic for the application.
-- A service method takes input (often from a ViewModel), performs operations (validations, calculations, orchestrating repository calls), and returns a result.
+- The `Lurnyx.Services` project contains all business logic.
+- A service method takes input (primitive types or DTOs), performs operations, and returns a result (typically a DTO or a collection of DTOs).
 
 ### 4.6. Repositories
 
@@ -145,11 +156,20 @@ public async Task<bool> SaveChangesAsync()
 
 ---
 
-## 5. ViewModels
+## 5. Data Transfer Objects (DTOs)
 
-- **Purpose:** ViewModels are classes specifically designed to carry data to and from a View. They prevent security issues like over-posting and separate the concerns of our database models from our UI.
-- **Usage:**
-  1.  A controller action receives a `ViewModel` from a user's form submission.
-  2.  The controller passes this `ViewModel` to a service.
-  3.  The service maps the `ViewModel` to a database entity before saving it.
-  4.  When retrieving data, the service maps a database entity to a `ViewModel` before returning it to the controller.
+- **Purpose:** DTOs are the data contracts for our service layer. They define the shape of data moving between the web application layer and the service layer. This decouples our business logic from the specific needs of the UI.
+- **Location:** All DTOs reside in the `Lurnyx.Services/ServiceModels/` directory.
+- **Usage:** Services accept DTOs as parameters and return DTOs as results. They contain no behavior and are only used for carrying data.
+
+---
+
+## 6. ViewModels
+
+- **Purpose:** ViewModels are classes specifically designed to carry data to and from a View. They are tailored to the needs of the UI, containing only the data and properties required for a specific screen.
+
+- **Usage Flow:**
+  1. A controller action receives a ViewModel from a user's form submission or prepares a ViewModel to be displayed.
+  2. The controller maps the ViewModel to a DTO before passing it to a service.
+  3. When retrieving data, a service returns a DTO to the controller.
+  4. The controller then maps that DTO to a ViewModel before passing it to the View.

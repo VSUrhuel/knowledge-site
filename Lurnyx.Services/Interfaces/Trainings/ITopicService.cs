@@ -11,8 +11,8 @@ namespace Lurnyx.Services.Interfaces
         /// <summary>
         /// Creates a new topic for a specific training.
         /// </summary>
-        /// <param name="model"> The <see cref="TopicViewModel"/> containing topic details.</param>
-        Task AddTopicAsync(TopicViewModel model);
+        /// <param name="model"> The <see cref="TopicDto"/> containing topic details.</param>
+        Task AddTopicAsync(TopicDto model);
 
         /// <summary>
         /// Retrieves a paginated list of all topics.
@@ -22,22 +22,22 @@ namespace Lurnyx.Services.Interfaces
         /// <param name="searchQuery">The search query for filtering topics.</param>
         /// <param name="trainingCategoryId">The ID of the training category associated with the topics.</param>
         /// <param name="trainingId">The ID of the training associated with the topics.</param>
-        /// <returns>A paginated list of <see cref="TopicViewModel"/>.</returns>
-        Task<PaginatedList<TopicViewModel>> GetPaginatedTopicsAsync(int pageNumber, int pageSize, string searchQuery, int? trainingCategoryId, int? trainingId);
+        /// <returns>A paginated list of <see cref="TopicDto"/>.</returns>
+        Task<PaginatedList<TopicDto>> GetPaginatedTopicsAsync(int pageNumber, int pageSize, string searchQuery, int? trainingCategoryId, int? trainingId);
 
         /// <summary>
         /// Prepares the view model required for the 'Create Topic' view.
         /// </summary>
         /// <param name="trainingId">The ID of the training associated with the topic.</param>
-        /// <returns>A new <see cref="TopicViewModel"/> pre-populated with necessary data.</returns>
-        Task<TopicViewModel> GetCreateViewModelAsync(int trainingId);
+        /// <returns>A new <see cref="TopicDto"/> pre-populated with necessary data.</returns>
+        Task<TopicDto> GetCreateViewModelAsync(int trainingId);
 
         /// <summary>
         /// Retrieves a single topic by its unique identifier.
         /// </summary>
         /// <param name="id">The ID of the topic to retrieve.</param>
-        /// <returns>A <see cref="TopicViewModel"/> representing the topic.</returns>
-        Task<TopicViewModel> GetTopicByIdAsync(int id);
+        /// <returns>A <see cref="TopicDto"/> representing the topic.</returns>
+        Task<TopicDto> GetTopicByIdAsync(int id);
 
         /// <summary>
         /// Checks if a topic with a specific title already exists within a given training.
@@ -50,8 +50,8 @@ namespace Lurnyx.Services.Interfaces
         /// <summary>
         /// Updates a topic's properties and manages its associated resource files (add/delete).
         /// </summary>
-        /// <param name="model">The <see cref="TopicViewModel"/> containing updated topic details.</param>
-        Task UpdateTopicAndResourcesAsync(TopicViewModel model);
+        /// <param name="model">The <see cref="TopicDto"/> containing updated topic details.</param>
+        Task UpdateTopicAndResourcesAsync(TopicDto model);
 
         /// <summary>
         /// Increments the view count of a specific topic.

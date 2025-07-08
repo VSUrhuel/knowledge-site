@@ -71,7 +71,7 @@ namespace Lurnyx.Services.Services
 
         #region Create
         /// <inheritdoc/>
-        public async Task AddTrainingAsync(TrainingViewModel model)
+        public async Task AddTrainingAsync(TrainingDto model)
         {
             EnsureUserIsAuthenticated();
 
@@ -98,18 +98,18 @@ namespace Lurnyx.Services.Services
 
         #region Read
         /// <inheritdoc/>
-        public async Task<PaginatedList<TrainingViewModel>> GetPaginatedTrainingsAsync(int pageNumber, int pageSize, string searchQuery, int? categoryId, int? rating)
+        public async Task<PaginatedList<TrainingDto>> GetPaginatedTrainingsAsync(int pageNumber, int pageSize, string searchQuery, int? categoryId, int? rating)
         {
             var paginatedData = await _repository.GetPaginatedAndFilteredWithDetailsAsync(pageNumber, pageSize, searchQuery, categoryId, rating);
-            var viewModels = _mapper.Map<List<TrainingViewModel>>(paginatedData.Items);
-            return new PaginatedList<TrainingViewModel>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
+            var viewModels = _mapper.Map<List<TrainingDto>>(paginatedData.Items);
+            return new PaginatedList<TrainingDto>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
         }
 
         /// <inheritdoc/>
-        public async Task<TrainingViewModel> GetTrainingByIdAsync(int id)
+        public async Task<TrainingDto> GetTrainingByIdAsync(int id)
         {
             var training = await _repository.GetByIdWithDetailsAsync(id);
-            var viewModel = _mapper.Map<TrainingViewModel>(training);
+            var viewModel = _mapper.Map<TrainingDto>(training);
 
             var ratingSummary = await _trainingRatingService.GetRatingSummaryForTrainingAsync(id);
 
@@ -121,12 +121,12 @@ namespace Lurnyx.Services.Services
         }
 
         /// <inheritdoc/>
-        public async Task<TrainingViewModel> GetCreateViewModelAsync()
+        public async Task<TrainingDto> GetCreateViewModelAsync()
         {
             var categories = await _trainingCategoryRepository.GetAllAsync();
-            return new TrainingViewModel
+            return new TrainingDto
             {
-                CategoryList = _mapper.Map<List<TrainingCategoryViewModel>>(categories)
+                CategoryList = _mapper.Map<List<TrainingCategoryDto>>(categories)
             };
         }
 
@@ -148,7 +148,7 @@ namespace Lurnyx.Services.Services
 
         #region Update
         /// <inheritdoc/>
-        public async Task UpdateTrainingAsync(TrainingViewModel model)
+        public async Task UpdateTrainingAsync(TrainingDto model)
         {
             EnsureUserIsAuthenticated();
             var training = await _repository.GetByIdAsync(model.Id);

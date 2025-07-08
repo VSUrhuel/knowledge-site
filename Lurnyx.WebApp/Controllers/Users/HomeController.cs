@@ -4,7 +4,7 @@ using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Authentication;
 using Lurnyx.WebApp.Models;
-using Lurnyx.WebApp.Models.UserViewModel;
+using Lurnyx.WebApp.Models.UserDto;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -261,7 +261,7 @@ namespace Lurnyx.WebApp.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> EditRatings(TrainingRatingViewModel model)
+        public async Task<IActionResult> EditRatings(TrainingRatingDto model)
         {
             try
             {
