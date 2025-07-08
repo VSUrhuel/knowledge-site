@@ -10,27 +10,23 @@
     @RenderSection("styles", required: false)
 </head>
 
-<body class="flex min-h-screen bg-white overflow-hidden">
-    <div class="container flex mx-auto items-start ">
+<body class="flex min-h-screen bg-white overflow-hidden w-full">
+    <div class="w-full flex mx-auto items-start justify-center ">
         <!-- Sidebar -->
-        <aside class="w-64 bg-white shadow sticky flex-shrink-0 top-0">
+        <aside class="flex w-64 bg-white shadow sticky flex-shrink-0 top-0">
             <partial name="_AdminSidebar" />
         </aside>
 
         <!-- Main content wrapper -->
         <div class="flex-1 flex flex-col max-h-screen">
             <!-- Header -->
-            <div class="h-16 bg-white shadow flex-shrink-0 sticky top-0 z-10">
-                <partial name="_AdminHeader" />
-            </div>
+            <partial name="_AdminHeader" />
 
             <!-- Main content -->
-            <main class="flex-1 p-6 overflow-auto bg-white max-h-screen">
+            <main class="flex-1 p-6 overflow-auto bg-white max-h-screen container">
                 @RenderBody()
                 <partial name="_AdminFooter" />
             </main>
-
-
         </div>
 
     </div>

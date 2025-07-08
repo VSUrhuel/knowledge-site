@@ -266,7 +266,6 @@ namespace Lurnyx.WebApp.Controllers
             try
             {
                 await _trainingRatingService.UpdateTrainingRatingAsync(model);
-                TempData["ToastSuccess"] = "Rating updated successfully.";
                 return RedirectToAction("Ratings");
             }
             catch (KeyNotFoundException)
@@ -295,7 +294,6 @@ namespace Lurnyx.WebApp.Controllers
                 }
 
                 await _trainingRatingService.SubmitRatingAsync(trainingId, ratingValue, comment);
-                TempData["ToastSuccess"] = "Rating submitted successfully.";
             }
             catch (Exception ex)
             {

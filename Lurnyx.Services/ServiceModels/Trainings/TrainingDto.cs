@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Http;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using static Lurnyx.Resources.Constants.Enums;
@@ -27,12 +28,15 @@ namespace Lurnyx.Services.ServiceModels
         [Required(ErrorMessage = "Training Difficulty is required.")]
         public TrainingDifficulty Difficulty { get; set; }
 
+        [DisplayName("Is Featured")]
         public bool IsFeatured { get; set; }
 
         public int ViewCount { get; set; } 
 
         #region Navigation Properties
         public string Author { get; set; }
+
+        [DisplayName("Training Category")]
         [AllowNull]
         public int TrainingCategoryId { get; set; }
         public virtual TrainingCategoryDto TrainingCategory { get; set; }

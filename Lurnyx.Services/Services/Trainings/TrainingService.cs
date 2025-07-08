@@ -102,6 +102,13 @@ namespace Lurnyx.Services.Services
         {
             var paginatedData = await _repository.GetPaginatedAndFilteredWithDetailsAsync(pageNumber, pageSize, searchQuery, categoryId, rating);
             var viewModels = _mapper.Map<List<TrainingDto>>(paginatedData.Items);
+            foreach (var viewModel in viewModels)
+            {
+                var ratingSummary = await _trainingRatingService.GetRatingSummaryForTrainingAsync(viewModel.Id);
+                viewModel.AverageRating = ratingSummary.AverageRating;
+                viewModel.RatingCount = ratingSummary.RatingCount;
+                viewModel.UserRating = ratingSummary.UserRating;
+            }
             return new PaginatedList<TrainingDto>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
         }
 
@@ -116,6 +123,7 @@ namespace Lurnyx.Services.Services
             viewModel.AverageRating = ratingSummary.AverageRating;
             viewModel.RatingCount = ratingSummary.RatingCount;
             viewModel.UserRating = ratingSummary.UserRating;
+            viewModel.CategoryList = _mapper.Map<List<TrainingCategoryDto>>(await _trainingCategoryRepository.GetAllAsync());
 
             return viewModel;
         }
