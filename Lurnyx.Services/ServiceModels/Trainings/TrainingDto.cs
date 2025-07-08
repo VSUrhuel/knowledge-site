@@ -28,7 +28,6 @@ namespace Lurnyx.Services.ServiceModels
         [Required(ErrorMessage = "Training Difficulty is required.")]
         public TrainingDifficulty Difficulty { get; set; }
 
-        [DisplayName("Is Featured")]
         public bool IsFeatured { get; set; }
 
         public int ViewCount { get; set; } 
@@ -36,7 +35,6 @@ namespace Lurnyx.Services.ServiceModels
         #region Navigation Properties
         public string Author { get; set; }
 
-        [DisplayName("Training Category")]
         [AllowNull]
         public int TrainingCategoryId { get; set; }
         public virtual TrainingCategoryDto TrainingCategory { get; set; }

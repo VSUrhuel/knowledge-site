@@ -21,7 +21,6 @@ namespace Lurnyx.Services.ServiceModels
         [Required(ErrorMessage = "Description is required.")]
         public string Description { get; set; }
 
-        [DisplayName("Duration (minutes)")]
         [Range(1, int.MaxValue, ErrorMessage = "Duration must be a positive number.")]
         [Required(ErrorMessage = "Duration is required.")]
         public int DurationInMinutes { get; set; }

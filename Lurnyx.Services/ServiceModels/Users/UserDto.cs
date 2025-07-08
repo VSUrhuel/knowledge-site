@@ -14,12 +14,10 @@ namespace Lurnyx.Services.ServiceModels
         [StringLength(100, ErrorMessage = "Email cannot be longer than 100 characters.")]
         public string Email { get; set; }
 
-        [Display(Name = "First Name")]
         [Required(ErrorMessage = "First Name is required.")]
         [StringLength(50, ErrorMessage = "First Name cannot be longer than 50 characters.")]
         public string FirstName { get; set; }
 
-        [Display(Name = "Last Name")]
         [Required(ErrorMessage = "Last Name is required.")]
         [StringLength(50, ErrorMessage = "Last Name cannot be longer than 50 characters.")]
         public string LastName { get; set; }
