@@ -126,11 +126,11 @@
                     <div>
                         <label asp-for="Comments" class="block text-[#64748b] dark:text-blue-200 mb-2 sm:mb-3">Your
                             Review</label>
-                        <textarea asp-for="Comments" maxlength="1000"
+                        <textarea asp-for="Comments" maxlength="500"
                             class="w-full min-h-[120px] sm:min-h-[160px] border border-gray-300 dark:border-white/20 rounded-lg p-3 sm:p-4 text-gray-900 dark:text-white dark:bg-gray-800/30 focus:ring-2 focus:ring-[#1f7a8c] focus:border-transparent resize-none transition-colors duration-200"
                             placeholder="Share your experience..."></textarea>
                         <p id="charCount" class="text-xs sm:text-sm text-[#64748b] dark:text-blue-200 mt-1 sm:mt-2">
-                            @(Model.Comments?.Length ?? 0)/1000 characters
+                            @(Model.Comments?.Length ?? 0)/500 characters
                         </p>
                     </div>
                 </div>
@@ -138,7 +138,7 @@
 
             <!-- Action Buttons -->
             <div class="flex flex-col sm:flex-row justify-end gap-3 sm:gap-4 mt-6 sm:mt-8 lg:col-span-5">
-                <a asp-controller="UserProfile" asp-action="Ratings"
+                <a asp-controller="Home" asp-action="Ratings"
                     class="px-4 sm:px-6 py-2 sm:py-3 border border-gray-300 dark:border-white/20 rounded-lg text-gray-700 dark:text-white text-sm sm:text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                         aria-hidden="true">
@@ -175,7 +175,7 @@
 
             function updateCharCount() {
                 const count = textarea.value.length;
-                charCount.textContent = `${count}/1000 characters`;
+                charCount.textContent = `${count}/500 characters`;
             }
 
             textarea.addEventListener('input', updateCharCount);

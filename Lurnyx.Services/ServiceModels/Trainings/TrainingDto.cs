@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Http;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using static Lurnyx.Resources.Constants.Enums;
@@ -33,6 +34,7 @@ namespace Lurnyx.Services.ServiceModels
 
         #region Navigation Properties
         public string Author { get; set; }
+
         [AllowNull]
         public int TrainingCategoryId { get; set; }
         public virtual TrainingCategoryDto TrainingCategory { get; set; }
