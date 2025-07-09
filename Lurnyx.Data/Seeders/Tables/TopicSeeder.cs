@@ -1,9 +1,6 @@
 ﻿using Lurnyx.Data.Models;
-using Microsoft.EntityFrameworkCore;
-using System.Reflection.Emit;
-using static Lurnyx.Resources.Constants.Enums;
 
-namespace Lurnyx.Data.Seeder
+namespace Lurnyx.Data
 {
     public static class TopicSeeder
     {

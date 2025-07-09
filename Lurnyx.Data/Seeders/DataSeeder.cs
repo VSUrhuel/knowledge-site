@@ -1,7 +1,5 @@
 using Lurnyx.Data.Models;
-using Lurnyx.Data.Seeder;
 using Microsoft.EntityFrameworkCore;
-using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.Data {
     /// <summary>
@@ -19,5 +17,4 @@ namespace Lurnyx.Data {
             modelBuilder.Entity<TrainingRating>().HasData(TrainingRatingSeeder.Seed());
         }
     }
-
 }

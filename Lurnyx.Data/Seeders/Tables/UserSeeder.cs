@@ -1,6 +1,7 @@
 ﻿using Lurnyx.Data.Models;
 using static Lurnyx.Resources.Constants.Enums;
-namespace Lurnyx.Data.Seeder
+
+namespace Lurnyx.Data
 {
     public static class UserSeeder
     {

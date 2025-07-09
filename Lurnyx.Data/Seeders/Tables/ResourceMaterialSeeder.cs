@@ -1,7 +1,6 @@
 ﻿using Lurnyx.Data.Models;
 
-using Microsoft.EntityFrameworkCore;
-namespace Lurnyx.Data.Seeder
+namespace Lurnyx.Data
 {
     public static class ResourceMaterialSeeder
     {

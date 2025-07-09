@@ -1,6 +1,6 @@
 ﻿using Lurnyx.Data.Models;
 
-namespace Lurnyx.Data.Seeder
+namespace Lurnyx.Data
 {
     public static class TrainingRatingSeeder
     {
