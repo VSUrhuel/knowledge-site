@@ -13,16 +13,19 @@ namespace Lurnyx.WebApp.Controllers.Admin
     public class UserController : ControllerBase<HomeController>
     {
         private readonly IUserService _userService;
+        private readonly IEmailService _emailService;
         /// <summary>
         /// Constructor
         /// </summary>
         public UserController(IHttpContextAccessor httpContextAccessor,
                               ILoggerFactory loggerFactory,
+                              IEmailService emailService,
                               IConfiguration configuration,
                               IUserService userService,
                               IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
             _userService = userService;
+            _emailService = emailService;
         }
 
         #region Create
@@ -38,6 +41,51 @@ namespace Lurnyx.WebApp.Controllers.Admin
             try
             {
                 await _userService.AddNewUserAsync(model);
+                if (model.Role == UserRole.USER)
+                {
+                    var redirectLink = Url.Action("Login", "Account", "",Request.Scheme);
+                    var subject = "Welcome to Lurnyx - Your Learning Journey Begins!";
+                    var message = $@"
+                    <div style='font-family: Arial, sans-serif; max-width: 800px; margin: 0;'>
+                        <h2 style='color: #2c3e50;'>Welcome to Lurnyx, {model.FirstName}!</h2>
+    
+                        <p>We're thrilled to have you join our community of lifelong learners. Here are your temporary login credentials:</p>
+    
+                        <div style='background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;'>
+                            <p><strong>Email:</strong> {model.Email}</p>
+                            <p><strong>Password:</strong> defaultpass</p>
+                        </div>
+    
+                        <p>
+                            For security reasons, we strongly recommend resetting your password after first login at the user profile section
+                        </p>
+    
+                        <a href='{redirectLink}' 
+                           style='display: inline-block; background: #3498db; color: white; 
+                                  padding: 10px 20px; text-decoration: none; border-radius: 5px; 
+                                  margin: 15px 0;'>
+                            Get Started Now
+                        </a>
+    
+                        <h3 style='color: #2c3e50; margin-top: 25px;'>Getting Started Tips:</h3>
+                        <ul>
+                            <li>Explore different training categroies</li>
+                            <li>Download learning resources</li>
+                            <li>Customize your profile</li>
+                        </ul>
+                        </br>
+
+                        <p>Happy learning!<br>
+                        <strong>The Lurnyx Team</strong></p>
+                        
+                        <hr style='border: 0; border-top: 1px solid #eee; margin: 20px 0;'>
+                        <p style='font-size: 12px; color: #7f8c8d;'>
+                            For security reasons, never share your password. If you didn't request this account, 
+                            please disiregard this.
+                        </p>
+                    </div>";
+                    await _emailService.SendEmailAsync(model.Email, subject, message);
+                }
                 TempData["ToastSuccess"] = "User created successfully.";
                 return RedirectToAction(nameof(Index));
             }

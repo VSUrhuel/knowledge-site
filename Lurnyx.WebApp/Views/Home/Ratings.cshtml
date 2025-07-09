@@ -184,12 +184,34 @@
 
             @for (int i = 1; i <= Model.TrainingRatings.TotalPages; i++)
             {
-                <a asp-action="Ratings" asp-route-searchQuery="@Model.CurrentSearchQuery"
-                    asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
-                    asp-route-page="@i"
-                    class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.TrainingRatings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
-                    @i
-                </a>
+                if(i < Model.TrainingRatings.PageNumber - 2 || i > Model.TrainingRatings.PageNumber + 2)
+                {
+                    if(i == 1 || i == Model.TrainingRatings.TotalPages)
+                    {
+                        <a asp-action="Ratings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+                            asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+                            asp-route-page="@i"
+                            class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.TrainingRatings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
+                            @i
+                        </a>
+                    }
+                    continue;
+                }
+                else if(i == Model.TrainingRatings.PageNumber - 2 || i == Model.TrainingRatings.PageNumber + 2)
+                {
+                    <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-gray-800/30 border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-blue-200">
+                        ...
+                    </span>
+                }
+                else
+                {
+                    <a asp-action="Ratings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+                        asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+                        asp-route-page="@i"
+                        class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.TrainingRatings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
+                        @i
+                    </a>
+                }
             }
 
             <!-- Next Button -->

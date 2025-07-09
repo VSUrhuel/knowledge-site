@@ -113,7 +113,7 @@
                                     </svg>
                                 }
                                 <span class="text-gray-500 dark:text-gray-300 text-sm">
-                                    @training.AverageRating.ToString("0.0")
+                                    @training.AverageRating.ToString("0.00")
                                 </span>
                             </div>
 
@@ -153,12 +153,34 @@
 
             @for (int i = 1; i <= Model.Trainings.TotalPages; i++)
             {
-                <a asp-action="BrowseTrainings" asp-route-searchQuery="@Model.CurrentSearchQuery"
-                    asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
-                    asp-route-page="@i"
-                    class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.Trainings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
-                    @i
-                </a>
+                if(i < Model.Trainings.PageNumber - 2 || i > Model.Trainings.PageNumber + 2)
+                {
+                    if(i == 1 || i == Model.Trainings.TotalPages)
+                    {
+                        <a asp-action="BrowseTrainings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+                            asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+                            asp-route-page="@i"
+                            class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.Trainings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
+                            @i
+                        </a>
+                    }
+                    continue;
+                }
+                else if(i == Model.Trainings.PageNumber - 2 || i == Model.Trainings.PageNumber + 2)
+                {
+                    <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-gray-800/30 text-gray-500 dark:text-gray-300">
+                        ...
+                    </span>
+                }
+                else
+                {
+                    <a asp-action="BrowseTrainings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+                        asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+                        asp-route-page="@i"
+                        class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.Trainings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
+                        @i
+                    </a>
+                }
             }
 
             <!-- Next Button -->
