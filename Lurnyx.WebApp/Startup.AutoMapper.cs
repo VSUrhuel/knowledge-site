@@ -71,6 +71,13 @@ namespace Lurnyx.WebApp
                     .ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
                     .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
                     .ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(_ => DateTime.UtcNow));
+
+                // UserDashboard Mappings
+                CreateMap<Training, SuggestedTrainingDto>()
+                    .ForMember(dest => dest.Rating, opt => opt.MapFrom(src => src.Ratings != null && src.Ratings.Any() ? src.Ratings.Average(r => r.Rating) : 0.0))
+                    .ForMember(dest => dest.ReviewCount, opt => opt.MapFrom(src => src.Ratings != null ? src.Ratings.Count : 0))
+                    .ForMember(dest => dest.ImageUrl, opt => opt.MapFrom(src => src.CoverImageUrl));
+
             }
         }
     }

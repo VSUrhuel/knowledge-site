@@ -45,39 +45,53 @@ namespace Lurnyx.Services.Services
             _currentUserId = GetCurrentUserId();
         }
 
+        #region Generic Helpers
+        private int GetCurrentUserId()
+        {
+            var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
+            {
+                return 0;
+            }
+            return currentUserId;
+        }
+
+        private void EnsureUserIsAuthenticated(int userId)
+        {
+            if (userId == 0)
+            {
+                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
+            }
+        }
+        #endregion
+
+        #region Read
         public async Task<DashboardDto> GetDashboardDataAsync()
         {
             EnsureUserIsAuthenticated(_currentUserId);
 
-            var statsTask = GetStatsAsync(_currentUserId);
-            var progressTask = GetLearningProgressAsync(_currentUserId);
-            var recentActivitiesTask = GetRecentActivitiesAsync(_currentUserId);
-            var suggestedTrainingsTask = GetSuggestedTrainingsAsync(_currentUserId);
-
-            await Task.WhenAll(statsTask, progressTask, recentActivitiesTask, suggestedTrainingsTask);
+            var stats = await GetStatsAsync(_currentUserId);
+            var progress = await GetLearningProgressAsync(_currentUserId);
+            var recentActivities = await GetRecentActivitiesAsync(_currentUserId);
+            var suggestedTrainings = await GetSuggestedTrainingsAsync(_currentUserId);
 
             return new DashboardDto
             {
-                Stats = await statsTask,
-                Progress = await progressTask,
-                RecentActivities = await recentActivitiesTask,
-                SuggestedTrainings = await suggestedTrainingsTask
+                Stats = stats,
+                Progress = progress,
+                RecentActivities = recentActivities,
+                SuggestedTrainings = suggestedTrainings
             };
         }
 
-        #region Private Helpers
+        #endregion
 
+        #region Private Helpers
         private async Task<DashboardStatsDto> GetStatsAsync(int userId)
         {
-            var mostViewedTask = _userTrainingProgressRepo.GetMostViewedTrainingProgressAsync(userId);
-            var downloadsTask = _userResourceDownloadRepo.GetAllResourceDownloadsAsync(userId);
-            var ratingsTask = _ratingRepo.GetRatingsByUserIdAsync(userId);
-
-            await Task.WhenAll(mostViewedTask, downloadsTask, ratingsTask);
-
-            var mostViewed = await mostViewedTask;
-            var downloads = await downloadsTask;
-            var ratings = await ratingsTask;
+            var mostViewed = await _userTrainingProgressRepo.GetMostViewedTrainingProgressAsync(userId);
+            var downloads = await _userResourceDownloadRepo.GetAllResourceDownloadsAsync(userId);
+            var ratings = await _ratingRepo.GetRatingsByUserIdAsync(userId);
 
             return new DashboardStatsDto
             {
@@ -92,13 +106,10 @@ namespace Lurnyx.Services.Services
 
         private async Task<LearningProgressDto> GetLearningProgressAsync(int userId)
         {
-            var allProgressTask = _userTrainingProgressRepo.GetAllTrainingProgressAsync(userId);
-            var streakTask = CalculateStudyStreakAsync(userId);
-            var avgRatingTask = _ratingRepo.GetAverageRatingByUserIdAsync(userId);
+            var allProgress = await _userTrainingProgressRepo.GetAllTrainingProgressAsync(userId);
+            var streak = await CalculateStudyStreakAsync(userId);
+            var avgRating = await _ratingRepo.GetAverageRatingByUserIdAsync(userId);
 
-            await Task.WhenAll(allProgressTask, streakTask, avgRatingTask);
-
-            var allProgress = await allProgressTask;
             int completionRate = 0;
             if (allProgress.Any())
             {
@@ -109,23 +120,21 @@ namespace Lurnyx.Services.Services
             return new LearningProgressDto
             {
                 CompletionRate = completionRate,
-                StudyStreak = await streakTask,
-                AverageRating = await avgRatingTask
+                StudyStreak = streak,
+                AverageRating = avgRating
             };
         }
 
         private async Task<List<RecentActivityDto>> GetRecentActivitiesAsync(int userId)
         {
-            var trainingTask = _userTrainingProgressRepo.GetRecentTrainingProgressAsync(userId, 5);
-            var topicTask = _userTopicProgressRepo.GetRecentTopicProgressAsync(userId, 5);
-            var downloadTask = _userResourceDownloadRepo.GetRecentResourceDownloadsAsync(userId, 5);
-
-            await Task.WhenAll(trainingTask, topicTask, downloadTask);
-
+            var recentTrainingProgress = await _userTrainingProgressRepo.GetRecentTrainingProgressAsync(userId, 5);
+            var recentTopicProgress = await _userTopicProgressRepo.GetRecentTopicProgressAsync(userId, 5);
+            var recentDownloads = await _userResourceDownloadRepo.GetRecentResourceDownloadsAsync(userId, 5);
+            
             var activities = new List<RecentActivityDto>();
-            activities.AddRange((await trainingTask).Select(p => new RecentActivityDto { Action = $"{p.Status}", Training = p.Training?.Title ?? "a training", TimeAgo = GetTimeAgo(p.LastAccessedAt), Icon = "play.svg", Timestamp = p.LastAccessedAt }));
-            activities.AddRange((await topicTask).Select(p => new RecentActivityDto { Action = "Viewed", Training = p.Topic?.Title ?? "a topic", TimeAgo = GetTimeAgo(p.LastAccessedAt), Icon = "completecookie.svg", Timestamp = p.LastAccessedAt }));
-            activities.AddRange((await downloadTask).Select(d => new RecentActivityDto { Action = "Downloaded", Training = d.ResourceMaterial?.Name ?? "a resource", TimeAgo = GetTimeAgo(d.LastDownloadedAt), Icon = "downloadwhite.svg", Timestamp = d.LastDownloadedAt }));
+            activities.AddRange(recentTrainingProgress.Select(p => new RecentActivityDto { Action = $"{p.Status}", Training = p.Training?.Title ?? "a training", TimeAgo = GetTimeAgo(p.LastAccessedAt), Icon = "play.svg", Timestamp = p.LastAccessedAt }));
+            activities.AddRange(recentTopicProgress.Select(p => new RecentActivityDto { Action = "Viewed", Training = p.Topic?.Title ?? "a topic", TimeAgo = GetTimeAgo(p.LastAccessedAt), Icon = "completecookie.svg", Timestamp = p.LastAccessedAt }));
+            activities.AddRange(recentDownloads.Select(d => new RecentActivityDto { Action = "Downloaded", Training = d.ResourceMaterial?.Name ?? "a resource", TimeAgo = GetTimeAgo(d.LastDownloadedAt), Icon = "downloadwhite.svg", Timestamp = d.LastDownloadedAt }));
 
             return activities.OrderByDescending(a => a.Timestamp).Take(5).ToList();
         }
@@ -138,15 +147,13 @@ namespace Lurnyx.Services.Services
 
         private async Task<int> CalculateStudyStreakAsync(int userId)
         {
-            var trainingDatesTask = _userTrainingProgressRepo.GetTrainingActivityDatesAsync(userId);
-            var topicDatesTask = _userTopicProgressRepo.GetTopicActivityDatesAsync(userId);
-            var downloadDatesTask = _userResourceDownloadRepo.GetDownloadActivityDatesAsync(userId);
+            var trainingDates = await _userTrainingProgressRepo.GetTrainingActivityDatesAsync(userId);
+            var topicDates = await _userTopicProgressRepo.GetTopicActivityDatesAsync(userId);
+            var downloadDates = await _userResourceDownloadRepo.GetDownloadActivityDatesAsync(userId);
 
-            await Task.WhenAll(trainingDatesTask, topicDatesTask, downloadDatesTask);
-
-            var activityDates = (await trainingDatesTask)
-                .Concat(await topicDatesTask)
-                .Concat(await downloadDatesTask)
+            var activityDates = trainingDates
+                .Concat(topicDates)
+                .Concat(downloadDates)
                 .Select(d => d.Date)
                 .Distinct()
                 .OrderByDescending(d => d)
@@ -173,24 +180,6 @@ namespace Lurnyx.Services.Services
                 }
             }
             return streak;
-        }
-
-        private int GetCurrentUserId()
-        {
-            var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
-            {
-                return 0;
-            }
-            return currentUserId;
-        }
-
-        private void EnsureUserIsAuthenticated(int userId)
-        {
-            if (userId == 0)
-            {
-                throw new UnauthorizedAccessException("User is not authenticated.");
-            }
         }
 
         private string GetTimeAgo(DateTime dateTime)

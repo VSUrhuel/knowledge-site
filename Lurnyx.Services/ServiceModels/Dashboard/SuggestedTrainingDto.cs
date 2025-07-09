@@ -6,6 +6,7 @@ namespace Lurnyx.Services.ServiceModels
     /// </summary>
     public class SuggestedTrainingDto
     {
+        public int Id { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
         public string ImageUrl { get; set; }

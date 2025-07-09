@@ -1,4 +1,4 @@
-﻿@model Lurnyx.WebApp.Models.UserDto.DashboardViewModel
+﻿@model Lurnyx.Services.ServiceModels.DashboardDto
 @{
     
     ViewData["Title"] = "User Dashboard";
@@ -158,7 +158,8 @@
             @foreach (var training in Model.SuggestedTrainings)
             {
                 <div class="bg-white dark:bg-gray-800/40 rounded-lg border border-[#f3f4f6] dark:border-white/10 p-4 shadow-sm flex flex-col h-full backdrop-blur-sm">
-                    <img src="~/img/placeholder_img/@training.ImageUrl" alt="@training.Title" class="w-full h-32 object-cover rounded-lg mb-3" />
+                    <!-- FIX 1: Corrected image path -->
+                    <img src="@training.ImageUrl" alt="@training.Title" class="w-full h-32 object-cover rounded-lg mb-3" />
                     <h3 class="text-lg font-bold text-[#022b3a] dark:text-white mb-2">@training.Title</h3>
                     <div class="mb-4 relative">
                         <p class="text-base text-[#4b5563] dark:text-blue-200 description-text">@training.Description</p>
@@ -171,7 +172,7 @@
                             </svg>
                             <span class="text-sm text-[#4b5563] dark:text-blue-200">@training.Rating.ToString("0.0") (@training.ReviewCount)</span>
                         </div>
-                        <a asp-action="Training" asp-controller="Home" class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#1C4858] dark:hover:bg-[#255D72] text-white text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors">
+                        <a asp-action="Training" asp-controller="Home" asp-route-id="@training.Id" class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#1C4858] dark:hover:bg-[#255D72] text-white text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors">
                             View
                         </a>
                     </div>
@@ -182,8 +183,6 @@
 </div>
 
 <script>
-    <partial name="_ToastError" />
-    
     document.querySelectorAll('.read-more-btn').forEach(button => {
         button.addEventListener('click', (e) => {
             const description = e.target.previousElementSibling;
@@ -192,3 +191,7 @@
         });
     });
 </script>
+
+@section Scripts {
+    <partial name="_ToastError" />
+}

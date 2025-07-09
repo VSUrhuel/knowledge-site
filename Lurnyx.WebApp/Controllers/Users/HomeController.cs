@@ -5,7 +5,6 @@ using Lurnyx.Services.Interfaces.Users;
 using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Authentication;
 using Lurnyx.WebApp.Models;
-using Lurnyx.WebApp.Models.UserDto;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -55,7 +54,7 @@ namespace Lurnyx.WebApp.Controllers
                 var dashboardData = await _userDashboardService.GetDashboardDataAsync();
 
                 // 2. Map the service DTO to the ViewModel the view expects
-                var model = _mapper.Map<DashboardViewModel>(dashboardData);
+                var model = _mapper.Map<DashboardDto>(dashboardData);
 
                 return View(model);
             }
@@ -65,7 +64,7 @@ namespace Lurnyx.WebApp.Controllers
                 TempData["ToastError"] = "Could not load your dashboard. Please try again later.";
                 
                 // Initialize the model with empty, non-null properties to prevent view errors
-                var emptyModel = new DashboardViewModel
+                var emptyModel = new DashboardDto
                 {
                     Stats = new(),
                     RecentActivities = new(),
