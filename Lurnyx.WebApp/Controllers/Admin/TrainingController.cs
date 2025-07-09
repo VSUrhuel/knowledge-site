@@ -94,7 +94,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
                         new { Value = 2, Text = "2+ Stars Rating" },
                         new { Value = 3, Text = "3+ Stars Rating" },
                         new { Value = 4, Text = "4+ Stars Rating" },
-                        new { Value = 5, Text = "5+ Stars Rating" }
+                        new { Value = 5, Text = "5 Star Rating" }
                     }, "Value", "Text", rating);
                 
                 ViewData["CurrentSearch"] = searchQuery;

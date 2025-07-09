@@ -163,7 +163,7 @@
     <value>User does not exists!</value>
   </data>
   <data name="UserExists" xml:space="preserve">
-    <value>UserId already exists!</value>
+    <value>User with this email already exists!</value>
   </data>
   <data name="UserNotAuth" xml:space="preserve">
     <value>User is not authenticated</value>

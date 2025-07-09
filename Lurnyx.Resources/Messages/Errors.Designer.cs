@@ -223,7 +223,7 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to UserId already exists!.
+        ///   Looks up a localized string similar to User with this email already exists!.
         /// </summary>
         public static string UserExists {
             get {
