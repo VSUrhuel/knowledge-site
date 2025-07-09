@@ -3,8 +3,10 @@ using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Interfaces.Users;
 using Lurnyx.Data.Repositories;
+using Lurnyx.Data.Repositories.Users;
 using Lurnyx.Infrastructure.Services;
 using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.Interfaces.Users;
 using Lurnyx.Services.Services;
 using Lurnyx.WebApp.Authentication;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
@@ -38,6 +40,9 @@ namespace Lurnyx.WebApp
             this._services.AddScoped<IPasswordResetTokenRepository, PasswordResetTokenRepository>(); 
             this._services.AddScoped<IResourceMaterialRepository, ResourceMaterialRepository>();
             this._services.AddScoped<ITrainingRatingRepository, TrainingRatingRepository>();
+            this._services.AddScoped<IUserTrainingProgressRepository, UserTrainingProgressRepository>();
+            this._services.AddScoped<IUserTopicProgressRepository, UserTopicProgressRepository>();
+            this._services.AddScoped<IUserResourceDownloadRepository, UserResourceDownloadRepository>();
 
             // Application Services (Business Logic)
             this._services.AddScoped<IUserService, UserService>();
@@ -46,6 +51,7 @@ namespace Lurnyx.WebApp
             this._services.AddScoped<ITopicService, TopicService>();
             this._services.AddScoped<IResourceMaterialService, ResourceMaterialService>();
             this._services.AddScoped<ITrainingRatingService, TrainingRatingService>();
+            this._services.AddScoped<IUserDashboardService, UserDashboardService>();
 
             // Infrastructure Services (External Concerns)
             this._services.AddScoped<IEmailService, EmailService>();

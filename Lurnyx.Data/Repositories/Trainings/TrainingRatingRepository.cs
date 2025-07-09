@@ -80,5 +80,30 @@ namespace Lurnyx.Data.Repositories
                                 .Where(r => r.TrainingId == trainingId && r.DeletedAt == null)
                                 .ToListAsync();
         }
+
+        /// <inheritdoc />
+        public async Task<List<TrainingRating>> GetRatingsByUserIdAsync(int userId)
+        {
+            return await this.GetDbSet<TrainingRating>()
+                                .Where(r => r.CreatedBy == userId && r.DeletedAt == null)
+                                .AsNoTracking()
+                                .ToListAsync();
+        }
+
+        /// <inheritdoc />
+        public async Task<double> GetAverageRatingByUserIdAsync(int userId)
+        {
+            var ratings = await this.GetDbSet<TrainingRating>()
+                                    .Where(r => r.CreatedBy == userId && r.DeletedAt == null)
+                                    .AsNoTracking()
+                                    .ToListAsync();
+
+            if (!ratings.Any())
+            {
+                return 0.0;
+            }
+
+            return ratings.Average(r => r.Rating);
+        }
     }
 }

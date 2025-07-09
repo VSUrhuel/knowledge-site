@@ -26,7 +26,15 @@ namespace Lurnyx.Data.Interfaces.Trainings
         /// <param name="id">The ID of the training to retrieve.</param>
         /// <returns>The training with its details, or null if not found.</returns>
         Task<Training> GetByIdWithDetailsAsync(int id);
-            
+
+        /// <summary>
+        /// Gets a list of suggested trainings for a user, typically based on ratings and what the user hasn't started.
+        /// </summary>
+        /// <param name="userId">The ID of the user.</param>
+        /// <param name="count">The number of suggestions to return.</param>
+        /// <returns>A list of suggested trainings.</returns>
+        Task<List<Training>> GetSuggestedTrainingsForUserAsync(int userId, int count);
+        
         /// <summary>
         /// Increments the view count for a specific training.
         /// </summary>
