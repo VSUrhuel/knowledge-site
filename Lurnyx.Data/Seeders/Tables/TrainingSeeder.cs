@@ -7,7 +7,8 @@ namespace Lurnyx.Data
     {
         public static List<Training> Seed()
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Parse("2025-07-10T12:55:00Z").ToUniversalTime();
+            
             var trainings = new List<Training> {
           new Training {
               Id = 1,

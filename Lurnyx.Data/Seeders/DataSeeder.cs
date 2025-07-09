@@ -8,13 +8,21 @@ namespace Lurnyx.Data {
     public static class DataSeeder
     {
         public static void Seed(ModelBuilder modelBuilder)
-        {
+        {   
+            // Users
             modelBuilder.Entity<User>().HasData(UserSeeder.Seed());
+
+            // Trainings
             modelBuilder.Entity<TrainingCategory>().HasData(TrainingCategorySeeder.Seed());
             modelBuilder.Entity<Training>().HasData(TrainingSeeder.Seed());
             modelBuilder.Entity<Topic>().HasData(TopicSeeder.Seed());
             modelBuilder.Entity<ResourceMaterial>().HasData(ResourceMaterialSeeder.Seed());
             modelBuilder.Entity<TrainingRating>().HasData(TrainingRatingSeeder.Seed());
+
+            // User Activity
+            modelBuilder.Entity<UserTrainingProgress>().HasData(UserTrainingProgressSeeder.Seed());
+            modelBuilder.Entity<UserTopicProgress>().HasData(UserTopicProgressSeeder.Seed());
+            modelBuilder.Entity<UserResourceDownload>().HasData(UserResourceDownloadSeeder.Seed());
         }
     }
 }

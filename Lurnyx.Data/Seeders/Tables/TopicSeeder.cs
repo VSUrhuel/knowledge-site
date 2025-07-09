@@ -6,7 +6,8 @@ namespace Lurnyx.Data
     {
         public static List<Topic> Seed()
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Parse("2025-07-10T12:55:00Z").ToUniversalTime();
+            
             var topics = new List<Topic> {
           // Programming Fundamentals with Python (TrainingId = 1)
           new Topic {

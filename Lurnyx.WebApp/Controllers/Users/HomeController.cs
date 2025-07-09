@@ -67,15 +67,14 @@ namespace Lurnyx.WebApp.Controllers
                 // Initialize the model with empty, non-null properties to prevent view errors
                 var emptyModel = new DashboardViewModel
                 {
-                    Stats = new DashboardStats(),
-                    RecentActivities = new List<RecentActivity>(),
-                    Progress = new LearningProgress(),
-                    SuggestedTrainings = new List<SuggestedTraining>()
+                    Stats = new(),
+                    RecentActivities = new(),
+                    Progress = new(),
+                    SuggestedTrainings = new()
                 };
                 return View(emptyModel);
             }
         }
-
 
         public async Task<IActionResult> BrowseTrainings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {

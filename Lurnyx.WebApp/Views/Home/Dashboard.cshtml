@@ -182,6 +182,8 @@
 </div>
 
 <script>
+    <partial name="_ToastError" />
+    
     document.querySelectorAll('.read-more-btn').forEach(button => {
         button.addEventListener('click', (e) => {
             const description = e.target.previousElementSibling;
