@@ -1,13 +1,13 @@
 ﻿using Lurnyx.Data.Models;
 
-using Microsoft.EntityFrameworkCore;
-namespace Lurnyx.Data.Seeder
+namespace Lurnyx.Data
 {
     public static class ResourceMaterialSeeder
     {
         public static List<ResourceMaterial> Seed()
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Parse("2025-07-10T12:55:00Z").ToUniversalTime();
+            
             var resources = new List<ResourceMaterial> {
           new ResourceMaterial {
               Id = 1,

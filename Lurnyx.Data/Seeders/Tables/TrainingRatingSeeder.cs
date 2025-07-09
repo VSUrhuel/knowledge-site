@@ -1,12 +1,12 @@
 ﻿using Lurnyx.Data.Models;
 
-namespace Lurnyx.Data.Seeder
+namespace Lurnyx.Data
 {
     public static class TrainingRatingSeeder
     {
         public static List<TrainingRating> Seed()
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Parse("2025-07-10T12:55:00Z").ToUniversalTime();
 
             var ratings = new List<TrainingRating> {
           new TrainingRating {

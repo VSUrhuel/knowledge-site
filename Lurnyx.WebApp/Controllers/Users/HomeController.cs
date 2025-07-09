@@ -1,10 +1,10 @@
 ﻿using AutoMapper;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.Interfaces.Users;
 using Lurnyx.Services.ServiceModels;
 using Lurnyx.WebApp.Authentication;
 using Lurnyx.WebApp.Models;
-using Lurnyx.WebApp.Models.UserDto;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -20,6 +20,7 @@ namespace Lurnyx.WebApp.Controllers
         private readonly ITopicService _topicService;
         private readonly ITrainingCategoryService _trainingCategoryService;
         private readonly ITrainingRatingService _trainingRatingService;
+        private readonly IUserDashboardService _userDashboardService; 
         private readonly SignInManager _signInManager;
 
         public HomeController(
@@ -31,6 +32,7 @@ namespace Lurnyx.WebApp.Controllers
                             ILoggerFactory loggerFactory,
                             IConfiguration configuration,
                             IUserService userService,
+                            IUserDashboardService userDashboardService,
                             SignInManager signInManager,
                             IMapper mapper = null)
             : base(httpContextAccessor, loggerFactory, configuration, mapper)
@@ -40,98 +42,37 @@ namespace Lurnyx.WebApp.Controllers
             _trainingCategoryService = trainingCategoryService ?? throw new ArgumentNullException(nameof(trainingCategoryService));
             _userService = userService ?? throw new ArgumentNullException(nameof(userService));
             _trainingRatingService = trainingRatingService ?? throw new ArgumentNullException(nameof(trainingRatingService));
+            _userDashboardService = userDashboardService ?? throw new ArgumentNullException(nameof(userDashboardService));
             _signInManager = signInManager ?? throw new ArgumentNullException(nameof(signInManager)); 
         }
 
-        // Dashboard page with mock data. No database connection yet.
-        public IActionResult Dashboard()
+        public async Task<IActionResult> Dashboard()
         {
-
-            var model = new DashboardViewModel
+            try
             {
-                Stats = new DashboardStats
+                // 1. Fetch dynamic data from the service
+                var dashboardData = await _userDashboardService.GetDashboardDataAsync();
+
+                // 2. Map the service DTO to the ViewModel the view expects
+                var model = _mapper.Map<DashboardDto>(dashboardData);
+
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching dashboard data for current user.");
+                TempData["ToastError"] = "Could not load your dashboard. Please try again later.";
+                
+                // Initialize the model with empty, non-null properties to prevent view errors
+                var emptyModel = new DashboardDto
                 {
-                    TotalTrainingsDownloaded = 247,
-                    TotalTrainingsDownloadedChange = "+123.1 this month",
-                    TrainingsRated = 89,
-                    TrainingsRatedChange = "+85.1 this month",
-                    MostViewedTraining = "Advance React Development",
-                    MostViewedTrainingViews = "1,247 views"
-                },
-                RecentActivities = new List<RecentActivity>
-                {
-                    new RecentActivity
-                    {
-                        Action = "Downloaded",
-                        Training = "\"Advanced JavaScript\"",
-                        TimeAgo = "2 hours ago",
-                        Icon = "downloadwhite.svg"
-                    },
-                    new RecentActivity
-                    {
-                        Action = "Rated",
-                        Training = "\"Python Basics\" - 5 stars",
-                        TimeAgo = "1 day ago",
-                        Icon = "starwhite.svg"
-                    },
-                    new RecentActivity
-                    {
-                        Action = "Started",
-                        Training = "\"Machine Learning Intro\"",
-                        TimeAgo = "3 days ago",
-                        Icon = "play.svg"
-                    },
-                    new RecentActivity
-                    {
-                        Action = "Completed",
-                        Training = "\"CSS Grid Layout\"",
-                        TimeAgo = "1 week ago",
-                        Icon = "completecookie.svg"
-                    }
-                },
-                Progress = new LearningProgress
-                {
-                    CompletionRate = 87,
-                    StudyStreak = 12,
-                    AverageRating = 4.6
-                },
-                SuggestedTrainings = new List<SuggestedTraining>
-                {
-                    new SuggestedTraining
-                    {
-                        Title = "Advanced React Patterns",
-                        Description = "Master advanced React concepts and design patterns for scalable applications including context API, hooks, and performance optimization techniques.",
-                        ImageUrl = "react-training.svg",
-                        Rating = 4.8,
-                        ReviewCount = 324
-                    },
-                    new SuggestedTraining
-                    {
-                        Title = "Data Science with Python",
-                        Description = "Complete guide to data analysis, visualization, and machine learning with Python including pandas, numpy, scikit-learn, matplotlib, seaborn, and TensorFlow for deep learning applications.",
-                        ImageUrl = "python-training.svg",
-                        Rating = 4.9,
-                        ReviewCount = 189
-                    },
-                    new SuggestedTraining
-                    {
-                        Title = "Flutter Mobile Development",
-                        Description = "Build beautiful cross-platform mobile apps with Flutter and Dart including state management, animations, and platform-specific integrations.",
-                        ImageUrl = "flutter-training.svg",
-                        Rating = 4.7,
-                        ReviewCount = 156
-                    },
-                    new SuggestedTraining
-                    {
-                        Title = "AWS Cloud Fundamentals",
-                        Description = "Learn cloud computing essentials with Amazon Web Services from scratch including EC2, S3, Lambda, RDS, VPC, IAM, and CloudFormation services with hands-on labs.",
-                        ImageUrl = "aws-training.svg",
-                        Rating = 4.6,
-                        ReviewCount = 203
-                    }
-                }
-            };
-            return View(model);
+                    Stats = new(),
+                    RecentActivities = new(),
+                    Progress = new(),
+                    SuggestedTrainings = new()
+                };
+                return View(emptyModel);
+            }
         }
 
         public async Task<IActionResult> BrowseTrainings(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)

@@ -1,6 +1,10 @@
-﻿namespace Lurnyx.WebApp.Models.UserDto
+
+namespace Lurnyx.Services.ServiceModels
 {
-    public class DashboardStats
+    /// <summary>
+    /// DTO for the high-level statistics cards.
+    /// </summary>
+    public class DashboardStatsDto
     {
         public int TotalTrainingsDownloaded { get; set; }
         public string TotalTrainingsDownloadedChange { get; set; }

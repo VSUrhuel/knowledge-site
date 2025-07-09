@@ -1,15 +1,13 @@
 ﻿using Lurnyx.Data.Models;
-using Microsoft.EntityFrameworkCore;
-using System.Reflection.Emit;
-using static Lurnyx.Resources.Constants.Enums;
 
-namespace Lurnyx.Data.Seeder
+namespace Lurnyx.Data
 {
     public static class TopicSeeder
     {
         public static List<Topic> Seed()
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Parse("2025-07-10T12:55:00Z").ToUniversalTime();
+            
             var topics = new List<Topic> {
           // Programming Fundamentals with Python (TrainingId = 1)
           new Topic {

@@ -67,6 +67,24 @@ namespace Lurnyx.Data.Repositories
         }
 
         /// <inheritdoc />
+        public async Task<List<Training>> GetSuggestedTrainingsForUserAsync(int userId, int count)
+        {
+            // Get IDs of trainings the user has already started or completed
+            var startedTrainingIds = await this.Context.Set<UserTrainingProgress>()
+                                                   .Where(p => p.CreatedBy == userId)
+                                                   .Select(p => p.TrainingId)
+                                                   .ToListAsync();
+
+            // Find top-rated trainings that are NOT in the user's progress list
+            return await GetQueryWithDetails()
+                                .Where(t => !startedTrainingIds.Contains(t.Id))
+                                .OrderByDescending(t => t.Ratings!.Any() ? t.Ratings!.Average(r => r.Rating) : 0)
+                                .ThenByDescending(t => t.ViewCount)
+                                .Take(count)
+                                .ToListAsync();
+        }
+
+        /// <inheritdoc />
         public async Task IncrementViewCountAsync(int trainingId, int currentUserId)
         {
             // Use 'base' to call the generic repository's GetByIdAsync method.

@@ -35,12 +35,26 @@ namespace Lurnyx.Data.Interfaces.Trainings
         /// <param name="trainingId"></param>
         /// <returns>The training rating if found; otherwise, null.</returns>
         Task<TrainingRating?> FindByUserAndTrainingAsync(int userId, int trainingId);
-        
+
         /// <summary>
         /// Gets all ratings for a specific training.
         /// </summary>
         /// <param name="trainingId">The ID of the training.</param>
         /// <returns>A list of ratings for the specified training.</returns>
         Task<List<TrainingRating>> GetAllByTrainingIdAsync(int trainingId);
+        
+        /// <summary>
+        /// Gets all ratings submitted by a specific user.
+        /// </summary>
+        /// <param name="userId">The ID of the user.</param>
+        /// <returns>A list of the user's ratings.</returns>
+        Task<List<TrainingRating>> GetRatingsByUserIdAsync(int userId);
+
+        /// <summary>
+        /// Calculates the average rating given by a specific user.
+        /// </summary>
+        /// <param name="userId">The ID of the user.</param>
+        /// <returns>The user's average rating.</returns>
+        Task<double> GetAverageRatingByUserIdAsync(int userId);
     }
 }   

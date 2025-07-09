@@ -1,7 +1,12 @@
-﻿namespace Lurnyx.WebApp.Models.UserDto
+
+namespace Lurnyx.Services.ServiceModels
 {
-    public class SuggestedTraining
+    /// <summary>
+    /// DTO for a single suggested training card.
+    /// </summary>
+    public class SuggestedTrainingDto
     {
+        public int Id { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
         public string ImageUrl { get; set; }
