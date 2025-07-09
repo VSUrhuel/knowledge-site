@@ -158,15 +158,15 @@
                             </div>
 
                             <!-- Content Section -->
-                            <div class="flex-1 p-6 relative">
+                            <div class="flex-1 p-6 relative overflow-auto">
                                 <!-- Header Row -->
                                 <div class="flex flex-row justify-between items-center my-auto gap-4 mb-2">
-                                    <h3 class="text-xl font-bold text-[#022b3a]">@topic.Title</h3>
+                                    <h3 class="text-xl font-bold text-[#022b3a] truncate">@topic.Title</h3>
                                     <!-- Category Tags -->
                                     <div class="flex flex-wrap gap-2 flex-shrink-0">
                                         @if (topic.Training != null)
                                         {
-                                            <div class="flex items-center bg-[#bfdbf7]/90 rounded-md px-3 py-2">
+                                            <div class="flex items-center bg-[#bfdbf7]/90 rounded-md px-3 py-2 max-w-md ">
                                                 <i class="fa-solid fa-layer-group w-5 text-center mr-2 text-gray-700"></i>
                                                 <span class="text-sm font-medium text-[#022b3a]">@topic.Training.Title</span>
                                             </div>

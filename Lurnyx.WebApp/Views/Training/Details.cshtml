@@ -52,10 +52,10 @@
         <div class="flex mr-2">
             @for (int i = 1; i <= 5; i++)
             {
-                <i class="fas fa-star @(i <= Math.Round(Model.AverageRating) ? "text-yellow-400" : "text-gray-300")"></i>
+                <i class="fas fa-star @(i <= Math.Floor(Model.AverageRating) ? "text-yellow-400" : "text-gray-300")"></i>
             }
         </div>
-        <span class="text-sm text-gray-600">@Model.AverageRating.ToString("0.0") (@Model.RatingCount
+        <span class="text-sm text-gray-600">@Model.AverageRating.ToString("0.00") (@Model.RatingCount
             @(@Model.RatingCount < 2 ? "review" : "reviews"))</span>
     </div>
 
