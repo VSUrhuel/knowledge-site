@@ -9,7 +9,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace Lurnyx.WebApp.Controllers.Admin
 {
     [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-    public class TopicController : ControllerBase<HomeController>
+    [Route("Admin/[controller]/[action]")]
+    public class TopicController : ControllerBase<TopicController>
     {
         private readonly ITopicService _topicService;
         private readonly ITrainingService _trainingService; 

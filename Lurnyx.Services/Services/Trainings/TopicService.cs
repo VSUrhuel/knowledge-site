@@ -139,6 +139,7 @@ namespace Lurnyx.Services.Services
 
             var trainings = await _trainingRepository.GetAllAsync();
             vm.TrainingList = _mapper.Map<List<TrainingDto>>(trainings);
+            
 
             return vm;
         }

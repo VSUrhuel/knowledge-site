@@ -10,14 +10,15 @@ using static Lurnyx.Resources.Constants.Enums;
 namespace Lurnyx.WebApp.Controllers.Admin
 {
     [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-    public class UserController : ControllerBase<HomeController>
+    [Route("Admin/[controller]/[action]")]
+    public class UsersController : ControllerBase<UsersController>
     {
         private readonly IUserService _userService;
         private readonly IEmailService _emailService;
         /// <summary>
         /// Constructor
         /// </summary>
-        public UserController(IHttpContextAccessor httpContextAccessor,
+        public UsersController(IHttpContextAccessor httpContextAccessor,
                               ILoggerFactory loggerFactory,
                               IEmailService emailService,
                               IConfiguration configuration,

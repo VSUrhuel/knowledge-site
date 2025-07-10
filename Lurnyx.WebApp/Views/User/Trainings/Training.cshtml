@@ -3,13 +3,6 @@
 @{
     ViewBag.LoginView = true;
     ViewData["Title"] = "Lurnyx Training";
-    string previousPageUrl = Context.Request.Headers["Referrer"].ToString();
-    string defaultBackUrl = Url.Action("BrowseTrainings", "Home");
-
-    if (!string.IsNullOrEmpty(previousPageUrl) && previousPageUrl.IndexOf("BrowseTrainings", StringComparison.OrdinalIgnoreCase) >= 0)
-    {
-        defaultBackUrl = previousPageUrl;
-    }
 
     string formattedDuration(int durationInMinutes)
     {
@@ -36,7 +29,7 @@
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
             <div>
                 <div class="flex items-center text-lg text-gray-500 dark:text-gray-400 mb-2">
-                    <a href="@Url.Action("BrowseTrainings", "Home")" class="hover:text-blue-600 dark:hover:text-[#1DE6D0] transition-colors">Browse Trainings</a>
+                    <a href="@Url.Action("Index", "Trainings")" class="hover:text-blue-600 dark:hover:text-[#1DE6D0] transition-colors">Trainings</a>
                     <span class="mx-2">/</span>
                     <span class="text-[#022B3A]  dark:text-[#1DE6D0]">@Model.Title</span>
                 </div>
@@ -81,18 +74,18 @@
 
                         <!-- Assuming the training is ongoing -->
                         <div class="flex items-center gap-2 mb-4">
-                            <span class="bg-[#caffda] text-[#4db16f] dark:text-[#00551c] px-3 py-1 rounded-full text-sm font-medium">Ongoing</span>
+                            <span class="bg-[#caffda] text-[#4db16f] dark:text-[#00551c] px-3 py-1 rounded-full text-s mfont-medium">@(@Model.UserTrainingProgress != null ? @Model.UserTrainingProgress.Status : "Not yet started")</span>
                         </div>
                         <!-- Action buttons -->
                         <div class="flex flex-col items-start gap-4">
                             <div class="flex flex-col sm:flex-row gap-4 w-full">
-                                <a id="trainingButton" href="#topics"
-                                   class="flex-1 bg-[#1F7A8C] dark:bg-[#022B3A] text-white dark:text-[#BFDBF7] px-6 py-3 rounded-lg font-semibold flex items-center justify-center cursor-pointer hover:bg-[#2FA3BA] dark:hover:bg-[#1C4858] transition-colors">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    Begin Training
+                                 <a id="trainings" href="@(Url.Action("StartTraining", "Trainings", new {id = @Model.Id}))#topics"
+                                    class="flex-1 bg-[#1F7A8C] dark:bg-[#022B3A] text-white dark:text-[#BFDBF7] px-6 py-3 rounded-lg font-semibold flex items-center justify-center cursor-pointer hover:bg-[#2FA3BA] dark:hover:bg-[#1C4858]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                        @(@ViewBag.HasUserStartedTraining ? "Continue Training" : "Begin Training")
                                 </a>
                                 <button id="rateTrainingButton"
                                         class="flex-1 border-2 border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] hover:bg-blue-50 dark:hover:bg-[#14b8a6]/10 px-6 py-3 rounded-lg font-semibold flex items-center justify-center transition-colors">
@@ -180,7 +173,7 @@
                     <div class="grid gap-4">
                     @foreach (var topic in Model.Topics)
                     {
-                            <a href="@Url.Action("TrainingMaterials", "Home", new { id = @topic.Id })" id="topic-@topic.Id"
+                            <a href="@Url.Action("TrainingMaterials", "Trainings", new { id = @topic.Id, trainingId = @Model.Id })" id="topic-@topic.Id"
                                 class="group block bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 transition-all hover:border-primary-500 dark:hover:border-primary-400 hover:shadow-md hover:opacity-100 opacity-90 cursor-pointer active:scale-[0.98]">
                                 <div class="flex justify-between items-start gap-4">
                                     <div class="flex-1 min-w-0">
@@ -234,7 +227,7 @@
         </div>
 
         <!-- Rating Form -->
-        <form id="ratingForm" asp-action="SubmitRating" asp-controller="Home" method="post">
+        <form id="ratingForm" asp-action="SubmitRating" asp-controller="TrainingRatings" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" name="trainingId" value="@Model.Id" />
             <input type="hidden" name="ratingValue" id="ratingValue" value="@(Model.UserRating.HasExistingRating? Model.UserRating.ExistingRating : 0)" />
@@ -359,5 +352,6 @@
                 }
             }
         });
+
     </script>
 }

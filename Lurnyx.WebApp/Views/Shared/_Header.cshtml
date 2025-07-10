@@ -12,28 +12,28 @@
             <div class="flex-shrink-0">
                 <img src="~/img/HeaderLogoNewLightMode.svg" alt="Lurnyx Logo"
                      class="h-[74px] w-[194px] cursor-pointer object-contain dark:hidden"
-                     onclick="window.location.href = '@Url.Action("Dashboard", "Home")'" />
+                     onclick="window.location.href = '@Url.Action("Index", "Dashboard")'" />
                 <img src="~/img/HeaderLogoDarkMode.svg" alt="Lurnyx Logo"
                      class="h-[74px] w-[194px] cursor-pointer hidden dark:block"
-                     onclick="window.location.href = '@Url.Action("Dashboard", "Home")'" />
+                     onclick="window.location.href = '@Url.Action("Index", "Dashboard")'" />
             </div>
 
             <!-- Navigation - Centered with Theme Toggle -->
             <nav class="absolute left-1/2 transform -translate-x-1/2 flex items-center space-x-10">
-                <a asp-action="Dashboard" asp-controller="Home"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "Dashboard" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                <a asp-action="Index" asp-controller="Dashboard"
+                   class="@(ViewContext.RouteData.Values["Controller"].ToString() == "Dashboard" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     Dashboard
                 </a>
-                <a asp-action="BrowseTrainings" asp-controller="Home"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "BrowseTrainings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
-                    Browse Trainings
+                <a asp-action="Index" asp-controller="Trainings"
+                   class="@(ViewContext.RouteData.Values["Controller"].ToString() == "Trainings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                    Trainings
                 </a>
-                <a asp-action="Ratings" asp-controller="Home"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "Ratings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                <a asp-action="Index" asp-controller="TrainingRatings"
+                   class="@(ViewContext.RouteData.Values["Controller"].ToString() == "TrainingRatings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     My Ratings
                 </a>
-                <a asp-action="UserProfile" asp-controller="UserProfile"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "UserProfile" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                <a asp-action="Index" asp-controller="Profile"
+                   class="@(ViewContext.RouteData.Values["Controller"].ToString() == "Profile" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     Profile
                 </a>
 
