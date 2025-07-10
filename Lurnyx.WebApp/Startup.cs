@@ -112,6 +112,13 @@ namespace Lurnyx.WebApp
             services.AddSingleton<IFileProvider>(
                 new PhysicalFileProvider(
                     Path.Combine(Directory.GetCurrentDirectory(), "wwwroot")));
+
+            services.AddControllersWithViews()
+                .AddRazorOptions(options =>
+                {
+                    options.ViewLocationFormats.Add("/Views/Admin/{1}/{0}.cshtml");
+                    options.ViewLocationFormats.Add("/Views/User/{1}/{0}.cshtml");
+                });
         }
 
         /// <summary>

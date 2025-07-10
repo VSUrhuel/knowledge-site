@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Lurnyx.WebApp.Controllers
 {
     [Authorize(Roles = "SUPER_ADMIN,USER")]
+    [Route("User/[controller]/[action]")]
     public class UserProfileController : ControllerBase<UserProfileController>
     {
         private readonly IUserService _userService;

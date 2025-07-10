@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 namespace Lurnyx.WebApp.Controllers.Admin
 {
     [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
+    [Route("Admin/[controller]/[action]")]
     public class TrainingController : ControllerBase<HomeController>
     {
         private readonly ITrainingService _trainingService;

@@ -10,6 +10,7 @@ using static Lurnyx.Resources.Constants.Enums;
 namespace Lurnyx.WebApp.Controllers.Admin
 {
     [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
+    [Route("Admin/[controller]/[action]")]
     public class UserController : ControllerBase<HomeController>
     {
         private readonly IUserService _userService;
