@@ -132,7 +132,7 @@ namespace Lurnyx.WebApp.Controllers
                 else
                 {
                     // All other roles (SUPER_ADMIN, USER) go to the main user dashboard.
-                    return RedirectToAction("Dashboard", "Home");
+                    return RedirectToAction("Index", "Dashboard");
                 }
             }
             else

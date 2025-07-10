@@ -1,0 +1,164 @@
+﻿@model Lurnyx.Services.ServiceModels.TopicDto
+@{
+    
+    ViewData["Title"] = "Lurnyx Training Materials";
+}
+
+@section styles {
+    <link rel="stylesheet" href="~/css/output.css?v=1.0.0" />
+}
+
+<div>
+    <!-- Background Wave for Dark Mode -->
+    <img src="~/img/BackgroundWave2.svg"
+         class="fixed inset-0 w-screen h-screen object-cover opacity-0 dark:opacity-100 transition-opacity duration-300 -z-10 pointer-events-none"
+         alt="background wave">
+</div>
+
+<div class="min-h-screen p-8 dark:text-gray-100">
+    <!-- Main container -->
+    <div class="max-w-7xl mx-auto bg-white dark:bg-gray-800/30 rounded-xl border border-gray-200 dark:border-white/20 shadow-sm backdrop-blur-sm">
+
+        <!-- Header with breadcrumb navigation -->
+        <div class="flex items-center justify-between p-6">
+            <div class="flex items-center text-lg text-gray-500 dark:text-gray-400">
+                 <a href="@Url.Action("Index", "Trainings")" class="hover:text-blue-600 dark:hover:text-[#1DE6D0] transition-colors">Trainings</a>
+                <span class="mx-2">/</span>
+                <a href="@Url.Action("Training", "Trainings", new { id = Model.TrainingId })" class="hover:text-blue-600 dark:hover:text-[#1DE6D0] transition-colors">@Model.Training.Title</a>
+                <span class="mx-2">/</span>
+                <span class="text-[#022B3A]  dark:text-[#1DE6D0]">@Model.Title</span>
+            </div>
+
+            <!-- Back button -->
+            <button onclick="window.history.back()"
+               class="text-gray-600 dark:text-gray-300 hover:text-gray-800 hover:cursor-pointer dark:hover:text-white">
+                <img src="~/img/backbutton.svg" alt="Back Button" class="h-[33px] w-[27px] dark:hidden" />
+                <img src="~/img/backbuttondark.svg" alt="Back Button" class="h-[33px] w-[27px] hidden dark:block" />
+            </button>
+        </div>
+
+        <!-- Main content -->
+        <div class="px-8 pb-8">
+            @if (Model == null || Model.ResourceMaterials?.Any() != true)
+            {
+                <!-- Fallback content when no resources -->
+                <div class="text-center py-8 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-400 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <h3 class="mt-2 text-lg font-medium text-gray-700 dark:text-gray-300">No resources available</h3>
+                    <p class="mt-1 text-gray-500 dark:text-gray-400">Check back later or contact support if you believe this is an error.</p>
+                </div>
+            }
+            else
+            {
+                <!-- Dynamic content when data exists -->
+                <div class="mb-16 mt-8">
+                    <!-- Topic Header -->
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-bold text-gray-900 dark:text-white">@Model.Title</h2>
+                        @if (true) // Replace with actual completion logic
+                        {
+                            <img src="~/img/trainingmaterials_img/green-topic-status-check.svg" alt="Completed" class="h-6 w-6" />
+                        }
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+                    {
+                        <div class="media-container bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-6">
+                            <img src="@Model.CoverImageUrl" alt="@Model.Title" class="w-full h-full object-cover" />
+                        </div>
+                    }
+
+                    <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
+                        @Model.Description
+                    </p>
+
+                    <!-- Resource Materials -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+                        @foreach (var resource in Model.ResourceMaterials)
+                        {
+                            <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 hover:shadow-md transition-shadow">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex items-center gap-4">
+                                        @{
+                                            var icon = @GetIconForFileType(@resource.FileType);
+                                        }
+                                        <img src="~/img/trainingmaterials_img/@icon" alt="@resource.FileType" class="h-10 w-10" />
+                                        <div>
+                                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white">@resource.Name</h3>
+                                            <p class="text-gray-600 dark:text-gray-400">
+                                               @FormatFileSize(resource.FileSize)
+                                            </p>
+                                        </div>
+                                    </div>
+                                    @if (true) // Replace with actual completion logic
+                                    {
+                                        <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                                    }
+                                </div>
+
+                                <div class="flex gap-3 mt-4">
+                                    <a  href="@resource.FileAccessUrl" target="_blank"
+                                            class="flex-1 bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 px-auto mx-auto hover:bg-[#2FA3BA] dark:hover:bg-[#A0C4E0] transition-colors text-center">
+                                        View
+                                    </a>
+                                    @if (resource.FileType != "URL")
+                                    {
+                                        <a  href="@resource.FileAccessUrl" download="@resource.Name"
+                                        title="Download"
+                                                class="flex-1 border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors text-center">
+                                            Download
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            @* <!-- Navigation Buttons for each Topic (UI only no Backend Implementation yet)-->
+            <div class="flex flex-col sm:flex-row justify-between gap-4 mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <a href="#" class="flex items-center justify-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-lg font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Previous Topic
+                </a>
+                <a href="#" class="flex items-center justify-center gap-2 px-6 py-3 bg-[#1F7A8C] dark:bg-[#022B3A] text-white dark:text-[#BFDBF7] rounded-lg font-medium hover:bg-[#2FA3BA] dark:hover:bg-[#1C4858] transition-colors">
+                    Next Topic
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </a>
+            </div> *@
+        </div>
+    </div>
+</div>
+
+@section scripts {
+  
+}
+
+
+@functions {
+    private string FormatFileSize(long bytes)
+    {
+        if (bytes == 0) return "0 Bytes";
+        var i = (int)Math.Floor(Math.Log(bytes) / Math.Log(1024));
+        return string.Concat(Math.Round(bytes / Math.Pow(1024, i), 2), " ", new[] { "Bytes", "KB", "MB", "GB", "TB" }[i]);
+    }
+
+    private string GetIconForFileType(string fileType)
+    {
+        return fileType?.ToUpper() switch
+        {
+             "PDF" => "pdf-icon.svg",
+            "PPPT" or "PPTX" => "ppt-icon.svg",
+            "MP4" => "video-icon.svg",
+            "JPG" or "PNG" or "WEBP" => "png-icons.svg",
+            _ => "link-icon.svg"
+        };
+    }
+}

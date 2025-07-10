@@ -2,7 +2,7 @@
 @model Lurnyx.WebApp.Models.PaginationTrainingsViewModel
 @{
 
-    ViewData["Title"] = "Browse Trainings";
+    ViewData["Title"] = "Trainings";
 }
 
 @section styles {
@@ -19,7 +19,7 @@
 
 <div class="container mx-auto px-6 py-8 dark:text-gray-100">
     <!-- Search and Filter Section -->
-    <form method="get" asp-action="BrowseTrainings" asp-controller="Home"
+    <form method="get" asp-action="Index" asp-controller="Trainings"
         class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm mb-8">
         <div class="flex flex-col md:flex-row gap-4 items-center">
             <!-- Search Input -->
@@ -134,7 +134,7 @@
                         </div>
                         <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">@training.Title</h3>
                         <p class="text-gray-600 dark:text-blue-200 mb-4">By @training.Author</p>
-                        <button onclick="window.location.href='@Url.Action("Training", "Home", new { id = training.Id })'"
+                        <button onclick="window.location.href='@Url.Action("Training", "Trainings", new { id = training.Id })'"
                             class="w-full bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#033F55] dark:hover:bg-[#255D72] text-white py-2 rounded-lg transition-colors cursor-pointer">
                             View Details
                         </button>
@@ -155,7 +155,7 @@
     {
         <div class="flex justify-center items-center gap-2 mb-8">
             <!-- Previous Button -->
-            <a asp-action="BrowseTrainings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+            <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
                 asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
                 asp-route-page="@(Model.Trainings.PageNumber - 1)"
                 class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.Trainings.HasPreviousPage ? "" : "opacity-50 pointer-events-none")">
@@ -170,7 +170,7 @@
                 {
                     if(i == 1 || i == Model.Trainings.TotalPages)
                     {
-                        <a asp-action="BrowseTrainings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+                        <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
                             asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
                             asp-route-page="@i"
                             class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.Trainings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
@@ -187,7 +187,7 @@
                 }
                 else
                 {
-                    <a asp-action="BrowseTrainings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+                    <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
                         asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
                         asp-route-page="@i"
                         class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.Trainings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
@@ -197,7 +197,7 @@
             }
 
             <!-- Next Button -->
-            <a asp-action="BrowseTrainings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+            <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
                 asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
                 asp-route-page="@(Model.Trainings.PageNumber + 1)"
                 class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.Trainings.HasNextPage ? "" : "opacity-50 pointer-events-none")">

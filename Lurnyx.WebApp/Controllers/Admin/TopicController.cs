@@ -10,7 +10,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
 {
     [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
     [Route("Admin/[controller]/[action]")]
-    public class TopicController : ControllerBase<HomeController>
+    public class TopicController : ControllerBase<TopicController>
     {
         private readonly ITopicService _topicService;
         private readonly ITrainingService _trainingService; 

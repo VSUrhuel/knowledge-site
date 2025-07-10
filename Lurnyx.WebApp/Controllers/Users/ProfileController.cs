@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using Lurnyx.Data.Models;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
@@ -12,12 +12,12 @@ namespace Lurnyx.WebApp.Controllers
 {
     [Authorize(Roles = "SUPER_ADMIN,USER")]
     [Route("User/[controller]/[action]")]
-    public class UserProfileController : ControllerBase<UserProfileController>
+    public class ProfileController : ControllerBase<ProfileController>
     {
         private readonly IUserService _userService;
         private readonly SignInManager _signInManager;
 
-        public UserProfileController(
+        public ProfileController(
             IHttpContextAccessor httpContextAccessor,
             ILoggerFactory loggerFactory,
             IConfiguration configuration,
@@ -31,7 +31,7 @@ namespace Lurnyx.WebApp.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> UserProfile()
+        public async Task<IActionResult> Index()
         {
             try
             {
@@ -42,12 +42,12 @@ namespace Lurnyx.WebApp.Controllers
             {
                 _logger.LogError(ex, "Error loading user profile.");
                 TempData["ToastError"] = "An unexpected error occurred while loading your profile.";
-                return RedirectToAction("Dashboard", "Home");
+                return RedirectToAction("Index", "Dashboard");
             }
         }
 
         [HttpGet]
-        public async Task<IActionResult> EditProfileInfo()
+        public async Task<IActionResult> Edit()
         {
             try
             {
@@ -58,26 +58,26 @@ namespace Lurnyx.WebApp.Controllers
             {
                 _logger.LogError(ex, "Error loading user profile for editing.");
                 TempData["ToastError"] = "An unexpected error occurred while loading your profile for editing.";
-                return RedirectToAction(nameof(UserProfile));
+                return RedirectToAction("Index");
             }
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EditProfileInfo(UserDto userViewModel)
+        public async Task<IActionResult> Edit(UserDto userViewModel)
         {
             try
             {
                 User updatedUser = await _userService.UpdateCurrentUserProfileAsync(userViewModel);
                 await _signInManager.RefreshSignInAsync(updatedUser);
                 TempData["ToastSuccess"] = "Profile updated successfully.";
-                return RedirectToAction(nameof(UserProfile));
+                return RedirectToAction("Index");
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error updating user profile.");
                 TempData["ToastError"] = "An unexpected error occurred while updating your profile.";
-                return RedirectToAction(nameof(UserProfile));
+                return RedirectToAction("Index");
             }
         }
 
@@ -93,7 +93,7 @@ namespace Lurnyx.WebApp.Controllers
             {
                 _logger.LogError(ex, "Error loading change photo page.");
                 TempData["ToastError"] = "An unexpected error occurred while loading the page.";
-                return RedirectToAction(nameof(UserProfile));
+                return RedirectToAction("Index");
             }
         }
 
@@ -106,7 +106,7 @@ namespace Lurnyx.WebApp.Controllers
                 User updatedUser = await _userService.UpdateCurrentUserProfileAsync(model);
                 await _signInManager.RefreshSignInAsync(updatedUser);
                 TempData["ToastSuccess"] = "Profile photo updated successfully.";
-                return RedirectToAction(nameof(UserProfile));
+                return RedirectToAction("Index");
             }
             catch (Exception ex)
             {
@@ -137,7 +137,7 @@ namespace Lurnyx.WebApp.Controllers
                 if (result)
                 {
                     TempData["ToastSuccess"] = "Your password has been changed successfully.";
-                    return RedirectToAction(nameof(UserProfile));
+                    return RedirectToAction("Index");
                 }
                 else
                 {

@@ -147,7 +147,7 @@
     <div>
         <div class="flex justify-between items-center mb-6">
             <h2 class="text-xl font-bold text-[#022b3a] dark:text-white">Suggested Trainings</h2>
-            <a asp-action="BrowseTrainings" asp-controller="Home"
+            <a asp-action="Index" asp-controller="Trainings"
                class="text-[#1f7a8c] dark:text-[#BFDBF7] text-base font-normal hover:underline">
                 View all trainings
             </a>
@@ -172,7 +172,7 @@
                             </svg>
                             <span class="text-sm text-[#4b5563] dark:text-blue-200">@training.Rating.ToString("0.0") (@training.ReviewCount)</span>
                         </div>
-                        <a asp-action="Training" asp-controller="Home" asp-route-id="@training.Id" class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#1C4858] dark:hover:bg-[#255D72] text-white text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors">
+                        <a asp-action="Training" asp-controller="Trainings" asp-route-id="@training.Id" class="bg-[#1f7a8c] hover:bg-[#2FA3BA] dark:bg-[#1C4858] dark:hover:bg-[#255D72] text-white text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors">
                             View
                         </a>
                     </div>

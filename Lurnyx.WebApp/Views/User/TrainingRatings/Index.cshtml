@@ -22,7 +22,7 @@
     </div>
 
     <!-- Ratings Filter Bar -->
-    <form asp-action="Ratings" asp-controller="Home"
+    <form asp-action="Index" asp-controller="Ratings"
         class="bg-white dark:bg-gray-800/30 rounded-lg border border-gray-200 dark:border-gray-700 p-6 shadow-sm backdrop-blur-sm mb-8">
         <div class="flex flex-col md:flex-row gap-4 items-center">
             <!-- Search Input -->
@@ -145,12 +145,12 @@
 
                         <!-- Action Buttons were aligned to Training View-->
                         <div class="mt-4 flex gap-2">
-                            <a href="@Url.Action("EditRatings", "Home", new { id = rating.Id })"
+                            <a href="@Url.Action("Edit", "TrainingRatings", new { id = rating.Id })"
                                 class="bg-[#1F7A8C] dark:bg-[#022B3A] text-white dark:text-[#BFDBF7]  px-4 py-2 rounded-lg flex items-center text-base cursor-pointer hover:bg-[#2FA3BA] dark:hover:bg-[#1C4858] transition-colors">
                                 <img src="~/img/edit-button.svg" alt="Edit Icon" class="mr-2 h-4 w-4" />
                                 Edit Rating
                             </a>
-                            <a href="@Url.Action("Training", "Home", new { id = rating.TrainingId })"
+                            <a href="@Url.Action("Training", "Trainings", new { id = rating.TrainingId })"
                                 class="border-2 border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] hover:bg-blue-50 dark:hover:bg-[#14b8a6]/10  px-4 py-2 rounded-lg flex items-center text-base cursor-pointer transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
                                     stroke="currentColor">
@@ -173,7 +173,7 @@
     {
         <div class="flex justify-center items-center gap-2 my-8 mt-8">
             <!-- Previous Button -->
-            <a asp-action="Ratings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+            <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
                 asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
                 asp-route-page="@(Model.TrainingRatings.PageNumber - 1)"
                 class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.TrainingRatings.HasPreviousPage ? "" : "opacity-50 pointer-events-none")">
@@ -188,7 +188,7 @@
                 {
                     if(i == 1 || i == Model.TrainingRatings.TotalPages)
                     {
-                        <a asp-action="Ratings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+                        <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
                             asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
                             asp-route-page="@i"
                             class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.TrainingRatings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
@@ -205,7 +205,7 @@
                 }
                 else
                 {
-                    <a asp-action="Ratings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+                    <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
                         asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
                         asp-route-page="@i"
                         class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.TrainingRatings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
@@ -215,7 +215,7 @@
             }
 
             <!-- Next Button -->
-            <a asp-action="Ratings" asp-route-searchQuery="@Model.CurrentSearchQuery"
+            <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
                 asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
                 asp-route-page="@(Model.TrainingRatings.PageNumber + 1)"
                 class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.TrainingRatings.HasNextPage ? "" : "opacity-50 pointer-events-none")">
