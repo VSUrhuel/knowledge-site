@@ -11,14 +11,14 @@ namespace Lurnyx.WebApp.Controllers.Admin
 {
     [Authorize(Roles = "SUPER_ADMIN,ADMIN")]
     [Route("Admin/[controller]/[action]")]
-    public class UserController : ControllerBase<UserController>
+    public class UsersController : ControllerBase<UsersController>
     {
         private readonly IUserService _userService;
         private readonly IEmailService _emailService;
         /// <summary>
         /// Constructor
         /// </summary>
-        public UserController(IHttpContextAccessor httpContextAccessor,
+        public UsersController(IHttpContextAccessor httpContextAccessor,
                               ILoggerFactory loggerFactory,
                               IEmailService emailService,
                               IConfiguration configuration,
