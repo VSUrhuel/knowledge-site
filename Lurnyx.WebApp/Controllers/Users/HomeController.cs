@@ -21,6 +21,8 @@ namespace Lurnyx.WebApp.Controllers
         private readonly ITrainingCategoryService _trainingCategoryService;
         private readonly ITrainingRatingService _trainingRatingService;
         private readonly IUserDashboardService _userDashboardService; 
+        private readonly IUserTopicProgressService _userTopicProgressService;
+        private readonly IUserTrainingProgressService _userTrainingProgressService;
         private readonly SignInManager _signInManager;
 
         public HomeController(
@@ -28,10 +30,12 @@ namespace Lurnyx.WebApp.Controllers
                             ITopicService topicService,
                             ITrainingCategoryService trainingCategoryService,
                             ITrainingRatingService trainingRatingService,
+                            IUserTrainingProgressService userTrainingProgressService,
                             IHttpContextAccessor httpContextAccessor,
                             ILoggerFactory loggerFactory,
                             IConfiguration configuration,
                             IUserService userService,
+                            IUserTopicProgressService userTopicProgressService,
                             IUserDashboardService userDashboardService,
                             SignInManager signInManager,
                             IMapper mapper = null)
@@ -42,6 +46,8 @@ namespace Lurnyx.WebApp.Controllers
             _trainingCategoryService = trainingCategoryService ?? throw new ArgumentNullException(nameof(trainingCategoryService));
             _userService = userService ?? throw new ArgumentNullException(nameof(userService));
             _trainingRatingService = trainingRatingService ?? throw new ArgumentNullException(nameof(trainingRatingService));
+            _userTrainingProgressService = userTrainingProgressService ?? throw new ArgumentNullException(nameof(userTrainingProgressService));
+            _userTopicProgressService = userTopicProgressService ?? throw new ArgumentNullException(nameof(userTopicProgressService));
             _userDashboardService = userDashboardService ?? throw new ArgumentNullException(nameof(userDashboardService));
             _signInManager = signInManager ?? throw new ArgumentNullException(nameof(signInManager)); 
         }
@@ -124,10 +130,14 @@ namespace Lurnyx.WebApp.Controllers
 
         public async Task<IActionResult> Training(int id)
         {
-
             try
             {
                 var training = await _trainingService.GetTrainingByIdAsync(id);
+                ViewBag.HasUserStartedTraining = await _userTrainingProgressService.HasUserStartedTrainingAsync(id);
+                if(!ViewBag.HasUserStartedTraining)
+                {
+                    await _userTrainingProgressService.RecordTrainingProgressAsync(id, Enums.TrainingProgressStatusValue.VIEWED);
+                }
                 return View(training);
             }
             catch (Exception ex)
@@ -138,17 +148,41 @@ namespace Lurnyx.WebApp.Controllers
             }
         }
 
+        [HttpGet]
+        public async Task<IActionResult> StartTraining(int id)
+        {
+            try
+            {
+                if (!await _userTrainingProgressService.HasUserStartedTrainingAsync(id))
+                {
+                    await _userTrainingProgressService.RecordTrainingProgressAsync(id, Enums.TrainingProgressStatusValue.STARTED);
+                    await _userTopicProgressService.ViewTopicsAsync(id);
+                }
+                return RedirectToAction("Training", new { id });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error starting training with ID {TrainingId}", id);
+                TempData["ToastError"] = "An unexpected error occurred while starting the training.";
+                return RedirectToAction("Training", new { id });
+            }
+        }
+
         public async Task<IActionResult> TrainingMaterials(int id)
         {
 
             try
             {
+                if(!await _userTopicProgressService.HasUserStartedTopicAsync(id))
+                {
+                    await _userTopicProgressService.RecordTopicProgressAsync(id, Enums.TopicProgressStatusValue.STARTED);
+                }
                 var topic = await _topicService.GetTopicByIdAsync(id);
                 return View(topic);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error loading training materials.");  
+                _logger.LogError(ex, "Error loading training materials.");
                 TempData["ToastError"] = "An unexpected error occurred while loading the training materials.";
                 return RedirectToAction("BrowseTrainings");
             }

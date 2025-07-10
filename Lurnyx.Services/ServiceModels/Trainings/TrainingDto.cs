@@ -1,3 +1,4 @@
+using Lurnyx.Data.Models;
 using Microsoft.AspNetCore.Http;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
@@ -43,6 +44,7 @@ namespace Lurnyx.Services.ServiceModels
         public TrainingRatingDto UserRating { get; set; }
         public int RatingCount { get; set; }
         public double AverageRating { get; set; }
+        public UserTrainingProgress UserTrainingProgress { get; set; }
 
         #endregion
 

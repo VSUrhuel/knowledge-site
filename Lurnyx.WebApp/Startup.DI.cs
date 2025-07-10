@@ -8,6 +8,7 @@ using Lurnyx.Infrastructure.Services;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.Interfaces.Users;
 using Lurnyx.Services.Services;
+using Lurnyx.Services.Services.Users;
 using Lurnyx.WebApp.Authentication;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -52,6 +53,9 @@ namespace Lurnyx.WebApp
             this._services.AddScoped<IResourceMaterialService, ResourceMaterialService>();
             this._services.AddScoped<ITrainingRatingService, TrainingRatingService>();
             this._services.AddScoped<IUserDashboardService, UserDashboardService>();
+            this._services.AddScoped<IUserTrainingProgressService, UserTrainingProgressService>();
+            this._services.AddScoped<IUserTopicProgressService, UserTopicProgressService>();
+            this._services.AddScoped<IUserResourceDownloadService, UserResourceDownloadService>();
 
             // Infrastructure Services (External Concerns)
             this._services.AddScoped<IEmailService, EmailService>();

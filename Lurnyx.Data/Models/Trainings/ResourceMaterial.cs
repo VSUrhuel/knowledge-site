@@ -15,6 +15,7 @@ namespace Lurnyx.Data.Models
         public string FileType { get; set; } = string.Empty;
         public int? FileSize { get; set; }
         public int TopicId { get; set; }
+       
 
         // Navigation Properties
         public virtual Topic? Topic { get; set; }

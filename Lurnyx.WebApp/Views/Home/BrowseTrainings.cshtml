@@ -89,13 +89,26 @@
             {
                 <div
                     class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 shadow-sm overflow-hidden backdrop-blur-sm">
-                    <div class="relative">
+                    <div class="relative group overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
                         <img src="@(Url.Content(training.CoverImageUrl ?? "https://placehold.co/600x400/EBF4F6/022B3A?text=No+Image"))"
-                            alt="@training.Title" class="w-full h-48 object-cover">
-                        <span
-                            class="absolute bottom-0 right-0 mr-3 mb-3 bg-[#caffda] text-[#00551c] px-3 py-1 rounded-full text-sm font-medium">
-                            On Going
+                             alt="@training.Title"
+                             class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500">
+
+                        <!-- Status Badge with improved styling and status-based colors -->
+                        @{
+                            var status = training.UserTrainingProgress?.Status.ToString().ToLower() ?? "not yet started";
+                            var statusClasses = new Dictionary<string, string>
+                            {
+                                ["started"] = "bg-blue-100 text-blue-800",
+                                ["completed"] = "bg-emerald-100 text-emerald-800",
+                            };
+                            var badgeClass = statusClasses.ContainsKey(status) ? statusClasses[status] : "bg-gray-100 text-gray-800";
+                        }
+
+                        <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full text-xs font-semibold tracking-wide shadow-sm @badgeClass">
+                            @status
                         </span>
+
                     </div>
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-4">

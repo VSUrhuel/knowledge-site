@@ -5,6 +5,7 @@ using Lurnyx.Data.Models;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Resources.Helpers;
 using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.Interfaces.Users;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -23,6 +24,7 @@ namespace Lurnyx.Services.Services
         private readonly ITopicRepository _topicRepository;
         private readonly IFileStorageService _fileStorageService;
         private readonly ITrainingRatingService _trainingRatingService;
+        private readonly IUserTrainingProgressService _userTrainingProgressService;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly int _currentUserId;
@@ -33,6 +35,7 @@ namespace Lurnyx.Services.Services
             IFileStorageService fileStorageService,
             ITopicRepository topicRepository,
             ITrainingRatingService trainingRatingService,
+            IUserTrainingProgressService userTrainingProgressService,
             IUnitOfWork unitOfWork,
             IMapper mapper,
             IHttpContextAccessor httpContextAccessor
@@ -43,6 +46,7 @@ namespace Lurnyx.Services.Services
             _topicRepository = topicRepository;
             _fileStorageService = fileStorageService;
             _trainingRatingService = trainingRatingService;
+            _userTrainingProgressService = userTrainingProgressService;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _currentUserId = GetCurrentUserId(httpContextAccessor);
@@ -94,6 +98,7 @@ namespace Lurnyx.Services.Services
             await _repository.AddAsync(training, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
         }
+        
         #endregion
 
         #region Read
@@ -108,6 +113,11 @@ namespace Lurnyx.Services.Services
                 viewModel.AverageRating = ratingSummary.AverageRating;
                 viewModel.RatingCount = ratingSummary.RatingCount;
                 viewModel.UserRating = ratingSummary.UserRating;
+                var ratingProgress =  await _userTrainingProgressService.GetTrainingProgressAsync(_currentUserId, viewModel.Id);
+                if(ratingProgress != null)
+                {
+                    viewModel.UserTrainingProgress = ratingProgress;
+                }
             }
             return new PaginatedList<TrainingDto>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
         }
@@ -123,6 +133,7 @@ namespace Lurnyx.Services.Services
             viewModel.AverageRating = ratingSummary.AverageRating;
             viewModel.RatingCount = ratingSummary.RatingCount;
             viewModel.UserRating = ratingSummary.UserRating;
+            viewModel.UserTrainingProgress = await _userTrainingProgressService.GetTrainingProgressAsync(_currentUserId, viewModel.Id);
             viewModel.CategoryList = _mapper.Map<List<TrainingCategoryDto>>(await _trainingCategoryRepository.GetAllAsync());
 
             return viewModel;
