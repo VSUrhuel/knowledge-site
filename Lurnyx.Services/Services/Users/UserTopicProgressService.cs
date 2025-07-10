@@ -110,9 +110,13 @@ namespace Lurnyx.Services.Services.Users
         public async Task ViewTopicsAsync(int trainingId)
         {
             EnsureUserIsAuthenticated(_currentUserId);
-            var training = await _trainingRepository.GetByIdAsync(trainingId);
+            var training = await _trainingRepository.GetByIdWithDetailsAsync(trainingId);
             foreach(var topic in training.Topics)
             {
+                if(await GetTopicProgressAsync(_currentUserId, topic.Id) != null)
+                {
+                    continue;
+                }
                 var progress = new UserTopicProgress
                 {
                     TopicId = topic.Id,

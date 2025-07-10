@@ -75,7 +75,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             {
                 _logger.LogError(ex, "Error loading rating for ID {RatingId}", id);
                 TempData["ToastError"] = "An unexpected error occurred while loading the rating.";
-                return RedirectToAction("Ratings");
+                return RedirectToAction("Index");
             }
         }
 
@@ -85,7 +85,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             try
             {
                 await _trainingRatingService.UpdateTrainingRatingAsync(model);
-                return RedirectToAction("Ratings");
+                return RedirectToAction("Index");
             }
             catch (KeyNotFoundException)
             {
@@ -120,7 +120,7 @@ namespace Lurnyx.WebApp.Controllers.Users
                 TempData["ToastError"] = "An unexpected error occurred while submitting the rating.";
             }
 
-            return RedirectToAction("Training", new { id = trainingId });
+            return RedirectToAction("Index", "Trainings", new { id = trainingId });
         }
 
     }

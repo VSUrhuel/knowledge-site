@@ -173,7 +173,7 @@
                     <div class="grid gap-4">
                     @foreach (var topic in Model.Topics)
                     {
-                            <a href="@Url.Action("TrainingMaterials", "Trainings", new { id = @topic.Id })" id="topic-@topic.Id"
+                            <a href="@Url.Action("TrainingMaterials", "Trainings", new { id = @topic.Id, trainingId = @Model.Id })" id="topic-@topic.Id"
                                 class="group block bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 transition-all hover:border-primary-500 dark:hover:border-primary-400 hover:shadow-md hover:opacity-100 opacity-90 cursor-pointer active:scale-[0.98]">
                                 <div class="flex justify-between items-start gap-4">
                                     <div class="flex-1 min-w-0">

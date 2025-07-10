@@ -126,16 +126,20 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error starting training with ID {TrainingId}", id);
-                TempData["ToastError"] = "An unexpected error occurred while starting the training.";
+                TempData["ToastError"] = "Error starting a training.";
                 return RedirectToAction("Training", new { id });
             }
         }
 
-        public async Task<IActionResult> TrainingMaterials(int id)
+        public async Task<IActionResult> TrainingMaterials(int id, int trainingId)
         {
 
             try
             {
+                if (!await _userTrainingProgressService.HasUserStartedTrainingAsync(trainingId))
+                {
+                    await _userTrainingProgressService.RecordTrainingProgressAsync(trainingId, Enums.TrainingProgressStatusValue.STARTED);
+                }
                 if (!await _userTopicProgressService.HasUserStartedTopicAsync(id))
                 {
                     await _userTopicProgressService.RecordTopicProgressAsync(id, Enums.TopicProgressStatusValue.STARTED);

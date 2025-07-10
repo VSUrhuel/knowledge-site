@@ -70,7 +70,7 @@
     <!-- Page Heading -->
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold text-gray-800">User Management</h1>
-        <a asp-action="Create" asp-controller="User"
+        <a asp-action="Create" asp-controller="Users"
             class="group flex items-center bg-[#1F7A8C] text-white px-5 py-2.5 rounded-lg shadow-md hover:bg-[#195b69] transition-all duration-300 hover:shadow-lg font-bold">
             <i class="fas fa-plus mr-2"></i>
             Add User
@@ -78,7 +78,7 @@
     </div>
 </div>
 
-<form asp-action="Index" asp-controller="User" method="get"
+<form asp-action="Index" asp-controller="Users" method="get"
     class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm mb-8">
     <div class="flex flex-col md:flex-row gap-4 items-end">
         <!-- Search Input -->
