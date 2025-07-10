@@ -65,9 +65,9 @@ namespace Lurnyx.Services.Services.Users
             EnsureUserIsAuthenticated(_currentUserId);
             var training = await _trainingRepo.GetByIdAsync(trainingId);
            
-            var trainingProgres = GetAllTrainingProgressAsync(_currentUserId);
+            var trainingProgress = await GetAllTrainingProgressAsync(_currentUserId);
             
-            if (trainingProgres.Result.Any(p => p.TrainingId == trainingId))
+            if (trainingProgress.Any(p => p.TrainingId == trainingId))
             {
                 var existingProgress = await _userTrainingProgressRepo.GetTrainingProgressAsync(_currentUserId, trainingId);
                 existingProgress.Status = statusValue;

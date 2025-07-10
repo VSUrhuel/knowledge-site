@@ -71,7 +71,7 @@ namespace Lurnyx.Services.Services.Users
             EnsureUserIsAuthenticated(_currentUserId);
             var userResourceDownload = new UserResourceDownload
             {
-                Id = resourceMaterialId,
+                ResourceMaterialId = resourceMaterialId,
             };
             await _userResourceDownloadRepository.AddAsync(userResourceDownload, _currentUserId);
         }
