@@ -19,6 +19,7 @@
         let acceptTypes = "";
         let maxSizeMB = 10; 
         let isUrl = type.toUpperCase() === 'URL';
+        let displayName = type.toUpperCase();
 
         if (!isUrl) {
             switch (type.toUpperCase()) {
@@ -32,8 +33,8 @@
                 case 'JPG':
                 case 'JPEG':
                 case 'WEBP':
-                    acceptTypes = ".png, .jpg, .jpeg, .webp, image/png, image/jpeg, image/webp";
-                    break;
+                    acceptTypes = ".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp";
+                    displayName = "Image";
                     break;
                 case 'MP4':
                     acceptTypes = ".mp4,video/mp4";
@@ -58,7 +59,7 @@
             : `<div>
                    <label for="${fileInputId}" class="block text-sm font-medium text-gray-700 mb-1">File (Max ${maxSizeMB}MB)</label>
                    <input type="file" name="NewResources[${index}].File" id="${fileInputId}" accept="${acceptTypes}"
-                          onchange="validateResourceFile(this, ${maxSizeMB}, '${errorSpanId}')" 
+                          onchange="validateResourceFile(this, ${maxSizeMB}, '${errorSpanId}', '${acceptTypes}')" 
                           class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                    <span id="${errorSpanId}" class="text-red-600 text-xs mt-1 hidden"></span>
                </div>`;
@@ -66,7 +67,7 @@
         const resourceHtml = `
             <div class="resource-item p-4 rounded-lg border border-slate-200">
                 <div class="flex justify-between items-center mb-3">
-                    <h4 class="font-bold text-gray-600">Resource: ${type}</h4>
+                    <h4 class="font-bold text-gray-600">Resource: ${displayName}</h4>
                     <button type="button" onclick="this.closest('.resource-item').remove()" class="text-gray-400 hover:text-red-500 transition-colors" title="Remove Resource">
                         <i class="fas fa-times-circle"></i>
                     </button>
@@ -87,12 +88,13 @@
     }
 
     /**
-     * Validates a resource file based on its size.
+     * Validates a resource file based on its size and type.
      * param {HTMLInputElement} input - The file input element.
      * param {number} maxSizeMB - The maximum allowed file size in megabytes.
      * param {string} errorSpanId - The ID of the span element to display errors.
+     * param {string} allowedTypes - A comma-separated string of allowed file types/extensions.
      */
-    function validateResourceFile(input, maxSizeMB, errorSpanId) {
+    function validateResourceFile(input, maxSizeMB, errorSpanId, allowedTypes) {
         const errorSpan = document.getElementById(errorSpanId);
         const file = input.files[0];
         const MAX_SIZE_BYTES = maxSizeMB * 1024 * 1024;
@@ -105,7 +107,18 @@
         if (file.size > MAX_SIZE_BYTES) {
             errorSpan.textContent = `File is too large. Maximum size is ${maxSizeMB}MB.`;
             errorSpan.classList.remove('hidden');
-            input.value = '';
+            input.value = ''; 
+            return;
+        }
+
+        const validTypes = allowedTypes.split(',').map(t => t.trim().toLowerCase());
+        const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
+        
+        if (!validTypes.includes(file.type.toLowerCase()) && !validTypes.includes(fileExtension)) {
+            errorSpan.textContent = `Invalid file type. Please select a valid file.`;
+            errorSpan.classList.remove('hidden');
+            input.value = ''; 
+            return;
         }
     }
 </script>
