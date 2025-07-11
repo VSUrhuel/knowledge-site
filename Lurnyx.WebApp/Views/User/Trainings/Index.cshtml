@@ -150,61 +150,76 @@
         </div>
     }
 
-    <!-- Pagination -->
-    @if (Model.Trainings != null && Model.Trainings.TotalPages > 1)
-    {
-        <div class="flex justify-center items-center gap-2 mb-8">
-            <!-- Previous Button -->
-            <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
-                asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
-                asp-route-page="@(Model.Trainings.PageNumber - 1)"
-                class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.Trainings.HasPreviousPage ? "" : "opacity-50 pointer-events-none")">
-                <svg class="w-5 h-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                </svg>
-            </a>
+<!-- Pagination -->
+@if (Model.Trainings != null && Model.Trainings.TotalPages > 1)
+{
+    <div class="flex justify-center items-center gap-2 mb-8">
+        <!-- Previous Button -->
+        <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
+           asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+           asp-route-page="@(Model.Trainings.PageNumber - 1)"
+           class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.Trainings.HasPreviousPage ? "" : "opacity-50 pointer-events-none")">
+            <svg class="w-5 h-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+        </a>
 
-            @for (int i = 1; i <= Model.Trainings.TotalPages; i++)
+        <!-- Always show first page -->
+            <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
+           asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+           asp-route-page="1"
+           class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(1 == Model.Trainings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
+            1
+        </a>
+
+        @if (Model.Trainings.PageNumber > 3)
+        {
+            <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-gray-800/30 text-gray-500 dark:text-gray-300">
+                ...
+            </span>
+        }
+
+        @{
+            int startPage = Math.Max(2, Model.Trainings.PageNumber - 1);
+            int endPage = Math.Min(Model.Trainings.TotalPages - 1, Model.Trainings.PageNumber + 1);
+            
+            for (int i = startPage; i <= endPage; i++)
             {
-                if(i < Model.Trainings.PageNumber - 2 || i > Model.Trainings.PageNumber + 2)
-                {
-                    if(i == 1 || i == Model.Trainings.TotalPages)
-                    {
-                        <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
-                            asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
-                            asp-route-page="@i"
-                            class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.Trainings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
-                            @i
-                        </a>
-                    }
-                    continue;
-                }
-                else if(i == Model.Trainings.PageNumber - 2 || i == Model.Trainings.PageNumber + 2)
-                {
-                    <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-gray-800/30 text-gray-500 dark:text-gray-300">
-                        ...
-                    </span>
-                }
-                else
-                {
                     <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
-                        asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
-                        asp-route-page="@i"
-                        class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.Trainings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
-                        @i
-                    </a>
-                }
+                   asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+                   asp-route-page="@i"
+                   class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(i == Model.Trainings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
+                    @i
+                </a>
             }
+        }
 
-            <!-- Next Button -->
-            <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
-                asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
-                asp-route-page="@(Model.Trainings.PageNumber + 1)"
-                class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.Trainings.HasNextPage ? "" : "opacity-50 pointer-events-none")">
-                <svg class="w-5 h-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
+        @if (Model.Trainings.PageNumber < Model.Trainings.TotalPages - 2)
+        {
+            <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-gray-800/30 text-gray-500 dark:text-gray-300">
+                ...
+            </span>
+        }
+
+        <!-- Always show last page if different from first page -->
+        @if (Model.Trainings.TotalPages > 1)
+        {
+                <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
+               asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+               asp-route-page="@Model.Trainings.TotalPages"
+               class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors @(Model.Trainings.TotalPages == Model.Trainings.PageNumber ? "bg-[#1f7a8c] dark:bg-[#02465E] text-white" : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50")">
+                @Model.Trainings.TotalPages
             </a>
-        </div>
-    }
-</div>
+        }
+
+        <!-- Next Button -->
+            <a asp-action="Index" asp-route-searchQuery="@Model.CurrentSearchQuery"
+           asp-route-ratingFilter="@Model.CurrentRatingFilter" asp-route-categoryFilter="@Model.CurrentCategoryFilter"
+           asp-route-page="@(Model.Trainings.PageNumber + 1)"
+           class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors @(Model.Trainings.HasNextPage ? "" : "opacity-50 pointer-events-none")">
+            <svg class="w-5 h-5 text-gray-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+        </a>
+    </div>
+}

@@ -94,20 +94,19 @@
                 <div class="w-32 h-32 rounded-full bg-gray-200 flex items-center justify-center mb-4 overflow-hidden ring-2 ring-gray-300 dark:ring-gray-500 relative group">
                     @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
                     {
-                        <img src="@Model.ProfileImageUrl" class="w-full h-full object-cover group-hover:opacity-75 transition-opacity duration-200" alt="Profile picture" />
-                        <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                            <span class="text-white text-sm font-medium">Change</span>
+                        <div class="w-full h-full">
+                            <img src="@Model.ProfileImageUrl" class="w-full h-full object-cover" alt="Profile picture" />
                         </div>
                     }
                     else
                     {
-                        <span class="text-sm text-gray-500 dark:text-black">No Image</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">No Image</span>
                     }
                 </div>
                 <a asp-controller="Profile" asp-action="ChangePhoto"
                    class="flex items-center bg-[#1F7A8C] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#166575] mb-2 cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 dark:focus:ring-offset-gray-800">
                     <img src="~/img/change-photo-button.svg" class="w-4 h-4 mr-2" alt="Change photo icon" />
-                    Change Photo
+                    @(string.IsNullOrEmpty(Model.ProfileImageUrl) ? "Add Photo" : "Change Photo")
                 </a>
                 <p class="text-xs text-gray-500 dark:text-gray-200 text-center">JPG, PNG or GIF. Max size 2MB.</p>
             </div>
