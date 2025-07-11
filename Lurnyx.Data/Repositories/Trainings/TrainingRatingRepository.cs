@@ -55,6 +55,8 @@ namespace Lurnyx.Data.Repositories
                 query = query.Where(tr => tr.CreatedBy == currentUserId);
             }
 
+            query = query.OrderByDescending(tr => tr.UpdatedAt);
+
             return await PaginatedList<TrainingRating>.CreateAsync(query, pageNumber, pageSize);
         }
 

@@ -38,6 +38,8 @@ namespace Lurnyx.Data.Repositories
                 query = query.Where(u => u.Role == roleFilter);
             }
 
+            query = query.OrderByDescending(u => u.UpdatedAt);
+
             return await PaginatedList<User>.CreateAsync(query, pageNumber, pageSize);
         }
 

@@ -54,6 +54,8 @@ namespace Lurnyx.Data.Repositories
                 query = query.Where(t => t.Ratings!.Any() && t.Ratings!.Average(r => r.Rating) >= rating.Value);
             }
 
+            query = query.OrderByDescending(t => t.UpdatedAt);
+
             return await PaginatedList<Training>.CreateAsync(query, pageNumber, pageSize);
         }
 
