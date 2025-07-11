@@ -29,12 +29,12 @@
         })();
     </script>
 
-     @await RenderSectionAsync("styles", required: false)
+    @await RenderSectionAsync("styles", required: false)
 
     <link rel="stylesheet" href="~/css/output.css" />
 </head>
 
-<body class="h-full m-0 p-0 dark:bg-[#0F1B2E] bg-[#F9F9F9] flex flex-col">
+<body class="min-h-screen flex flex-col">
     @if (showHeader)
     {
         <header class="sticky top-0 z-50">
@@ -42,12 +42,13 @@
         </header>
     }
 
-
-    <main class="flex-grow @(ViewBag.LoginView == true ? "pt-5" : "")">
+    <main class="flex-grow @(ViewBag.LoginView == true ? "pt-0" : "")">
         @RenderBody()
     </main>
 
-    <partial name="_Footer" />
+    <footer class="mt-auto">
+        <partial name="_Footer" />
+    </footer>
 
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.js"></script>
