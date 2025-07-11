@@ -14,10 +14,12 @@ namespace Lurnyx.Services.ServiceModels
         public int Order { get; set; }
 
         [StringLength(100, MinimumLength = 2, ErrorMessage = "Title must be between 2 and 100 characters.")]
+        [RegularExpression(@"^(?!\s*$).+", ErrorMessage = "Title cannot be only whitespace.")]
         [Required(ErrorMessage = "Title is required.")]
         public string Title { get; set; } = string.Empty;
 
         [StringLength(500, MinimumLength = 10, ErrorMessage = "Description must be between 10 and 500 characters.")]
+        [RegularExpression(@"^(?!\s*$).+", ErrorMessage = "Description cannot be only whitespace.")]
         [Required(ErrorMessage = "Description is required.")]
         public string Description { get; set; }
 
