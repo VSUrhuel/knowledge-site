@@ -120,15 +120,12 @@ namespace Lurnyx.WebApp.Controllers
                 this._session.SetString("UserLastName", user.LastName);
                 this._session.SetString("UserRole", user.Role.ToString());
 
-                // Redirect based on user role
                 if (user.Role == UserRole.ADMIN)
                 {
-                    // Redirect to the Admin area's dashboard.
-                    return RedirectToAction("Index", "User", new { area = "Admin" });
+                    return RedirectToAction("Index", "Users");
                 }
                 else
                 {
-                    // All other roles (SUPER_ADMIN, USER) go to the main user dashboard.
                     return RedirectToAction("Index", "Dashboard");
                 }
             }

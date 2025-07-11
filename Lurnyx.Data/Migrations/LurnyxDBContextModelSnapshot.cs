@@ -1398,10 +1398,6 @@ namespace Lurnyx.Data.Migrations
 
                     b.HasIndex("DeletedBy");
 
-                    b.HasIndex("Name")
-                        .IsUnique()
-                        .HasFilter("[DeletedAt] IS NULL");
-
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("TrainingCategory", (string)null);
@@ -2015,10 +2011,6 @@ namespace Lurnyx.Data.Migrations
 
                     b.HasIndex("DeletedBy");
 
-                    b.HasIndex("Email")
-                        .IsUnique()
-                        .HasFilter("[DeletedAt] IS NULL");
-
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("User", (string)null);
@@ -2032,7 +2024,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "superadmin@lurnyx.com",
                             FirstName = "SuperAdmin",
                             LastName = "Account",
-                            Password = "$2a$12$qgpQprWdu.xIy3vwSIeHFuWIhfkuTrb.fUz9efOTht2uhubH0x.Wy",
+                            Password = "$2a$12$bsPBp9bGXl7cVioJeNx3sODLgmT8AjMU067iH6bLYltN7PybseBOe",
                             Role = "SUPER_ADMIN",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2045,7 +2037,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "admin@lurnyx.com",
                             FirstName = "Admin",
                             LastName = "Account",
-                            Password = "$2a$12$5ZmW/zBYHT3kNwKqXYQXHeBq/C1ZmYMItufAME55aaLBlERhCMS96",
+                            Password = "$2a$12$JsW.qb6YtjzwpqyWnlRtKuSORhO3d5Et/RaP5OHNCMo0cP6EHeT0K",
                             Role = "ADMIN",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2058,7 +2050,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "user@lurnyx.com",
                             FirstName = "User",
                             LastName = "Account",
-                            Password = "$2a$12$m5kIQpP/NR9sZHuaGg3sIO1jbRRhbOx3fnCAAp2QU3Gpu4D6vcHQK",
+                            Password = "$2a$12$XN/RxgF.8zsLD.l9AO7f..ncylLCVf6kqsR66WzEIyITjqhkZfeA.",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2071,7 +2063,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "michael.t@outlook.com",
                             FirstName = "Michael",
                             LastName = "Thompson",
-                            Password = "$2a$12$9jcTl07p2B0eCg.g7OXS4u4EX./eyOJjFO8NE9yizvSzxnnHsWT72",
+                            Password = "$2a$12$AxILar4SV6tlVgap7iiCm.CVZy8pHhiaS2Y.glnLaoaWJqUbdkmse",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2084,7 +2076,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "sarah_martinez@gmail.com",
                             FirstName = "Sarah",
                             LastName = "Martinez",
-                            Password = "$2a$12$MmbkS0GnobBfNLVCbKXPCej7h.lNMp3Js32f/yXX3AGXm0w38mDJG",
+                            Password = "$2a$12$PZuMyvKafBTrgde13sgHKeVpwAv.9SzNwoQdW41E2nW/yj/bjsuau",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2097,7 +2089,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "davidlee88@yahoo.com",
                             FirstName = "David",
                             LastName = "Lee",
-                            Password = "$2a$12$DT2meAd29KdCXn0XI.CCxuIw8Zv3J/z5.AR7MGLv5b5Ig0gO.Oq.O",
+                            Password = "$2a$12$65XGn0AMGpZFJvaJEz/RN.PVVN11W9/L.PlFYxyevwHnazVFMXk2C",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2110,7 +2102,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "jessharris@outlook.com",
                             FirstName = "Jessica",
                             LastName = "Harris",
-                            Password = "$2a$12$eCrcq2j6C5Aktwbd.64CbOYabPVGaI0/MMCnEtwA.c0z5xR9yOqL2",
+                            Password = "$2a$12$h4oxPkHPiINgZEVpiIX05.iCtufSbZ45DI9JHm8G2BlksIEvksTCK",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2123,7 +2115,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "dan.nelson@gmail.com",
                             FirstName = "Daniel",
                             LastName = "Nelson",
-                            Password = "$2a$12$6RPUda407ZaM8UTOrdDn7uMkXDuZSB1tIiqPvQ.TDTwwqItLx8mNS",
+                            Password = "$2a$12$oBCarGXPvY9baWdc6CLGYOHITu6uzHYuo2h2vVJ9ymhaBU2Fz5fNG",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2136,7 +2128,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "olivia.carterwork@yahoo.com",
                             FirstName = "Olivia",
                             LastName = "Carter",
-                            Password = "$2a$12$WRVyiZACXIwHGpHoUASKM.z3CbezCsbgLF.cCcNlSq2J51/CcMrUS",
+                            Password = "$2a$12$hKo/uhV9gLy3ilHYkFuF9...5kMqQKLsmN13vfplZNhJXLKV9FWoS",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2149,7 +2141,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "robertbaker@outlook.com",
                             FirstName = "Robert",
                             LastName = "Baker",
-                            Password = "$2a$12$yKH8sh9JYN8rF9u5WEj/beUhVf3itSNLc3njCD/UW.Yg3of4E8IIS",
+                            Password = "$2a$12$rriM6CTm0QfC./QptWoa0.ZW8.Z7xq27dkEJujrE..24Kkt1YFGh.",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2162,7 +2154,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "sophia.green2023@gmail.com",
                             FirstName = "Sophia",
                             LastName = "Green",
-                            Password = "$2a$12$Ds8BAX0K46ZLnLJ4FEehr.KwisPDnIsQd5wzEpN4PE6uHAmMn6efy",
+                            Password = "$2a$12$JoYKDMnjimv24doRjGkypu.wXTf0Pk2jcNuUWMmkj8GwqiY65wCVO",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2175,7 +2167,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "will.adams@yahoo.com",
                             FirstName = "William",
                             LastName = "Adams",
-                            Password = "$2a$12$mt.F016d2sT5dnD0EhjEj.04kw3RiyEB3Dzvqn234DFsg6pO8VlLa",
+                            Password = "$2a$12$NlRylVYSOrevc.90DtiWMOGzQBSzMUZko8sdwB.ig/1LTWUWLvWsW",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2188,7 +2180,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "ava.hall5@outlook.com",
                             FirstName = "Ava",
                             LastName = "Hall",
-                            Password = "$2a$12$di250uudROmwl.tgRQE1pu5w.wNrHWKxU/go1wCWT2aAwhgY3JdBG",
+                            Password = "$2a$12$N41Wz8j58tZoam/IDipUJ.ljtALyFw9YT/UAAZO7YZ/8DNgZ9ojD.",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2201,7 +2193,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "cyoung@gmail.com",
                             FirstName = "Christopher",
                             LastName = "Young",
-                            Password = "$2a$12$n6U8e8x.KYDjZa4gXML0..ZpTdONs.2Nqy2EpfEuBobPAxzBMOoyG",
+                            Password = "$2a$12$LB.SehLE7/HEviNrOWKh9uejPrjmlC60QDS8FjHHzwuaTHaqcj2Wm",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2214,7 +2206,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "mia_allen@yahoo.com",
                             FirstName = "Mia",
                             LastName = "Allen",
-                            Password = "$2a$12$NntwR0IdAVIzDqrv6qGAW.v5GZAAMcKVvOFeJhi4VeBGod4ER3IM2",
+                            Password = "$2a$12$Om3DfGMhb2UAQazd8wyMUepDqm9p2BsDIMLzZyuWdG1H2fX2IME92",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2227,7 +2219,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "matthewking@outlook.com",
                             FirstName = "Matthew",
                             LastName = "King",
-                            Password = "$2a$12$CtZrTFJIcwAE7.hbSW8Rp.U2VTJW2A6XTTDFWtaQ/M/oSdN4n/7xi",
+                            Password = "$2a$12$ImZkFQv0IYrBQFIuwq7BiukE4pEScbZa0DETrlwd8HUC/5YohH3C.",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2240,7 +2232,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "charlotte.scott@gmail.com",
                             FirstName = "Charlotte",
                             LastName = "Scott",
-                            Password = "$2a$12$.4M7OB9CTBGYTemxRQJQ1eSjLySIU87sDAhPFNvsqwHJJkGHj6xYm",
+                            Password = "$2a$12$8WR9qi7nYG3cteJ5J.wQQ.n90J4Yv3rJOKhWqfrQ9Lsdje8o/7ZJ2",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2253,7 +2245,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "andrew_wright@yahoo.com",
                             FirstName = "Andrew",
                             LastName = "Wright",
-                            Password = "$2a$12$H.oQXMugPt4qEByy5Yvf/OUW/jJN64vTXqtMMQwPTmPnNWFJFOSJO",
+                            Password = "$2a$12$zu3shu9UBDm4v92Y6Xxl4.AMn0VYhmo04K3AiIH3s/9yzUwnMm6Ca",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2266,7 +2258,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "amtorres@outlook.com",
                             FirstName = "Amelia",
                             LastName = "Torres",
-                            Password = "$2a$12$0ISMoxZtgWEgbMz2Pk1X6eOC0NEwObxNnI8FEgGRUJj2Um1gK72BS",
+                            Password = "$2a$12$Wl9OYB4iQ0BQO85e7UtTbue32qUn1dDfoSGok1Vbg1ykpq1ezvOcG",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2279,7 +2271,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "ethan.nguyen@gmail.com",
                             FirstName = "Ethan",
                             LastName = "Nguyen",
-                            Password = "$2a$12$LrHN4pcYSzZ7CI22GvyKSuB.NE7/XjzA1OkkiqyRTl5DB48ptCIby",
+                            Password = "$2a$12$Tf8COTwYvWejZGEjBGfgVepd7HtIG.H4NC3ZPHVI3ZRG/ieVpWKUa",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2292,7 +2284,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "harper.evans99@yahoo.com",
                             FirstName = "Harper",
                             LastName = "Evans",
-                            Password = "$2a$12$GOKJO2uq7T57w7W5hH0a5es85IPor8CTcbqVkWPjRyvsurOsNvxj2",
+                            Password = "$2a$12$5E8YwXnEX3zVardlOr0Eo.HF7JwH/kYA0X6tEuE7YLo/TZfIC4qnO",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1

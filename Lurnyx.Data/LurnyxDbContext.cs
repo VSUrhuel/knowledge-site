@@ -42,7 +42,6 @@ namespace Lurnyx.Data
             {
                 entity.ToTable("User");
                 entity.HasKey(e => e.Id);
-                entity.HasIndex(e => e.Email).IsUnique().HasFilter("[DeletedAt] IS NULL");;
                 entity.Property(e => e.Email).IsRequired().HasMaxLength(255);
                 entity.Property(e => e.Password).IsRequired().HasMaxLength(255);
                 entity.Property(e => e.FirstName).HasMaxLength(255);
@@ -57,8 +56,8 @@ namespace Lurnyx.Data
                 entity.ToTable("PasswordResetToken");
                 entity.HasKey(e => e.Id);
                 entity.HasIndex(e => e.Token).IsUnique();
-                entity.Property(e => e.Token).IsRequired().HasMaxLength(255);;
-                entity.Property(e => e.UserEmail).IsRequired().HasMaxLength(255);;
+                entity.Property(e => e.Token).IsRequired().HasMaxLength(255);
+                entity.Property(e => e.UserEmail).IsRequired().HasMaxLength(255);
                 entity.Property(e => e.ExpirationDate).IsRequired().HasColumnType("datetime2");
             });
 
@@ -67,7 +66,6 @@ namespace Lurnyx.Data
             {
                 entity.ToTable("TrainingCategory");
                 entity.HasKey(e => e.Id);
-                entity.HasIndex(e => e.Name).IsUnique().HasFilter("[DeletedAt] IS NULL");;
                 entity.Property(e => e.Name).IsRequired().HasMaxLength(255);
                 entity.Property(e => e.Description).HasColumnType("text");
                 entity.Property(e => e.CoverImageUrl).HasMaxLength(255);
