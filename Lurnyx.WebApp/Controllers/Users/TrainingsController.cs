@@ -110,6 +110,7 @@ namespace Lurnyx.WebApp.Controllers.Users
                 {
                     await _userTrainingProgressService.RecordTrainingProgressAsync(id, Enums.TrainingProgressStatusValue.VIEWED);
                 }
+                await _trainingService.IncrementViewCountAsync(id);
                 return View(training);
             }
             catch (Exception ex)

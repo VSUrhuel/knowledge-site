@@ -57,9 +57,13 @@
                     <!-- Topic Header -->
                     <div class="flex items-center justify-between mb-6">
                         <h2 class="text-3xl font-bold text-gray-900 dark:text-white">@Model.Title</h2>
-                        @if (true) // Replace with actual completion logic
+                        @if (false  ) // Replace with actual completion logic
                         {
                             <img src="~/img/trainingmaterials_img/green-topic-status-check.svg" alt="Completed" class="h-6 w-6" />
+                        }
+                        else {
+                                        
+                            <img src="~/img/trainingmaterials_img/gray-topic-status-check.svg" alt="Not Completed" class="h-5 w-5" />
                         }
                     </div>
 
@@ -92,9 +96,12 @@
                                             </p>
                                         </div>
                                     </div>
-                                    @if (true) // Replace with actual completion logic
+                                    @if (false) // Replace with actual completion logic
                                     {
                                         <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                                    } else {
+                                        
+                                        <img src="~/img/trainingmaterials_img/gray-file-status-check.svg" alt="Not Completed" class="h-5 w-5" />
                                     }
                                 </div>
 

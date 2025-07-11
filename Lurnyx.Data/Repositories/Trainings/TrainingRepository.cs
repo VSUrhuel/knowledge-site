@@ -2,6 +2,7 @@ using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Models;
 using Microsoft.EntityFrameworkCore;
+using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.Data.Repositories
 {
@@ -65,13 +66,20 @@ namespace Lurnyx.Data.Repositories
         
         public async Task<List<Training>> GetSuggestedTrainingsForUserAsync(int userId, int count)
         {
-            var startedTrainingIds = await this.Context.Set<UserTrainingProgress>()
-                                                   .Where(p => p.CreatedBy == userId)
-                                                   .Select(p => p.TrainingId)
-                                                   .ToListAsync();
+            var committedStatuses = new[]
+            {
+                TrainingProgressStatusValue.ENROLLED,
+                TrainingProgressStatusValue.STARTED,
+                TrainingProgressStatusValue.COMPLETED
+            };
+
+            var committedTrainingIds = await this.Context.Set<UserTrainingProgress>()
+                                                .Where(p => p.CreatedBy == userId && committedStatuses.Contains(p.Status))
+                                                .Select(p => p.TrainingId)
+                                                .ToListAsync();
 
             return await GetQueryWithDetails()
-                                .Where(t => !startedTrainingIds.Contains(t.Id))
+                                .Where(t => !committedTrainingIds.Contains(t.Id))
                                 .OrderByDescending(t => t.Ratings!.Any() ? t.Ratings!.Average(r => r.Rating) : 0)
                                 .ThenByDescending(t => t.ViewCount)
                                 .Take(count)
