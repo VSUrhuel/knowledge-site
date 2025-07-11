@@ -98,16 +98,11 @@
                     </div>
                 }
             </div>
-
-            @if (Model.RecentActivities != null && Model.RecentActivities.Any())
-            {
-                <a href="#" class="inline-block text-[#1f7a8c] dark:text-[#BFDBF7] text-base font-normal mt-6 hover:underline">View all activity</a>
-            }
         </div>
 
-        <!-- Learning Progress -->
+        <!-- Trainings Summary -->
         <div class="bg-white dark:bg-gray-800/20 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm">
-            <h2 class="text-xl font-bold text-[#022b3a] dark:text-white mb-6">Learning Progress</h2>
+            <h2 class="text-xl font-bold text-[#022b3a] dark:text-white mb-6">Trainings Summary</h2>
 
             <div class="space-y-6">
                 <!-- Completion Rate -->
@@ -190,7 +185,7 @@
     <!-- Redirect to Browse Trainings -->
     <div>
         <div class="flex justify-between items-center mb-6">
-            <h2 class="text-xl font-bold text-[#022b3a] dark:text-white">Suggested Trainings</h2>
+            <h2 class="text-xl font-bold text-[#022b3a] dark:text-white">Featured Trainings</h2>
             <a asp-action="Index" asp-controller="Trainings"
                class="text-[#1f7a8c] dark:text-[#BFDBF7] text-base font-normal hover:underline">
                 View all trainings

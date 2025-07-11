@@ -5,13 +5,7 @@ using Lurnyx.Data.Interfaces.Users;
 using Lurnyx.Data.Models;
 using Lurnyx.Services.Interfaces.Users;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml;
 using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.Services.Services.Users
@@ -22,8 +16,6 @@ namespace Lurnyx.Services.Services.Users
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IUnitOfWork _unitOfWork;
         private readonly int _currentUserId;
-
-        // Repositories
         private readonly IUserTopicProgressRepository _userTopicProgressRepository;
         private readonly ITopicRepository _topicRepository;
         private readonly ITrainingRepository _trainingRepository;
@@ -46,6 +38,7 @@ namespace Lurnyx.Services.Services.Users
         }
 
         #region Generic Helpers
+
         private int GetCurrentUserId()
         {
             var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
@@ -63,6 +56,7 @@ namespace Lurnyx.Services.Services.Users
                 throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
             }
         }
+        
         #endregion
 
         public async Task RecordTopicProgressAsync(int topicId, TopicProgressStatusValue statusValue)

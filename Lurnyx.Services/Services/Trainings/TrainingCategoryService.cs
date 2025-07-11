@@ -17,6 +17,7 @@ namespace Lurnyx.Services.Services
     public class TrainingCategoryService : ITrainingCategoryService
     {
         #region Fields and Constructor
+
         private readonly ITrainingCategoryRepository _repository;
         private readonly ITrainingRepository _trainingRepository;
         private readonly IUnitOfWork _unitOfWork;
@@ -51,6 +52,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Helpers
+
         private void EnsureUserIsAuthenticated()
         {
             if (_currentUserId == 0)
@@ -61,12 +63,11 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Create
-        /// <inheritdoc />
+        
         public async Task AddTrainingCategoryAsync(TrainingCategoryDto model)
         {
             EnsureUserIsAuthenticated();
 
-            // Use the generic ExistsAsync with a specific predicate.
             var searchName = model.Name.ToUpper();
             if (await _repository.ExistsAsync(tc => tc.Name.ToUpper() == searchName))
             {
@@ -81,14 +82,13 @@ namespace Lurnyx.Services.Services
                 trainingCategory.CoverImageUrl = imageUrl;
             }
 
-            // The repository now handles all audit properties.
             await _repository.AddAsync(trainingCategory, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
         }
         #endregion
 
         #region Read
-        /// <inheritdoc />
+        
         public async Task<PaginatedList<TrainingCategoryDto>> GetPaginatedTrainingCategoriesAsync(int pageNumber, int pageSize, string searchQuery)
         {
             var paginatedData = await _repository.GetPaginatedWithDetailsAsync(pageNumber, pageSize, searchQuery);
@@ -107,7 +107,7 @@ namespace Lurnyx.Services.Services
             return new PaginatedList<TrainingCategoryDto>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
         }
         
-        /// <inheritdoc />
+        
         public async Task<TrainingCategoryDto> GetTrainingCategoryByIdAsync(int id)
         {
             var trainingCategory = await _repository.GetByIdWithDetailsAsync(id);
@@ -121,7 +121,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
        #region Update
-        /// <inheritdoc />
+        
         public async Task UpdateTrainingCategoryAsync(TrainingCategoryDto model)
         {
             EnsureUserIsAuthenticated();
@@ -165,7 +165,6 @@ namespace Lurnyx.Services.Services
 
             var imageUrlToDelete = trainingCategory.CoverImageUrl;
 
-            // Unlink all trainings from this category.
             foreach (var training in trainingCategory.Trainings)
             {
                 training.TrainingCategoryId = null;

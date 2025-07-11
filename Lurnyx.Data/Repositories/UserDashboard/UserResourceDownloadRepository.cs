@@ -15,9 +15,8 @@ namespace Lurnyx.Data.Repositories.Users
         {
         }
 
-        #region Write Operations
+        #region Create
 
-        /// <inheritdoc />
         public async Task AddAsync(UserResourceDownload download, int currentUserId)
         {
             var now = DateTime.UtcNow;
@@ -32,22 +31,10 @@ namespace Lurnyx.Data.Repositories.Users
             await this.GetDbSet<UserResourceDownload>().AddAsync(download);
         }
 
-        /// <inheritdoc />
-        public void Update(UserResourceDownload download, int currentUserId)
-        {
-            download.UpdatedBy = currentUserId;
-            download.UpdatedAt = DateTime.UtcNow;
-            download.LastDownloadedAt = DateTime.UtcNow;
-            download.DownloadCount++;
-
-            this.GetDbSet<UserResourceDownload>().Update(download);
-        }
-
         #endregion
 
-        #region Read Operations
+        #region Read
 
-        /// <inheritdoc />
         public async Task<UserResourceDownload?> GetResourceDownloadAsync(int userId, int resourceMaterialId)
         {
             return await this.GetDbSet<UserResourceDownload>()
@@ -55,7 +42,6 @@ namespace Lurnyx.Data.Repositories.Users
                              .FirstOrDefaultAsync(d => d.CreatedBy == userId && d.ResourceMaterialId == resourceMaterialId);
         }
 
-        /// <inheritdoc />
         public async Task<List<UserResourceDownload>> GetAllResourceDownloadsAsync(int userId)
         {
             return await this.GetDbSet<UserResourceDownload>()
@@ -64,7 +50,6 @@ namespace Lurnyx.Data.Repositories.Users
                              .ToListAsync();
         }
 
-        /// <inheritdoc />
         public async Task<List<UserResourceDownload>> GetRecentResourceDownloadsAsync(int userId, int count)
         {
             return await this.GetDbSet<UserResourceDownload>()
@@ -76,7 +61,6 @@ namespace Lurnyx.Data.Repositories.Users
                              .ToListAsync();
         }
 
-        /// <inheritdoc />
         public async Task<List<DateTime>> GetDownloadActivityDatesAsync(int userId)
         {
             return await this.GetDbSet<UserResourceDownload>()
@@ -85,6 +69,20 @@ namespace Lurnyx.Data.Repositories.Users
                              .ToListAsync();
         }
 
+        #endregion
+
+        #region Update
+
+        public void Update(UserResourceDownload download, int currentUserId)
+        {
+            download.UpdatedBy = currentUserId;
+            download.UpdatedAt = DateTime.UtcNow;
+            download.LastDownloadedAt = DateTime.UtcNow;
+            download.DownloadCount++;
+
+            this.GetDbSet<UserResourceDownload>().Update(download);
+        }
+        
         #endregion
     }
 }

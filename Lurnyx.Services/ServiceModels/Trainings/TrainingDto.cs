@@ -1,6 +1,5 @@
 using Lurnyx.Data.Models;
 using Microsoft.AspNetCore.Http;
-using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using static Lurnyx.Resources.Constants.Enums;

@@ -43,12 +43,13 @@ namespace Lurnyx.Services.Services
         }
 
         #region Helpers
+
         private int GetCurrentUserId()
         {
             var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
             if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
             {
-                return 0; // Return 0 if not authenticated
+                return 0;
             }
             return currentUserId;
         }
@@ -60,9 +61,11 @@ namespace Lurnyx.Services.Services
                 throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
             }
         }
+
         #endregion
 
         #region Create
+
         public async Task RegisterUserAsync(UserDto model)
         {
             if (await _repository.ExistsAsync(u => u.Email == model.Email))
@@ -72,16 +75,13 @@ namespace Lurnyx.Services.Services
 
             var user = _mapper.Map<User>(model);
             user.Password = PasswordManager.HashPassword(model.Password);
-            
-            // The repository's AddAsync will handle all audit fields.
-            // For self-registration, we need to add the user first to get an ID.
+
             await _repository.AddAsync(user, 1); // Temporarily use 1 as creator
             await _unitOfWork.SaveChangesAsync();
 
-            // Now update the user with their own ID as the creator.
             user.CreatedBy = user.Id;
             user.UpdatedBy = user.Id;
-            _repository.Update(user, user.Id); 
+            _repository.Update(user, user.Id);
             await _unitOfWork.SaveChangesAsync();
         }
 
@@ -102,7 +102,6 @@ namespace Lurnyx.Services.Services
             await _unitOfWork.SaveChangesAsync();
         }
 
-        
         public async Task<UserDto> GetCurrentUserDetailsAsync()
         {
             var user = await _repository.GetByIdAsync(_currentUserId);
@@ -116,7 +115,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Read
-        /// <inheritdoc />
+
         public async Task<User> AuthenticateUserAsync(string email, string password)
         {
             var user = await _repository.GetByEmailAsync(email);
@@ -128,7 +127,6 @@ namespace Lurnyx.Services.Services
             return null;
         }
 
-        /// <inheritdoc />
         public async Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(int pageNumber, int pageSize, string searchQuery, Enums.UserRole roleFilter)
         {
             var paginatedUsers = await _repository.GetPaginatedAsync(pageNumber, pageSize, searchQuery, roleFilter);
@@ -137,7 +135,7 @@ namespace Lurnyx.Services.Services
             return new PaginatedList<UserDto>(userViewModels, paginatedUsers.TotalCount, paginatedUsers.PageNumber, pageSize);
         }
 
-        /// <inheritdoc />
+
         public async Task<UserDto> GetUserByIdAsync(int id)
         {
             var user = await _repository.GetByIdAsync(id);
@@ -148,7 +146,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Update
-        /// <inheritdoc />
+
         public async Task UpdateUserAsync(UserDto model)
         {
             var currentUserId = GetCurrentUserId();
@@ -161,7 +159,6 @@ namespace Lurnyx.Services.Services
             await _unitOfWork.SaveChangesAsync();
         }
 
-        /// <inheritdoc />
         public async Task<string> GeneratePasswordResetTokenAsync(string email)
         {
             var user = await _repository.GetByEmailAsync(email);
@@ -184,7 +181,6 @@ namespace Lurnyx.Services.Services
             return token;
         }
 
-        /// <inheritdoc />
         public async Task<bool> ResetPasswordAsync(string token, string newPassword)
         {
             var passwordResetToken = await _tokenRepository.GetByTokenAsync(token);
@@ -200,16 +196,14 @@ namespace Lurnyx.Services.Services
             }
 
             user.Password = PasswordManager.HashPassword(newPassword);
-            _repository.Update(user, user.Id); 
+            _repository.Update(user, user.Id);
 
-            // "Use" the token by soft-deleting it.
-            await _tokenRepository.DeleteAsync(passwordResetToken.Id, user.Id);
+            await _tokenRepository.DeleteAsync(passwordResetToken.Id, user.Id); // "Use" the token by soft-deleting it.
             await _unitOfWork.SaveChangesAsync();
 
             return true;
         }
 
-        /// <inheritdoc />
         public async Task<User> UpdateCurrentUserProfileAsync(UserDto model)
         {
             var currentUserId = GetCurrentUserId();
@@ -225,34 +219,27 @@ namespace Lurnyx.Services.Services
             userToUpdate.LastName = model.LastName ?? userToUpdate.LastName;
             userToUpdate.Email = model.Email ?? userToUpdate.Email;
 
-            // Handle the image file upload if one exists
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
-                // Store the old image URL before it gets overwritten
                 var oldImageUrl = userToUpdate.ProfileImageUrl;
 
-                // Upload the new image and get its URL
                 var newImageUrl = await _fileStorageService.UploadImageAsync(
                     model.ImageFile, Enums.FolderName.UserProfileImages.GetDescription());
 
-                // Update the user's profile image URL with the new one
                 userToUpdate.ProfileImageUrl = newImageUrl;
-                
-                // If an old image existed, delete it from storage
+
                 if (!string.IsNullOrEmpty(oldImageUrl))
                 {
                     await _fileStorageService.DeleteImageAsync(oldImageUrl);
                 }
-            }   
+            }
 
-            // Save all changes to the database
             _repository.Update(userToUpdate, currentUserId);
             await _unitOfWork.SaveChangesAsync();
 
             return userToUpdate;
         }
-        
-        /// <inheritdoc />
+
         public async Task<bool> ChangePasswordAsync(string currentPassword, string newPassword)
         {
             var currentUserId = GetCurrentUserId();
@@ -279,7 +266,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Delete
-        /// <inheritdoc />
+
         public async Task DeleteUserAsync(int id)
         {
             var currentUserId = GetCurrentUserId();
@@ -301,6 +288,7 @@ namespace Lurnyx.Services.Services
                 await _fileStorageService.DeleteImageAsync(imageUrlToDelete);
             }
         }
+        
         #endregion
     }
 }

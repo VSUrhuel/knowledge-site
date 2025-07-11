@@ -91,14 +91,12 @@ namespace Lurnyx.Infrastructure.Services
         /// <returns>The public URL of the uploaded image.</returns>
         /// <exception cref="ArgumentException">Thrown if the file is invalid or exceeds size limits.</exception>
         /// <exception cref="Exception">Thrown if the upload fails or the public URL cannot be retrieved.</exception>
-
         public async Task<string> UploadImageAsync(IFormFile file, string folder)
         {
             FileHelper.ValidateFile(file, MaxImageSize, AllowedImageExtensions, AllowedImageMimeTypes, Errors.InvalidImage);
 
             return await UploadAsync(file, _imageBucketName, folder);
         }
-
 
         /// <summary>
         /// Uploads a file to the specified folder within the Supabase storage bucket.
@@ -126,7 +124,6 @@ namespace Lurnyx.Infrastructure.Services
         {
             await DeleteFileAsync(imageUrl);
         }
-
 
         /// <summary>
         /// Deletes a file from Supabase storage using its public URL.

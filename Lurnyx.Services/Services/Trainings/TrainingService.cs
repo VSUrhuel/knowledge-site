@@ -67,14 +67,14 @@ namespace Lurnyx.Services.Services
             var userIdClaim = httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
             if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
             {
-                return 0; 
+                return 0;
             }
             return currentUserId;
         }
         #endregion
 
         #region Create
-        /// <inheritdoc/>
+
         public async Task AddTrainingAsync(TrainingDto model)
         {
             EnsureUserIsAuthenticated();
@@ -98,11 +98,11 @@ namespace Lurnyx.Services.Services
             await _repository.AddAsync(training, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
         }
-        
+
         #endregion
 
         #region Read
-        /// <inheritdoc/>
+
         public async Task<PaginatedList<TrainingDto>> GetPaginatedTrainingsAsync(int pageNumber, int pageSize, string searchQuery, int? categoryId, int? rating)
         {
             var paginatedData = await _repository.GetPaginatedAndFilteredWithDetailsAsync(pageNumber, pageSize, searchQuery, categoryId, rating);
@@ -113,8 +113,8 @@ namespace Lurnyx.Services.Services
                 viewModel.AverageRating = ratingSummary.AverageRating;
                 viewModel.RatingCount = ratingSummary.RatingCount;
                 viewModel.UserRating = ratingSummary.UserRating;
-                var ratingProgress =  await _userTrainingProgressService.GetTrainingProgressAsync(_currentUserId, viewModel.Id);
-                if(ratingProgress != null)
+                var ratingProgress = await _userTrainingProgressService.GetTrainingProgressAsync(_currentUserId, viewModel.Id);
+                if (ratingProgress != null)
                 {
                     viewModel.UserTrainingProgress = ratingProgress;
                 }
@@ -122,7 +122,6 @@ namespace Lurnyx.Services.Services
             return new PaginatedList<TrainingDto>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
         }
 
-        /// <inheritdoc/>
         public async Task<TrainingDto> GetTrainingByIdAsync(int id)
         {
             var training = await _repository.GetByIdWithDetailsAsync(id);
@@ -139,7 +138,6 @@ namespace Lurnyx.Services.Services
             return viewModel;
         }
 
-        /// <inheritdoc/>
         public async Task<TrainingDto> GetCreateViewModelAsync()
         {
             var categories = await _trainingCategoryRepository.GetAllAsync();
@@ -149,14 +147,12 @@ namespace Lurnyx.Services.Services
             };
         }
 
-        /// <inheritdoc/>
         public async Task<SelectList> GetTrainingCategoriesAsSelectListAsync(int? selectedId = null)
         {
             var categories = await _trainingCategoryRepository.GetAllAsync();
             return new SelectList(categories, "Id", "Name", selectedId);
         }
-        
-        /// <inheritdoc/>
+
         public async Task<SelectList> GetTrainingsAsSelectListAsync(int? selectedId = null)
         {
             var trainings = await _repository.GetAllAsync();
@@ -166,14 +162,13 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Update
-        /// <inheritdoc/>
+
         public async Task UpdateTrainingAsync(TrainingDto model)
         {
             EnsureUserIsAuthenticated();
             var training = await _repository.GetByIdAsync(model.Id);
             var oldImageUrl = training.CoverImageUrl;
 
-            // Map model properties to the entity
             _mapper.Map(model, training);
 
             if (model.ImageFile != null && model.ImageFile.Length > 0)
@@ -193,7 +188,6 @@ namespace Lurnyx.Services.Services
             }
         }
 
-        /// <inheritdoc/>
         public async Task IncrementViewCountAsync(int trainingId)
         {
             EnsureUserIsAuthenticated();
@@ -203,7 +197,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Delete
-        /// <inheritdoc/>
+
         public async Task DeleteTrainingAsync(int id)
         {
             EnsureUserIsAuthenticated();
@@ -213,7 +207,6 @@ namespace Lurnyx.Services.Services
 
             var imageUrlToDelete = training.CoverImageUrl;
 
-            // Cascade soft-delete to topics
             if (training.Topics != null && training.Topics.Any())
             {
                 foreach (var topic in training.Topics.ToList())
@@ -230,6 +223,7 @@ namespace Lurnyx.Services.Services
                 await _fileStorageService.DeleteImageAsync(imageUrlToDelete);
             }
         }
+        
         #endregion
     }
 }

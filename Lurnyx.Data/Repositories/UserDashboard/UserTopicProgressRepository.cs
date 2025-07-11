@@ -15,9 +15,8 @@ namespace Lurnyx.Data.Repositories.Users
         {
         }
 
-        #region Write Operations
+        #region Create
 
-        /// <inheritdoc />
         public async Task AddAsync(UserTopicProgress progress, int currentUserId)
         {
             var now = DateTime.UtcNow;
@@ -29,20 +28,10 @@ namespace Lurnyx.Data.Repositories.Users
             await this.GetDbSet<UserTopicProgress>().AddAsync(progress);
         }
 
-        /// <inheritdoc />
-        public void Update(UserTopicProgress progress, int currentUserId)
-        {
-            progress.UpdatedBy = currentUserId;
-            progress.UpdatedAt = DateTime.UtcNow;
-
-            this.GetDbSet<UserTopicProgress>().Update(progress);
-        }
-
         #endregion
 
-        #region Read Operations
+        #region Read
 
-        /// <inheritdoc />
         public async Task<UserTopicProgress?> GetTopicProgressAsync(int userId, int topicId)
         {
             return await this.GetDbSet<UserTopicProgress>()
@@ -50,7 +39,6 @@ namespace Lurnyx.Data.Repositories.Users
                              .FirstOrDefaultAsync(p => p.CreatedBy == userId && p.TopicId == topicId);
         }
 
-        /// <inheritdoc />
         public async Task<List<UserTopicProgress>> GetRecentTopicProgressAsync(int userId, int count)
         {
             return await this.GetDbSet<UserTopicProgress>()
@@ -62,7 +50,6 @@ namespace Lurnyx.Data.Repositories.Users
                              .ToListAsync();
         }
 
-        /// <inheritdoc />
         public async Task<List<DateTime>> GetTopicActivityDatesAsync(int userId)
         {
             return await this.GetDbSet<UserTopicProgress>()
@@ -71,6 +58,18 @@ namespace Lurnyx.Data.Repositories.Users
                              .ToListAsync();
         }
 
+        #endregion
+
+        #region Update
+
+        public void Update(UserTopicProgress progress, int currentUserId)
+        {
+            progress.UpdatedBy = currentUserId;
+            progress.UpdatedAt = DateTime.UtcNow;
+
+            this.GetDbSet<UserTopicProgress>().Update(progress);
+        }
+        
         #endregion
     }
 }

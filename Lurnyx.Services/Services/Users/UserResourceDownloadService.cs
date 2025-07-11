@@ -1,16 +1,10 @@
 ﻿using AutoMapper;
 using Lurnyx.Data.Interfaces;
-using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Interfaces.Users;
 using Lurnyx.Data.Models;
 using Lurnyx.Services.Interfaces.Users;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Lurnyx.Services.Services.Users
 {
@@ -39,6 +33,7 @@ namespace Lurnyx.Services.Services.Users
         }
 
         #region Generic Helpers
+        
         private int GetCurrentUserId()
         {
             var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);

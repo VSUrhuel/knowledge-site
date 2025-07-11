@@ -19,6 +19,7 @@ namespace Lurnyx.Services.Services
     {
 
         #region Fields and Constructor
+
         private readonly IResourceMaterialRepository _repository;
         private readonly ITopicRepository _topicRepository;
         private readonly IUnitOfWork _unitOfWork;
@@ -44,6 +45,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Helpers
+
         private void EnsureUserIsAuthenticated()
         {
             if (_currentUserId == 0)
@@ -64,6 +66,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Create
+
         public async Task AddMultipleResourceMaterialsAsync(List<ResourceMaterialDto> models)
         {
             EnsureUserIsAuthenticated();
@@ -75,15 +78,12 @@ namespace Lurnyx.Services.Services
                     continue;
                 }
 
-                // Ensure the parent topic exists
                 await _topicRepository.GetByIdAsync(model.TopicId);
 
                 var material = _mapper.Map<ResourceMaterial>(model);
 
-                // Upload file and set properties
                 var fileUrl = await _fileStorageService.UploadFileAsync(model.File, Enums.FolderName.ResourceMaterials.GetDescription());
                 material.FileAccessUrl = fileUrl;
-                // Sanitize the filename before saving
                 material.Name = FileHelpers.SanitizeFileName(model.File.FileName);
                 material.FileType = Path.GetExtension(model.File.FileName)?.TrimStart('.').ToUpper();
                 material.FileSize = (int)model.File.Length;
@@ -116,6 +116,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Delete
+        
         public async Task DeleteMultipleResourceMaterialsAsync(List<int> ids)
         {
             EnsureUserIsAuthenticated();

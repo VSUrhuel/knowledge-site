@@ -8,7 +8,7 @@
 
     /**
      * Adds a new resource input section to the form.
-     * param {string} type - The type of resource to add ('PPTX', 'PDF', 'PNG', 'MP4', 'URL').
+     * param {string} type - The type of resource to add ('PPTX', 'PDF', 'PNG', 'JPG', 'WEBP', 'MP4', 'URL').
      */
     function addResource(type) {
         const container = document.getElementById('resourceUploadContainer');
@@ -29,7 +29,11 @@
                     acceptTypes = ".pdf,application/pdf";
                     break;
                 case 'PNG':
-                    acceptTypes = ".png,image/png";
+                case 'JPG':
+                case 'JPEG':
+                case 'WEBP':
+                    acceptTypes = ".png, .jpg, .jpeg, .webp, image/png, image/jpeg, image/webp";
+                    break;
                     break;
                 case 'MP4':
                     acceptTypes = ".mp4,video/mp4";

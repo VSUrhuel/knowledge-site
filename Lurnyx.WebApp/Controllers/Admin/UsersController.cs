@@ -30,11 +30,23 @@ namespace Lurnyx.WebApp.Controllers.Admin
         }
 
         #region Create
+        
+        /// <summary>
+        /// GET /Admin/Users/Create
+        /// </summary>
+        /// <returns>The view to create a new user.</returns>
+        [HttpGet]
         public IActionResult Create()
         {
             return View(new UserDto());
         }
 
+        /// <summary>
+        /// Handles the user creation process by accepting user details in the form of a UserDto model.
+        /// If creation is successful, redirects to the user list page; otherwise, displays error messages.
+        /// </summary>
+        /// <param name="model">The UserDto model containing user registration information.</param>
+        /// <returns>A redirection to the user list page if successful, otherwise the registration view with error messages.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(UserDto model)
@@ -106,6 +118,16 @@ namespace Lurnyx.WebApp.Controllers.Admin
         #endregion
 
         #region Read
+
+        /// <summary>
+        /// GET /Admin/Users
+        /// Displays a paginated list of users, filtered by search query and user role.
+        /// </summary>
+        /// <param name="searchQuery">The search query to filter users by name or email.</param>
+        /// <param name="userRoleFilter">The role to filter users by (e.g., Admin, User).</param>
+        /// <param name="page">The page number to display.</param>
+        /// <returns>The view to list all users, filtered by the provided criteria.</returns>
+        [HttpGet]
         public async Task<IActionResult> Index(string searchQuery, string userRoleFilter, int page = 1)
         {
             try
@@ -128,6 +150,16 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        /// <summary>
+        /// GET /Admin/Users/Details/{id}
+        /// Displays the details of the user with the given ID.
+        /// </summary>
+        /// <param name="id">The ID of the user to display.</param>
+        /// <returns>
+        ///     The view with the user details, or a 404 if the user does not exist.
+        ///     Logs an error and displays a generic error message when an unexpected error occurs.
+        /// </returns>
+        [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
             try
@@ -150,6 +182,13 @@ namespace Lurnyx.WebApp.Controllers.Admin
         #endregion
 
         #region Update
+
+        /// <summary>
+        /// GET /Admin/Users/Edit/{id}
+        /// </summary>
+        /// <param name="id">The ID of the user to edit.</param>
+        /// <returns>The edit user view with the user data, or a 404 if the user does not exist.</returns>
+        [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
             try
@@ -169,6 +208,15 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        /// <summary>
+        /// Handles the HTTP POST request for updating a user.
+        /// Checks that the IDs match, then attempts to update the user via the service.
+        /// On success, sets a success message and redirects to the user details view.
+        /// Handles and logs exceptions, setting error messages and redirecting to the edit view.
+        /// </summary>
+        /// <param name="id">The ID of the user to update.</param>
+        /// <param name="userViewModel">The view model containing the updated user data.</param>
+        /// <returns>A redirection to the user details view if successful, otherwise the edit view with an error message.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, UserDto userViewModel)
@@ -199,7 +247,16 @@ namespace Lurnyx.WebApp.Controllers.Admin
         #endregion
 
         #region Delete
-         [HttpPost]
+        
+        /// <summary>
+        /// Handles the HTTP POST request for deleting a user by their ID.
+        /// Calls the service to delete the user and logs errors if encountered.
+        /// On success, sets a success message and redirects to the user index page.
+        /// Handles and logs exceptions, returning a 404 for not found users and setting an error message for unexpected errors.
+        /// </summary>
+        /// <param name="id">The ID of the user to delete.</param>
+        /// <returns>A redirect to the user index page.</returns>
+        [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {

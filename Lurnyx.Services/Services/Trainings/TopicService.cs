@@ -48,6 +48,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Helpers
+        
         private void EnsureUserIsAuthenticated()
         {
             if (_currentUserId == 0)
@@ -61,13 +62,14 @@ namespace Lurnyx.Services.Services
             var userIdClaim = httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
             if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
             {
-                return 0; // Will be caught by EnsureUserIsAuthenticated
+                return 0;
             }
             return currentUserId;
         }
         #endregion
 
         #region Create
+        
         public async Task AddTopicAsync(TopicDto model)
         {
             EnsureUserIsAuthenticated();
@@ -77,28 +79,24 @@ namespace Lurnyx.Services.Services
                 throw new InvalidDataException(Resources.Messages.Errors.TopicExist);
             }
 
-            // 1. Map the view model to the entity
             var topic = _mapper.Map<Topic>(model);
 
-            // 2. Handle the cover image upload
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
                 var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TopicCoverImages.GetDescription());
                 topic.CoverImageUrl = imageUrl;
             }
 
-            // 3. Add the topic to the repository and save it to get its new ID
             await _topicRepository.AddAsync(topic, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
 
-            // 4. Now that the topic has an ID (topic.Id), process its resources
             if (model.NewResources != null && model.NewResources.Any())
             {
-                // Process items that are FILE uploads
                 var filesToUpload = model.NewResources
                     .Where(r => r.File != null && r.File.Length > 0)
-                    .Select(r => new ResourceMaterialDto {
-                        TopicId = topic.Id, 
+                    .Select(r => new ResourceMaterialDto
+                    {
+                        TopicId = topic.Id,
                         File = r.File,
                         Metadata = r.Metadata
                     }).ToList();
@@ -108,17 +106,15 @@ namespace Lurnyx.Services.Services
                     await _resourceMaterialService.AddMultipleResourceMaterialsAsync(filesToUpload);
                 }
 
-                // Process items that are URL submissions
                 var urlsToAdd = model.NewResources
                     .Where(r => !string.IsNullOrEmpty(r.FileAccessUrl))
                     .ToList();
 
                 if (urlsToAdd.Any())
                 {
-                    await _resourceMaterialService.AddMultipleResourceUrlsAsync(topic.Id, urlsToAdd); 
+                    await _resourceMaterialService.AddMultipleResourceUrlsAsync(topic.Id, urlsToAdd);
                 }
-                
-                // 5. Save the newly added resources
+
                 await _unitOfWork.SaveChangesAsync();
             }
         }
@@ -126,6 +122,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Read
+
         public async Task<PaginatedList<TopicDto>> GetPaginatedTopicsAsync(int pageNumber, int pageSize, string searchQuery, int? trainingCategoryId, int? trainingId)
         {
             var paginatedData = await _topicRepository.GetPaginatedWithDetailsAsync(pageNumber, pageSize, searchQuery, trainingCategoryId, trainingId);
@@ -172,11 +169,11 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Update
+        
         public async Task UpdateTopicAndResourcesAsync(TopicDto model)
         {
             EnsureUserIsAuthenticated();
 
-            // Step 1: Get the topic from the database.
             var topic = await _topicRepository.GetByIdAsync(model.Id);
             var oldImageUrl = topic.CoverImageUrl;
 
@@ -185,18 +182,15 @@ namespace Lurnyx.Services.Services
                 throw new KeyNotFoundException(Resources.Messages.Errors.TopicDoesNotExist);
             }
 
-            // Step 2: Handle the cover image update, if a new one was provided.
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
                 var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TopicCoverImages.GetDescription());
                 topic.CoverImageUrl = imageUrl;
             }
 
-            // Step 3: Update the topic's own properties.
             _mapper.Map(model, topic);
             _topicRepository.Update(topic, _currentUserId);
 
-            // Step 4: Delete resources marked for deletion.
             var idsToDelete = model.ResourceMaterials?
                                 .Where(r => r.IsMarkedForDeletion)
                                 .Select(r => r.Id)
@@ -207,10 +201,8 @@ namespace Lurnyx.Services.Services
                 await _resourceMaterialService.DeleteMultipleResourceMaterialsAsync(idsToDelete);
             }
 
-            // Step 5: Add new resources that were uploaded.
             if (model.NewResources != null && model.NewResources.Any())
             {
-                // Process items that are FILE uploads
                 var filesToUpload = model.NewResources
                     .Where(r => r.File != null && r.File.Length > 0)
                     .Select(r => new ResourceMaterialDto
@@ -225,22 +217,19 @@ namespace Lurnyx.Services.Services
                     await _resourceMaterialService.AddMultipleResourceMaterialsAsync(filesToUpload);
                 }
 
-                // Process items that are URL submissions
                 var urlsToAdd = model.NewResources
                     .Where(r => !string.IsNullOrEmpty(r.FileAccessUrl))
                     .ToList();
 
                 if (urlsToAdd.Any())
                 {
-                    // We will create this new method in the next step
                     await _resourceMaterialService.AddMultipleResourceUrlsAsync(model.Id, urlsToAdd);
                 }
             }
 
-            // Step 6: Save all changes to the database in one go.
             await _unitOfWork.SaveChangesAsync();
-            
-             if (!string.IsNullOrEmpty(oldImageUrl) && oldImageUrl != topic.CoverImageUrl)
+
+            if (!string.IsNullOrEmpty(oldImageUrl) && oldImageUrl != topic.CoverImageUrl)
             {
                 await _fileStorageService.DeleteImageAsync(oldImageUrl);
             }
@@ -255,6 +244,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Delete
+        
         public async Task DeleteTopicAsync(int id)
         {
             EnsureUserIsAuthenticated();
@@ -266,22 +256,17 @@ namespace Lurnyx.Services.Services
                 throw new KeyNotFoundException(Resources.Messages.Errors.TopicDoesNotExist);
             }
 
-            // Check if there are any associated resources to delete
             if (topic.ResourceMaterials != null && topic.ResourceMaterials.Any())
             {
-                // 1. Get the IDs of all resources associated with this topic.
                 var resourceIdsToDelete = topic.ResourceMaterials.Select(m => m.Id).ToList();
 
-                // 2. Call the service that handles both physical file deletion and DB record deletion.
                 await _resourceMaterialService.DeleteMultipleResourceMaterialsAsync(resourceIdsToDelete);
             }
 
-            // 3. Now, delete the topic itself.
             await _topicRepository.DeleteAsync(id, _currentUserId);
 
-            // 4. Save all changes (topic and resource deletions) in a single transaction.
             await _unitOfWork.SaveChangesAsync();
-            
+
             if (!string.IsNullOrEmpty(imageUrlToDelete))
             {
                 await _fileStorageService.DeleteImageAsync(imageUrlToDelete);

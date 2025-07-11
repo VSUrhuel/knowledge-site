@@ -2,9 +2,6 @@
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.Interfaces.Users;
-using Lurnyx.Services.ServiceModels;
-using Lurnyx.Services.Services;
-using Lurnyx.Services.Services.Users;
 using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
@@ -44,16 +41,24 @@ namespace Lurnyx.WebApp.Controllers.Users
             _userTopicProgressService = userTopicProgressService ?? throw new ArgumentNullException(nameof(userTopicProgressService));
             _userTrainingProgressService = userTrainingProgressService ?? throw new ArgumentNullException(nameof(userTrainingProgressService));
         }
+        
+        /// <summary>
+        /// GET /User/Trainings
+        /// Displays a paginated list of trainings, filtered by search query, category, and rating.
+        /// </summary>
+        /// <param name="searchQuery">The search query to filter trainings by.</param>
+        /// <param name="ratingFilter">The rating filter to apply to trainings.</param>
+        /// <param name="categoryFilter">The category filter to apply to trainings.</param>
+        /// <param name="page">The page number to display.</param>
+        /// <returns>The view to list all trainings, filtered by the provided criteria.</returns>
+        [HttpGet]
         public async Task<IActionResult> Index(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {
             try
             {
-                // 1. Fetch all categories to populate the filter dropdown and to find the ID of the selected category.
                 var createViewModel = await _trainingService.GetCreateViewModelAsync();
                 var allCategories = createViewModel.CategoryList;
 
-                // 2. Determine the integer ID for the selected category name (string).
-                // The repository expects an ID, but the form submits a name.
                 int? categoryId = null;
                 if (!string.IsNullOrEmpty(categoryFilter))
                 {
@@ -64,14 +69,11 @@ namespace Lurnyx.WebApp.Controllers.Users
                     }
                 }
 
-                // 3. Parse the rating filter value.
                 int.TryParse(ratingFilter, out var rating);
                 var ratingValue = string.IsNullOrEmpty(ratingFilter) ? (int?)null : rating;
 
-                // 4. Fetch the paginated list of trainings from the service using the resolved filters.
                 var paginatedTrainings = await _trainingService.GetPaginatedTrainingsAsync(page, Const.CardsPageSize, searchQuery, categoryId, ratingValue);
 
-                // 5. Construct the final view model that the view expects (@model PaginationTrainingsViewModel).
                 var model = new PaginationTrainingsViewModel
                 {
                     Trainings = paginatedTrainings,
@@ -91,6 +93,13 @@ namespace Lurnyx.WebApp.Controllers.Users
             }
         }
 
+        /// <summary>
+        /// GET /User/Trainings/{id}
+        /// </summary>
+        /// <param name="id">The ID of the training to display.</param>
+        /// <returns>The view with the training details, or a 404 if the training does not exist.</returns>
+        /// <exception cref="Exception">Logs an error and displays a generic error message when an unexpected error occurs.</exception>
+        [HttpGet]
         public async Task<IActionResult> Training(int id)
         {
             try
@@ -111,6 +120,12 @@ namespace Lurnyx.WebApp.Controllers.Users
             }
         }
 
+        /// <summary>
+        /// Initiates the training for a user if it has not been started yet.
+        /// </summary>
+        /// <param name="id">The ID of the training to start.</param>
+        /// <returns>A redirect to the training view after updating progress, or an error message if an exception occurs.</returns>
+        /// <exception cref="Exception">Logs an error and displays a generic error message when an unexpected error occurs.</exception>
         [HttpGet]
         public async Task<IActionResult> StartTraining(int id)
         {
@@ -131,6 +146,14 @@ namespace Lurnyx.WebApp.Controllers.Users
             }
         }
 
+        /// <summary>
+        /// GET /User/Trainings/TrainingMaterials/{id}
+        /// </summary>
+        /// <param name="id">The ID of the topic to display the materials for.</param>
+        /// <param name="trainingId">The ID of the training the topic belongs to.</param>
+        /// <returns>The view with the topic materials, or a 404 if the topic does not exist.</returns>
+        /// <exception cref="Exception">Logs an error and displays a generic error message when an unexpected error occurs.</exception>
+        [HttpGet]
         public async Task<IActionResult> TrainingMaterials(int id, int trainingId)
         {
 

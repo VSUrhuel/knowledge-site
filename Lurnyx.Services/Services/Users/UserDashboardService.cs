@@ -99,8 +99,8 @@ namespace Lurnyx.Services.Services
                 TrainingsRated = ratings.Count,
                 MostViewedTraining = mostViewed?.Training?.Title ?? "N/A",
                 MostViewedTrainingViews = $"{mostViewed?.ViewCount ?? 0} views",
-                TotalTrainingsDownloadedChange = "+5%", // Placeholder for change logic
-                TrainingsRatedChange = "+2%" // Placeholder for change logic
+                TotalTrainingsDownloadedChange = "", // TODO: Make this dynamic
+                TrainingsRatedChange = "" // TODO: Make this dynamic
             };
         }
 

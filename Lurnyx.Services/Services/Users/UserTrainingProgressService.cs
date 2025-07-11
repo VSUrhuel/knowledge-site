@@ -2,7 +2,6 @@ using AutoMapper;
 using Lurnyx.Data.Interfaces.Users;
 using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Services.Interfaces.Users;
-using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
 using static Lurnyx.Resources.Constants.Enums;
@@ -19,8 +18,6 @@ namespace Lurnyx.Services.Services.Users
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IUnitOfWork _unitOfWork;
         private readonly int _currentUserId;
-
-        // Repositories
         private readonly IUserTrainingProgressRepository _userTrainingProgressRepo;
         private readonly ITrainingRepository _trainingRepo;
 
@@ -40,6 +37,7 @@ namespace Lurnyx.Services.Services.Users
         }
 
         #region Generic Helpers
+
         private int GetCurrentUserId()
         {
             var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
@@ -57,16 +55,17 @@ namespace Lurnyx.Services.Services.Users
                 throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
             }
         }
+        
         #endregion
 
-        /// <inheritdoc />
+
         public async Task RecordTrainingProgressAsync(int trainingId, TrainingProgressStatusValue statusValue)
         {
             EnsureUserIsAuthenticated(_currentUserId);
             var training = await _trainingRepo.GetByIdAsync(trainingId);
-           
+
             var trainingProgress = await GetAllTrainingProgressAsync(_currentUserId);
-            
+
             if (trainingProgress.Any(p => p.TrainingId == trainingId))
             {
                 var existingProgress = await _userTrainingProgressRepo.GetTrainingProgressAsync(_currentUserId, trainingId);
@@ -98,11 +97,10 @@ namespace Lurnyx.Services.Services.Users
                 };
                 await _userTrainingProgressRepo.AddAsync(progress, _currentUserId);
             }
-           
+
             await _unitOfWork.SaveChangesAsync();
         }
-
-        /// <inheritdoc />
+        
         public async Task<bool> HasUserStartedTrainingAsync(int trainingId)
         {
             EnsureUserIsAuthenticated(_currentUserId);
@@ -110,7 +108,7 @@ namespace Lurnyx.Services.Services.Users
             return progress != null && progress.Status != TrainingProgressStatusValue.VIEWED;
         }
 
-        /// <inheritdoc />
+        
         public async Task<UserTrainingProgress> GetTrainingProgressAsync(int userId, int trainingId)
         {
             EnsureUserIsAuthenticated(userId);
@@ -119,7 +117,7 @@ namespace Lurnyx.Services.Services.Users
             return progress;
         }
 
-        /// <inheritdoc />
+        
         public async Task<List<UserTrainingProgress>> GetAllTrainingProgressAsync(int userId)
         {
             EnsureUserIsAuthenticated(userId);

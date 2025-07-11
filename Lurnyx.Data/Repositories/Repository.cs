@@ -16,7 +16,6 @@ namespace Lurnyx.Data.Repositories
         {
         }
 
-        /// <inheritdoc />
         public async Task AddAsync(T entity, int currentUserId)
         {
             var now = DateTime.UtcNow;
@@ -28,26 +27,22 @@ namespace Lurnyx.Data.Repositories
             await this.GetDbSet<T>().AddAsync(entity);
         }
 
-        /// <inheritdoc />
         public async Task<List<T>> GetAllAsync()
         {
             return await this.GetDbSet<T>().Where(e => e.DeletedAt == null).ToListAsync();
         }
 
-        /// <inheritdoc />
         public async Task<T> GetByIdAsync(int id)
         {
             var entity = await this.GetDbSet<T>().FirstOrDefaultAsync(e => e.Id == id && e.DeletedAt == null);
             return entity ?? throw new KeyNotFoundException($"{typeof(T).Name} with ID {id} not found.");
         }
-
-        /// <inheritdoc />
+        
         public async Task<bool> ExistsAsync(Expression<Func<T, bool>> predicate)
         {
             return await this.GetDbSet<T>().Where(e => e.DeletedAt == null).AnyAsync(predicate);
         }
-
-        /// <inheritdoc />
+        
         public void Update(T entity, int currentUserId)
         {
             entity.UpdatedBy = currentUserId;
@@ -55,8 +50,7 @@ namespace Lurnyx.Data.Repositories
 
             this.GetDbSet<T>().Update(entity);
         }
-
-        /// <inheritdoc />
+        
         public async Task DeleteAsync(int id, int currentUserId)
         {
             var entity = await GetByIdAsync(id);

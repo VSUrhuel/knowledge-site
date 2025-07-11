@@ -16,7 +16,7 @@ namespace Lurnyx.Data.Repositories
         {
         }
 
-        /// <inheritdoc />
+        
         public async Task<PaginatedList<User>> GetPaginatedAsync(int pageNumber, int pageSize, string searchQuery, UserRole roleFilter)
         {
             var query = this.GetDbSet<User>()
@@ -41,7 +41,7 @@ namespace Lurnyx.Data.Repositories
             return await PaginatedList<User>.CreateAsync(query, pageNumber, pageSize);
         }
 
-        /// <inheritdoc />
+        
         public async Task<User?> GetByEmailAsync(string email)
         {
             return await this.GetDbSet<User>()

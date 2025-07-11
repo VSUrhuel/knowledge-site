@@ -1,10 +1,7 @@
 ﻿using AutoMapper;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
-using Lurnyx.Services.Interfaces.Users;
 using Lurnyx.Services.ServiceModels;
-using Lurnyx.Services.Services;
-using Lurnyx.Services.Services.Users;
 using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
@@ -32,18 +29,25 @@ namespace Lurnyx.WebApp.Controllers.Users
             _trainingRatingService = trainingRatingService ?? throw new ArgumentNullException(nameof(trainingRatingService));
         }
 
+        /// <summary>
+        /// GET /User/TrainingRatings
+        /// Displays a paginated list of ratings, filtered by search query, category, and rating.
+        /// </summary>
+        /// <param name="searchQuery">The search query to filter ratings by.</param>
+        /// <param name="ratingFilter">The rating filter to apply to ratings.</param>
+        /// <param name="categoryFilter">The category filter to apply to ratings.</param>
+        /// <param name="page">The page number to display.</param>
+        /// <returns>The view to list all ratings, filtered by the provided criteria.</returns>
+        [HttpGet]
         public async Task<IActionResult> Index(string searchQuery = "", string ratingFilter = "", string categoryFilter = "", int page = 1)
         {
             try
             {
-                // 1. Fetch the paginated list of ratings for the current user.
                 var paginatedRatings = await _trainingRatingService.GetPaginatedAndFilteredWithDetailsAsync(page, Const.HorizontalCardPageSize, searchQuery, ratingFilter, categoryFilter);
 
-                // 2. Fetch all categories to populate the filter dropdown.
                 var createViewModel = await _trainingService.GetCreateViewModelAsync();
                 var allCategories = createViewModel.CategoryList;
 
-                // 3. Construct the final view model that the Ratings view expects.
                 var model = new PaginationTrainingRatingsViewModel
                 {
                     TrainingRatings = paginatedRatings,
@@ -63,6 +67,12 @@ namespace Lurnyx.WebApp.Controllers.Users
             }
         }
 
+        /// <summary>
+        /// GET /User/TrainingRatings/Edit/{id}
+        /// Retrieves the training rating for the specified ID and returns the edit view.
+        /// </summary>
+        /// <param name="id">The ID of the training rating to edit.</param>
+        /// <returns>The edit view with the rating data, or redirects to the index with an error message if an exception occurs.</returns>
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -79,6 +89,16 @@ namespace Lurnyx.WebApp.Controllers.Users
             }
         }
 
+        /// <summary>
+        /// POST /User/TrainingRatings/Edit
+        /// Updates a training rating with the provided model data.
+        /// </summary>
+        /// <param name="model">The <see cref="TrainingRatingDto"/> containing the updated rating data.</param>
+        /// <returns>
+        /// Redirects to the <see cref="Index"/> action if successful, or
+        /// returns a 404 if the rating ID is not valid, or
+        /// redirects to the <see cref="EditRatings"/> action with an error message if an unexpected error occurs.
+        /// </returns>
         [HttpPost]
         public async Task<IActionResult> Edit(TrainingRatingDto model)
         {
@@ -100,6 +120,17 @@ namespace Lurnyx.WebApp.Controllers.Users
         }
 
 
+        /// <summary>
+        /// Submits a rating for a training asynchronously.
+        /// </summary>
+        /// <param name="trainingId">The ID of the training to submit the rating for.</param>
+        /// <param name="ratingValue">The rating value to submit, between 1 and 5.</param>
+        /// <param name="comment">The rating comment to submit.</param>
+        /// <returns>
+        /// Redirects to the <see cref="Index"/> action of the <see cref="TrainingsController"/> if successful, or
+        /// redirects to the <see cref="Index"/> action of the <see cref="TrainingsController"/> with an error message
+        /// if an unexpected error occurs.
+        /// </returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SubmitRating(int trainingId, int ratingValue, string comment)

@@ -25,10 +25,9 @@ namespace Lurnyx.Data.Repositories
                        .Where(t => t.DeletedAt == null)
                        .Include(tc => tc.Trainings!.Where(t => t.DeletedAt == null))
                             .ThenInclude(t => t.Topics!.Where(tp => tp.DeletedAt == null))
-                       .AsNoTracking(); // Use AsNoTracking for read-only queries to improve performance.
+                       .AsNoTracking(); 
         }
 
-        /// <inheritdoc />
         public async Task<PaginatedList<TrainingCategory>> GetPaginatedWithDetailsAsync(int pageNumber, int pageSize, string searchQuery)
         {
             var query = GetQueryWithDetails();
@@ -41,7 +40,6 @@ namespace Lurnyx.Data.Repositories
             return await PaginatedList<TrainingCategory>.CreateAsync(query, pageNumber, pageSize);
         }
 
-        /// <inheritdoc />
         public async Task<TrainingCategory> GetByIdWithDetailsAsync(int id)
         {
             var category = await GetQueryWithDetails()

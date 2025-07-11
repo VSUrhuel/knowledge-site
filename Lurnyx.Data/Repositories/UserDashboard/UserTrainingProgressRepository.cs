@@ -15,9 +15,8 @@ namespace Lurnyx.Data.Repositories.Users
         {
         }
 
-        #region Write Operations
+        #region Create
 
-        /// <inheritdoc />
         public async Task AddAsync(UserTrainingProgress progress, int currentUserId)
         {
             var now = DateTime.UtcNow;
@@ -29,20 +28,10 @@ namespace Lurnyx.Data.Repositories.Users
             await this.GetDbSet<UserTrainingProgress>().AddAsync(progress);
         }
 
-        /// <inheritdoc />
-        public void Update(UserTrainingProgress progress, int currentUserId)
-        {
-            progress.UpdatedBy = currentUserId;
-            progress.UpdatedAt = DateTime.UtcNow;
-
-            this.GetDbSet<UserTrainingProgress>().Update(progress);
-        }
-
         #endregion
 
-        #region Read Operations
+        #region Read
 
-        /// <inheritdoc />
         public async Task<UserTrainingProgress?> GetTrainingProgressAsync(int userId, int trainingId)
         {
             return await this.GetDbSet<UserTrainingProgress>()
@@ -50,7 +39,6 @@ namespace Lurnyx.Data.Repositories.Users
                              .FirstOrDefaultAsync(p => p.CreatedBy == userId && p.TrainingId == trainingId);
         }
 
-        /// <inheritdoc />
         public async Task<List<UserTrainingProgress>> GetAllTrainingProgressAsync(int userId)
         {
             return await this.GetDbSet<UserTrainingProgress>()
@@ -59,7 +47,6 @@ namespace Lurnyx.Data.Repositories.Users
                              .ToListAsync();
         }
 
-        /// <inheritdoc />
         public async Task<UserTrainingProgress?> GetMostViewedTrainingProgressAsync(int userId)
         {
             return await this.GetDbSet<UserTrainingProgress>()
@@ -70,7 +57,6 @@ namespace Lurnyx.Data.Repositories.Users
                              .FirstOrDefaultAsync();
         }
 
-        /// <inheritdoc />
         public async Task<List<UserTrainingProgress>> GetRecentTrainingProgressAsync(int userId, int count)
         {
             return await this.GetDbSet<UserTrainingProgress>()
@@ -82,7 +68,6 @@ namespace Lurnyx.Data.Repositories.Users
                              .ToListAsync();
         }
 
-        /// <inheritdoc />
         public async Task<List<DateTime>> GetTrainingActivityDatesAsync(int userId)
         {
             return await this.GetDbSet<UserTrainingProgress>()
@@ -91,6 +76,18 @@ namespace Lurnyx.Data.Repositories.Users
                              .ToListAsync();
         }
 
+        #endregion
+
+        #region Update
+
+        public void Update(UserTrainingProgress progress, int currentUserId)
+        {
+            progress.UpdatedBy = currentUserId;
+            progress.UpdatedAt = DateTime.UtcNow;
+
+            this.GetDbSet<UserTrainingProgress>().Update(progress);
+        }
+        
         #endregion
     }
 }

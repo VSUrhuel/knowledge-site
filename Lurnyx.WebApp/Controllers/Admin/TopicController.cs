@@ -31,6 +31,13 @@ namespace Lurnyx.WebApp.Controllers.Admin
         }
 
         #region Create
+
+        /// <summary>
+        /// GET /Admin/Topic/Create
+        /// </summary>
+        /// <param name="trainingId">The ID of the training to which the topic belongs.</param>
+        /// <returns>The view to create a new topic.</returns>
+        [HttpGet]
         public async Task<IActionResult> Create(int trainingId = 0)
         {
             try
@@ -52,6 +59,11 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        /// <summary>
+        /// POST /Admin/Topic/Create
+        /// </summary>
+        /// <param name="model">The view model containing the topic data.</param>
+        /// <returns>The view to create a new topic, or the topic list if the topic was created successfully.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(TopicDto model)
@@ -80,6 +92,16 @@ namespace Lurnyx.WebApp.Controllers.Admin
         #endregion
 
         #region Read
+
+        /// <summary>
+        /// GET /Admin/Topic
+        /// </summary>
+        /// <param name="page">The page number to display.</param>
+        /// <param name="searchQuery">The search query to filter topics by.</param>
+        /// <param name="trainingCategoryId">The ID of the training category to filter topics by.</param>
+        /// <param name="trainingId">The ID of the training to filter topics by.</param>
+        /// <returns>The view to list all topics, filtered by the provided criteria.</returns>
+        [HttpGet]
         public async Task<IActionResult> Index(int page = 1, string searchQuery = null, int? trainingCategoryId = null, int? trainingId = null)
         {
             try
@@ -104,7 +126,13 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
-         public async Task<IActionResult> Details(int id)
+        /// <summary>
+        /// GET /Admin/Topic/Details/{id}
+        /// </summary>
+        /// <param name="id">The ID of the topic to display.</param>
+        /// <returns>The view with the topic details, or a 404 if the topic does not exist.</returns>
+        [HttpGet]
+        public async Task<IActionResult> Details(int id)
         {
             try
             {
@@ -123,9 +151,17 @@ namespace Lurnyx.WebApp.Controllers.Admin
                 return RedirectToAction(nameof(Index));
             }
         }
+
         #endregion
 
         #region Update
+        
+        /// <summary>
+        /// GET /Admin/Topic/Edit/{id}
+        /// </summary>
+        /// <param name="id">The ID of the topic to edit.</param>
+        /// <returns>The edit topic view with the topic data, or a 404 if the topic does not exist.</returns>
+        [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
             try
@@ -145,6 +181,12 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
         }
 
+        /// <summary>
+        /// POST /Admin/Topic/Edit/{id}
+        /// </summary>
+        /// <param name="id">The ID of the topic to update.</param>
+        /// <param name="model">The topic data to update the topic with.</param>
+        /// <returns>The topic details view if the update was successful, a 404 if the topic does not exist, or the edit view with error messages if the update failed.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, TopicDto model)
@@ -179,10 +221,17 @@ namespace Lurnyx.WebApp.Controllers.Admin
             model.ResourceMaterials = errorVm.ResourceMaterials;
             return View(model);
         }
-        
+
         #endregion
 
         #region Delete
+        
+        /// <summary>
+        /// POST /Admin/Topic/DeleteConfirmed/{id}
+        /// </summary>
+        /// <param name="id">The ID of the topic to delete.</param>
+        /// <param name="trainingId">The ID of the training to which the topic belongs.</param>
+        /// <returns>The topic list view if the delete was successful, or the same view with an error message if the delete failed.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id, int trainingId)

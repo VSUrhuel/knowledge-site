@@ -104,6 +104,15 @@ namespace Lurnyx.WebApp.Controllers
         }
 
 
+        /// <summary>
+        /// Handles the POST request for user login.
+        /// Authenticates the user using the credentials provided in the login view model.
+        /// If authentication is successful, signs in the user, sets session variables, and redirects to the appropriate dashboard based on user role.
+        /// If authentication fails, returns the login view with an error message.
+        /// </summary>
+        /// <param name="model">The login view model containing user credentials.</param>
+        /// <param name="returnUrl">The return URL to redirect to after successful login.</param>
+        /// <returns>A redirection to the user's dashboard if successful; otherwise, the login view with an error message.</returns>
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model, string returnUrl)
         {
@@ -136,12 +145,11 @@ namespace Lurnyx.WebApp.Controllers
             }   
         }
 
-
-
         /// <summary>
         /// Signs out the currently authenticated user and redirects them to the login page.
         /// </summary>
         /// <returns>A redirection to the login view.</returns>
+        [HttpPost]
         public async Task<IActionResult> SignOutUser()
         {
             await this._signInManager.SignOutAsync();
@@ -152,6 +160,10 @@ namespace Lurnyx.WebApp.Controllers
 
         #region Password Reset
 
+        /// <summary>
+        /// Displays the Forgot Password view.
+        /// </summary>
+        /// <returns>The ForgotPassword view.</returns>
         [HttpGet]
         public IActionResult ForgotPassword()
         {
@@ -247,7 +259,6 @@ namespace Lurnyx.WebApp.Controllers
             }
             else
             {
-                // Add a model error if the token is invalid or expired
                 ModelState.AddModelError(string.Empty, "This password reset link is invalid or has expired. Please try again.");
                 return View(model);
             }
