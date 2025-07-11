@@ -11,26 +11,24 @@
 </head>
 
 <body class="flex min-h-screen bg-white overflow-hidden w-full">
-    <div class="w-full flex mx-auto items-start justify-center ">
+    <div class="w-full flex mx-auto items-start justify-center">
         <!-- Sidebar -->
-        <aside class="flex w-64 bg-white shadow sticky flex-shrink-0 top-0">
+        <aside class="flex w-64 bg-white shadow sticky flex-shrink-0 top-0 h-screen">
             <partial name="_AdminSidebar" />
         </aside>
 
         <!-- Main content wrapper -->
-        <div class="flex-1 flex flex-col max-h-screen">
+        <div class="flex-1 flex flex-col h-screen">
             <!-- Header -->
             <partial name="_AdminHeader" />
 
             <!-- Main content -->
-            <main class="flex-1 p-6 overflow-auto bg-white max-h-screen container">
+            <main class="flex-1 p-6 overflow-y-auto bg-white">
                 @RenderBody()
                 <partial name="_AdminFooter" />
             </main>
         </div>
-
-    </div>
-
+    </div> 
     <environment include="Development">
         <script src="~/lib/jquery/dist/jquery.js"></script>
         <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
