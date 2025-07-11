@@ -50,6 +50,8 @@ namespace Lurnyx.Data.Repositories
                 query = query.Where(t => t.TrainingId == trainingId.Value);
             }
 
+            query = query.OrderByDescending(tp => tp.UpdatedAt);
+
             return await PaginatedList<Topic>.CreateAsync(query, pageNumber, pageSize);
         }
         

@@ -37,6 +37,8 @@ namespace Lurnyx.Data.Repositories
                 query = query.Where(t => t.Name.Contains(searchQuery));
             }
 
+            query = query.OrderByDescending(tc => tc.UpdatedAt);
+
             return await PaginatedList<TrainingCategory>.CreateAsync(query, pageNumber, pageSize);
         }
 
