@@ -83,7 +83,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             {
                 _logger.LogError(ex, "Error fetching training categories.");
                 TempData["ToastError"] = Resources.Messages.Errors.GenericError;
-                return RedirectToAction("Index", "User", new { area = "Admin" });
+                return RedirectToAction("Index", "User");
             }
         }
 

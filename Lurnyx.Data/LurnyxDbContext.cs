@@ -42,7 +42,7 @@ namespace Lurnyx.Data
             {
                 entity.ToTable("User");
                 entity.HasKey(e => e.Id);
-                entity.HasIndex(e => e.Email).IsUnique();
+                entity.HasIndex(e => e.Email).IsUnique().HasFilter("[DeletedAt] IS NULL");;
                 entity.Property(e => e.Email).IsRequired().HasMaxLength(255);
                 entity.Property(e => e.Password).IsRequired().HasMaxLength(255);
                 entity.Property(e => e.FirstName).HasMaxLength(255);
@@ -67,7 +67,7 @@ namespace Lurnyx.Data
             {
                 entity.ToTable("TrainingCategory");
                 entity.HasKey(e => e.Id);
-                entity.HasIndex(e => e.Name).IsUnique();
+                entity.HasIndex(e => e.Name).IsUnique().HasFilter("[DeletedAt] IS NULL");;
                 entity.Property(e => e.Name).IsRequired().HasMaxLength(255);
                 entity.Property(e => e.Description).HasColumnType("text");
                 entity.Property(e => e.CoverImageUrl).HasMaxLength(255);
