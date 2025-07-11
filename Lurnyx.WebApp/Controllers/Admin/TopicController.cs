@@ -100,7 +100,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             {
                 _logger.LogError(ex, "Error loading topics index page.");
                 TempData["ToastError"] = "An unexpected error occurred while loading topics.";
-                return RedirectToAction("Index", "User", new { area = "Admin" });
+                return RedirectToAction("Index", "User");
             }
         }
 

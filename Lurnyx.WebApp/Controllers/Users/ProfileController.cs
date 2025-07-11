@@ -58,7 +58,7 @@ namespace Lurnyx.WebApp.Controllers
             {
                 _logger.LogError(ex, "Error loading user profile for editing.");
                 TempData["ToastError"] = "An unexpected error occurred while loading your profile for editing.";
-                return RedirectToAction("Index");
+                return RedirectToAction(nameof(Index));
             }
         }
 
@@ -71,13 +71,13 @@ namespace Lurnyx.WebApp.Controllers
                 User updatedUser = await _userService.UpdateCurrentUserProfileAsync(userViewModel);
                 await _signInManager.RefreshSignInAsync(updatedUser);
                 TempData["ToastSuccess"] = "Profile updated successfully.";
-                return RedirectToAction("Index");
+                return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error updating user profile.");
                 TempData["ToastError"] = "An unexpected error occurred while updating your profile.";
-                return RedirectToAction("Index");
+                return RedirectToAction(nameof(Index));
             }
         }
 
@@ -93,7 +93,7 @@ namespace Lurnyx.WebApp.Controllers
             {
                 _logger.LogError(ex, "Error loading change photo page.");
                 TempData["ToastError"] = "An unexpected error occurred while loading the page.";
-                return RedirectToAction("Index");
+                return RedirectToAction(nameof(Index));
             }
         }
 
@@ -106,7 +106,7 @@ namespace Lurnyx.WebApp.Controllers
                 User updatedUser = await _userService.UpdateCurrentUserProfileAsync(model);
                 await _signInManager.RefreshSignInAsync(updatedUser);
                 TempData["ToastSuccess"] = "Profile photo updated successfully.";
-                return RedirectToAction("Index");
+                return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
@@ -137,7 +137,7 @@ namespace Lurnyx.WebApp.Controllers
                 if (result)
                 {
                     TempData["ToastSuccess"] = "Your password has been changed successfully.";
-                    return RedirectToAction("Index");
+                    return RedirectToAction(nameof(Index));
                 }
                 else
                 {

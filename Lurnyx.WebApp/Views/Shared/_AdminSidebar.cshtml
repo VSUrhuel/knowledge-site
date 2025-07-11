@@ -29,7 +29,7 @@
             </p>
 
             <!-- Navigation Items -->
-            <a asp-area="Admin" asp-controller="Users" asp-action="Index"
+            <a asp-controller="Users" asp-action="Index"
                 class="flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all
                 text-gray-700 hover:bg-[#022B3A] hover:text-white
                 group-[.active]:bg-blue-100 group-[.active]:text-blue-600
@@ -39,7 +39,7 @@
 
             </a>
 
-            <a asp-area="Admin" asp-controller="TrainingCategory" asp-action="Index"
+            <a asp-controller="TrainingCategory" asp-action="Index"
                 class="flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all
                 text-gray-700 hover:bg-[#022B3A] hover:text-white
                 group-[.active]:bg-blue-100 group-[.active]:text-blue-600 @(isTrainingCatRoute ? "bg-[#022B3A] text-white" : "text-gray-700 hover:bg-[#022B3A] hover:text-white")">
@@ -47,7 +47,7 @@
                 <span>Training Categories</span>
             </a>
 
-            <a asp-area="Admin" asp-controller="Training" asp-action="Index"
+            <a asp-controller="Training" asp-action="Index"
                 class="flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all
                 text-gray-700 hover:bg-[#022B3A] hover:text-white
                 group-[.active]:bg-blue-100 group-[.active]:text-blue-600 @(isTrainingRoute ? "bg-[#022B3A] text-white" : "text-gray-700 hover:bg-[#022B3A] hover:text-white")">
@@ -56,7 +56,7 @@
                 <span>Trainings</span>
             </a>
 
-            <a asp-area="Admin" asp-controller="Topic" asp-action="Index"
+            <a asp-controller="Topic" asp-action="Index"
                 class="flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all
                 text-gray-700 hover:bg-[#022B3A] hover:text-white
                 group-[.active]:bg-blue-100 group-[.active]:text-blue-600  @(isTopicRoute ? "bg-[#022B3A] text-white" : "text-gray-700 hover:bg-[#022B3A] hover:text-white")">
