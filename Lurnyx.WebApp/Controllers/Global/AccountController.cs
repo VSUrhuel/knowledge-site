@@ -25,15 +25,6 @@ namespace Lurnyx.WebApp.Controllers
         /// <summary>
         /// Initializes a new instance of the <see cref="AccountController"/> class.
         /// </summary>
-        /// <param name="signInManager">The sign in manager.</param>
-        /// <param name="httpContextAccessor">The HTTP context accessor.</param>
-        /// <param name="loggerFactory">The logger factory.</param>
-        /// <param name="configuration">The configuration.</param>
-        /// <param name="mapper">The mapper.</param>
-        /// <param name="userService">The user service.</param>
-        /// <param name="emailService">The email service.</param>
-        /// <param name="tokenValidationParametersFactory">The token validation parameters factory.</param>
-        /// <param name="tokenProviderOptionsFactory">The token provider options factory.</param>
         public AccountController(
                             SignInManager signInManager,
                             IHttpContextAccessor httpContextAccessor,
@@ -55,6 +46,11 @@ namespace Lurnyx.WebApp.Controllers
         }
 
         #region Registration
+        
+        /// <summary>
+        /// Displays the registration view for new user sign-up.
+        /// </summary>
+        /// <returns>The registration view.</returns>
         [HttpGet]
         public IActionResult Register()
         {
@@ -62,6 +58,12 @@ namespace Lurnyx.WebApp.Controllers
             return View();
         }
 
+        /// <summary>
+        /// Handles the user registration process by accepting user details in the form of a UserDto model.
+        /// If registration is successful, redirects to the login page; otherwise, displays error messages.
+        /// </summary>
+        /// <param name="model">The UserDto model containing user registration information.</param>
+        /// <returns>A redirection to the login view if successful, otherwise the registration view with error messages.</returns>
         [HttpPost]
         public async Task<IActionResult> Register(UserDto model)
         {
@@ -88,9 +90,9 @@ namespace Lurnyx.WebApp.Controllers
         #region Login / Logout
 
         /// <summary>
-        /// Login Method
+        /// Handles GET requests for the login page. Clears the session and redirects to the login view.
         /// </summary>
-        /// <returns>Created response view</returns>
+        /// <returns>The login view.</returns>
         [HttpGet]
         public ActionResult Login()
         {
@@ -101,12 +103,7 @@ namespace Lurnyx.WebApp.Controllers
             return this.View();
         }
 
-        /// <summary>
-        /// Authenticate user and signs the user in when successful.
-        /// </summary>
-        /// <param name="model">The model.</param>
-        /// <param name="returnUrl">The return URL.</param>
-        /// <returns> Created response view </returns>
+
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model, string returnUrl)
         {
@@ -137,16 +134,17 @@ namespace Lurnyx.WebApp.Controllers
             }
             else
             {
-                TempData["ErrorMessage"] = "Incorrect Email or Password";
+                TempData["ToastError"] = "Incorrect Email or Password";
                 return View(model);
-            }
+            }   
         }
 
 
+
         /// <summary>
-        /// Sign Out current account and return login view.
+        /// Signs out the currently authenticated user and redirects them to the login page.
         /// </summary>
-        /// <returns>Created response view</returns>
+        /// <returns>A redirection to the login view.</returns>
         public async Task<IActionResult> SignOutUser()
         {
             await this._signInManager.SignOutAsync();
@@ -164,6 +162,13 @@ namespace Lurnyx.WebApp.Controllers
             return View();
         }
 
+        /// <summary>
+        /// Handles POST requests for the Forgot Password process. Generates a password reset token for the specified email
+        /// and sends an email with the reset link if the email is valid. Always returns a generic confirmation view to 
+        /// prevent email enumeration attacks.
+        /// </summary>
+        /// <param name="model">The ForgotPasswordViewModel containing the user's email address.</param>
+        /// <returns>The ForgotPassword view if the model state is invalid, otherwise the ForgotPasswordConfirmation view.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
@@ -189,6 +194,11 @@ namespace Lurnyx.WebApp.Controllers
             return View(model);
         }
         
+        /// <summary>
+        /// Displays the confirmation view after a user has submitted their email address for a password reset.
+        /// Always returns the ForgotPasswordConfirmation view.
+        /// </summary>
+        /// <returns>The ForgotPasswordConfirmation view.</returns>
         [HttpGet]
         public IActionResult ForgotPasswordConfirmation()
         {
@@ -196,6 +206,11 @@ namespace Lurnyx.WebApp.Controllers
             return View();
         }
 
+        /// <summary>
+        /// Displays the Reset Password view if the token is valid, or redirects to the Login view with an error message if the token is invalid.
+        /// </summary>
+        /// <param name="token">The password reset token.</param>
+        /// <returns>The ResetPassword view if the token is valid, otherwise a redirection to the Login view.</returns>
         [HttpGet]
         public IActionResult ResetPassword(string token)
         {
@@ -210,6 +225,13 @@ namespace Lurnyx.WebApp.Controllers
             return View(model); 
         }
 
+        /// <summary>
+        /// Handles the POST request to reset a user's password.
+        /// Validates the model and attempts to reset the password using the provided token and new password.
+        /// If successful, redirects to the ResetPasswordConfirmation view; otherwise, returns the ResetPassword view with an error message.
+        /// </summary>
+        /// <param name="model">The view model containing the token and new password for resetting the password.</param>
+        /// <returns>Redirects to ResetPasswordConfirmation view if successful; otherwise, returns the ResetPassword view with model errors.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
@@ -234,6 +256,10 @@ namespace Lurnyx.WebApp.Controllers
             }
         }
         
+        /// <summary>
+        /// Displays a confirmation view after a user has successfully reset their password.
+        /// </summary>
+        /// <returns>The ResetPasswordConfirmation view.</returns>
         [HttpGet]
         public IActionResult ResetPasswordConfirmation()
         {

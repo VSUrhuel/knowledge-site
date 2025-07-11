@@ -138,6 +138,8 @@
 </div>
 
 @section scripts {
+    <partial name="_ToastError" />
+    
     <script>
         // Password visibility toggle
         document.querySelectorAll('.toggle-password').forEach(button => {
@@ -157,12 +159,6 @@
                 }
             });
         });
-
-        // Toastr error display
-        var errorMessage = '@TempData["ErrorMessage"]';
-        if (errorMessage) {
-            toastr.error(errorMessage);
-        }
 
         // Carousel functionality
         document.addEventListener('DOMContentLoaded', function () {
