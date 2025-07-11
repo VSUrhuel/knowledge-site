@@ -138,7 +138,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
         public async Task<IActionResult> Edit(TrainingCategoryDto trainingCategory)
         {
             try
-            {
+            {   
                 await _trainingCategoryService.UpdateTrainingCategoryAsync(trainingCategory);
                 TempData["ToastSuccess"] = $"Category '{trainingCategory.Name}' updated successfully";
                 return RedirectToAction(nameof(Details), new { id = trainingCategory.Id });

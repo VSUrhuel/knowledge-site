@@ -12,10 +12,12 @@ namespace Lurnyx.Services.ServiceModels
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Title is required.")]
+        [RegularExpression(@"^(?!\s*$).+", ErrorMessage = "Title cannot be only whitespace.")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "Title must be between 2 and 100 characters.")]
         public string Title { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Description is required.")]
+        [RegularExpression(@"^(?!\s*$).+", ErrorMessage = "Description cannot be only whitespace.")]
         [StringLength(1000, MinimumLength = 10, ErrorMessage = "Description must be between 10 and 1000 characters.")]
         public string Description { get; set; } = string.Empty;
 

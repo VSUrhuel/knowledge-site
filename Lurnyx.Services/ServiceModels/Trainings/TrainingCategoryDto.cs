@@ -8,10 +8,12 @@ namespace Lurnyx.Services.ServiceModels
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Name is required.")]
+        [RegularExpression(@"^(?!\s*$).+", ErrorMessage = "Name cannot be only whitespace.")]
         [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50 characters.")]
         public string Name { get; set; }
 
         [Required(ErrorMessage = "Description is required.")]
+        [RegularExpression(@"^(?!\s*$).+", ErrorMessage = "Description cannot be only whitespace.")]
         [StringLength(250, ErrorMessage = "Description cannot exceed 250 characters.")]
         public string Description { get; set; }
 
