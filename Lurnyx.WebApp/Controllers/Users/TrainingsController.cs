@@ -87,7 +87,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             {
                 _logger.LogError(ex, "Error fetching trainings for Browse action.");
                 TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
-                return RedirectToAction("Index", "Training");
+                return RedirectToAction("Index", "Dashboard");
             }
         }
 
@@ -107,7 +107,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             {
                 _logger.LogError(ex, "Error loading training details.");
                 TempData["ToastError"] = "An unexpected error occurred while loading the training details.";
-                return RedirectToAction("Index");
+                return RedirectToAction(nameof(Index));
             }
         }
 
@@ -151,7 +151,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             {
                 _logger.LogError(ex, "Error loading training materials.");
                 TempData["ToastError"] = "An unexpected error occurred while loading the training materials.";
-                return RedirectToAction("Index");
+                return RedirectToAction(nameof(Index));
             }
         }
 
