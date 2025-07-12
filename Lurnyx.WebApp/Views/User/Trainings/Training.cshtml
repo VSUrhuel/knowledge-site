@@ -82,14 +82,16 @@
                         <div class="flex flex-col items-start gap-4">
                             <div class="flex flex-col sm:flex-row gap-4 w-full">
                                 @{
+                                    var isEnrolledOrStarted = ViewBag.HasUserEnrolledTraining || ViewBag.HasUserStartedTraining;
                                     var isButtonDisabled = !hasTopics || isCompleted;
+                                    var buttonHref = isButtonDisabled ? "#" : (isEnrolledOrStarted ? "#topics" : Url.Action("EnrollTraining", "Trainings", new { id = Model.Id }));
                                 }
                                 <a id="trainings"
-                                    href="@(!isButtonDisabled ? Url.Action("EnrollTraining", "Trainings", new { id = @Model.Id }) + "#topics" : "#")"
-                                    class="flex-1 bg-[#1F7A8C] dark:bg-[#022B3A] text-white dark:text-[#BFDBF7] px-6 py-3 rounded-lg font-semibold flex items-center justify-center transition-colors 
-                                            @(!isButtonDisabled ? "cursor-pointer hover:bg-[#2FA3BA] dark:hover:bg-[#1C4858]" : "opacity-50 cursor-not-allowed")"
-                                    title="@(isCompleted ? "You have already completed this training." : (hasTopics ? (@ViewBag.HasUserStartedTraining || ViewBag.HasUserEnrolledTraining ? "Continue Training" : "Enroll Training") : "Enrollment unavailable: No topics yet."))"
-                                    @(isButtonDisabled ? "aria-disabled=true tabindex=-1" : "")>
+                                href="@buttonHref"
+                                class="flex-1 bg-[#1F7A8C] dark:bg-[#022B3A] text-white dark:text-[#BFDBF7] px-6 py-3 rounded-lg font-semibold flex items-center justify-center transition-colors 
+                                        @(!isButtonDisabled ? "cursor-pointer hover:bg-[#2FA3BA] dark:hover:bg-[#1C4858]" : "opacity-50 cursor-not-allowed")"
+                                title="@(isCompleted ? "You have already completed this training." : (hasTopics ? (isEnrolledOrStarted ? "Continue Training" : "Enroll Training") : "Enrollment unavailable: No topics yet."))"
+                                @(isButtonDisabled ? "aria-disabled=true tabindex=-1" : "")>
 
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         @if (isCompleted)
@@ -102,7 +104,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         }
                                     </svg>
-                                    @(isCompleted ? "Training Completed" : (@ViewBag.HasUserStartedTraining || ViewBag.HasUserEnrolledTraining ? "Continue Training" : "Enroll Training"))
+                                    @(isCompleted ? "Training Completed" : (isEnrolledOrStarted ? "Continue Training" : "Enroll Training"))
                                 </a>
                                 
                                 <button id="rateTrainingButton"

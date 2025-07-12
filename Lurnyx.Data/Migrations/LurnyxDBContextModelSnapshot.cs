@@ -1618,338 +1618,6 @@ namespace Lurnyx.Data.Migrations
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("TrainingRating", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Comments = "Excellent course for beginners! The Python examples were clear and practical.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 4,
-                            Rating = 5,
-                            TrainingId = 1,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 4
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Comments = "Great content, but some exercises could be more challenging.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 5,
-                            Rating = 4,
-                            TrainingId = 1,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 5
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Comments = "Perfect introduction to Java OOP concepts. The instructor explains complex topics simply.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 4,
-                            Rating = 5,
-                            TrainingId = 2,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 4
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Comments = "Good material but the pace was too fast in some sections.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            Rating = 3,
-                            TrainingId = 2,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Comments = "Best web development course I've taken! Loved the hands-on projects.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 5,
-                            Rating = 5,
-                            TrainingId = 3,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 5
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Comments = "Very comprehensive, though the CSS module could use more modern techniques.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 4,
-                            Rating = 4,
-                            TrainingId = 3,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 4
-                        },
-                        new
-                        {
-                            Id = 7,
-                            Comments = "ASP.NET Core explained perfectly. The MVC examples were especially helpful.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 5,
-                            Rating = 5,
-                            TrainingId = 4,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 5
-                        },
-                        new
-                        {
-                            Id = 8,
-                            Comments = "Great course, but would benefit from more real-world application examples.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            Rating = 4,
-                            TrainingId = 4,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3
-                        },
-                        new
-                        {
-                            Id = 9,
-                            Comments = "Pandas is now my favorite data analysis tool thanks to this course!",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 4,
-                            Rating = 5,
-                            TrainingId = 5,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 4
-                        },
-                        new
-                        {
-                            Id = 10,
-                            Comments = "Excellent content, though some datasets were too simplistic.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 5,
-                            Rating = 4,
-                            TrainingId = 5,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 5
-                        },
-                        new
-                        {
-                            Id = 11,
-                            Comments = "Flutter makes mobile development so much easier. Great tutorials!",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            Rating = 5,
-                            TrainingId = 6,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3
-                        },
-                        new
-                        {
-                            Id = 12,
-                            Comments = "Good introduction but needs more coverage of state management solutions.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 4,
-                            Rating = 3,
-                            TrainingId = 6,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 4
-                        },
-                        new
-                        {
-                            Id = 13,
-                            Comments = "Solid ML foundations course. The regression section was particularly strong.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 5,
-                            Rating = 4,
-                            TrainingId = 7,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 5
-                        },
-                        new
-                        {
-                            Id = 14,
-                            Comments = "Some concepts weren't explained clearly enough for beginners.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            Rating = 2,
-                            TrainingId = 7,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3
-                        },
-                        new
-                        {
-                            Id = 15,
-                            Comments = "SQL has never been this easy to understand. Perfect for database beginners!",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 4,
-                            Rating = 5,
-                            TrainingId = 8,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 4
-                        },
-                        new
-                        {
-                            Id = 16,
-                            Comments = "Good coverage of basics, would love an advanced sequel course.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 5,
-                            Rating = 4,
-                            TrainingId = 8,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 5
-                        },
-                        new
-                        {
-                            Id = 17,
-                            Comments = "Node.js finally makes sense! The async programming explanation was gold.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            Rating = 5,
-                            TrainingId = 9,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3
-                        },
-                        new
-                        {
-                            Id = 18,
-                            Comments = "Decent but could use more practical API building exercises.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 4,
-                            Rating = 3,
-                            TrainingId = 9,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 4
-                        },
-                        new
-                        {
-                            Id = 19,
-                            Comments = "Git is no longer scary! The branching/merging examples were lifesavers.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 5,
-                            Rating = 5,
-                            TrainingId = 10,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 5
-                        },
-                        new
-                        {
-                            Id = 20,
-                            Comments = "Very useful, though some advanced GitHub features weren't covered.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            Rating = 4,
-                            TrainingId = 10,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3
-                        },
-                        new
-                        {
-                            Id = 21,
-                            Comments = "React clicked for me after this course. The state management section was perfect.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 4,
-                            Rating = 5,
-                            TrainingId = 11,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 4
-                        },
-                        new
-                        {
-                            Id = 22,
-                            Comments = "Great introduction, but needs more real-world project examples.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 5,
-                            Rating = 4,
-                            TrainingId = 11,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 5
-                        },
-                        new
-                        {
-                            Id = 23,
-                            Comments = "DevOps concepts finally made clear. The CI/CD pipeline walkthrough was excellent.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            Rating = 5,
-                            TrainingId = 12,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3
-                        },
-                        new
-                        {
-                            Id = 24,
-                            Comments = "Good overview but too theoretical. Needs more hands-on labs.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 4,
-                            Rating = 3,
-                            TrainingId = 12,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 4
-                        },
-                        new
-                        {
-                            Id = 25,
-                            Comments = "UX principles well explained. The wireframing exercises were particularly valuable.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 5,
-                            Rating = 4,
-                            TrainingId = 13,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 5
-                        },
-                        new
-                        {
-                            Id = 26,
-                            Comments = "Essential cybersecurity knowledge presented in an accessible way.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            Rating = 5,
-                            TrainingId = 14,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3
-                        },
-                        new
-                        {
-                            Id = 27,
-                            Comments = "AWS basics covered well, though some newer services weren't included.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 4,
-                            Rating = 4,
-                            TrainingId = 15,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 4
-                        },
-                        new
-                        {
-                            Id = 28,
-                            Comments = "Advanced topics made approachable. The deep learning intro was brilliant.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 5,
-                            Rating = 5,
-                            TrainingId = 17,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 5
-                        },
-                        new
-                        {
-                            Id = 29,
-                            Comments = "Great comparison of native vs hybrid approaches. More code examples would help.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            Rating = 4,
-                            TrainingId = 18,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3
-                        },
-                        new
-                        {
-                            Id = 30,
-                            Comments = "Machine learning with Python finally makes sense! The classification examples were perfect.",
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 4,
-                            Rating = 5,
-                            TrainingId = 19,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 4
-                        });
                 });
 
             modelBuilder.Entity("Lurnyx.Data.Models.User", b =>
@@ -2024,7 +1692,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "superadmin@lurnyx.com",
                             FirstName = "SuperAdmin",
                             LastName = "Account",
-                            Password = "$2a$12$bsPBp9bGXl7cVioJeNx3sODLgmT8AjMU067iH6bLYltN7PybseBOe",
+                            Password = "$2a$12$IOWm7ZkShi1EM5rleexr1.Eh/gLbiu06Ot6lO9oHQ8IjrQoJA7QGK",
                             Role = "SUPER_ADMIN",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2037,7 +1705,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "admin@lurnyx.com",
                             FirstName = "Admin",
                             LastName = "Account",
-                            Password = "$2a$12$JsW.qb6YtjzwpqyWnlRtKuSORhO3d5Et/RaP5OHNCMo0cP6EHeT0K",
+                            Password = "$2a$12$HJfVf9eWwTImmZ0k7hsiQ.MhDdjb7KCA2C3VGyEOEYCWM4hMUKeDW",
                             Role = "ADMIN",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2050,7 +1718,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "user@lurnyx.com",
                             FirstName = "User",
                             LastName = "Account",
-                            Password = "$2a$12$XN/RxgF.8zsLD.l9AO7f..ncylLCVf6kqsR66WzEIyITjqhkZfeA.",
+                            Password = "$2a$12$7xqoF4rg6Lr8m4cVOg1Ai.IbBh5EbVsK0TMrM3MupDqDek4ED3H0O",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2063,7 +1731,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "michael.t@outlook.com",
                             FirstName = "Michael",
                             LastName = "Thompson",
-                            Password = "$2a$12$AxILar4SV6tlVgap7iiCm.CVZy8pHhiaS2Y.glnLaoaWJqUbdkmse",
+                            Password = "$2a$12$kEDdNyt1Dha4mFZietvG3OPajEoNm6EAZmnGrgEnZ4DttriYdtsI2",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2076,7 +1744,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "sarah_martinez@gmail.com",
                             FirstName = "Sarah",
                             LastName = "Martinez",
-                            Password = "$2a$12$PZuMyvKafBTrgde13sgHKeVpwAv.9SzNwoQdW41E2nW/yj/bjsuau",
+                            Password = "$2a$12$kfD3c9asrcN.95nWCbxO5.miCSRN/fJ0RJJngFF8gmW1MW2XcXyPK",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2089,7 +1757,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "davidlee88@yahoo.com",
                             FirstName = "David",
                             LastName = "Lee",
-                            Password = "$2a$12$65XGn0AMGpZFJvaJEz/RN.PVVN11W9/L.PlFYxyevwHnazVFMXk2C",
+                            Password = "$2a$12$Zh4xMXDkLkDlqFHOxwbH.eOcqUbPa1Y3jpdnDcQR.t6zYMYuD/SEa",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2102,7 +1770,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "jessharris@outlook.com",
                             FirstName = "Jessica",
                             LastName = "Harris",
-                            Password = "$2a$12$h4oxPkHPiINgZEVpiIX05.iCtufSbZ45DI9JHm8G2BlksIEvksTCK",
+                            Password = "$2a$12$Gg3.nhGdNQlo5SqCDS.XOuksw92N.3N2jv8un4gTN6FVT/yWd97S.",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2115,7 +1783,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "dan.nelson@gmail.com",
                             FirstName = "Daniel",
                             LastName = "Nelson",
-                            Password = "$2a$12$oBCarGXPvY9baWdc6CLGYOHITu6uzHYuo2h2vVJ9ymhaBU2Fz5fNG",
+                            Password = "$2a$12$x1peBEblpx.2OuZyL3REteQZwrQ9CkD7X3xMjp75t3vaUBlkGOzO.",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2128,7 +1796,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "olivia.carterwork@yahoo.com",
                             FirstName = "Olivia",
                             LastName = "Carter",
-                            Password = "$2a$12$hKo/uhV9gLy3ilHYkFuF9...5kMqQKLsmN13vfplZNhJXLKV9FWoS",
+                            Password = "$2a$12$s8ZZMJ1qzjdUW89emKs0puCfMeI2kykzxOwbbBuLyoc5dcvMqFF8S",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2141,7 +1809,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "robertbaker@outlook.com",
                             FirstName = "Robert",
                             LastName = "Baker",
-                            Password = "$2a$12$rriM6CTm0QfC./QptWoa0.ZW8.Z7xq27dkEJujrE..24Kkt1YFGh.",
+                            Password = "$2a$12$tQpm6QKl6RLHRLi8hKqBSuPMcw0.nk7ffKi4SppIjzh0XxxU1FkQG",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2154,7 +1822,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "sophia.green2023@gmail.com",
                             FirstName = "Sophia",
                             LastName = "Green",
-                            Password = "$2a$12$JoYKDMnjimv24doRjGkypu.wXTf0Pk2jcNuUWMmkj8GwqiY65wCVO",
+                            Password = "$2a$12$szyY28g.qfZrN6xi9J9hh.XFf5zI6m04HZ4F6IYfLCmbuXWXUF/oW",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2167,7 +1835,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "will.adams@yahoo.com",
                             FirstName = "William",
                             LastName = "Adams",
-                            Password = "$2a$12$NlRylVYSOrevc.90DtiWMOGzQBSzMUZko8sdwB.ig/1LTWUWLvWsW",
+                            Password = "$2a$12$mQeESdxB/GjdfiLx7TJ0E.EPhTLAmszFooTXGxmpWP2GwHCIf2mOO",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2180,7 +1848,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "ava.hall5@outlook.com",
                             FirstName = "Ava",
                             LastName = "Hall",
-                            Password = "$2a$12$N41Wz8j58tZoam/IDipUJ.ljtALyFw9YT/UAAZO7YZ/8DNgZ9ojD.",
+                            Password = "$2a$12$mgRXduhAoYwZBvpSTzTnC.2n2JNywvjg9kgjcF7htxkFmBCHL.9W2",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2193,7 +1861,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "cyoung@gmail.com",
                             FirstName = "Christopher",
                             LastName = "Young",
-                            Password = "$2a$12$LB.SehLE7/HEviNrOWKh9uejPrjmlC60QDS8FjHHzwuaTHaqcj2Wm",
+                            Password = "$2a$12$WRNjlXTI.E7eJi2mokwJD.ynCCybnmPf.MRC98kE8Tg/G7WjIlifC",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2206,7 +1874,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "mia_allen@yahoo.com",
                             FirstName = "Mia",
                             LastName = "Allen",
-                            Password = "$2a$12$Om3DfGMhb2UAQazd8wyMUepDqm9p2BsDIMLzZyuWdG1H2fX2IME92",
+                            Password = "$2a$12$QhJ9eXunFun9ORn6mHq2N.Bib6Ct7Pzx9xop1X1G00.oRX8kGS3qa",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2219,7 +1887,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "matthewking@outlook.com",
                             FirstName = "Matthew",
                             LastName = "King",
-                            Password = "$2a$12$ImZkFQv0IYrBQFIuwq7BiukE4pEScbZa0DETrlwd8HUC/5YohH3C.",
+                            Password = "$2a$12$TMOaVmLZVxCQ4w4sCSu4eu15yTkTZp0h5T5B86NiljZtVIZoZuw5C",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2232,7 +1900,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "charlotte.scott@gmail.com",
                             FirstName = "Charlotte",
                             LastName = "Scott",
-                            Password = "$2a$12$8WR9qi7nYG3cteJ5J.wQQ.n90J4Yv3rJOKhWqfrQ9Lsdje8o/7ZJ2",
+                            Password = "$2a$12$5Am/G6wh/q2SeBVUXvWmDeAPMpZgtSKg0uFosCZmxIaXzK5wQ7r66",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2245,7 +1913,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "andrew_wright@yahoo.com",
                             FirstName = "Andrew",
                             LastName = "Wright",
-                            Password = "$2a$12$zu3shu9UBDm4v92Y6Xxl4.AMn0VYhmo04K3AiIH3s/9yzUwnMm6Ca",
+                            Password = "$2a$12$lhqgc177jcd35cBSk4bAEOjavCY3IgnJrEv.3mBD1cqY4vWgPlA9O",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2258,7 +1926,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "amtorres@outlook.com",
                             FirstName = "Amelia",
                             LastName = "Torres",
-                            Password = "$2a$12$Wl9OYB4iQ0BQO85e7UtTbue32qUn1dDfoSGok1Vbg1ykpq1ezvOcG",
+                            Password = "$2a$12$/1r5UDYYojv3KktrP63IBOsgS2jPXN3int6x6IJbyRXeTI7jIMuwW",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2271,7 +1939,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "ethan.nguyen@gmail.com",
                             FirstName = "Ethan",
                             LastName = "Nguyen",
-                            Password = "$2a$12$Tf8COTwYvWejZGEjBGfgVepd7HtIG.H4NC3ZPHVI3ZRG/ieVpWKUa",
+                            Password = "$2a$12$LWF9jhfh07Mxf3dd2tH3vOUW4PseIO9zmotS8y3RHNj8Oo.wiUNFq",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2284,7 +1952,7 @@ namespace Lurnyx.Data.Migrations
                             Email = "harper.evans99@yahoo.com",
                             FirstName = "Harper",
                             LastName = "Evans",
-                            Password = "$2a$12$5E8YwXnEX3zVardlOr0Eo.HF7JwH/kYA0X6tEuE7YLo/TZfIC4qnO",
+                            Password = "$2a$12$kFOKED5WCgSN7mODbdJJR.Pmj1rJFlaW/ghndTkKgaot4T.bUK4kG",
                             Role = "USER",
                             UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
@@ -2338,20 +2006,6 @@ namespace Lurnyx.Data.Migrations
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("UserResourceDownload", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CreatedAt = new DateTime(2025, 7, 10, 10, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            DownloadCount = 247,
-                            FirstDownloadedAt = new DateTime(2025, 7, 10, 10, 55, 0, 0, DateTimeKind.Utc),
-                            LastDownloadedAt = new DateTime(2025, 7, 10, 10, 55, 0, 0, DateTimeKind.Utc),
-                            ResourceMaterialId = 4,
-                            UpdatedAt = new DateTime(2025, 7, 10, 10, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3
-                        });
                 });
 
             modelBuilder.Entity("Lurnyx.Data.Models.UserTopicProgress", b =>
@@ -2413,91 +2067,6 @@ namespace Lurnyx.Data.Migrations
                         .HasFilter("[CreatedBy] IS NOT NULL");
 
                     b.ToTable("UserTopicProgress", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "STARTED",
-                            TopicId = 1,
-                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 2
-                        },
-                        new
-                        {
-                            Id = 2,
-                            CompletedAt = new DateTime(2025, 7, 2, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedAt = new DateTime(2025, 7, 2, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 7, 2, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 7, 2, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "COMPLETED",
-                            TopicId = 2,
-                            UpdatedAt = new DateTime(2025, 7, 2, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 1
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CompletedAt = new DateTime(2025, 7, 1, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 7, 1, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 7, 1, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "COMPLETED",
-                            TopicId = 6,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 1
-                        },
-                        new
-                        {
-                            Id = 4,
-                            CompletedAt = new DateTime(2025, 6, 30, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedAt = new DateTime(2025, 6, 30, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 6, 30, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 6, 30, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "COMPLETED",
-                            TopicId = 9,
-                            UpdatedAt = new DateTime(2025, 6, 30, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 1
-                        },
-                        new
-                        {
-                            Id = 5,
-                            CompletedAt = new DateTime(2025, 6, 29, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedAt = new DateTime(2025, 6, 29, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 6, 29, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 6, 29, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "COMPLETED",
-                            TopicId = 13,
-                            UpdatedAt = new DateTime(2025, 6, 29, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 1
-                        },
-                        new
-                        {
-                            Id = 6,
-                            CompletedAt = new DateTime(2025, 6, 28, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedAt = new DateTime(2025, 6, 28, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 6, 28, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 6, 28, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "COMPLETED",
-                            TopicId = 17,
-                            UpdatedAt = new DateTime(2025, 6, 28, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 1
-                        });
                 });
 
             modelBuilder.Entity("Lurnyx.Data.Models.UserTrainingProgress", b =>
@@ -2559,119 +2128,6 @@ namespace Lurnyx.Data.Migrations
                         .HasFilter("[CreatedBy] IS NOT NULL");
 
                     b.ToTable("UserTrainingProgress", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CompletedAt = new DateTime(2025, 6, 22, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedAt = new DateTime(2025, 6, 20, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 6, 22, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 6, 20, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "COMPLETED",
-                            TrainingId = 1,
-                            UpdatedAt = new DateTime(2025, 6, 22, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 1247
-                        },
-                        new
-                        {
-                            Id = 2,
-                            CreatedAt = new DateTime(2025, 7, 7, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 7, 7, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 7, 7, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "STARTED",
-                            TrainingId = 4,
-                            UpdatedAt = new DateTime(2025, 7, 7, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 5
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CompletedAt = new DateTime(2025, 7, 3, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedAt = new DateTime(2025, 7, 2, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 7, 3, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 7, 2, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "COMPLETED",
-                            TrainingId = 5,
-                            UpdatedAt = new DateTime(2025, 7, 3, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 3
-                        },
-                        new
-                        {
-                            Id = 4,
-                            CompletedAt = new DateTime(2025, 7, 9, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedAt = new DateTime(2025, 7, 8, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 7, 9, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 7, 8, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "COMPLETED",
-                            TrainingId = 6,
-                            UpdatedAt = new DateTime(2025, 7, 9, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 1
-                        },
-                        new
-                        {
-                            Id = 5,
-                            CompletedAt = new DateTime(2025, 7, 8, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedAt = new DateTime(2025, 7, 7, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 7, 8, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 7, 7, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "COMPLETED",
-                            TrainingId = 7,
-                            UpdatedAt = new DateTime(2025, 7, 8, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 1
-                        },
-                        new
-                        {
-                            Id = 6,
-                            CompletedAt = new DateTime(2025, 7, 6, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedAt = new DateTime(2025, 7, 5, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 7, 6, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 7, 5, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "COMPLETED",
-                            TrainingId = 8,
-                            UpdatedAt = new DateTime(2025, 7, 6, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 1
-                        },
-                        new
-                        {
-                            Id = 7,
-                            CompletedAt = new DateTime(2025, 7, 5, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedAt = new DateTime(2025, 7, 4, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 7, 5, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 7, 4, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "COMPLETED",
-                            TrainingId = 9,
-                            UpdatedAt = new DateTime(2025, 7, 5, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 1
-                        },
-                        new
-                        {
-                            Id = 8,
-                            CompletedAt = new DateTime(2025, 7, 4, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedAt = new DateTime(2025, 7, 3, 12, 55, 0, 0, DateTimeKind.Utc),
-                            CreatedBy = 3,
-                            LastAccessedAt = new DateTime(2025, 7, 4, 12, 55, 0, 0, DateTimeKind.Utc),
-                            StartedAt = new DateTime(2025, 7, 3, 12, 55, 0, 0, DateTimeKind.Utc),
-                            Status = "COMPLETED",
-                            TrainingId = 10,
-                            UpdatedAt = new DateTime(2025, 7, 4, 12, 55, 0, 0, DateTimeKind.Utc),
-                            UpdatedBy = 3,
-                            ViewCount = 1
-                        });
                 });
 
             modelBuilder.Entity("PasswordResetToken", b =>

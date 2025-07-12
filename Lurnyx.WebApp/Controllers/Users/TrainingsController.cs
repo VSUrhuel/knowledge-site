@@ -160,7 +160,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             {
                 var (status, _) = await _userTrainingProgressService.GetUserTrainingStatusInfoAsync(id);
 
-                if (status != TrainingProgressStatusValue.ENROLLED && status != TrainingProgressStatusValue.COMPLETED)
+                if (status == TrainingProgressStatusValue.VIEWED)
                 {
                     await _userTrainingProgressService.RecordTrainingProgressAsync(id, TrainingProgressStatusValue.ENROLLED);
                 }
