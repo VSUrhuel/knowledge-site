@@ -35,7 +35,6 @@ namespace Lurnyx.Data.Repositories.Users
         public async Task<UserTopicProgress?> GetTopicProgressAsync(int userId, int topicId)
         {
             return await this.GetDbSet<UserTopicProgress>()
-                             .AsNoTracking()
                              .FirstOrDefaultAsync(p => p.CreatedBy == userId && p.TopicId == topicId);
         }
 
@@ -68,6 +67,19 @@ namespace Lurnyx.Data.Repositories.Users
             progress.UpdatedAt = DateTime.UtcNow;
 
             this.GetDbSet<UserTopicProgress>().Update(progress);
+        }
+        
+        public async Task IncrementViewCountAsync(int userId, int topicId)
+        {
+            var progress = await this.GetDbSet<UserTopicProgress>()
+                                     .FirstOrDefaultAsync(p => p.CreatedBy == userId && p.TopicId == topicId);
+
+            if (progress != null)
+            {
+                progress.ViewCount++;
+                progress.LastAccessedAt = DateTime.UtcNow;
+                Update(progress, userId);
+            }
         }
         
         #endregion

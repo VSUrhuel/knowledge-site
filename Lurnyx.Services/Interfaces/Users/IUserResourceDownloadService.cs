@@ -2,8 +2,17 @@
 {
     public interface IUserResourceDownloadService
     {
-        Task AddUserResourceDownload(int resourceMaterialId);
+        /// <summary>
+        /// Checks if the current user has already downloaded the given resource material.
+        /// </summary>
+        /// <param name="resourceMaterialId">The resource material ID.</param>
+        /// <returns>true if the user has downloaded the resource material, false otherwise.</returns>
         Task<bool> IsDownloaded(int resourceMaterialId);
-        Task UpdateUserResourceDownload(int resourceMaterialId);
+        
+        /// <summary>
+        /// Records a download event for the given resource material.
+        /// </summary>
+        /// <param name="resourceMaterialId">The resource material ID.</param>
+        Task RecordDownloadAsync(int resourceMaterialId);
     }
 }

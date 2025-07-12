@@ -16,13 +16,6 @@ namespace Lurnyx.Data.Interfaces.Users
         Task AddAsync(UserResourceDownload download, int currentUserId);
 
         /// <summary>
-        /// Updates an existing UserResourceDownload record in the database.
-        /// </summary>
-        /// <param name="download">The download entity to update.</param>
-        /// <param name="currentUserId">The ID of the user performing the action.</param>
-        void Update(UserResourceDownload download, int currentUserId);
-
-        /// <summary>
         /// Gets a user's specific resource download record.
         /// </summary>
         Task<UserResourceDownload?> GetResourceDownloadAsync(int userId, int resourceMaterialId);
@@ -41,5 +34,20 @@ namespace Lurnyx.Data.Interfaces.Users
         /// Gets a list of all dates a user downloaded resources.
         /// </summary>
         Task<List<DateTime>> GetDownloadActivityDatesAsync(int userId);
+
+        /// <summary>
+        /// Retrieves all resource download records for a specific user and topic.
+        /// </summary>
+        /// <param name="userId">The ID of the user whose download records are being retrieved.</param>
+        /// <param name="topicId">The ID of the topic to filter download records by.</param>
+        /// <returns>A list of resource downloads associated with the specified user and topic.</returns>
+        Task<List<UserResourceDownload>> GetDownloadsForTopicAsync(int userId, int topicId);
+        
+        /// <summary>
+        /// Updates an existing UserResourceDownload record in the database.
+        /// </summary>
+        /// <param name="download">The download entity to update.</param>
+        /// <param name="currentUserId">The ID of the user performing the action.</param>
+        void Update(UserResourceDownload download, int currentUserId);
     }
 }

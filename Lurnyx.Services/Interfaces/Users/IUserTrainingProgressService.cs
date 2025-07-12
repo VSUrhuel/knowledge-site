@@ -9,37 +9,17 @@ namespace Lurnyx.Services.Interfaces.Users
     public interface IUserTrainingProgressService
     {
         /// <summary>
+        /// Increments the view count for a given training.
+        /// </summary>
+        /// <param name="trainingId">The ID of the training.</param>
+        Task IncrementTrainingViewCountAsync(int trainingId);
+
+        /// <summary>
         /// Records the training progress for the current user.
         /// </summary>
         /// <param name="trainingId">The ID of the training.</param>
         /// <param name="statusValue">The status of the training progress.</param>
         Task RecordTrainingProgressAsync(int trainingId, TrainingProgressStatusValue statusValue);
-
-        /// <summary>
-        /// Retrieves the training progress for a specific training by the current user.
-        /// </summary>
-        Task<UserTrainingProgress> GetTrainingProgressAsync(int userId, int trainingId);
-
-        /// <summary>
-        /// Retrieves all training progress records for the current user.
-        /// </summary>
-        Task<List<UserTrainingProgress>> GetAllTrainingProgressAsync(int userId);
-
-
-        /// <summary>
-        /// Checks if the current user matches the training status value.
-        /// </summary>
-        /// <param name="trainingId"></param>
-        /// <param name="statusValue"></param>
-        /// <returns></returns>
-        Task<bool> CheckTrainingStatusAsync(int trainingId, TrainingProgressStatusValue statusValue);
-
-        /// <summary>
-        /// Checks if the current user has completed a specific training.
-        /// </summary>
-        /// <param name="trainingId"></param>
-        /// <returns></returns>
-        Task<bool> CheckTrainingCompletionAsync(int trainingId);
 
         /// <summary>
         /// Updates the status of a training to 'COMPLETED'.
@@ -48,5 +28,28 @@ namespace Lurnyx.Services.Interfaces.Users
         /// <param name="trainingId">The ID of the training to mark as complete.</param>
         Task MarkTrainingAsCompleteAsync(int trainingId);
 
+        
+
+        /// <summary>
+        /// Retrieves the training progress for a specific training by the current user.
+        /// </summary>
+        /// <param name="userId">The ID of the user.</param>
+        /// <param name="trainingId">The ID of the training.</param>
+        /// <returns>The training progress for the specified training and user.</returns>
+        Task<UserTrainingProgress> GetTrainingProgressAsync(int userId, int trainingId);
+
+        /// <summary>
+        /// Checks if the current user has completed a given training.
+        /// </summary>
+        /// <param name="trainingId">The ID of the training to check.</param>
+        /// <returns>True if the user has completed the training, otherwise false.</returns>
+        Task<bool> CheckTrainingCompletionAsync(int trainingId);
+
+        /// <summary>
+        /// Retrieves the user's training status information, and updates the training to 'COMPLETED' if all topics are finished.
+        /// </summary>
+        /// <param name="trainingId">The ID of the training.</param>
+        /// <returns>A tuple containing the user's final training progress status and a boolean indicating completion.</returns>
+        Task<(TrainingProgressStatusValue? Status, bool IsCompleted)> GetUserTrainingStatusInfoAsync(int trainingId);
     }
 }

@@ -32,7 +32,7 @@ namespace Lurnyx.Services.Services.Users
             _currentUserId = GetCurrentUserId();
         }
 
-        #region Generic Helpers
+        #region Helpers
         
         private int GetCurrentUserId()
         {
@@ -51,31 +51,43 @@ namespace Lurnyx.Services.Services.Users
                 throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
             }
         }
+
         #endregion
+
+        #region Create / Update
+
+        public async Task RecordDownloadAsync(int resourceMaterialId)
+        {
+            EnsureUserIsAuthenticated(_currentUserId);
+            var existingDownload = await _userResourceDownloadRepository.GetResourceDownloadAsync(_currentUserId, resourceMaterialId);
+
+            if (existingDownload != null)
+            {
+                _userResourceDownloadRepository.Update(existingDownload, _currentUserId);
+            }
+            else
+            {
+                var newDownload = new UserResourceDownload
+                {
+                    ResourceMaterialId = resourceMaterialId,
+                };
+                await _userResourceDownloadRepository.AddAsync(newDownload, _currentUserId);
+            }
+
+            await _unitOfWork.SaveChangesAsync();
+        }
+
+        #endregion
+
+        #region Read
 
         public async Task<bool> IsDownloaded(int resourceMaterialId)
         {
             EnsureUserIsAuthenticated(_currentUserId);
             var downloadedResources = await _userResourceDownloadRepository.GetResourceDownloadAsync(_currentUserId, resourceMaterialId);
             return downloadedResources != null ? true : false;
-            
         }
 
-        public async Task AddUserResourceDownload(int resourceMaterialId)
-        {
-            EnsureUserIsAuthenticated(_currentUserId);
-            var userResourceDownload = new UserResourceDownload
-            {
-                ResourceMaterialId = resourceMaterialId,
-            };
-            await _userResourceDownloadRepository.AddAsync(userResourceDownload, _currentUserId);
-        }
-
-        public async Task UpdateUserResourceDownload(int resourceMaterialId)
-        {
-            EnsureUserIsAuthenticated(_currentUserId);
-            var userResourceDownload = await _userResourceDownloadRepository.GetResourceDownloadAsync(_currentUserId, resourceMaterialId);
-            _userResourceDownloadRepository.Update(userResourceDownload, _currentUserId);
-        }
+        #endregion
     }
 }

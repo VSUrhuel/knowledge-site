@@ -11,11 +11,10 @@ namespace Lurnyx.Data
 
             var downloads = new List<UserResourceDownload>
             {
-                // Recent Activity: (ResourceMaterialId = 4)
                 new UserResourceDownload
                 {
                     Id = 1,
-                    DownloadCount = 247,
+                    DownloadCount = 1,
                     FirstDownloadedAt = now.AddHours(-2),
                     LastDownloadedAt = now.AddHours(-2),
                     ResourceMaterialId = 4, 
