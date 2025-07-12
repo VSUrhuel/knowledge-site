@@ -68,7 +68,7 @@ namespace Lurnyx.Services.Services.Users
             {
                 topicProgress.Status = statusValue;
                 topicProgress.LastAccessedAt = DateTime.UtcNow;
-                topicProgress.ViewCount = topicProgress.ViewCount + 1;
+                topicProgress.ViewCount++;
                 if (statusValue == TopicProgressStatusValue.STARTED)
                 {
                     topicProgress.StartedAt = DateTime.UtcNow;

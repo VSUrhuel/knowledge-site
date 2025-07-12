@@ -155,6 +155,7 @@ namespace Lurnyx.Services.Services.Users
                 }
             }
             progress.Status = TrainingProgressStatusValue.COMPLETED;
+            _userTrainingProgressRepo.Update(progress, _currentUserId);
             return true;
         }
     }

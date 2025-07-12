@@ -35,7 +35,7 @@ namespace Lurnyx.Services.Interfaces.Users
         Task<bool> CheckTrainingStatusAsync(int trainingId, TrainingProgressStatusValue statusValue);
 
         /// <summary>
-        /// CHecks if the current user has completed a specific training.
+        /// Checks if the current user has completed a specific training.
         /// </summary>
         /// <param name="trainingId"></param>
         /// <returns></returns>
