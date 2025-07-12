@@ -48,7 +48,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading the create topic form for Training ID {TrainingId}.", trainingId);
-                TempData["ToastError"] = "An unexpected error occurred.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 // If the user was trying to create a topic for a specific training, redirect there.
                 if (trainingId > 0)
                 {
@@ -81,7 +81,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error creating topic for Training ID {TrainingId}.", model.TrainingId);
-                TempData["ToastError"] = "An unexpected error occurred while creating the topic.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
             }
 
             var errorVm = await _topicService.GetCreateViewModelAsync(model.TrainingId);
@@ -121,7 +121,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading topics index page.");
-                TempData["ToastError"] = "An unexpected error occurred while loading topics.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Index", "User");
             }
         }
@@ -147,7 +147,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading topic details for ID {TopicId}", id);
-                TempData["ToastError"] = "An unexpected error occurred.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -176,7 +176,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading topic for editing. ID: {TopicId}", id);
-                TempData["ToastError"] = "An unexpected error occurred.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -213,7 +213,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error updating topic. ID: {TopicId}", model.Id);
-                TempData["ToastError"] = "An unexpected error occurred while updating the topic.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
             }
             
             var errorVm = await _topicService.GetTopicByIdAsync(id);
@@ -248,7 +248,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error deleting topic. ID: {TopicId}", id);
-                TempData["ToastError"] = "An unexpected error occurred while deleting the topic.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
             }
             return RedirectToAction(nameof(Index));
         }

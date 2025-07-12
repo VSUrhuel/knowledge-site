@@ -177,4 +177,16 @@
   <data name="RatingDoesNotExist" xml:space="preserve">
     <value>Rating does not exists.</value>
   </data>
+  <data name="TrainingProgressDoesNotExist" xml:space="preserve">
+    <value>No training progress found for this user and training.</value>
+  </data>
+  <data name="PasswordIncorrect" xml:space="preserve">
+    <value>Your current password is incorrect. Please try again.</value>
+  </data>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>Incorrect password or email.</value>
+  </data>
+  <data name="MissingToken" xml:space="preserve">
+    <value>A valid token is required to reset your password</value>
+  </data>
 </root>

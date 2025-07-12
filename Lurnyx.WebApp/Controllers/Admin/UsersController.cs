@@ -145,7 +145,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error fetching users for admin panel.");
-                TempData["ToastError"] = "An unexpected error occurred while fetching users.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Index");
             }
         }
@@ -174,7 +174,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error fetching details for User ID {UserId}", id);
-                TempData["ToastError"] = "An unexpected error occurred.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -203,7 +203,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading user for editing. ID: {UserId}", id);
-                TempData["ToastError"] = "An unexpected error occurred.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -239,7 +239,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error updating user. ID: {UserId}", id);
-                TempData["ToastError"] = "An unexpected error occurred while updating the user.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return View(userViewModel);
             }
         }
@@ -272,7 +272,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error deleting user. ID: {UserId}", id);
-                TempData["ToastError"] = "An unexpected error occurred while deleting the user.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
             }
             return RedirectToAction(nameof(Index));
         }

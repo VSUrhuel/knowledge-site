@@ -41,5 +41,12 @@ namespace Lurnyx.Services.Interfaces.Users
         /// <returns></returns>
         Task<bool> CheckTrainingCompletionAsync(int trainingId);
 
+        /// <summary>
+        /// Updates the status of a training to 'COMPLETED'.
+        /// This method is responsible for the side effect of updating the database.
+        /// </summary>
+        /// <param name="trainingId">The ID of the training to mark as complete.</param>
+        Task MarkTrainingAsCompleteAsync(int trainingId);
+
     }
 }

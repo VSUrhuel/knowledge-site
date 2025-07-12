@@ -88,7 +88,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error fetching trainings for Browse action.");
-                TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Index", "Dashboard");
             }
         }
@@ -110,6 +110,10 @@ namespace Lurnyx.WebApp.Controllers.Users
                 if (await _userTrainingProgressService.CheckTrainingStatusAsync(id, Enums.TrainingProgressStatusValue.ENROLLED))
                 {
                     ViewBag.HasCompletedTraining = await _userTrainingProgressService.CheckTrainingCompletionAsync(id);
+                    if(ViewBag.HasCompletedTraining)
+                    {
+                        await _userTrainingProgressService.MarkTrainingAsCompleteAsync(id);
+                    }
                 }
                 if (!ViewBag.HasUserStartedTraining && !ViewBag.HasUserEnrolledTraining)
                 {
@@ -121,7 +125,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading training details.");
-                TempData["ToastError"] = "An unexpected error occurred while loading the training details.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -146,7 +150,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error starting training with ID {TrainingId}", id);
-                TempData["ToastError"] = "Error starting a training.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Training", new { id });
             }
         }
@@ -164,7 +168,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error starting training with ID {TrainingId}", id);
-                TempData["ToastError"] = "Error starting a training.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Training", new { id });
             }
         }
@@ -190,7 +194,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading training materials.");
-                TempData["ToastError"] = "An unexpected error occurred while loading the training materials.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }

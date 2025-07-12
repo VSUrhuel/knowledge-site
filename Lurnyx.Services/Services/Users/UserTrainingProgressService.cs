@@ -129,34 +129,50 @@ namespace Lurnyx.Services.Services.Users
             return progressList;
         }
 
-        public async Task<bool> CheckTrainingCompletionAsync(int trainingId)
+        public async Task MarkTrainingAsCompleteAsync(int trainingId)
         {
             EnsureUserIsAuthenticated(_currentUserId);
+
             var progress = await _userTrainingProgressRepo.GetTrainingProgressAsync(_currentUserId, trainingId);
             if (progress == null)
             {
-                return false;
+                throw new KeyNotFoundException(Lurnyx.Resources.Messages.Errors.TrainingProgressDoesNotExist);
             }
+
+            progress.Status = TrainingProgressStatusValue.COMPLETED;
+            progress.CompletedAt = DateTime.UtcNow;
+            progress.LastAccessedAt = DateTime.UtcNow;
+            progress.ViewCount++;
+            _userTrainingProgressRepo.Update(progress, _currentUserId);
+            await _unitOfWork.SaveChangesAsync();
+        }
+
+
+        public async Task<bool> CheckTrainingCompletionAsync(int trainingId)
+        {
+            var progress = await _userTrainingProgressRepo.GetTrainingProgressAsync(_currentUserId, trainingId);
+            if (progress == null)
+            {
+                return false; 
+            }
+
             var training = await _trainingRepo.GetByIdWithDetailsAsync(trainingId);
-            var topics = training.Topics;
+            var topics = training?.Topics;
+
             if (topics == null || !topics.Any())
             {
-                progress.Status = TrainingProgressStatusValue.COMPLETED;
+                return true;
             }
-            else
+
+            foreach (var topic in topics)
             {
-                foreach (var topic in topics)
+                var topicProgress = await _userTopicProgressRepository.GetTopicProgressAsync(_currentUserId, topic.Id);
+                if (topicProgress == null || topicProgress.Status != TopicProgressStatusValue.COMPLETED)
                 {
-                    var topicProgress = await _userTopicProgressRepository.GetTopicProgressAsync(_currentUserId, topic.Id);
-                    if (topicProgress == null || topicProgress.Status != TopicProgressStatusValue.COMPLETED) 
-                    {
-                        return false;
-                    }
+                    return false; 
                 }
             }
-            progress.Status = TrainingProgressStatusValue.COMPLETED;
-            _userTrainingProgressRepo.Update(progress, _currentUserId);
-            return true;
+            return true; 
         }
     }
 }

@@ -134,7 +134,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading trainings index page.");
-                TempData["ToastError"] = "An unexpected error occurred while loading trainings.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Index", "User");
             }
         }
@@ -162,7 +162,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch(Exception ex)
             {
                 _logger.LogError(ex, "Error loading training details for ID {TrainingId}", id);
-                TempData["ToastError"] = "An unexpected error occurred.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -191,7 +191,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading training for editing. ID: {TrainingId}", id);
-                TempData["ToastError"] = "An unexpected error occurred.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -234,7 +234,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error updating training. ID: {TrainingId}", model.Id);
-                TempData["ToastError"] = "An unexpected error occurred while updating the training.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
 
                 var errorVm = await _trainingService.GetCreateViewModelAsync();
                 model.CategoryList = errorVm.CategoryList;
@@ -264,12 +264,12 @@ namespace Lurnyx.WebApp.Controllers.Admin
             }
             catch (KeyNotFoundException)
             {
-                TempData["ToastError"] = "Training not found.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.TrainingDoesNotExist;
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error deleting training. ID: {TrainingId}", id);
-                TempData["ToastError"] = "An unexpected error occurred while deleting the training.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
             }
             return RedirectToAction(nameof(Index));
         }

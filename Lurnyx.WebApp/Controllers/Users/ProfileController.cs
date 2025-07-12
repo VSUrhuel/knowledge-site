@@ -47,7 +47,7 @@ namespace Lurnyx.WebApp.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading user profile.");
-                TempData["ToastError"] = "An unexpected error occurred while loading your profile.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Index", "Dashboard");
             }
         }
@@ -69,7 +69,7 @@ namespace Lurnyx.WebApp.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading user profile for editing.");
-                TempData["ToastError"] = "An unexpected error occurred while loading your profile for editing.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -93,7 +93,7 @@ namespace Lurnyx.WebApp.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error updating user profile.");
-                TempData["ToastError"] = "An unexpected error occurred while updating your profile.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -115,7 +115,7 @@ namespace Lurnyx.WebApp.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading change photo page.");
-                TempData["ToastError"] = "An unexpected error occurred while loading the page.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -139,7 +139,7 @@ namespace Lurnyx.WebApp.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error changing profile photo.");
-                TempData["ToastError"] = "An unexpected error occurred while changing the profile photo.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(ChangePhoto));
             }
         }
@@ -181,13 +181,13 @@ namespace Lurnyx.WebApp.Controllers
                 else
                 {
                     ModelState.AddModelError(string.Empty, "Invalid current password.");
-                    TempData["ToastError"] = "Your current password was incorrect. Please try again.";
+                    TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.PasswordIncorrect;
                 }
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "An error occurred while changing the password.");
-                TempData["ToastError"] = "An unexpected error occurred. Please try again.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
             }
 
             return View(model);

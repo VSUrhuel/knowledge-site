@@ -62,7 +62,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error fetching ratings.");
-                TempData["ToastError"] = "An unexpected error occurred while fetching ratings.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Index", "Dashboard");
             }
         }
@@ -84,7 +84,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading rating for ID {RatingId}", id);
-                TempData["ToastError"] = "An unexpected error occurred while loading the rating.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -114,7 +114,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, $"Error updating rating of {model.Training.Title}!");
-                TempData["ToastError"] = "An unexpected error occurred while updating rating.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction("EditRatings", new { id = model.Id });
             }
         }
@@ -148,7 +148,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error submitting the rating for Training ID {TrainingId}", trainingId);
-                TempData["ToastError"] = "An unexpected error occurred while submitting the rating.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
             }
 
             return RedirectToAction("Index", "Trainings", new { id = trainingId });
