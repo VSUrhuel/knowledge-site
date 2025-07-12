@@ -12,7 +12,7 @@ namespace Lurnyx.Services.Interfaces.Users
         /// Increments the view count for a given training.
         /// </summary>
         /// <param name="trainingId">The ID of the training.</param>
-        Task IncrementViewCountAsync(int trainingId);
+        Task IncrementTrainingViewCountAsync(int trainingId);
 
         /// <summary>
         /// Records the training progress for the current user.
@@ -27,6 +27,8 @@ namespace Lurnyx.Services.Interfaces.Users
         /// </summary>
         /// <param name="trainingId">The ID of the training to mark as complete.</param>
         Task MarkTrainingAsCompleteAsync(int trainingId);
+
+        
 
         /// <summary>
         /// Retrieves the training progress for a specific training by the current user.

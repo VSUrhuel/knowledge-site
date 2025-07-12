@@ -14,6 +14,7 @@ namespace Lurnyx.WebApp.Controllers.Users
     [Route("User/[controller]/[action]")]
     public class TrainingsController : ControllerBase<TrainingsController>
     {
+        private readonly IHttpClientFactory _httpClientFactory;
         private readonly IUserService _userService;
         private readonly ITrainingCategoryService _trainingCategoryService;
         private readonly ITrainingService _trainingService;
@@ -25,6 +26,7 @@ namespace Lurnyx.WebApp.Controllers.Users
         public TrainingsController(
                             IConfiguration configuration,
                             ILoggerFactory loggerFactory,
+                            IHttpClientFactory httpClientFactory,
                             IHttpContextAccessor httpContextAccessor,
                             IUserService userService,
                             ITrainingCategoryService trainingCategoryService,
@@ -36,6 +38,7 @@ namespace Lurnyx.WebApp.Controllers.Users
                             IMapper mapper = null)
             : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
+            _httpClientFactory = httpClientFactory;
             _userService = userService ?? throw new ArgumentNullException(nameof(userService));
             _trainingCategoryService = trainingCategoryService ?? throw new ArgumentNullException(nameof(trainingCategoryService));
             _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
@@ -107,15 +110,25 @@ namespace Lurnyx.WebApp.Controllers.Users
         {
             try
             {
-                await _userTrainingProgressService.IncrementViewCountAsync(id);
+                await _userTrainingProgressService.IncrementTrainingViewCountAsync(id);
 
                 var training = await _trainingService.GetTrainingByIdAsync(id);
                 var (userStatus, isCompleted) = await _userTrainingProgressService.GetUserTrainingStatusInfoAsync(id);
+                
+                if (training.Topics != null)
+                {
+                    foreach (var topic in training.Topics)
+                    {
+                        var topicProgress = await _userTopicProgressService.GetTopicProgressAsync(topic.Id);
+                        topic.IsCompletedByUser = topicProgress?.Status == TopicProgressStatusValue.COMPLETED;
+                    }
+                }
+                
                 ViewBag.UserStatus = userStatus;
                 ViewBag.HasUserStartedTraining = userStatus == TrainingProgressStatusValue.STARTED;
                 ViewBag.HasUserEnrolledTraining = userStatus == TrainingProgressStatusValue.ENROLLED;
                 ViewBag.HasCompletedTraining = isCompleted;
-                
+
                 if (ViewBag.HasUserEnrolledTraining)
                 {
                     ViewBag.HasCompletedTraining = await _userTrainingProgressService.CheckTrainingCompletionAsync(id);
@@ -174,12 +187,15 @@ namespace Lurnyx.WebApp.Controllers.Users
         {
             try
             {
-                if (!await _userTopicProgressService.HasUserStartedTopicAsync(id))
-                {
-                    await _userTopicProgressService.RecordTopicProgressAsync(id, TopicProgressStatusValue.VIEWED);
-                }
+                await _userTopicProgressService.IncrementTopicViewCountAsync(id);
 
                 var topic = await _topicService.GetTopicByIdAsync(id);
+
+                // Get the user's progress for this topic
+                var topicProgress = await _userTopicProgressService.GetTopicProgressAsync(id);
+
+                topic.IsCompletedByUser = topicProgress?.Status == TopicProgressStatusValue.COMPLETED;
+
                 return View(topic);
             }
             catch (Exception ex)
@@ -189,26 +205,82 @@ namespace Lurnyx.WebApp.Controllers.Users
                 return RedirectToAction("Training", new { id = trainingId });
             }
         }
-        
+
+        /// <summary>
+        /// GET /User/Trainings/ViewResource
+        /// Records a user's interaction with a resource and redirects to the resource's URL.
+        /// </summary>
+        /// <param name="resourceId">The ID of the resource to access.</param>
+        /// <param name="topicId">The ID of the topic the resource belongs to.</param>
+        /// <param name="redirectUrl">The URL to redirect the user to.</param>
+        /// <returns>A redirect to the specified resource URL.</returns>
         [HttpGet]
-        public async Task<IActionResult> DownloadResource(int resourceId, string redirectUrl)
+        public async Task<IActionResult> ViewResource(int resourceId, int topicId, string redirectUrl)
         {
             try
             {
                 await _userResourceDownloadService.RecordDownloadAsync(resourceId);
-                
+
+                var topic = await _topicService.GetTopicByIdAsync(topicId);
+                await _userTopicProgressService.UpdateProgressAfterInteractionAsync(topicId, topic.TrainingId);
+
                 return Redirect(redirectUrl);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error processing resource view for Resource ID {ResourceId}", resourceId);
+                TempData["ToastError"] = "An error occurred while accessing the resource.";
+
+                return RedirectToAction("TopicMaterials", new { id = topicId, trainingId = _topicService.GetTopicByIdAsync(topicId).Result.TrainingId });
+            }
+        }
+
+        /// <summary>
+        /// GET /User/Trainings/{trainingId}/Topic/{topicId}/DownloadResource/{resourceId}
+        /// </summary>
+        /// <param name="resourceId">The ID of the resource to download.</param>
+        /// <param name="topicId">The ID of the topic that the resource belongs to.</param>
+        /// <param name="trainingId">The ID of the parent training.</param>
+        /// <param name="fileUrl">The URL of the resource to download.</param>
+        /// <param name="fileName">The name of the file to download.</param>
+        /// <returns>The file as a byte array, or a redirect to the topic materials view if an exception occurs.</returns>
+        /// <exception cref="Exception">Logs an error and displays a generic error message when an unexpected error occurs.</exception>
+        [HttpGet]
+        public async Task<IActionResult> DownloadResource(int resourceId, int topicId, int trainingId, string fileUrl, string fileName)
+        {
+            try
+            {
+                await _userResourceDownloadService.RecordDownloadAsync(resourceId);
+                await _userTopicProgressService.UpdateProgressAfterInteractionAsync(topicId, trainingId);
+
+                var client = _httpClientFactory.CreateClient();
+                var fileBytes = await client.GetByteArrayAsync(fileUrl);
+
+                return File(fileBytes, "application/octet-stream", fileName);
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error processing resource download for Resource ID {ResourceId}", resourceId);
                 TempData["ToastError"] = "An error occurred while accessing the resource.";
-                if (Request.Headers.ContainsKey("Referer"))
-                {
-                    return Redirect(Request.Headers["Referer"].ToString());
-                }
-                return RedirectToAction(nameof(Index));
+
+                return RedirectToAction("TopicMaterials", new { id = topicId, trainingId });
             }
+        }
+        
+        /// <summary>
+        /// GET /User/Trainings/{trainingId}/Topic/{topicId}/MarkTopicAsComplete
+        /// </summary>
+        /// <param name="topicId">The ID of the topic to mark as complete.</param>
+        /// <param name="trainingId">The ID of the parent training.</param>
+        /// <returns>A redirect to the training view after marking the topic as complete, or an error message if an exception occurs.</returns>
+        /// <exception cref="Exception">Logs an error and displays a generic error message when an unexpected error occurs.</exception>
+        [HttpGet]
+        public async Task<IActionResult> MarkTopicAsComplete(int topicId, int trainingId)
+        {
+            await _userTopicProgressService.UpdateProgressAfterInteractionAsync(topicId, trainingId, isTopicExplicitlyCompleted: true);
+
+            TempData["ToastSuccess"] = "Topic marked as complete!";
+            return RedirectToAction("Training", new { id = trainingId });
         }
     }
 }

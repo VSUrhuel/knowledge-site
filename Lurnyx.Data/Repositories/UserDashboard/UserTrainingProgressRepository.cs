@@ -36,7 +36,6 @@ namespace Lurnyx.Data.Repositories.Users
         public async Task<UserTrainingProgress?> GetTrainingProgressAsync(int userId, int trainingId)
         {
             return await this.GetDbSet<UserTrainingProgress>()
-                             .AsNoTracking()
                              .FirstOrDefaultAsync(p => p.CreatedBy == userId && p.TrainingId == trainingId);
         }
 
@@ -64,7 +63,7 @@ namespace Lurnyx.Data.Repositories.Users
                              .AsNoTracking()
                              .Include(p => p.Training)
                              .Where(p => p.CreatedBy == userId)
-                             .OrderByDescending(p => p.LastAccessedAt) 
+                             .OrderByDescending(p => p.LastAccessedAt)
                              .Take(count)
                              .ToListAsync();
         }
@@ -88,7 +87,7 @@ namespace Lurnyx.Data.Repositories.Users
 
             this.GetDbSet<UserTrainingProgress>().Update(progress);
         }
-        
+
         public async Task IncrementViewCountAsync(int userId, int trainingId)
         {
             var progress = await this.GetDbSet<UserTrainingProgress>()
@@ -101,6 +100,7 @@ namespace Lurnyx.Data.Repositories.Users
                 Update(progress, userId);
             }
         }
+        
         #endregion
     }
 }

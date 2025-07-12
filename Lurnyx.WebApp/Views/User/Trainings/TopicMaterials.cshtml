@@ -44,7 +44,7 @@
                     <!-- Topic Header -->
                     <div class="flex items-center justify-between mb-6">
                         <h2 class="text-3xl font-bold text-gray-900 dark:text-white">@Model.Title</h2>
-                        @if (false) // Replace with actual completion logic
+                        @if (Model.IsCompletedByUser) 
                         {
                             <img src="~/img/trainingmaterials_img/green-topic-status-check.svg" alt="Completed" class="h-6 w-6" />
                         }
@@ -77,13 +77,17 @@
 
             @if (Model == null || Model.ResourceMaterials?.Any() != true)
             {
-                <!-- Fallback content when no resources -->
                 <div class="text-center py-8 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-400 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     <h3 class="mt-2 text-lg font-medium text-gray-700 dark:text-gray-300">No resources available</h3>
-                    <p class="mt-1 text-gray-500 dark:text-gray-400">Check back later or contact support if you believe this is an error.</p>
+                    <p class="mt-1 text-gray-500 dark:text-gray-400">You can complete this topic now or check back later.</p>
+
+                    <a href="@Url.Action("MarkTopicAsComplete", "Trainings", new { topicId = Model.Id, trainingId = Model.TrainingId })"
+                    class="inline-block mt-6 px-6 py-2.5 bg-[#1F7A8C] text-white font-medium text-sm leading-tight uppercase rounded-lg shadow-md hover:bg-[#2FA3BA] hover:shadow-lg focus:bg-[#2FA3BA] focus:shadow-lg focus:outline-none focus:ring-0 active:bg-[#1A6A7A] active:shadow-lg transition duration-150 ease-in-out">
+                        Mark as Complete
+                    </a>
                 </div>
             }
             else
@@ -106,28 +110,41 @@
                                         </p>
                                     </div>
                                 </div>
-                                @if (resource.IsDownloaded) 
-                                {
-                                    <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
-                                }
-                                else
-                                {
-                                    <img src="~/img/trainingmaterials_img/gray-file-status-check.svg" alt="Not Completed" class="h-5 w-5" />
-                                }
+                                <span id="check-container-@resource.Id">
+                                    @if (resource.IsDownloaded)
+                                    {
+                                        <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
+                                    }
+                                    else
+                                    {
+                                        <img src="~/img/trainingmaterials_img/gray-file-status-check.svg" alt="Not Completed" class="h-5 w-5" />
+                                    }
+                                </span>
                             </div>
 
                             <div class="flex gap-3 mt-4">
-                                <a href="@Url.Action("DownloadResource", "Trainings", new { resourceId = resource.Id, redirectUrl = resource.FileAccessUrl })" 
+                                <a href="@Url.Action("ViewResource", "Trainings", new { 
+                                        resourceId = resource.Id, 
+                                        topicId = Model.Id, 
+                                        redirectUrl = resource.FileAccessUrl 
+                                })" 
                                 target="_blank"
-                                class="flex-1 bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 px-auto mx-auto hover:bg-[#2FA3BA] dark:hover:bg-[#A0C4E0] transition-colors text-center">
+                                class="resource-link flex-1 bg-[#1F7A8C] dark:bg-[#BFDBF7] text-white dark:text-[#022B3A] rounded-lg font-medium py-2 px-auto mx-auto hover:bg-[#2FA3BA] dark:hover:bg-[#A0C4E0] transition-colors text-center"
+                                data-resource-id="@resource.Id">
                                     View
                                 </a>
                                 @if (resource.FileType != "URL")
                                 {
-                                    <a href="@Url.Action("DownloadResource", "Trainings", new { resourceId = resource.Id, redirectUrl = resource.FileAccessUrl })" 
-                                    download="@resource.Name"
+                                    <a href="@Url.Action("DownloadResource", "Trainings", new { 
+                                                resourceId = resource.Id, 
+                                                topicId = Model.Id, 
+                                                trainingId = Model.TrainingId, 
+                                                fileUrl = resource.FileAccessUrl, 
+                                                fileName = resource.Name 
+                                        })" 
                                     title="Download"
-                                    class="flex-1 border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors text-center">
+                                    class="resource-link flex-1 border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors text-center"
+                                    data-resource-id="@resource.Id">
                                         Download
                                     </a>
                                 }
@@ -142,6 +159,26 @@
 
 @section scripts {
     <partial name="_ToastError" />
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const resourceLinks = document.querySelectorAll('.resource-link');
+
+            const greenCheckHtml = `<img src="/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />`;
+
+            resourceLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    const resourceId = this.dataset.resourceId;
+                    
+                    const checkContainer = document.getElementById('check-container-' + resourceId);
+
+                    if (checkContainer) {
+                        checkContainer.innerHTML = greenCheckHtml;
+                    }
+                });
+            });
+        });
+    </script>
 }
 
 
@@ -157,7 +194,7 @@
     {
         return fileType?.ToUpper() switch
         {
-             "PDF" => "pdf-icon.svg",
+            "PDF" => "pdf-icon.svg",
             "PPPT" or "PPTX" => "ppt-icon.svg",
             "MP4" => "video-icon.svg",
             "JPG" or "PNG" or "WEBP" => "png-icons.svg",

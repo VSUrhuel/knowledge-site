@@ -69,6 +69,15 @@ namespace Lurnyx.Data.Repositories.Users
                              .ToListAsync();
         }
 
+        public async Task<List<UserResourceDownload>> GetDownloadsForTopicAsync(int userId, int topicId)
+        {
+            return await this.GetDbSet<UserResourceDownload>()
+                            .AsNoTracking()
+                            .Include(d => d.ResourceMaterial) 
+                            .Where(d => d.CreatedBy == userId && d.ResourceMaterial!.TopicId == topicId)
+                            .ToListAsync();
+        }
+
         #endregion
 
         #region Update

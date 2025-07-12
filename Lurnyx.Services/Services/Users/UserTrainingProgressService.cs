@@ -28,10 +28,10 @@ namespace Lurnyx.Services.Services.Users
             IUserTopicProgressRepository userTopicProgressRepository
             )
         {
+            _unitOfWork = unitOfWork;
             _httpContextAccessor = httpContextAccessor;
             _userTrainingProgressRepo = userTrainingProgressRepo;
             _trainingRepo = trainingRepo;
-            _unitOfWork = unitOfWork;
             _userTopicProgressRepository = userTopicProgressRepository;
             _currentUserId = GetCurrentUserId();
         }
@@ -60,7 +60,7 @@ namespace Lurnyx.Services.Services.Users
 
         #region Create / Update
         
-        public async Task IncrementViewCountAsync(int trainingId)
+        public async Task IncrementTrainingViewCountAsync(int trainingId)
         {
             EnsureUserIsAuthenticated(_currentUserId);
             await _trainingRepo.IncrementViewCountAsync(trainingId, _currentUserId);

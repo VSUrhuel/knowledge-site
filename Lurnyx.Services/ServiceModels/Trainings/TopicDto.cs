@@ -37,6 +37,8 @@ namespace Lurnyx.Services.ServiceModels
 
         public int ViewCount { get; set; }
 
+        public bool IsCompletedByUser { get; set; }
+
         [AllowNull]
         [DisplayName("Training Name")]
         public int TrainingId { get; set; }
