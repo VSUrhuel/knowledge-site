@@ -140,7 +140,7 @@ namespace Lurnyx.WebApp.Controllers
             }
             else
             {
-                TempData["ToastError"] = "Incorrect Email or Password";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.InvalidCredentials;
                 return View(model);
             }   
         }
@@ -149,7 +149,7 @@ namespace Lurnyx.WebApp.Controllers
         /// Signs out the currently authenticated user and redirects them to the login page.
         /// </summary>
         /// <returns>A redirection to the login view.</returns>
-        [HttpGet]
+        [HttpPost]
         public async Task<IActionResult> SignOutUser()
         {
             await this._signInManager.SignOutAsync();
@@ -226,7 +226,7 @@ namespace Lurnyx.WebApp.Controllers
             ViewBag.LoginView = false;
             if (string.IsNullOrWhiteSpace(token))
             {
-                TempData["ErrorMessage"] = "A valid token is required to reset your password.";
+                TempData["ErrorMessage"] = Lurnyx.Resources.Messages.Errors.MissingToken;
                 return RedirectToAction("Login");
             }
 

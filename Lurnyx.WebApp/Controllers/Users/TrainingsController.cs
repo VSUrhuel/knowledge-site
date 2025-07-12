@@ -88,7 +88,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error fetching trainings for Browse action.");
-                TempData["ToastError"] = "An unexpected error occurred while fetching trainings.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Index", "Dashboard");
             }
         }
@@ -105,8 +105,17 @@ namespace Lurnyx.WebApp.Controllers.Users
             try
             {
                 var training = await _trainingService.GetTrainingByIdAsync(id);
-                ViewBag.HasUserStartedTraining = await _userTrainingProgressService.HasUserStartedTrainingAsync(id);
-                if (!ViewBag.HasUserStartedTraining)
+                ViewBag.HasUserStartedTraining = await _userTrainingProgressService.CheckTrainingStatusAsync(id, Enums.TrainingProgressStatusValue.STARTED);
+                ViewBag.HasUserEnrolledTraining = await _userTrainingProgressService.CheckTrainingStatusAsync(id, Enums.TrainingProgressStatusValue.ENROLLED);
+                if (await _userTrainingProgressService.CheckTrainingStatusAsync(id, Enums.TrainingProgressStatusValue.ENROLLED))
+                {
+                    ViewBag.HasCompletedTraining = await _userTrainingProgressService.CheckTrainingCompletionAsync(id);
+                    if(ViewBag.HasCompletedTraining)
+                    {
+                        await _userTrainingProgressService.MarkTrainingAsCompleteAsync(id);
+                    }
+                }
+                if (!ViewBag.HasUserStartedTraining && !ViewBag.HasUserEnrolledTraining)
                 {
                     await _userTrainingProgressService.RecordTrainingProgressAsync(id, Enums.TrainingProgressStatusValue.VIEWED);
                 }
@@ -116,7 +125,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading training details.");
-                TempData["ToastError"] = "An unexpected error occurred while loading the training details.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -132,20 +141,38 @@ namespace Lurnyx.WebApp.Controllers.Users
         {
             try
             {
-                if (!await _userTrainingProgressService.HasUserStartedTrainingAsync(id))
+                if (!await _userTrainingProgressService.CheckTrainingStatusAsync(id, Enums.TrainingProgressStatusValue.STARTED))
                 {
                     await _userTrainingProgressService.RecordTrainingProgressAsync(id, Enums.TrainingProgressStatusValue.STARTED);
-                    await _userTopicProgressService.ViewTopicsAsync(id);
                 }
                 return RedirectToAction("Training", new { id });
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error starting training with ID {TrainingId}", id);
-                TempData["ToastError"] = "Error starting a training.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Training", new { id });
             }
         }
+
+        public async Task<IActionResult> EnrollTraining(int id)
+        {
+            try
+            {
+                if (!await _userTrainingProgressService.CheckTrainingStatusAsync(id, Enums.TrainingProgressStatusValue.ENROLLED))
+                {
+                    await _userTrainingProgressService.RecordTrainingProgressAsync(id, Enums.TrainingProgressStatusValue.ENROLLED);
+                }
+                return RedirectToAction("Training", new { id });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error starting training with ID {TrainingId}", id);
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
+                return RedirectToAction("Training", new { id });
+            }
+        }
+
 
         /// <summary>
         /// GET /User/Trainings/TrainingMaterials/{id}
@@ -160,21 +187,14 @@ namespace Lurnyx.WebApp.Controllers.Users
 
             try
             {
-                if (!await _userTrainingProgressService.HasUserStartedTrainingAsync(trainingId))
-                {
-                    await _userTrainingProgressService.RecordTrainingProgressAsync(trainingId, Enums.TrainingProgressStatusValue.STARTED);
-                }
-                if (!await _userTopicProgressService.HasUserStartedTopicAsync(id))
-                {
-                    await _userTopicProgressService.RecordTopicProgressAsync(id, Enums.TopicProgressStatusValue.STARTED);
-                }
+                await _userTopicProgressService.RecordTopicProgressAsync(id, Enums.TopicProgressStatusValue.VIEWED);
                 var topic = await _topicService.GetTopicByIdAsync(id);
                 return View(topic);
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading training materials.");
-                TempData["ToastError"] = "An unexpected error occurred while loading the training materials.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }

@@ -72,20 +72,20 @@
                             </div>
                         </div>
 
-                        <!-- Assuming the training is ongoing -->
+                        <!-- Training Badge -->
                         <div class="flex items-center gap-2 mb-4">
-                            <span class="bg-[#caffda] text-[#4db16f] dark:text-[#00551c] px-3 py-1 rounded-full text-s mfont-medium">@(@Model.UserTrainingProgress != null ? @Model.UserTrainingProgress.Status : "Not yet started")</span>
+                            <span class="bg-[#caffda] text-[#4db16f] dark:text-[#00551c] px-3 py-1 rounded-full text-s mfont-medium">@((ViewBag.HasCompletedTraining != null && ViewBag.HasCompletedTraining  == true) ? "COMPLETED" : (@Model.UserTrainingProgress != null ? @Model.UserTrainingProgress.Status : "VIEWED"))</span>
                         </div>
                         <!-- Action buttons -->
                         <div class="flex flex-col items-start gap-4">
                             <div class="flex flex-col sm:flex-row gap-4 w-full">
-                                 <a id="trainings" href="@(Url.Action("StartTraining", "Trainings", new {id = @Model.Id}))#topics"
+                                 <a id="trainings" href="@(Url.Action("EnrollTraining", "Trainings", new {id = @Model.Id}))#topics"
                                     class="flex-1 bg-[#1F7A8C] dark:bg-[#022B3A] text-white dark:text-[#BFDBF7] px-6 py-3 rounded-lg font-semibold flex items-center justify-center cursor-pointer hover:bg-[#2FA3BA] dark:hover:bg-[#1C4858]">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
-                                        @(@ViewBag.HasUserStartedTraining ? "Continue Training" : "Begin Training")
+                                    @(@ViewBag.HasUserStartedTraining || ViewBag.HasUserEnrolledTraining ? "Continue Training" : "Enroll Training")
                                 </a>
                                 <button id="rateTrainingButton"
                                         class="flex-1 border-2 border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] hover:bg-blue-50 dark:hover:bg-[#14b8a6]/10 px-6 py-3 rounded-lg font-semibold flex items-center justify-center transition-colors">
@@ -171,39 +171,36 @@
                 else
                 {
                     <div class="grid gap-4">
-                    @foreach (var topic in Model.Topics)
-                    {
-                            <a href="@Url.Action("TrainingMaterials", "Trainings", new { id = @topic.Id, trainingId = @Model.Id })" id="topic-@topic.Id"
-                                class="group block bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 transition-all hover:border-primary-500 dark:hover:border-primary-400 hover:shadow-md hover:opacity-100 opacity-90 cursor-pointer active:scale-[0.98]">
+                        @foreach (var topic in Model.Topics)
+                        {
+                            var isDisabled = Model.UserTrainingProgress == null || Model.UserTrainingProgress.Status.ToString() == "VIEWED";
+
+                            <a href="@(isDisabled ? "#" : Url.Action("TrainingMaterials", "Trainings", new { id = @topic.Id, trainingId = @Model.Id }))"
+                               id="topic-@topic.Id"
+                               class="group block bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 transition-all hover:border-primary-500 dark:hover:border-primary-400 hover:shadow-md hover:opacity-100 opacity-90 cursor-pointer active:scale-[0.98] @(isDisabled ? "pointer-events-none opacity-70" : "")"
+                               @(isDisabled ? "aria-disabled=true tabindex=-1" : "")>
                                 <div class="flex justify-between items-start gap-4">
                                     <div class="flex-1 min-w-0">
-                                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white truncate">@topic.Title
-                                        </h3>
+                                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white truncate">@topic.Title</h3>
                                         <p class="text-gray-600 dark:text-gray-300 mt-2 line-clamp-2">@topic.Description</p>
                                     </div>
                                     <div class="flex items-center gap-3 shrink-0">
-                                        <span
-                                            class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700/60 px-2.5 py-1 rounded-full">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
-                                                viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        <span class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700/60 px-2.5 py-1 rounded-full">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                             </svg>
                                             @formattedDuration(topic.DurationInMinutes)
                                         </span>
-                                        <span
-                                            class="text-gray-300 dark:text-gray-600 group-hover:text-primary-500 dark:group-hover:text-primary-400 transition-colors">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                                viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M9 5l7 7-7 7" />
+                                        <span class="text-gray-300 dark:text-gray-600 group-hover:text-primary-500 dark:group-hover:text-primary-400 transition-colors">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                                             </svg>
                                         </span>
                                     </div>
                                 </div>
                             </a>
-                    }
-                </div>
+                        }
+                    </div>
                 }
             </div>
         </div>

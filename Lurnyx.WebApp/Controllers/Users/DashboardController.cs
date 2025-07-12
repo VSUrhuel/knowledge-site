@@ -44,7 +44,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error fetching dashboard data for current user.");
-                TempData["ToastError"] = "Could not load your dashboard. Please try again later.";
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
 
                 var emptyModel = new DashboardDto
                 {
