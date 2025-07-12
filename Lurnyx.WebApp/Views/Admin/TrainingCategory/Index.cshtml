@@ -67,43 +67,51 @@
     </div>
 </div>
 
-<div class="container px-4 pt-2 py-4">
+<div class="container px-4 pt-2 py-4 mx-auto">
     <!-- Page Heading -->
-    <div class="flex justify-between items-center mb-1">
+    <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold text-gray-800">Manage Training Categories</h1>
         <a asp-action="Create" asp-controller="TrainingCategory" class="group flex items-center bg-[#1F7A8C] text-white px-5 py-2.5 rounded-lg shadow-md hover:bg-[#195b69] transition-all duration-300 hover:shadow-lg font-bold">
             <i class="fas fa-plus mr-2"></i>
             Add Training Category
         </a>
     </div>
-</div>
-<form asp-action="Index" asp-controller="TrainingCategory" method="get"
-    class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm mb-6">
+
+<!-- Updated Search Form -->
+<form asp-action="Index" asp-controller="TrainingCategory" method="get" id="searchForm"
+      class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm mb-6">
     <div class="flex flex-col md:flex-row gap-4 items-end">
-        <!-- Search Input -->
+        <!-- Search Input with Clear Button -->
         <div class="relative flex-grow w-full md:w-auto">
             <div class="relative">
                 <input type="text" id="searchQuery" name="searchQuery" placeholder="Search by training category title..."
-                       class="h-11 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full shadow-sm bg-white text-gray-700 transition-all duration-200"
-                    value="@ViewData["CurrentFilter"]">
-                <div class="absolute right-3 top-3">
+                       class="h-11 px-4 pr-8 rounded-lg border border-gray-300 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full shadow-sm bg-white text-gray-700 transition-all duration-200 peer"
+                       value="@ViewData["CurrentFilter"]">
+                <!-- Search Icon (hidden when input has value) -->
+                <div class="absolute right-3 top-3 peer-[&:not(:placeholder-shown)]:hidden">
                     <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                 </div>
+                <!-- Clear Button (only visible when there's text) -->
+                <button type="button" onclick="clearSearchBar()"
+                        class="absolute right-3 top-3 text-gray-400 hover:text-gray-600 hidden peer-[&:not(:placeholder-shown)]:block">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
             </div>
         </div>
-
 
         <!-- Action Buttons -->
         <div class="flex gap-3 w-full md:w-auto">
             <button type="submit"
-                class="group flex items-center bg-[#1F7A8C] text-white px-5 py-2.5 rounded-lg shadow-md hover:bg-[#195b69] transition-all duration-300 hover:shadow-lg font-medium h-11">
+                    class="group flex items-center bg-[#1F7A8C] text-white px-5 py-2.5 rounded-lg shadow-md hover:bg-[#195b69] transition-all duration-300 hover:shadow-lg font-medium h-11">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor">
+                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
                 Search
             </button>
@@ -160,6 +168,7 @@
     </div>
     <partial name="_Pagination" model="Model" />
 </div>
+</div>
 
 @section Scripts {
     <partial name="_ToastError" />
@@ -201,5 +210,14 @@
             document.getElementById('popupModal').classList.add('hidden');
             document.getElementById('modalBackdrop').classList.add('hidden');
         }
+
+
+        function clearSearchBar() {
+
+            document.getElementById('searchQuery').value = '';
+
+            document.getElementById('searchQuery').focus();
+        }
+
     </script>
 }
