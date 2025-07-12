@@ -25,12 +25,21 @@ namespace Lurnyx.Services.Interfaces.Users
         /// </summary>
         Task<List<UserTrainingProgress>> GetAllTrainingProgressAsync(int userId);
 
+
         /// <summary>
-        /// Checks if the current user has started a specific training.
+        /// Checks if the current user matches the training status value.
         /// </summary>
-        /// <param name="trainingId">The ID of the training to check.</param>
-        /// <returns>True if the user has started the training, otherwise false.</returns>
-        Task<bool> HasUserStartedTrainingAsync(int trainingId);
+        /// <param name="trainingId"></param>
+        /// <param name="statusValue"></param>
+        /// <returns></returns>
+        Task<bool> CheckTrainingStatusAsync(int trainingId, TrainingProgressStatusValue statusValue);
+
+        /// <summary>
+        /// CHecks if the current user has completed a specific training.
+        /// </summary>
+        /// <param name="trainingId"></param>
+        /// <returns></returns>
+        Task<bool> CheckTrainingCompletionAsync(int trainingId);
 
     }
 }

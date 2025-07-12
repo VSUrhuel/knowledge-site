@@ -149,7 +149,7 @@ namespace Lurnyx.WebApp.Controllers
         /// Signs out the currently authenticated user and redirects them to the login page.
         /// </summary>
         /// <returns>A redirection to the login view.</returns>
-        [HttpGet]
+        [HttpPost]
         public async Task<IActionResult> SignOutUser()
         {
             await this._signInManager.SignOutAsync();

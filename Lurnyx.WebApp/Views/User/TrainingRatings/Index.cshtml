@@ -169,7 +169,7 @@
                                 <img src="~/img/edit-button.svg" alt="Edit Icon" class="mr-2 h-4 w-4" />
                                 Edit Rating
                             </a>
-                            <a asp-action="Training" asp-controller="Trainings" asp-route-id="@rating.TrainingId"
+                            <a href="@Url.Action("Training", "Trainings", new { id = rating.TrainingId })"
                                class="border-2 border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] hover:bg-blue-50 dark:hover:bg-[#14b8a6]/10 px-4 py-2 rounded-lg flex items-center text-base cursor-pointer transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
                                      stroke="currentColor">

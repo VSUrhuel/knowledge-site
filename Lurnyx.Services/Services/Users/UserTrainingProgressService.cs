@@ -20,19 +20,23 @@ namespace Lurnyx.Services.Services.Users
         private readonly int _currentUserId;
         private readonly IUserTrainingProgressRepository _userTrainingProgressRepo;
         private readonly ITrainingRepository _trainingRepo;
+        private readonly IUserTopicProgressRepository _userTopicProgressRepository;
 
         public UserTrainingProgressService(
             IMapper mapper,
             IUnitOfWork unitOfWork,
             IHttpContextAccessor httpContextAccessor,
             IUserTrainingProgressRepository userTrainingProgressRepo,
-            ITrainingRepository trainingRepo)
+            ITrainingRepository trainingRepo,
+            IUserTopicProgressRepository userTopicProgressRepository
+            )
         {
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
             _userTrainingProgressRepo = userTrainingProgressRepo;
             _trainingRepo = trainingRepo;
             _unitOfWork = unitOfWork;
+            _userTopicProgressRepository = userTopicProgressRepository;
             _currentUserId = GetCurrentUserId();
         }
 
@@ -55,7 +59,7 @@ namespace Lurnyx.Services.Services.Users
                 throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
             }
         }
-        
+
         #endregion
 
 
@@ -100,29 +104,58 @@ namespace Lurnyx.Services.Services.Users
 
             await _unitOfWork.SaveChangesAsync();
         }
-        
-        public async Task<bool> HasUserStartedTrainingAsync(int trainingId)
+
+        public async Task<bool> CheckTrainingStatusAsync(int trainingId, TrainingProgressStatusValue statusValue)
         {
             EnsureUserIsAuthenticated(_currentUserId);
             var progress = await _userTrainingProgressRepo.GetTrainingProgressAsync(_currentUserId, trainingId);
-            return progress != null && progress.Status != TrainingProgressStatusValue.VIEWED;
+            return progress != null && progress.Status == statusValue;
         }
 
-        
+
         public async Task<UserTrainingProgress> GetTrainingProgressAsync(int userId, int trainingId)
         {
             EnsureUserIsAuthenticated(userId);
             var progress = await _userTrainingProgressRepo.GetTrainingProgressAsync(userId, trainingId);
-            
+
             return progress;
         }
 
-        
+
         public async Task<List<UserTrainingProgress>> GetAllTrainingProgressAsync(int userId)
         {
             EnsureUserIsAuthenticated(userId);
             var progressList = await _userTrainingProgressRepo.GetAllTrainingProgressAsync(userId);
             return progressList;
+        }
+
+        public async Task<bool> CheckTrainingCompletionAsync(int trainingId)
+        {
+            EnsureUserIsAuthenticated(_currentUserId);
+            var progress = await _userTrainingProgressRepo.GetTrainingProgressAsync(_currentUserId, trainingId);
+            if (progress == null)
+            {
+                return false;
+            }
+            var training = await _trainingRepo.GetByIdWithDetailsAsync(trainingId);
+            var topics = training.Topics;
+            if (topics == null || !topics.Any())
+            {
+                progress.Status = TrainingProgressStatusValue.COMPLETED;
+            }
+            else
+            {
+                foreach (var topic in topics)
+                {
+                    var topicProgress = await _userTopicProgressRepository.GetTopicProgressAsync(_currentUserId, topic.Id);
+                    if (topicProgress == null || topicProgress.Status != TopicProgressStatusValue.COMPLETED) 
+                    {
+                        return false;
+                    }
+                }
+            }
+            progress.Status = TrainingProgressStatusValue.COMPLETED;
+            return true;
         }
     }
 }
