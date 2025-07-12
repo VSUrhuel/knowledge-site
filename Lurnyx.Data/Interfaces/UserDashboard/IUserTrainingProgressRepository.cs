@@ -46,5 +46,12 @@ namespace Lurnyx.Data.Interfaces.Users
         /// Gets a list of all dates a user had training activity.
         /// </summary>
         Task<List<DateTime>> GetTrainingActivityDatesAsync(int userId);
+
+        /// <summary>
+        /// Increments the view count for a specific training progress record.
+        /// </summary>
+        /// <param name="userId">The ID of the user.</param>
+        /// <param name="trainingId">The ID of the training.</param>
+        Task IncrementViewCountAsync(int userId, int trainingId);
     }
 }

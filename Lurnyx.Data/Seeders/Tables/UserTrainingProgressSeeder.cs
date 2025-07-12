@@ -8,7 +8,7 @@ namespace Lurnyx.Data
         public static List<UserTrainingProgress> Seed()
         {
             var now = DateTime.Parse("2025-07-10T12:55:00Z").ToUniversalTime();
-            var userId = 3;
+            var userId = 3; // Corresponds to user@lurnyx.com
 
             var progressList = new List<UserTrainingProgress>
             {
@@ -21,7 +21,7 @@ namespace Lurnyx.Data
                     CompletedAt = now.AddDays(-18),
                     LastAccessedAt = now.AddDays(-18),
                     TrainingId = 1,
-                    ViewCount = 1247,
+                    ViewCount = 10,
                     CreatedBy = userId,
                     UpdatedBy = userId,
                     CreatedAt = now.AddDays(-20),
@@ -58,7 +58,6 @@ namespace Lurnyx.Data
                     UpdatedAt = now.AddDays(-7)
                 },
                 // Additional completed trainings to achieve ~87% completion rate (7/8)
-                // These also contribute to the study streak
                 new UserTrainingProgress { Id = 4, Status = TrainingProgressStatusValue.COMPLETED, StartedAt = now.AddDays(-2), CompletedAt = now.AddDays(-1), LastAccessedAt = now.AddDays(-1), TrainingId = 6, ViewCount = 1, CreatedBy = userId, UpdatedBy = userId, CreatedAt = now.AddDays(-2), UpdatedAt = now.AddDays(-1) },
                 new UserTrainingProgress { Id = 5, Status = TrainingProgressStatusValue.COMPLETED, StartedAt = now.AddDays(-3), CompletedAt = now.AddDays(-2), LastAccessedAt = now.AddDays(-2), TrainingId = 7, ViewCount = 1, CreatedBy = userId, UpdatedBy = userId, CreatedAt = now.AddDays(-3), UpdatedAt = now.AddDays(-2) },
                 new UserTrainingProgress { Id = 6, Status = TrainingProgressStatusValue.COMPLETED, StartedAt = now.AddDays(-5), CompletedAt = now.AddDays(-4), LastAccessedAt = now.AddDays(-4), TrainingId = 8, ViewCount = 1, CreatedBy = userId, UpdatedBy = userId, CreatedAt = now.AddDays(-5), UpdatedAt = now.AddDays(-4) },

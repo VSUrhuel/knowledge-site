@@ -25,7 +25,7 @@
 
     <!-- Stats Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <!-- Total Trainings Downloaded -->
+        <!-- Total Materials Viewed or Downloaded -->
         <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm">
             <div class="flex justify-between items-center mb-3">
                 <div class="bg-[#bfdbf7] dark:bg-[#022B3A] rounded-lg w-11 h-14 flex items-center justify-center">
@@ -35,7 +35,7 @@
                 <span class="text-base text-[#6b7280] dark:text-blue-200">@Model.Stats.TotalTrainingsDownloadedChange</span>
             </div>
             <h3 class="text-2xl font-normal text-[#022b3a] dark:text-white mb-1">@Model.Stats.TotalTrainingsDownloaded</h3>
-            <p class="text-base text-[#4b5563] dark:text-blue-200">Total Trainings Downloaded</p>
+            <p class="text-base text-[#4b5563] dark:text-blue-200">Total Materials Viewed or Downloaded</p>
         </div>
 
         <!-- Trainings Rated -->
@@ -48,7 +48,7 @@
                 <span class="text-base text-[#6b7280] dark:text-blue-200">@Model.Stats.TrainingsRatedChange</span>
             </div>
             <h3 class="text-2xl font-normal text-[#022b3a] dark:text-white mb-1">@Model.Stats.TrainingsRated</h3>
-            <p class="text-base text-[#4b5563] dark:text-blue-200">Trainings Rated</p>
+            <p class="text-base text-[#4b5563] dark:text-blue-200">Total Trainings Rated</p>
         </div>
 
         <!-- Most Viewed Training -->
@@ -61,11 +61,11 @@
                 <span class="text-base text-[#6b7280] dark:text-blue-200">@Model.Stats.MostViewedTrainingViews</span>
             </div>
             <h3 class="text-lg font-normal text-[#022b3a] dark:text-white mb-1">@Model.Stats.MostViewedTraining</h3>
-            <p class="text-base text-[#4b5563] dark:text-blue-200">Most Viewed Training</p>
+            <p class="text-base text-[#4b5563] dark:text-blue-200">Most Viewed Training by You</p>
         </div>
     </div>
 
-    <!-- Recent Activity and Learning Progress -->
+    <!-- Recent Activity and Training Progress -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         <!-- Recent Activity -->
         <div class="bg-white dark:bg-gray-800/30 rounded-lg border border-[#f3f4f6] dark:border-white/20 p-6 shadow-sm backdrop-blur-sm">
@@ -81,7 +81,7 @@
                                 <img src="~/img/dashboard_img/@activity.Icon" alt="@activity.Action" class="w-4 h-5" />
                             </div>
                             <div>
-                                <p class="text-lg font-medium text-[#022b3a] dark:text-white">@activity.Action @activity.Training</p>
+                                <p class="text-lg font-medium text-[#022b3a] dark:text-white">[Accessed] @activity.Training | @activity.Action</p>
                                 <p class="text-base text-[#6b7280] dark:text-blue-200">@activity.TimeAgo</p>
                             </div>
                         </div>
@@ -252,6 +252,9 @@
     </div>
 </div>
 
+@section Scripts {
+<partial name="_ToastError" />
+
 <script>
     document.querySelectorAll('.read-more-btn').forEach(button => {
         button.addEventListener('click', (e) => {
@@ -261,7 +264,4 @@
         });
     });
 </script>
-
-@section Scripts {
-    <partial name="_ToastError" />
 }

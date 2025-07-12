@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using Lurnyx.Data.Interfaces;
+﻿using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Interfaces.Users;
 using Lurnyx.Data.Models;
@@ -10,9 +9,8 @@ using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.Services.Services.Users
 {
-    public  class UserTopicProgressService : IUserTopicProgressService
+    public class UserTopicProgressService : IUserTopicProgressService
     {
-        private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IUnitOfWork _unitOfWork;
         private readonly int _currentUserId;
@@ -21,14 +19,12 @@ namespace Lurnyx.Services.Services.Users
         private readonly ITrainingRepository _trainingRepository;
 
         public UserTopicProgressService(
-            IMapper mapper,
             IUnitOfWork unitOfWork,
             IHttpContextAccessor httpContextAccessor,
             IUserTopicProgressRepository userTopicProgressRepository,
             ITrainingRepository trainingRepository,
             ITopicRepository topicRepository)
         {
-            _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
             _userTopicProgressRepository = userTopicProgressRepository;
             _topicRepository = topicRepository;
@@ -56,13 +52,14 @@ namespace Lurnyx.Services.Services.Users
                 throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
             }
         }
-        
+
         #endregion
 
+        #region Create / Update
+        
         public async Task RecordTopicProgressAsync(int topicId, TopicProgressStatusValue statusValue)
         {
             EnsureUserIsAuthenticated(_currentUserId);
-            var topic = await _topicRepository.GetByIdAsync(topicId);
             var topicProgress = await _userTopicProgressRepository.GetTopicProgressAsync(_currentUserId, topicId);
             if (topicProgress != null)
             {
@@ -94,6 +91,10 @@ namespace Lurnyx.Services.Services.Users
             await _unitOfWork.SaveChangesAsync();
         }
 
+        #endregion
+
+        #region Read
+        
         public async Task<bool> HasUserStartedTopicAsync(int topicId)
         {
             EnsureUserIsAuthenticated(_currentUserId);
@@ -130,5 +131,7 @@ namespace Lurnyx.Services.Services.Users
 
             return progress;
         }
+
+        #endregion
     }
 }

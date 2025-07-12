@@ -1,4 +1,3 @@
-using AutoMapper;
 using Lurnyx.Data.Interfaces.Users;
 using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Services.Interfaces.Users;
@@ -14,16 +13,14 @@ namespace Lurnyx.Services.Services.Users
     /// </summary>
     public class UserTrainingProgressService : IUserTrainingProgressService
     {
-        private readonly IMapper _mapper;
-        private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IUnitOfWork _unitOfWork;
-        private readonly int _currentUserId;
-        private readonly IUserTrainingProgressRepository _userTrainingProgressRepo;
+        private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly ITrainingRepository _trainingRepo;
+        private readonly IUserTrainingProgressRepository _userTrainingProgressRepo;
         private readonly IUserTopicProgressRepository _userTopicProgressRepository;
+        private readonly int _currentUserId;
 
         public UserTrainingProgressService(
-            IMapper mapper,
             IUnitOfWork unitOfWork,
             IHttpContextAccessor httpContextAccessor,
             IUserTrainingProgressRepository userTrainingProgressRepo,
@@ -31,7 +28,6 @@ namespace Lurnyx.Services.Services.Users
             IUserTopicProgressRepository userTopicProgressRepository
             )
         {
-            _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
             _userTrainingProgressRepo = userTrainingProgressRepo;
             _trainingRepo = trainingRepo;
@@ -40,7 +36,7 @@ namespace Lurnyx.Services.Services.Users
             _currentUserId = GetCurrentUserId();
         }
 
-        #region Generic Helpers
+        #region Helpers
 
         private int GetCurrentUserId()
         {
@@ -62,72 +58,72 @@ namespace Lurnyx.Services.Services.Users
 
         #endregion
 
-
-        public async Task RecordTrainingProgressAsync(int trainingId, TrainingProgressStatusValue statusValue)
+        #region Create / Update
+        
+        public async Task IncrementViewCountAsync(int trainingId)
         {
             EnsureUserIsAuthenticated(_currentUserId);
-            var training = await _trainingRepo.GetByIdAsync(trainingId);
+            await _trainingRepo.IncrementViewCountAsync(trainingId, _currentUserId);
 
-            var trainingProgress = await GetAllTrainingProgressAsync(_currentUserId);
+            var progress = await _userTrainingProgressRepo.GetTrainingProgressAsync(_currentUserId, trainingId);
 
-            if (trainingProgress.Any(p => p.TrainingId == trainingId))
+            if (progress != null)
             {
-                var existingProgress = await _userTrainingProgressRepo.GetTrainingProgressAsync(_currentUserId, trainingId);
-                existingProgress.Status = statusValue;
-                existingProgress.LastAccessedAt = DateTime.UtcNow;
-                existingProgress.ViewCount++;
-                if (statusValue == TrainingProgressStatusValue.COMPLETED)
-                {
-                    existingProgress.CompletedAt = DateTime.UtcNow;
-                }
-                else if (statusValue == TrainingProgressStatusValue.STARTED)
-                {
-                    existingProgress.StartedAt = DateTime.UtcNow;
-                }
-                _userTrainingProgressRepo.Update(existingProgress, _currentUserId);
+                await _userTrainingProgressRepo.IncrementViewCountAsync(_currentUserId, trainingId);
             }
             else
             {
-                var progress = new UserTrainingProgress
+                var newProgress = new UserTrainingProgress
                 {
                     TrainingId = trainingId,
                     Status = TrainingProgressStatusValue.VIEWED,
                     ViewCount = 1,
-                    LastAccessedAt = DateTime.UtcNow,
-                    CreatedBy = _currentUserId,
-                    UpdatedBy = _currentUserId,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
+                    LastAccessedAt = DateTime.UtcNow
                 };
-                await _userTrainingProgressRepo.AddAsync(progress, _currentUserId);
+                await _userTrainingProgressRepo.AddAsync(newProgress, _currentUserId);
             }
 
             await _unitOfWork.SaveChangesAsync();
         }
 
-        public async Task<bool> CheckTrainingStatusAsync(int trainingId, TrainingProgressStatusValue statusValue)
+
+        public async Task RecordTrainingProgressAsync(int trainingId, TrainingProgressStatusValue statusValue)
         {
             EnsureUserIsAuthenticated(_currentUserId);
+
             var progress = await _userTrainingProgressRepo.GetTrainingProgressAsync(_currentUserId, trainingId);
-            return progress != null && progress.Status == statusValue;
+
+            if (progress == null)
+            {
+                progress = new UserTrainingProgress
+                {
+                    TrainingId = trainingId,
+                    Status = statusValue,
+                    ViewCount = 0,
+                    LastAccessedAt = DateTime.UtcNow,
+                    StartedAt = (statusValue == TrainingProgressStatusValue.STARTED || statusValue == TrainingProgressStatusValue.ENROLLED) ? DateTime.UtcNow : null,
+                    CompletedAt = (statusValue == TrainingProgressStatusValue.COMPLETED) ? DateTime.UtcNow : null
+                };
+                await _userTrainingProgressRepo.AddAsync(progress, _currentUserId);
+            }
+            else if (progress.Status != statusValue)
+            {
+                progress.Status = statusValue;
+                progress.LastAccessedAt = DateTime.UtcNow;
+                if (statusValue == TrainingProgressStatusValue.COMPLETED)
+                {
+                    progress.CompletedAt = DateTime.UtcNow;
+                }
+                else if ((statusValue == TrainingProgressStatusValue.STARTED || statusValue == TrainingProgressStatusValue.ENROLLED) && progress.StartedAt == null)
+                {
+                    progress.StartedAt = DateTime.UtcNow;
+                }
+                _userTrainingProgressRepo.Update(progress, _currentUserId);
+            }
+
+            await _unitOfWork.SaveChangesAsync();
         }
 
-
-        public async Task<UserTrainingProgress> GetTrainingProgressAsync(int userId, int trainingId)
-        {
-            EnsureUserIsAuthenticated(userId);
-            var progress = await _userTrainingProgressRepo.GetTrainingProgressAsync(userId, trainingId);
-
-            return progress;
-        }
-
-
-        public async Task<List<UserTrainingProgress>> GetAllTrainingProgressAsync(int userId)
-        {
-            EnsureUserIsAuthenticated(userId);
-            var progressList = await _userTrainingProgressRepo.GetAllTrainingProgressAsync(userId);
-            return progressList;
-        }
 
         public async Task MarkTrainingAsCompleteAsync(int trainingId)
         {
@@ -136,43 +132,81 @@ namespace Lurnyx.Services.Services.Users
             var progress = await _userTrainingProgressRepo.GetTrainingProgressAsync(_currentUserId, trainingId);
             if (progress == null)
             {
-                throw new KeyNotFoundException(Lurnyx.Resources.Messages.Errors.TrainingProgressDoesNotExist);
+                throw new KeyNotFoundException(Resources.Messages.Errors.TrainingProgressDoesNotExist);
             }
 
-            progress.Status = TrainingProgressStatusValue.COMPLETED;
-            progress.CompletedAt = DateTime.UtcNow;
-            progress.LastAccessedAt = DateTime.UtcNow;
-            progress.ViewCount++;
-            _userTrainingProgressRepo.Update(progress, _currentUserId);
-            await _unitOfWork.SaveChangesAsync();
+            if (progress.Status != TrainingProgressStatusValue.COMPLETED)
+            {
+                progress.Status = TrainingProgressStatusValue.COMPLETED;
+                progress.CompletedAt = DateTime.UtcNow;
+                progress.LastAccessedAt = DateTime.UtcNow;
+                _userTrainingProgressRepo.Update(progress, _currentUserId);
+                await _unitOfWork.SaveChangesAsync();
+            }
         }
 
+        #endregion
+
+        #region Read
+
+        public async Task<UserTrainingProgress> GetTrainingProgressAsync(int userId, int trainingId)
+        {
+            EnsureUserIsAuthenticated(userId);
+            return await _userTrainingProgressRepo.GetTrainingProgressAsync(userId, trainingId);
+        }
 
         public async Task<bool> CheckTrainingCompletionAsync(int trainingId)
         {
             var progress = await _userTrainingProgressRepo.GetTrainingProgressAsync(_currentUserId, trainingId);
             if (progress == null)
-            {
-                return false; 
-            }
+                return false;
 
             var training = await _trainingRepo.GetByIdWithDetailsAsync(trainingId);
             var topics = training?.Topics;
 
             if (topics == null || !topics.Any())
-            {
                 return true;
-            }
 
             foreach (var topic in topics)
             {
                 var topicProgress = await _userTopicProgressRepository.GetTopicProgressAsync(_currentUserId, topic.Id);
                 if (topicProgress == null || topicProgress.Status != TopicProgressStatusValue.COMPLETED)
+                    return false;
+            }
+
+            return true;
+        }
+
+        public async Task<(TrainingProgressStatusValue? Status, bool IsCompleted)> GetUserTrainingStatusInfoAsync(int trainingId)
+        {
+            EnsureUserIsAuthenticated(_currentUserId);
+
+            var progress = await _userTrainingProgressRepo.GetTrainingProgressAsync(_currentUserId, trainingId);
+
+            if (progress == null)
+            {
+                return (null, false);
+            }
+
+            bool isCompleted = false;
+
+            if (progress.Status == TrainingProgressStatusValue.COMPLETED)
+            {
+                isCompleted = true;
+            }
+            else if (progress.Status == TrainingProgressStatusValue.ENROLLED)
+            {
+                isCompleted = await CheckTrainingCompletionAsync(trainingId);
+                if (isCompleted)
                 {
-                    return false; 
+                    await MarkTrainingAsCompleteAsync(trainingId);
+                    progress.Status = TrainingProgressStatusValue.COMPLETED;
                 }
             }
-            return true; 
+
+            return (progress.Status, isCompleted);
         }
+
+        #endregion
     }
 }

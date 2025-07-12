@@ -5,6 +5,7 @@ using Lurnyx.Data.Models;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Resources.Helpers;
 using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.Interfaces.Users;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
@@ -17,32 +18,32 @@ namespace Lurnyx.Services.Services
     public class TopicService : ITopicService
     {
         #region Fields and Constructor
-        private readonly ITopicRepository _topicRepository;
-        private readonly ITrainingRepository _trainingRepository;
-        private readonly IResourceMaterialRepository _resourceMaterialRepository;
         private readonly IMapper _mapper;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly ITopicRepository _topicRepository;
+        private readonly ITrainingRepository _trainingRepository;
         private readonly IFileStorageService _fileStorageService; 
         private readonly IResourceMaterialService _resourceMaterialService;
+        private readonly IUserResourceDownloadService _userResourceDownloadService;
         private readonly int _currentUserId;
 
         public TopicService(
-            ITopicRepository topicRepository,
-            ITrainingRepository trainingRepository,
-            IResourceMaterialRepository resourceMaterialRepository,
             IMapper mapper,
             IUnitOfWork unitOfWork,
             IHttpContextAccessor httpContextAccessor,
+            ITopicRepository topicRepository,
+            ITrainingRepository trainingRepository,
             IFileStorageService fileStorageService,
-            IResourceMaterialService resourceMaterialService) 
+            IResourceMaterialService resourceMaterialService,
+            IUserResourceDownloadService userResourceDownloadService) 
         {
-            _topicRepository = topicRepository ?? throw new ArgumentNullException(nameof(topicRepository));
-            _trainingRepository = trainingRepository ?? throw new ArgumentNullException(nameof(trainingRepository));
-            _resourceMaterialRepository = resourceMaterialRepository ?? throw new ArgumentNullException(nameof(resourceMaterialRepository));
             _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
             _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
+            _topicRepository = topicRepository ?? throw new ArgumentNullException(nameof(topicRepository));
+            _trainingRepository = trainingRepository ?? throw new ArgumentNullException(nameof(trainingRepository));
             _fileStorageService = fileStorageService; 
             _resourceMaterialService = resourceMaterialService;
+            _userResourceDownloadService = userResourceDownloadService;
             _currentUserId = GetCurrentUserId(httpContextAccessor);
         }
         #endregion
@@ -134,6 +135,14 @@ namespace Lurnyx.Services.Services
             var topic = await _topicRepository.GetByIdWithDetailsAsync(id);
             var vm = _mapper.Map<TopicDto>(topic);
 
+            if (vm.ResourceMaterials != null && vm.ResourceMaterials.Any())
+            {
+                foreach (var resource in vm.ResourceMaterials)
+                {
+                    resource.IsDownloaded = await _userResourceDownloadService.IsDownloaded(resource.Id);
+                }
+            }
+
             var trainings = await _trainingRepository.GetAllAsync();
             vm.TrainingList = _mapper.Map<List<TrainingDto>>(trainings);
             
@@ -186,6 +195,10 @@ namespace Lurnyx.Services.Services
             {
                 var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TopicCoverImages.GetDescription());
                 topic.CoverImageUrl = imageUrl;
+            }
+            else if (string.IsNullOrEmpty(model.CoverImageUrl) && !string.IsNullOrEmpty(oldImageUrl))
+            {
+                topic.CoverImageUrl = null;
             }
 
             _mapper.Map(model, topic);

@@ -6,6 +6,7 @@ using Lurnyx.WebApp.Models;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.WebApp.Controllers.Users
 {
@@ -13,35 +14,37 @@ namespace Lurnyx.WebApp.Controllers.Users
     [Route("User/[controller]/[action]")]
     public class TrainingsController : ControllerBase<TrainingsController>
     {
-        private readonly ITrainingService _trainingService;
         private readonly IUserService _userService;
-        private readonly ITopicService _topicService;
         private readonly ITrainingCategoryService _trainingCategoryService;
-        private readonly IUserTopicProgressService _userTopicProgressService;
+        private readonly ITrainingService _trainingService;
+        private readonly ITopicService _topicService;
         private readonly IUserTrainingProgressService _userTrainingProgressService;
-
+        private readonly IUserTopicProgressService _userTopicProgressService;
+        private readonly IUserResourceDownloadService _userResourceDownloadService;
 
         public TrainingsController(
-                            IHttpContextAccessor httpContextAccessor,
-                            ILoggerFactory loggerFactory,
                             IConfiguration configuration,
-                            ITrainingService trainingService,
+                            ILoggerFactory loggerFactory,
+                            IHttpContextAccessor httpContextAccessor,
                             IUserService userService,
-                            ITopicService topicService,
                             ITrainingCategoryService trainingCategoryService,
+                            ITrainingService trainingService,
+                            ITopicService topicService,
                             IUserTopicProgressService userTopicProgressService,
                             IUserTrainingProgressService userTrainingProgressService,
+                            IUserResourceDownloadService userResourceDownloadService,
                             IMapper mapper = null)
             : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
-            _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
             _userService = userService ?? throw new ArgumentNullException(nameof(userService));
-            _topicService = topicService ?? throw new ArgumentNullException(nameof(topicService));
             _trainingCategoryService = trainingCategoryService ?? throw new ArgumentNullException(nameof(trainingCategoryService));
+            _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
+            _topicService = topicService ?? throw new ArgumentNullException(nameof(topicService));
             _userTopicProgressService = userTopicProgressService ?? throw new ArgumentNullException(nameof(userTopicProgressService));
             _userTrainingProgressService = userTrainingProgressService ?? throw new ArgumentNullException(nameof(userTrainingProgressService));
+            _userResourceDownloadService = userResourceDownloadService ?? throw new ArgumentNullException(nameof(userResourceDownloadService));
         }
-        
+
         /// <summary>
         /// GET /User/Trainings
         /// Displays a paginated list of trainings, filtered by search query, category, and rating.
@@ -88,7 +91,7 @@ namespace Lurnyx.WebApp.Controllers.Users
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error fetching trainings for Browse action.");
-                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Index", "Dashboard");
             }
         }
@@ -104,100 +107,108 @@ namespace Lurnyx.WebApp.Controllers.Users
         {
             try
             {
+                await _userTrainingProgressService.IncrementViewCountAsync(id);
+
                 var training = await _trainingService.GetTrainingByIdAsync(id);
-                ViewBag.HasUserStartedTraining = await _userTrainingProgressService.CheckTrainingStatusAsync(id, Enums.TrainingProgressStatusValue.STARTED);
-                ViewBag.HasUserEnrolledTraining = await _userTrainingProgressService.CheckTrainingStatusAsync(id, Enums.TrainingProgressStatusValue.ENROLLED);
-                if (await _userTrainingProgressService.CheckTrainingStatusAsync(id, Enums.TrainingProgressStatusValue.ENROLLED))
+                var (userStatus, isCompleted) = await _userTrainingProgressService.GetUserTrainingStatusInfoAsync(id);
+                ViewBag.UserStatus = userStatus;
+                ViewBag.HasUserStartedTraining = userStatus == TrainingProgressStatusValue.STARTED;
+                ViewBag.HasUserEnrolledTraining = userStatus == TrainingProgressStatusValue.ENROLLED;
+                ViewBag.HasCompletedTraining = isCompleted;
+                
+                if (ViewBag.HasUserEnrolledTraining)
                 {
                     ViewBag.HasCompletedTraining = await _userTrainingProgressService.CheckTrainingCompletionAsync(id);
-                    if(ViewBag.HasCompletedTraining)
+                    if (ViewBag.HasCompletedTraining)
                     {
                         await _userTrainingProgressService.MarkTrainingAsCompleteAsync(id);
                     }
                 }
-                if (!ViewBag.HasUserStartedTraining && !ViewBag.HasUserEnrolledTraining)
-                {
-                    await _userTrainingProgressService.RecordTrainingProgressAsync(id, Enums.TrainingProgressStatusValue.VIEWED);
-                }
-                await _trainingService.IncrementViewCountAsync(id);
+
                 return View(training);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error loading training details.");
-                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
+                _logger.LogError(ex, "Error loading training details for ID {TrainingId}", id);
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
 
         /// <summary>
-        /// Initiates the training for a user if it has not been started yet.
+        /// Enrolls a user in a training, if the user has not already enrolled.
         /// </summary>
-        /// <param name="id">The ID of the training to start.</param>
+        /// <param name="id">The ID of the training to enroll in.</param>
         /// <returns>A redirect to the training view after updating progress, or an error message if an exception occurs.</returns>
-        /// <exception cref="Exception">Logs an error and displays a generic error message when an unexpected error occurs.</exception>
         [HttpGet]
-        public async Task<IActionResult> StartTraining(int id)
-        {
-            try
-            {
-                if (!await _userTrainingProgressService.CheckTrainingStatusAsync(id, Enums.TrainingProgressStatusValue.STARTED))
-                {
-                    await _userTrainingProgressService.RecordTrainingProgressAsync(id, Enums.TrainingProgressStatusValue.STARTED);
-                }
-                return RedirectToAction("Training", new { id });
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error starting training with ID {TrainingId}", id);
-                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
-                return RedirectToAction("Training", new { id });
-            }
-        }
-
         public async Task<IActionResult> EnrollTraining(int id)
         {
             try
             {
-                if (!await _userTrainingProgressService.CheckTrainingStatusAsync(id, Enums.TrainingProgressStatusValue.ENROLLED))
+                var (status, _) = await _userTrainingProgressService.GetUserTrainingStatusInfoAsync(id);
+
+                if (status != TrainingProgressStatusValue.ENROLLED && status != TrainingProgressStatusValue.COMPLETED)
                 {
-                    await _userTrainingProgressService.RecordTrainingProgressAsync(id, Enums.TrainingProgressStatusValue.ENROLLED);
+                    await _userTrainingProgressService.RecordTrainingProgressAsync(id, TrainingProgressStatusValue.ENROLLED);
                 }
+
                 return RedirectToAction("Training", new { id });
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error starting training with ID {TrainingId}", id);
-                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
+                _logger.LogError(ex, "Error enrolling in training with ID {TrainingId}", id);
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Training", new { id });
             }
         }
 
-
         /// <summary>
-        /// GET /User/Trainings/TrainingMaterials/{id}
+        /// GET /User/Trainings/{trainingId}/Topic/{id}
         /// </summary>
-        /// <param name="id">The ID of the topic to display the materials for.</param>
-        /// <param name="trainingId">The ID of the training the topic belongs to.</param>
-        /// <returns>The view with the topic materials, or a 404 if the topic does not exist.</returns>
+        /// <param name="id">The ID of the topic to display training materials for.</param>
+        /// <param name="trainingId">The ID of the parent training.</param>
+        /// <returns>The view with the training materials, or a redirect to the training view if an exception occurs.</returns>
         /// <exception cref="Exception">Logs an error and displays a generic error message when an unexpected error occurs.</exception>
         [HttpGet]
-        public async Task<IActionResult> TrainingMaterials(int id, int trainingId)
+        public async Task<IActionResult> TopicMaterials(int id, int trainingId)
         {
-
             try
             {
-                await _userTopicProgressService.RecordTopicProgressAsync(id, Enums.TopicProgressStatusValue.VIEWED);
+                if (!await _userTopicProgressService.HasUserStartedTopicAsync(id))
+                {
+                    await _userTopicProgressService.RecordTopicProgressAsync(id, TopicProgressStatusValue.VIEWED);
+                }
+
                 var topic = await _topicService.GetTopicByIdAsync(id);
                 return View(topic);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error loading training materials.");
-                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
+                _logger.LogError(ex, "Error loading training materials for Topic ID {TopicId}", id);
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                return RedirectToAction("Training", new { id = trainingId });
+            }
+        }
+        
+        [HttpGet]
+        public async Task<IActionResult> DownloadResource(int resourceId, string redirectUrl)
+        {
+            try
+            {
+                await _userResourceDownloadService.RecordDownloadAsync(resourceId);
+                
+                return Redirect(redirectUrl);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error processing resource download for Resource ID {ResourceId}", resourceId);
+                TempData["ToastError"] = "An error occurred while accessing the resource.";
+                if (Request.Headers.ContainsKey("Referer"))
+                {
+                    return Redirect(Request.Headers["Referer"].ToString());
+                }
                 return RedirectToAction(nameof(Index));
             }
         }
-
     }
 }

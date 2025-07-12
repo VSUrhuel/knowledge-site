@@ -38,9 +38,11 @@ namespace Lurnyx.Services.ServiceModels
 
         #region Navigation Properties
         public int TopicId { get; set; }
+        
+        public bool IsDownloaded { get; set; }
 
         #endregion
-        
+
         #region Auditable Fields
         public int CreatedBy { get; set; }
         public DateTime CreatedAt { get; set; }

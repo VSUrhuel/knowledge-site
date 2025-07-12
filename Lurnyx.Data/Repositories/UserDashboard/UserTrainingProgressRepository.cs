@@ -2,6 +2,7 @@ using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Users;
 using Lurnyx.Data.Models;
 using Microsoft.EntityFrameworkCore;
+using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.Data.Repositories.Users
 {
@@ -43,7 +44,7 @@ namespace Lurnyx.Data.Repositories.Users
         {
             return await this.GetDbSet<UserTrainingProgress>()
                              .AsNoTracking()
-                             .Where(p => p.CreatedBy == userId)
+                             .Where(p => p.CreatedBy == userId && p.Status != TrainingProgressStatusValue.VIEWED)
                              .ToListAsync();
         }
 
@@ -63,7 +64,7 @@ namespace Lurnyx.Data.Repositories.Users
                              .AsNoTracking()
                              .Include(p => p.Training)
                              .Where(p => p.CreatedBy == userId)
-                             .OrderByDescending(p => p.LastAccessedAt)
+                             .OrderByDescending(p => p.LastAccessedAt) 
                              .Take(count)
                              .ToListAsync();
         }
@@ -88,6 +89,18 @@ namespace Lurnyx.Data.Repositories.Users
             this.GetDbSet<UserTrainingProgress>().Update(progress);
         }
         
+        public async Task IncrementViewCountAsync(int userId, int trainingId)
+        {
+            var progress = await this.GetDbSet<UserTrainingProgress>()
+                                     .FirstOrDefaultAsync(p => p.CreatedBy == userId && p.TrainingId == trainingId);
+
+            if (progress != null)
+            {
+                progress.ViewCount++;
+                progress.LastAccessedAt = DateTime.UtcNow;
+                Update(progress, userId);
+            }
+        }
         #endregion
     }
 }

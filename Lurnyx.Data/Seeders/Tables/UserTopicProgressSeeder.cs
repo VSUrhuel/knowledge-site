@@ -8,9 +8,8 @@ namespace Lurnyx.Data
         public static List<UserTopicProgress> Seed()
         {
             var now = DateTime.Parse("2025-07-10T12:55:00Z").ToUniversalTime();
-            var userId = 3; 
+            var userId = 3; // Corresponds to user@lurnyx.com
 
-            // These records are primarily to create a 12-day study streak
             var progressList = new List<UserTopicProgress>
             {
                 new UserTopicProgress 

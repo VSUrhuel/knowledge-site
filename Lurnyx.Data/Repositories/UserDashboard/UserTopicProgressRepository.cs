@@ -45,7 +45,7 @@ namespace Lurnyx.Data.Repositories.Users
                              .AsNoTracking()
                              .Include(p => p.Topic)
                              .Where(p => p.CreatedBy == userId)
-                             .OrderByDescending(p => p.LastAccessedAt)
+                             .OrderByDescending(p => p.LastAccessedAt) 
                              .Take(count)
                              .ToListAsync();
         }

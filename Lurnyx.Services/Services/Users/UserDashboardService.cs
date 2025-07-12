@@ -125,6 +125,12 @@ namespace Lurnyx.Services.Services
             };
         }
 
+        /// <summary>
+        /// Retrieves a list of the user's recent activities including training progress, topic progress, and resource downloads.
+        /// Combines these activities into a single list ordered by the most recent timestamp.
+        /// </summary>
+        /// <param name="userId">The user id for whom to retrieve recent activities.</param>
+        /// <returns>A list of recent activities represented by <see cref="RecentActivityDto"/>.</returns>
         private async Task<List<RecentActivityDto>> GetRecentActivitiesAsync(int userId)
         {
             var recentTrainingProgress = await _userTrainingProgressRepo.GetRecentTrainingProgressAsync(userId, 5);
@@ -133,18 +139,29 @@ namespace Lurnyx.Services.Services
             
             var activities = new List<RecentActivityDto>();
             activities.AddRange(recentTrainingProgress.Select(p => new RecentActivityDto { Action = $"{p.Status}", Training = p.Training?.Title ?? "a training", TimeAgo = GetTimeAgo(p.LastAccessedAt), Icon = "play.svg", Timestamp = p.LastAccessedAt }));
-            activities.AddRange(recentTopicProgress.Select(p => new RecentActivityDto { Action = "Viewed", Training = p.Topic?.Title ?? "a topic", TimeAgo = GetTimeAgo(p.LastAccessedAt), Icon = "completecookie.svg", Timestamp = p.LastAccessedAt }));
-            activities.AddRange(recentDownloads.Select(d => new RecentActivityDto { Action = "Downloaded", Training = d.ResourceMaterial?.Name ?? "a resource", TimeAgo = GetTimeAgo(d.LastDownloadedAt), Icon = "downloadwhite.svg", Timestamp = d.LastDownloadedAt }));
+            activities.AddRange(recentTopicProgress.Select(p => new RecentActivityDto { Action = $"{p.Status}", Training = p.Topic?.Title ?? "a topic", TimeAgo = GetTimeAgo(p.LastAccessedAt), Icon = "completecookie.svg", Timestamp = p.LastAccessedAt }));
+            activities.AddRange(recentDownloads.Select(d => new RecentActivityDto { Action = "VIEWED or DOWNLOADED", Training = d.ResourceMaterial?.Name ?? "a resource", TimeAgo = GetTimeAgo(d.LastDownloadedAt), Icon = "downloadwhite.svg", Timestamp = d.LastDownloadedAt }));
 
             return activities.OrderByDescending(a => a.Timestamp).Take(5).ToList();
         }
 
+        /// <summary>
+        /// Retrieves the suggested trainings for the user based on their past engagement. The suggested trainings
+        /// are the ones that the user has not engaged with yet, sorted by their average rating.
+        /// </summary>
+        /// <param name="userId">The user id to retrieve suggested trainings for.</param>
+        /// <returns>A list of suggested trainings.</returns>
         private async Task<List<SuggestedTrainingDto>> GetSuggestedTrainingsAsync(int userId)
         {
             var trainings = await _trainingRepo.GetSuggestedTrainingsForUserAsync(userId, 4);
             return _mapper.Map<List<SuggestedTrainingDto>>(trainings);
         }
 
+        /// <summary>
+        /// Calculates the number of consecutive days the user has been active in doing something on the platform.
+        /// </summary>
+        /// <param name="userId">The user id to calculate the streak for.</param>
+        /// <returns>The number of consecutive days the user has been active.</returns>
         private async Task<int> CalculateStudyStreakAsync(int userId)
         {
             var trainingDates = await _userTrainingProgressRepo.GetTrainingActivityDatesAsync(userId);
@@ -179,9 +196,15 @@ namespace Lurnyx.Services.Services
                     }
                 }
             }
+
             return streak;
         }
 
+        /// <summary>
+        /// Returns a human-readable string representing how much time has passed since the given DateTime.
+        /// </summary>
+        /// <param name="dateTime">The DateTime to calculate the time ago from.</param>
+        /// <returns>A string indicating the time elapsed, such as "Just now", "Xm ago", "Xh ago", or "Xd ago".</returns>
         private string GetTimeAgo(DateTime dateTime)
         {
             var timeSpan = DateTime.UtcNow - dateTime;
