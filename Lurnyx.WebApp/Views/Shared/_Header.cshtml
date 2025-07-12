@@ -2,7 +2,7 @@
 @inject IHttpContextAccessor HttpContextAccessor
 @{
     var profileImageUrl = User.Claims.FirstOrDefault(c => c.Type == "profile_image_url")?.Value;
-    var finalImageUrl = string.IsNullOrEmpty(profileImageUrl) ? Url.Content("~/img/profile-logo.png") : Url.Content(profileImageUrl);
+    var finalImageUrl = string.IsNullOrEmpty(profileImageUrl) ? Url.Content("~/img/avatar.png") : Url.Content(profileImageUrl);
 }
 
 <header class="bg-white dark:bg-[rgba(2,43,58,0.06)] h-[72px] fixed top-0 left-0 right-0 z-50 shadow-md w-full dark:backdrop-blur-[5.7px] dark:bg-opacity-5 transition-all duration-300 border-b border-gray-200 dark:border-gray-700">
@@ -10,30 +10,30 @@
         <div class="flex items-center justify-between h-full relative">
             <!-- Logo - Far Left -->
             <div class="flex-shrink-0">
-                <img src="~/img/HeaderLogoNewLightMode.svg" alt="Lurnyx Logo"
+                <img src="~/img/HeaderLogoNewLightMode1.svg" alt="Lurnyx Logo"
                      class="h-[74px] w-[194px] cursor-pointer object-contain dark:hidden"
-                     onclick="window.location.href = '@Url.Action("Dashboard", "Home")'" />
+                     onclick="window.location.href = '@Url.Action("Index", "Dashboard")'" />
                 <img src="~/img/HeaderLogoDarkMode.svg" alt="Lurnyx Logo"
                      class="h-[74px] w-[194px] cursor-pointer hidden dark:block"
-                     onclick="window.location.href = '@Url.Action("Dashboard", "Home")'" />
+                     onclick="window.location.href = '@Url.Action("Index", "Dashboard")'" />
             </div>
 
             <!-- Navigation - Centered with Theme Toggle -->
             <nav class="absolute left-1/2 transform -translate-x-1/2 flex items-center space-x-10">
-                <a asp-action="Dashboard" asp-controller="Home"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "Dashboard" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                <a asp-action="Index" asp-controller="Dashboard"
+                   class="@(ViewContext.RouteData.Values["Controller"].ToString() == "Dashboard" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     Dashboard
                 </a>
-                <a asp-action="BrowseTrainings" asp-controller="Home"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "BrowseTrainings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
-                    Browse Trainings
+                <a asp-action="Index" asp-controller="Trainings"
+                   class="@(ViewContext.RouteData.Values["Controller"].ToString() == "Trainings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                    Trainings
                 </a>
-                <a asp-action="Ratings" asp-controller="Home"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "Ratings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                <a asp-action="Index" asp-controller="TrainingRatings"
+                   class="@(ViewContext.RouteData.Values["Controller"].ToString() == "TrainingRatings" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     My Ratings
                 </a>
-                <a asp-action="UserProfile" asp-controller="Home"
-                   class="@(ViewContext.RouteData.Values["Action"].ToString() == "UserProfile" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
+                <a asp-action="Index" asp-controller="Profile"
+                   class="@(ViewContext.RouteData.Values["Controller"].ToString() == "Profile" ? "text-teal-500 dark:text-[#bfdbf7] border-b-2 border-teal-500 dark:border-[#bfdbf7]" : "text-gray-800 dark:text-white hover:text-teal-300 dark:hover:text-[#bfdbf7]") font-medium text-base transition-colors duration-200">
                     Profile
                 </a>
 
@@ -55,14 +55,16 @@
                     <div class="hidden absolute right-0 top-12 mt-2 w-48 bg-white dark:bg-[#0F1B2E] rounded-md shadow-lg py-1 z-50"
                          id="dropdownContent">
                         <div class="block px-4 py-2 text-sm text-gray-700 dark:text-[#bfdbf7] hover:bg-gray-100 dark:hover:bg-[#1e293b]">
-                            <a asp-action="SignOutUser" asp-controller="Account" class="flex items-center">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
-                                    </path>
-                                </svg>
-                                Logout
-                            </a>
+                            <form asp-action="SignOutUser" asp-controller="Account" method="post">
+                                <button type="submit" class="flex items-center w-full text-left">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                                        </path>
+                                    </svg>
+                                    Logout
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>

@@ -8,29 +8,22 @@ namespace Lurnyx.Services.Interfaces
     public interface IResourceMaterialService
     {
         /// <summary>
-        /// Adds a new resource material to a topic, including uploading the associated file.
+        /// Adds multiple new resource materials to a topic, including uploading all associated files.
         /// </summary>
-        /// <param name="model">The view model containing the new resource material's data and file.</param>
-        Task AddResourceMaterialAsync(ResourceMaterialViewModel model);
+        /// <param name="models">A list of view models, each containing resource material data and a file.</param>
+        Task AddMultipleResourceMaterialsAsync(List<ResourceMaterialDto> models);
 
         /// <summary>
-        /// Retrieves a single resource material by its ID.
+        /// Adds multiple new resource materials to a topic from a list of URLs.
         /// </summary>
-        /// <param name="id">The ID of the resource material.</param>
-        /// <returns>The resource material view model.</returns>
-        Task<ResourceMaterialViewModel> GetResourceMaterialByIdAsync(int id);
+        /// <param name="topicId">The ID of the parent topic these resources will belong to.</param>
+        /// <param name="resources">A list of input models, each containing a URL and its associated metadata.</param>
+        Task AddMultipleResourceUrlsAsync(int topicId, List<ResourceMaterialDto> resources);
 
         /// <summary>
-        /// Retrieves all resource materials for a specific topic.
+        /// Deletes multiple resource materials, including their associated files from storage.
         /// </summary>
-        /// <param name="topicId">The ID of the parent topic.</param>
-        /// <returns>A list of resource material view models.</returns>
-        Task<List<ResourceMaterialViewModel>> GetResourceMaterialsByTopicIdAsync(int topicId);
-
-        /// <summary>
-        /// Deletes a resource material, including its associated file from storage.
-        /// </summary>
-        /// <param name="id">The ID of the resource material to delete.</param>
-        Task DeleteResourceMaterialAsync(int id);
+        /// <param name="ids">A list of IDs of the resource materials to delete.</param>
+        Task DeleteMultipleResourceMaterialsAsync(List<int> ids);
     }
 }

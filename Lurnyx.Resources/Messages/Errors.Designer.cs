@@ -106,6 +106,15 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Incorrect password or email..
+        /// </summary>
+        public static string InvalidCredentials {
+            get {
+                return ResourceManager.GetString("InvalidCredentials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Invalid file..
         /// </summary>
         public static string InvalidFile {
@@ -138,6 +147,24 @@ namespace Lurnyx.Resources.Messages {
         public static string InvalidMimeType {
             get {
                 return ResourceManager.GetString("InvalidMimeType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A valid token is required to reset your password.
+        /// </summary>
+        public static string MissingToken {
+            get {
+                return ResourceManager.GetString("MissingToken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your current password is incorrect. Please try again..
+        /// </summary>
+        public static string PasswordIncorrect {
+            get {
+                return ResourceManager.GetString("PasswordIncorrect", resourceCulture);
             }
         }
         
@@ -214,6 +241,15 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No training progress found for this user and training..
+        /// </summary>
+        public static string TrainingProgressDoesNotExist {
+            get {
+                return ResourceManager.GetString("TrainingProgressDoesNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to User does not exists!.
         /// </summary>
         public static string UserDoesNotExist {
@@ -223,7 +259,7 @@ namespace Lurnyx.Resources.Messages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to UserId already exists!.
+        ///   Looks up a localized string similar to User with this email already exists!.
         /// </summary>
         public static string UserExists {
             get {

@@ -5,6 +5,7 @@ using Lurnyx.Data.Models;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Resources.Helpers;
 using Lurnyx.Services.Interfaces;
+using Lurnyx.Services.Interfaces.Users;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
@@ -17,34 +18,38 @@ namespace Lurnyx.Services.Services
     public class TopicService : ITopicService
     {
         #region Fields and Constructor
-        private readonly ITopicRepository _topicRepository;
-        private readonly ITrainingRepository _trainingRepository;
-        private readonly IResourceMaterialRepository _resourceMaterialRepository;
         private readonly IMapper _mapper;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly ITopicRepository _topicRepository;
+        private readonly ITrainingRepository _trainingRepository;
         private readonly IFileStorageService _fileStorageService; 
+        private readonly IResourceMaterialService _resourceMaterialService;
+        private readonly IUserResourceDownloadService _userResourceDownloadService;
         private readonly int _currentUserId;
 
         public TopicService(
-            ITopicRepository topicRepository,
-            ITrainingRepository trainingRepository,
-            IResourceMaterialRepository resourceMaterialRepository,
             IMapper mapper,
             IUnitOfWork unitOfWork,
             IHttpContextAccessor httpContextAccessor,
-            IFileStorageService fileStorageService) 
+            ITopicRepository topicRepository,
+            ITrainingRepository trainingRepository,
+            IFileStorageService fileStorageService,
+            IResourceMaterialService resourceMaterialService,
+            IUserResourceDownloadService userResourceDownloadService) 
         {
-            _topicRepository = topicRepository ?? throw new ArgumentNullException(nameof(topicRepository));
-            _trainingRepository = trainingRepository ?? throw new ArgumentNullException(nameof(trainingRepository));
-            _resourceMaterialRepository = resourceMaterialRepository ?? throw new ArgumentNullException(nameof(resourceMaterialRepository));
             _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
             _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
-            _fileStorageService = fileStorageService; // ADDED
+            _topicRepository = topicRepository ?? throw new ArgumentNullException(nameof(topicRepository));
+            _trainingRepository = trainingRepository ?? throw new ArgumentNullException(nameof(trainingRepository));
+            _fileStorageService = fileStorageService; 
+            _resourceMaterialService = resourceMaterialService;
+            _userResourceDownloadService = userResourceDownloadService;
             _currentUserId = GetCurrentUserId(httpContextAccessor);
         }
         #endregion
 
         #region Helpers
+        
         private void EnsureUserIsAuthenticated()
         {
             if (_currentUserId == 0)
@@ -58,14 +63,15 @@ namespace Lurnyx.Services.Services
             var userIdClaim = httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
             if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
             {
-                return 0; // Will be caught by EnsureUserIsAuthenticated
+                return 0;
             }
             return currentUserId;
         }
         #endregion
 
         #region Create
-        public async Task AddTopicAsync(TopicViewModel model)
+        
+        public async Task AddTopicAsync(TopicDto model)
         {
             EnsureUserIsAuthenticated();
 
@@ -75,7 +81,7 @@ namespace Lurnyx.Services.Services
             }
 
             var topic = _mapper.Map<Topic>(model);
-            
+
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
                 var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TopicCoverImages.GetDescription());
@@ -84,48 +90,72 @@ namespace Lurnyx.Services.Services
 
             await _topicRepository.AddAsync(topic, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
+
+            if (model.NewResources != null && model.NewResources.Any())
+            {
+                var filesToUpload = model.NewResources
+                    .Where(r => r.File != null && r.File.Length > 0)
+                    .Select(r => new ResourceMaterialDto
+                    {
+                        TopicId = topic.Id,
+                        File = r.File,
+                        Metadata = r.Metadata
+                    }).ToList();
+
+                if (filesToUpload.Any())
+                {
+                    await _resourceMaterialService.AddMultipleResourceMaterialsAsync(filesToUpload);
+                }
+
+                var urlsToAdd = model.NewResources
+                    .Where(r => !string.IsNullOrEmpty(r.FileAccessUrl))
+                    .ToList();
+
+                if (urlsToAdd.Any())
+                {
+                    await _resourceMaterialService.AddMultipleResourceUrlsAsync(topic.Id, urlsToAdd);
+                }
+
+                await _unitOfWork.SaveChangesAsync();
+            }
         }
+
         #endregion
 
         #region Read
-        public async Task<PaginatedList<TopicViewModel>> GetPaginatedTopicsAsync(int pageNumber, int pageSize)
-        {
-            var paginatedData = await _topicRepository.GetPaginatedWithDetailsAsync(pageNumber, pageSize);
-            var viewModels = _mapper.Map<List<TopicViewModel>>(paginatedData.Items);
-            return new PaginatedList<TopicViewModel>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
-        }
 
-        public async Task<TopicViewModel> GetTopicByIdAsync(int id)
+        public async Task<PaginatedList<TopicDto>> GetPaginatedTopicsAsync(int pageNumber, int pageSize, string searchQuery, int? trainingCategoryId, int? trainingId)
+        {
+            var paginatedData = await _topicRepository.GetPaginatedWithDetailsAsync(pageNumber, pageSize, searchQuery, trainingCategoryId, trainingId);
+            var viewModels = _mapper.Map<List<TopicDto>>(paginatedData.Items);
+            return new PaginatedList<TopicDto>(viewModels, paginatedData.TotalCount, paginatedData.PageNumber, pageSize);
+        }
+        public async Task<TopicDto> GetTopicByIdAsync(int id)
         {
             var topic = await _topicRepository.GetByIdWithDetailsAsync(id);
-            var vm = _mapper.Map<TopicViewModel>(topic);
+            var vm = _mapper.Map<TopicDto>(topic);
+
+            if (vm.ResourceMaterials != null && vm.ResourceMaterials.Any())
+            {
+                foreach (var resource in vm.ResourceMaterials)
+                {
+                    resource.IsDownloaded = await _userResourceDownloadService.IsDownloaded(resource.Id);
+                }
+            }
 
             var trainings = await _trainingRepository.GetAllAsync();
-            vm.TrainingList = _mapper.Map<List<TrainingViewModel>>(trainings);
+            vm.TrainingList = _mapper.Map<List<TrainingDto>>(trainings);
+            
 
             return vm;
         }
 
-        public async Task<List<TopicViewModel>> GetAllTopicsAsync()
-        {
-            var topics = await _topicRepository.GetAllWithDetailsAsync();
-            return _mapper.Map<List<TopicViewModel>>(topics);
-        }
-        
-        public async Task<List<TopicViewModel>> GetTopicsByTrainingIdAsync(int trainingId)
-        {
-            var topics = await _topicRepository.GetAllWithDetailsAsync();
-            var filteredTopics = topics.Where(t => t.TrainingId == trainingId).ToList();
-            
-            return _mapper.Map<List<TopicViewModel>>(filteredTopics);
-        }
-
-        public async Task<TopicViewModel> GetCreateViewModelAsync(int trainingId)
+        public async Task<TopicDto> GetCreateViewModelAsync(int trainingId)
         {
             var allTrainings = await _trainingRepository.GetAllAsync();
-            var trainingList = _mapper.Map<List<TrainingViewModel>>(allTrainings);
+            var trainingList = _mapper.Map<List<TrainingDto>>(allTrainings);
 
-            var viewModel = new TopicViewModel
+            var viewModel = new TopicDto
             {
                 TrainingList = trainingList,
                 TrainingId = trainingId
@@ -134,7 +164,7 @@ namespace Lurnyx.Services.Services
             if (trainingId > 0)
             {
                 var selectedTraining = allTrainings.FirstOrDefault(t => t.Id == trainingId);
-                viewModel.Training = _mapper.Map<TrainingViewModel>(selectedTraining);
+                viewModel.Training = _mapper.Map<TrainingDto>(selectedTraining);
             }
             
             return viewModel;
@@ -148,21 +178,74 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Update
-        public async Task UpdateTopicAsync(TopicViewModel model)
+        
+        public async Task UpdateTopicAndResourcesAsync(TopicDto model)
         {
             EnsureUserIsAuthenticated();
+
             var topic = await _topicRepository.GetByIdAsync(model.Id);
+            var oldImageUrl = topic.CoverImageUrl;
+
+            if (topic == null)
+            {
+                throw new KeyNotFoundException(Resources.Messages.Errors.TopicDoesNotExist);
+            }
 
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
                 var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TopicCoverImages.GetDescription());
                 topic.CoverImageUrl = imageUrl;
             }
+            else if (string.IsNullOrEmpty(model.CoverImageUrl) && !string.IsNullOrEmpty(oldImageUrl))
+            {
+                topic.CoverImageUrl = null;
+            }
 
             _mapper.Map(model, topic);
-
             _topicRepository.Update(topic, _currentUserId);
+
+            var idsToDelete = model.ResourceMaterials?
+                                .Where(r => r.IsMarkedForDeletion)
+                                .Select(r => r.Id)
+                                .ToList();
+
+            if (idsToDelete != null && idsToDelete.Any())
+            {
+                await _resourceMaterialService.DeleteMultipleResourceMaterialsAsync(idsToDelete);
+            }
+
+            if (model.NewResources != null && model.NewResources.Any())
+            {
+                var filesToUpload = model.NewResources
+                    .Where(r => r.File != null && r.File.Length > 0)
+                    .Select(r => new ResourceMaterialDto
+                    {
+                        TopicId = model.Id,
+                        File = r.File,
+                        Metadata = r.Metadata
+                    }).ToList();
+
+                if (filesToUpload.Any())
+                {
+                    await _resourceMaterialService.AddMultipleResourceMaterialsAsync(filesToUpload);
+                }
+
+                var urlsToAdd = model.NewResources
+                    .Where(r => !string.IsNullOrEmpty(r.FileAccessUrl))
+                    .ToList();
+
+                if (urlsToAdd.Any())
+                {
+                    await _resourceMaterialService.AddMultipleResourceUrlsAsync(model.Id, urlsToAdd);
+                }
+            }
+
             await _unitOfWork.SaveChangesAsync();
+
+            if (!string.IsNullOrEmpty(oldImageUrl) && oldImageUrl != topic.CoverImageUrl)
+            {
+                await _fileStorageService.DeleteImageAsync(oldImageUrl);
+            }
         }
 
          public async Task IncrementViewCountAsync(int topicId)
@@ -174,21 +257,33 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Delete
+        
         public async Task DeleteTopicAsync(int id)
         {
             EnsureUserIsAuthenticated();
             var topic = await _topicRepository.GetByIdWithDetailsAsync(id);
+            var imageUrlToDelete = topic.CoverImageUrl;
+
+            if (topic == null)
+            {
+                throw new KeyNotFoundException(Resources.Messages.Errors.TopicDoesNotExist);
+            }
 
             if (topic.ResourceMaterials != null && topic.ResourceMaterials.Any())
             {
-                foreach (var material in topic.ResourceMaterials.ToList())
-                {
-                    await _resourceMaterialRepository.DeleteAsync(material.Id, _currentUserId);
-                }
+                var resourceIdsToDelete = topic.ResourceMaterials.Select(m => m.Id).ToList();
+
+                await _resourceMaterialService.DeleteMultipleResourceMaterialsAsync(resourceIdsToDelete);
             }
 
             await _topicRepository.DeleteAsync(id, _currentUserId);
+
             await _unitOfWork.SaveChangesAsync();
+
+            if (!string.IsNullOrEmpty(imageUrlToDelete))
+            {
+                await _fileStorageService.DeleteImageAsync(imageUrlToDelete);
+            }
         }
         #endregion
     }

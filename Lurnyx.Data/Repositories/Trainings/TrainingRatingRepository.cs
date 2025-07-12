@@ -26,15 +26,13 @@ namespace Lurnyx.Data.Repositories
                             .ThenInclude(tr => tr!.TrainingCategory)
                         .Include(tr => tr.CreatedByUser)
                         .Include(tr => tr.UpdatedByUser)
-                        .AsNoTracking(); // Use AsNoTracking for read-only queries to improve performance.
+                        .AsNoTracking(); 
         }
 
-        /// <inheritdoc />
         public async Task<PaginatedList<TrainingRating>> GetPaginatedAndFilteredWithDetailsAsync(int pageNumber, int pageSize, string searchQuery, string ratingFilter, string categoryFilter, int currentUserId)
         {
             var query = GetQueryWithDetails();
 
-            // Apply filters at the database level
             if (!string.IsNullOrEmpty(searchQuery))
             {
                 query = query.Where(tr => tr.Training!.Title.Contains(searchQuery));
@@ -52,24 +50,55 @@ namespace Lurnyx.Data.Repositories
 
             if (currentUserId > 0)
             {
-                query = query.Where(tr => tr.UpdatedBy == currentUserId);
+                query = query.Where(tr => tr.CreatedBy == currentUserId);
             }
+
+            query = query.OrderByDescending(tr => tr.UpdatedAt);
 
             return await PaginatedList<TrainingRating>.CreateAsync(query, pageNumber, pageSize);
         }
-
-        /// <inheritdoc />
-        public async Task<List<TrainingRating>> GetAllWithDetailsAsync()
-        {
-            return await this.GetQueryWithDetails().ToListAsync();
-        }
-
-        /// <inheritdoc />
+        
         public async Task<TrainingRating> GetByIdWithDetailsAsync(int id)
         {
             var trainingRating = await GetQueryWithDetails()
                                             .FirstOrDefaultAsync(tr => tr.Id == id);
             return trainingRating ?? throw new InvalidOperationException(Resources.Messages.Errors.RatingDoesNotExist);
+        }
+        
+        public async Task<TrainingRating?> FindByUserAndTrainingAsync(int userId, int trainingId)
+        {
+            return await this.GetDbSet<TrainingRating>()
+                                .FirstOrDefaultAsync(tr => tr.CreatedBy == userId && tr.TrainingId == trainingId && tr.DeletedAt == null);
+        }
+        
+        public async Task<List<TrainingRating>> GetAllByTrainingIdAsync(int trainingId)
+        {
+            return await this.GetDbSet<TrainingRating>()
+                                .Where(r => r.TrainingId == trainingId && r.DeletedAt == null)
+                                .ToListAsync();
+        }
+        
+        public async Task<List<TrainingRating>> GetRatingsByUserIdAsync(int userId)
+        {
+            return await this.GetDbSet<TrainingRating>()
+                                .Where(r => r.CreatedBy == userId && r.DeletedAt == null)
+                                .AsNoTracking()
+                                .ToListAsync();
+        }
+        
+        public async Task<double> GetAverageRatingByUserIdAsync(int userId)
+        {
+            var ratings = await this.GetDbSet<TrainingRating>()
+                                    .Where(r => r.CreatedBy == userId && r.DeletedAt == null)
+                                    .AsNoTracking()
+                                    .ToListAsync();
+
+            if (!ratings.Any())
+            {
+                return 0.0;
+            }
+
+            return ratings.Average(r => r.Rating);
         }
     }
 }

@@ -7,9 +7,9 @@
             <div class="md:col-span-1">
                 <div class="flex items-center space-x-4">
                     <img src="~/img/LurnyxFooterLogo.svg" alt="Lurnyx Logo" class="h-12 w-auto dark:hidden"
-                        alt="footer logo" />
+                         alt="footer logo" />
                     <img src="~/img/LurnyxFooterLogoDarkmode.svg" alt="Lurnyx Logo"
-                        class="h-12 w-auto hidden dark:block" alt="footer logo dark" />
+                         class="h-12 w-auto hidden dark:block" alt="footer logo dark" />
                 </div>
                 <p class="mt-4 text-gray-600 dark:text-gray-300 text-base">
                     Learning that fits your pace.
@@ -21,14 +21,14 @@
                 <h3 class="text-lg font-semibold text-[#1f7a8c] dark:text-[#3a9cb8] mb-4">Essential Links</h3>
                 <ul class="space-y-2">
                     <li>
-                        <a asp-controller="Home" asp-action="Dashboard"
-                            class="text-gray-600 dark:text-gray-300 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8] transition-colors">
+                        <a asp-controller="Dashboard" asp-action="Index"
+                           class="text-gray-600 dark:text-gray-300 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8] transition-colors">
                             Dashboard
                         </a>
                     </li>
                     <li>
-                        <a asp-controller="Home" asp-action="BrowseTrainings"
-                            class="text-gray-600 dark:text-gray-300 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8] transition-colors">
+                        <a asp-controller="Trainings" asp-action="Index"
+                           class="text-gray-600 dark:text-gray-300 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8] transition-colors">
                             Trainings
                         </a>
                     </li>
@@ -41,13 +41,17 @@
                 <ul class="space-y-2">
                     <li>
                         <a href="~/html/ComingSoon.html"
-                            class="text-gray-600 dark:text-gray-300 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8] transition-colors">Privacy
-                            Policy</a>
+                           class="text-gray-600 dark:text-gray-300 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8] transition-colors">
+                            Privacy
+                            Policy
+                        </a>
                     </li>
                     <li>
                         <a href="~/html/ComingSoon.html"
-                            class="text-gray-600 dark:text-gray-300 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8] transition-colors">Terms
-                            of Service</a>
+                           class="text-gray-600 dark:text-gray-300 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8] transition-colors">
+                            Terms
+                            of Service
+                        </a>
                     </li>
                 </ul>
             </div>
@@ -58,24 +62,25 @@
                 <ul class="space-y-2">
                     <li>
                         <a href="~/html/ComingSoon.html"
-                            class="text-gray-600 dark:text-gray-300 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8] transition-colors">Contact
-                            Us</a>
+                           class="text-gray-600 dark:text-gray-300 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8] transition-colors">
+                            Contact
+                            Us
+                        </a>
                     </li>
                     <li>
                         <a href="~/html/ComingSoon.html"
-                            class="text-gray-600 dark:text-gray-300 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8] transition-colors">Feedback</a>
+                           class="text-gray-600 dark:text-gray-300 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8] transition-colors">Feedback</a>
                     </li>
                 </ul>
             </div>
         </div>
 
         <!-- Social links and copyright -->
-        <div
-            class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700 flex flex-col md:flex-row justify-between items-center">
+        <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700 flex flex-col md:flex-row justify-between items-center">
             <p class="text-gray-500 dark:text-gray-400 text-sm">
                 ©2025 Lurnyx - Knowledge Hub. All rights reserved.
             </p>
-            <div class="flex space-x-6 mb-4 md:mb-0">
+            @*<<div class="flex space-x-6 mb-4 md:mb-0">
                 <a href="#" class="text-gray-400 hover:text-[#1f7a8c] dark:hover:text-[#3a9cb8]">
                     <span class="sr-only">Twitter</span>
                     <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -107,6 +112,6 @@
                     </svg>
                 </a>
             </div>
+        </div>*@
         </div>
-    </div>
 </footer>

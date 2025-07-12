@@ -2,12 +2,9 @@ using AutoMapper;
 using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Models;
-using Lurnyx.Resources.Constants;
-using Lurnyx.Resources.Helpers;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
 namespace Lurnyx.Services.Services
@@ -18,26 +15,21 @@ namespace Lurnyx.Services.Services
     public class TrainingRatingService : ITrainingRatingService
     {
         #region Fields and Constructor
-        private readonly ITrainingRepository _trainingRepository;
         private readonly ITrainingRatingRepository _repository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly int _currentUserId;
 
         public TrainingRatingService(
-            ITrainingRepository trainingRepository,
             ITrainingRatingRepository repository,
             IUnitOfWork unitOfWork,
             IMapper mapper,
             IHttpContextAccessor httpContextAccessor)
         {
-            _trainingRepository = trainingRepository;
             _repository = repository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
-            _httpContextAccessor = httpContextAccessor;
-            _currentUserId = GetCurrentUserId(_httpContextAccessor);
+            _currentUserId = GetCurrentUserId(httpContextAccessor);
         }
         #endregion
 
@@ -55,112 +47,116 @@ namespace Lurnyx.Services.Services
             var userIdClaim = httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
             if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
             {
-                return 0; 
+                return 0;
             }
             return currentUserId;
         }
-        
-        private async Task<List<TrainingRatingViewModel>> GetTrainingRatingsByCurrentUser()
-        {
-            var allTrainingRatings = await _repository.GetAllWithDetailsAsync();
-            var trainingRatings = allTrainingRatings.Where(tr => tr.CreatedBy == _currentUserId).ToList();
-                
-
-            return await MapTrainingRatingsToViewModels(trainingRatings);
-        }
-
-        private async Task<List<TrainingRatingViewModel>> MapTrainingRatingsToViewModels(List<TrainingRating> trainingRatings)
-        {
-            var viewModels = _mapper.Map<List<TrainingRatingViewModel>>(trainingRatings);
-
-
-            foreach (var vm in viewModels)
-            {
-                vm.Training = _mapper.Map<TrainingViewModel>(await _trainingRepository.GetByIdWithDetailsAsync(vm.TrainingId));
-            }
-
-            return viewModels;
-        }
         #endregion
 
-        #region Create
-       
+        #region Create / Update
+
+        /// <summary>
+        /// Creates a new training rating or updates an existing one for the current user.
+        /// </summary>
         public async Task SubmitRatingAsync(int trainingId, int rating, string comment)
         {
             EnsureUserIsAuthenticated();
-            
-            var ratings = await GetTrainingRatingsByCurrentUser();
-            var rate = ratings.Where(tr => tr.TrainingId == trainingId).FirstOrDefault();
-            if(rate != null)
+
+            var existingRating = await _repository.FindByUserAndTrainingAsync(_currentUserId, trainingId);
+
+            if (existingRating != null)
             {
-                rate.Rating = rating;
-                rate.Comments = comment;
-                await UpdateTrainingRatingAsync(rate);
-                return;
+                existingRating.Rating = rating;
+                existingRating.Comments = comment;
+
+                _repository.Update(existingRating, _currentUserId);
             }
-            else 
+            else
             {
-                var newRating = new TrainingRating();
-                newRating.TrainingId = trainingId;
-                newRating.Rating = rating;
-                newRating.Comments = comment;
-                var now = DateTime.UtcNow;
-                newRating.UpdatedAt = now;
-                newRating.CreatedAt = now;
-                newRating.CreatedBy = _currentUserId;
-                newRating.UpdatedBy = _currentUserId;
+                var newRating = new TrainingRating
+                {
+                    TrainingId = trainingId,
+                    Rating = rating,
+                    Comments = comment
+                };
 
                 await _repository.AddAsync(newRating, _currentUserId);
-                await _unitOfWork.SaveChangesAsync();
             }
+
+            await _unitOfWork.SaveChangesAsync();
         }
         #endregion
 
         #region Read
-        public async Task<PaginatedList<TrainingRatingViewModel>> GetPaginatedAndFilteredWithDetailsAsync(
+
+        public async Task<PaginatedList<TrainingRatingDto>> GetPaginatedAndFilteredWithDetailsAsync(
             int pageNumber, int pageSize, string searchQuery, string ratingFilter, string categoryFilter)
         {
             var paginatedRatings = await _repository.GetPaginatedAndFilteredWithDetailsAsync(
                 pageNumber, pageSize, searchQuery, ratingFilter, categoryFilter, _currentUserId);
 
-            var trainingRatingViewModels = _mapper.Map<List<TrainingRatingViewModel>>(paginatedRatings.Items);
-           
-            return new PaginatedList<TrainingRatingViewModel>(
+            var trainingRatingViewModels = _mapper.Map<List<TrainingRatingDto>>(paginatedRatings.Items);
+
+            return new PaginatedList<TrainingRatingDto>(
                 trainingRatingViewModels,
                 paginatedRatings.TotalCount,
                 paginatedRatings.PageNumber,
                 pageSize);
         }
 
-        public async Task<List<TrainingRatingViewModel>> GetAllTrainingRatingsAsync()
-        {
-            var trainingRatings = await _repository.GetAllWithDetailsAsync();
-
-            return await MapTrainingRatingsToViewModels(trainingRatings);
-        }
-
-        public async Task<TrainingRatingViewModel> GetTrainingRatingByIdAsync(int id)
+        public async Task<TrainingRatingDto> GetTrainingRatingByIdAsync(int id)
         {
             var trainingRating = await _repository.GetByIdWithDetailsAsync(id);
-            
-            var viewModel = _mapper.Map<TrainingRatingViewModel>(trainingRating);
-            viewModel.Training = _mapper.Map<TrainingViewModel>(await _trainingRepository.GetByIdWithDetailsAsync(trainingRating.TrainingId));
 
-            return viewModel;
+            return _mapper.Map<TrainingRatingDto>(trainingRating);
         }
+
+        public async Task<TrainingRatingSummaryDto> GetRatingSummaryForTrainingAsync(int trainingId)
+        {
+            var summary = new TrainingRatingSummaryDto();
+
+            var ratings = await _repository.GetAllByTrainingIdAsync(trainingId);
+
+            if (ratings != null && ratings.Any())
+            {
+                summary.AverageRating = ratings.Average(r => r.Rating);
+                summary.RatingCount = ratings.Count;
+
+                var userRatingEntity = ratings.FirstOrDefault(r => r.CreatedBy == _currentUserId);
+                if (userRatingEntity != null)
+                {
+                    summary.UserRating = _mapper.Map<TrainingRatingDto>(userRatingEntity);
+                    summary.UserRating.HasExistingRating = true;
+                }
+            }
+
+            summary.UserRating ??= new TrainingRatingDto { HasExistingRating = false, TrainingId = trainingId };
+
+            return summary;
+        }
+
         #endregion
 
         #region Update
-        public async Task UpdateTrainingRatingAsync(TrainingRatingViewModel model)
+
+        public async Task UpdateTrainingRatingAsync(TrainingRatingDto model)
         {
             EnsureUserIsAuthenticated();
 
-            var trainingRating = await _repository.GetByIdWithDetailsAsync(model.Id);
-            
+            var trainingRating = await _repository.GetByIdAsync(model.Id);
+
+            if (trainingRating == null)
+            {
+                throw new KeyNotFoundException(Resources.Messages.Errors.RatingDoesNotExist);
+            }
+
+            if (trainingRating.CreatedBy != _currentUserId)
+            {
+                throw new UnauthorizedAccessException("You can only update your own ratings.");
+            }
+
             trainingRating.Rating = model.Rating;
-            trainingRating.Comments = string.IsNullOrEmpty(model.Comments) ? trainingRating.Comments : model.Comments;
-            trainingRating.UpdatedBy = _currentUserId;
-            trainingRating.UpdatedAt = DateTime.UtcNow;
+            trainingRating.Comments = model.Comments;
 
             _repository.Update(trainingRating, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
@@ -171,10 +167,18 @@ namespace Lurnyx.Services.Services
         public async Task DeleteTrainingRatingAsync(int id)
         {
             EnsureUserIsAuthenticated();
-            
+
+            var ratingToDelete = await _repository.GetByIdAsync(id);
+
+            if (ratingToDelete.CreatedBy != _currentUserId)
+            {
+                throw new UnauthorizedAccessException("You can only delete your own ratings.");
+            }
+
             await _repository.DeleteAsync(id, _currentUserId);
             await _unitOfWork.SaveChangesAsync();
         }
+        
         #endregion
     }
 }

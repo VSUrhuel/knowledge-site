@@ -4,6 +4,7 @@ using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Models;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Resources.Helpers;
+using Lurnyx.Services.Helpers;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
@@ -18,6 +19,7 @@ namespace Lurnyx.Services.Services
     {
 
         #region Fields and Constructor
+
         private readonly IResourceMaterialRepository _repository;
         private readonly ITopicRepository _topicRepository;
         private readonly IUnitOfWork _unitOfWork;
@@ -43,6 +45,7 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Helpers
+
         private void EnsureUserIsAuthenticated()
         {
             if (_currentUserId == 0)
@@ -63,63 +66,73 @@ namespace Lurnyx.Services.Services
         #endregion
 
         #region Create
-        public async Task AddResourceMaterialAsync(ResourceMaterialViewModel model)
+
+        public async Task AddMultipleResourceMaterialsAsync(List<ResourceMaterialDto> models)
         {
             EnsureUserIsAuthenticated();
 
-            if (model.File == null || model.File.Length == 0)
+            foreach (var model in models)
             {
-                throw new InvalidDataException("A file must be provided to create a resource material.");
+                if (model.File == null || model.File.Length == 0)
+                {
+                    continue;
+                }
+
+                await _topicRepository.GetByIdAsync(model.TopicId);
+
+                var material = _mapper.Map<ResourceMaterial>(model);
+
+                var fileUrl = await _fileStorageService.UploadFileAsync(model.File, Enums.FolderName.ResourceMaterials.GetDescription());
+                material.FileAccessUrl = fileUrl;
+                material.Name = FileHelpers.SanitizeFileName(model.File.FileName);
+                material.FileType = Path.GetExtension(model.File.FileName)?.TrimStart('.').ToUpper();
+                material.FileSize = (int)model.File.Length;
+
+                await _repository.AddAsync(material, _currentUserId);
             }
-
-            // Ensure the parent topic exists
-            await _topicRepository.GetByIdAsync(model.TopicId);
-
-            var material = _mapper.Map<ResourceMaterial>(model);
-
-            // Upload file and set properties
-            var fileUrl = await _fileStorageService.UploadImageAsync(model.File, Enums.FolderName.ResourceMaterials.GetDescription());
-            material.FileAccessUrl = fileUrl;
-            material.Name = model.File.FileName;
-            material.FileType = model.File.ContentType;
-            material.FileSize = (int)model.File.Length;
-
-            await _repository.AddAsync(material, _currentUserId);
-            await _unitOfWork.SaveChangesAsync();
         }
-        #endregion
 
-        #region Read
-        public async Task<ResourceMaterialViewModel> GetResourceMaterialByIdAsync(int id)
+        public async Task AddMultipleResourceUrlsAsync(int topicId, List<ResourceMaterialDto> resources)
         {
-            var material = await _repository.GetByIdAsync(id);
-            return _mapper.Map<ResourceMaterialViewModel>(material);
+            EnsureUserIsAuthenticated();
+
+            foreach (var resource in resources)
+            {
+                if (string.IsNullOrEmpty(resource.FileAccessUrl)) continue;
+
+                var material = new ResourceMaterial
+                {
+                    TopicId = topicId,
+                    Name = !string.IsNullOrEmpty(resource.Name) ? resource.Name : resource.FileAccessUrl,
+                    FileAccessUrl = resource.FileAccessUrl,
+                    FileType = "URL",
+                    Metadata = resource.Metadata,
+                    FileSize = null
+                };
+                await _repository.AddAsync(material, _currentUserId);
+            }
         }
 
-        public async Task<List<ResourceMaterialViewModel>> GetResourceMaterialsByTopicIdAsync(int topicId)
-        {
-            var allMaterials = await _repository.GetAllAsync();
-            var topicMaterials = allMaterials.Where(m => m.TopicId == topicId).ToList();
-            return _mapper.Map<List<ResourceMaterialViewModel>>(topicMaterials);
-        }
         #endregion
 
         #region Delete
-        public async Task DeleteResourceMaterialAsync(int id)
+        
+        public async Task DeleteMultipleResourceMaterialsAsync(List<int> ids)
         {
             EnsureUserIsAuthenticated();
-            var material = await _repository.GetByIdAsync(id);
 
-            // First, delete the physical file from storage.
-            // This is safer than deleting the DB record first.
-            if (!string.IsNullOrEmpty(material.FileAccessUrl))
+            foreach (var id in ids)
             {
-                await _fileStorageService.DeleteFileAsync(material.FileAccessUrl);
+                var material = await _repository.GetByIdAsync(id);
+                if (material != null)
+                {
+                    if (!string.IsNullOrEmpty(material.FileAccessUrl))
+                    {
+                        await _fileStorageService.DeleteFileAsync(material.FileAccessUrl);
+                    }
+                    await _repository.DeleteAsync(id, _currentUserId);
+                }
             }
-
-            // Next, delete the database record.
-            await _repository.DeleteAsync(id, _currentUserId);
-            await _unitOfWork.SaveChangesAsync();
         }
         #endregion
     }

@@ -1,4 +1,5 @@
 ﻿using Lurnyx.Data.Models;
+using Lurnyx.Resources.Constants;
 using Lurnyx.Services.ServiceModels;
 
 namespace Lurnyx.Services.Interfaces
@@ -12,13 +13,20 @@ namespace Lurnyx.Services.Interfaces
         /// Registers a new user in the system.
         /// </summary>
         /// <param name="model">The view model containing the new user's data.</param>
-        Task RegisterUserAsync(UserViewModel model);
+        Task RegisterUserAsync(UserDto model);
 
         /// <summary>
         /// Adds a new user, typically by an administrator.
         /// </summary>
         /// <param name="model">The view model containing the new user's data.</param>
-        Task AddNewUserAsync(UserViewModel model);
+        Task AddNewUserAsync(UserDto model);
+
+        /// <summary>
+        /// Generates a password reset token for a user.
+        /// </summary>
+        /// <param name="email">The email of the user requesting a password reset.</param>
+        /// <returns>The generated password reset token.</returns>
+        Task<string> GeneratePasswordResetTokenAsync(string email);
 
         /// <summary>
         /// Authenticates a user based on email and password.
@@ -33,35 +41,35 @@ namespace Lurnyx.Services.Interfaces
         /// </summary>
         /// <param name="pageNumber">The current page number.</param>
         /// <param name="pageSize">The number of items per page.</param>
-        /// <returns>A paginated list of <see cref="UserViewModel"/>.</returns>
-        Task<PaginatedList<UserViewModel>> GetPaginatedUsersAsync(int pageNumber, int pageSize);
+        /// <param name="searchQuery">The search query to filter users.</param>
+        /// <param name="roleFilter">The role to filter users by.</param>
+        /// <returns>A paginated list of <see cref="UserDto"/>.</returns>
+        Task<PaginatedList<UserDto>> GetPaginatedUsersAsync(int pageNumber, int pageSize, string searchQuery, Enums.UserRole roleFilter);
 
         /// <summary>
         /// Retrieves a single user by their unique identifier.
         /// </summary>
         /// <param name="id">The ID of the user to retrieve.</param>
-        /// <returns>A <see cref="UserViewModel"/> representing the user.</returns>
-        Task<UserViewModel> GetUserByIdAsync(int id);
+        /// <returns>A <see cref="UserDto"/> representing the user.</returns>
+        Task<UserDto> GetUserByIdAsync(int id);
 
         /// <summary>
-        /// Retrieves a single user by their email address.
+        /// Retrieves the details of the currently logged-in user.
         /// </summary>
-        /// <param name="email">The email of the user to retrieve.</param>
-        /// <returns>A <see cref="UserViewModel"/> representing the user, or null if not found.</returns>
-        Task<UserViewModel> GetUserByEmailAsync(string email);
+        Task<UserDto> GetCurrentUserDetailsAsync();
 
         /// <summary>
         /// Updates an existing user's profile information.
         /// </summary>
         /// <param name="model">The view model containing the updated user data.</param>
-        Task UpdateUserAsync(UserViewModel model);
+        Task UpdateUserAsync(UserDto model);
 
         /// <summary>
-        /// Generates a password reset token for a user.
+        /// Updates the details of the currently logged-in user.
         /// </summary>
-        /// <param name="email">The email of the user requesting a password reset.</param>
-        /// <returns>The generated password reset token.</returns>
-        Task<string> GeneratePasswordResetTokenAsync(string email);
+        /// <param name="model">The view model containing the updated user data.</param>
+        /// <returns>The updated <see cref="User"/> object.</returns>
+        Task<User> UpdateCurrentUserProfileAsync(UserDto model);
 
         /// <summary>
         /// Resets a user's password using a valid reset token.
@@ -72,26 +80,17 @@ namespace Lurnyx.Services.Interfaces
         Task<bool> ResetPasswordAsync(string token, string newPassword);
 
         /// <summary>
+        /// Changes the password for the currently logged-in user.
+        /// </summary>
+        /// <param name="currentPassword">The user's current password.</param>
+        /// <param name="newPassword">The new password to set.</param>
+        /// <returns>True if the password was changed successfully; otherwise, false.</returns>
+        Task<bool> ChangePasswordAsync(string currentPassword, string newPassword);
+
+        /// <summary>
         /// Deletes a user from the system.
         /// </summary>
         /// <param name="id">The ID of the user to delete.</param>
         Task DeleteUserAsync(int id);
-
-        /// <summary>
-        /// Retrieves the details of the currently logged-in user.
-        /// </summary>
-        Task<UserViewModel> GetCurrentUserDetailsAsync();
-
-        /// <summary>
-        /// Updates the details of the currently logged-in user.
-        /// </summary>
-        /// <param name="model">The view model containing the updated user data.</param>
-        Task<User> UpdateUserDetailsAsync(UserViewModel model);
-
-        /// <summary>
-        /// Updates the profile photo of the currently logged-in user.
-        /// </summary>
-        /// <param name="model">The view model containing the new profile photo data.</param
-        Task<User> UpdateUserProfilePhotoAsync(UserViewModel model);
     }
 }

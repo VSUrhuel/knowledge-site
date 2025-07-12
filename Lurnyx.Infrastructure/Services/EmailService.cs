@@ -16,7 +16,6 @@ namespace Lurnyx.Infrastructure.Services
 
         public Task SendEmailAsync(string toEmail, string subject, string message)
         {
-            // Retrieve settings, ensuring they are not null
             var smtpSettings = _configuration.GetSection("SmtpSettings");
             var server = smtpSettings["Server"] ?? throw new ArgumentNullException(nameof(smtpSettings), "SmtpSettings:Server is not configured.");
             var portString = smtpSettings["Port"] ?? throw new ArgumentNullException(nameof(smtpSettings), "SmtpSettings:Port is not configured.");

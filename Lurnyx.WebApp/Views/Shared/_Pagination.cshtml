@@ -35,10 +35,30 @@
 
                     @for (int i = 1; i <= Model.TotalPages; i++)
                     {
-                        <a href="@Url.Action("Index", new { page = i })"
-                           class="@(i == Model.PageNumber ? "z-10 bg-blue-50 border-blue-500 text-blue-600" : "bg-white border-gray-300 text-gray-500 hover:bg-gray-50") relative inline-flex items-center px-4 py-2 border text-sm font-medium">
-                            @i
-                        </a>
+                        if(i > Model.PageNumber + 2 || i < Model.PageNumber - 2)
+                        {
+                            if(i == 1 || i == Model.TotalPages)
+                            {
+                                <a href="@Url.Action("Index", new { page = i })"
+                                   class="@(i == Model.PageNumber ? "z-10 bg-blue-100 text-blue-800 border-blue-500" : "bg-white border-gray-300 text-gray-500 hover:bg-gray-50") relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                    @i
+                                </a>
+                            }
+                            continue;
+                        }
+                        else if((i == Model.PageNumber - 2 || i == Model.PageNumber + 2) && (i != 1 && i != Model.TotalPages))
+                        {
+                            <span class="relative inline-flex items-center px-4 py-2 border bg-white border-gray-300 text-gray-500 hover:bg-gray-50 font-medium text-gray-500">
+                                ...
+                            </span>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("Index", new { page = i })"
+                               class="@(i == Model.PageNumber ? "z-10 bg-blue-100 text-blue-800 border-blue-500" : "bg-white border-gray-300 text-gray-500 hover:bg-gray-50") relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                @i
+                            </a>
+                        }
                     }
 
                     @if (Model.HasNextPage)

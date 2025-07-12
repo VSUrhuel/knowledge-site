@@ -12,8 +12,6 @@ namespace Lurnyx.Data.Repositories
     {
         public ResourceMaterialRepository(IUnitOfWork unitOfWork) : base(unitOfWork)
         {
-            // The constructor simply passes the UnitOfWork to the base repository.
-            // All CRUD and audit logic is handled by the generic base class.
         }
     }
 }

@@ -9,7 +9,5 @@ namespace Lurnyx.Data.Interfaces.Trainings
     /// </summary>
     public interface IResourceMaterialRepository : IRepository<ResourceMaterial>
     {
-        // No specific methods are needed for ResourceMaterial at this time.
-        // All common CRUD operations are provided by the base IRepository<T>.
     }
 }

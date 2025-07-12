@@ -90,44 +90,282 @@ namespace Lurnyx.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 2,
-                            FileAccessUrl = "https://gxedokotpvohancdflmb.supabase.co/storage/v1/object/public/lurnyx-files/seeder-files/dummy.pdf",
-                            FileSize = 13264,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-1-Introduction%20to%20Computers%20&%20Programming.pdf",
+                            FileSize = 350,
                             FileType = "PDF",
-                            Metadata = "1 page",
-                            Name = "Setup Guide",
-                            TopicId = 3,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            Metadata = "PDF, 2 pages",
+                            Name = "Introduction to Computers & Programming",
+                            TopicId = 1,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 2
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 2,
-                            FileAccessUrl = "https://gxedokotpvohancdflmb.supabase.co/storage/v1/object/public/lurnyx-files/seeder-files/png.png",
-                            FileSize = 7347,
-                            FileType = "PNG",
-                            Metadata = "1 diagram",
-                            Name = "MVC Diagram",
-                            TopicId = 4,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 2
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-2-Variables%20&%20Data%20Types%20(Python%20PDF).pdf",
+                            FileSize = 200,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~10 pages",
+                            Name = "Variables & Data Types (Python PDF)",
+                            TopicId = 2,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-3-Control%20Structures.pdf",
+                            FileSize = 600,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~15 pages",
+                            Name = "Control Structures",
+                            TopicId = 6,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 2,
-                            FileAccessUrl = "https://gxedokotpvohancdflmb.supabase.co/storage/v1/object/public/lurnyx-files/seeder-files/sample1.pptx",
-                            FileSize = 34789,
-                            FileType = "PPTX",
-                            Metadata = "1 slide",
-                            Name = "Sample PowerPoint Presentation",
-                            TopicId = 5,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-4-Functions%20&%20Modular%20Programming%20(BTU%20PDF).pdf",
+                            FileSize = 300,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~8 pages",
+                            Name = "Functions & Modular Programming (BTU PDF)",
+                            TopicId = 9,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-5-Error%20Handling%20&%20Defensive%20Programming%20(BYU%20PDF).pdf",
+                            FileSize = 400,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~12 pages",
+                            Name = "Error Handling & Defensive Programming (BYU PDF)",
+                            TopicId = 13,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-6-Classes%20&%20Objects%20(GMU%20CS%20slides).pdf",
+                            FileSize = 512,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~15 pages",
+                            Name = "Classes & Objects (GMU CS slides)",
+                            TopicId = 17,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-7-Inheritance%20&%20Polymorphism%20(SMU%20Lecture).pdf",
+                            FileSize = 1024,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~20 pages",
+                            Name = "Inheritance & Polymorphism (SMU Lecture)",
+                            TopicId = 20,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-8-Abstract%20Classes%20&%20Interfaces%20(UMD%20slides).pdf",
+                            FileSize = 0,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~49 pages",
+                            Name = "Abstract Classes & Interfaces (UMD slides)",
+                            TopicId = 22,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-9-HTML%20Tutorial%20(Tutorialspoint).pdf",
+                            FileSize = 0,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~200 pages",
+                            Name = "HTML Tutorial (Tutorialspoint)",
+                            TopicId = 25,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-10-CSS%20Styling%20Techniques%20(Stanford%20CS).pdf",
+                            FileSize = 800,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~30 pages",
+                            Name = "CSS Styling Techniques (Stanford CS)",
+                            TopicId = 28,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-11-JavaScript%20Fundamentals%20%20(TutorialsPoint%20Guide).pdf",
+                            FileSize = 0,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~250 pages",
+                            Name = "JavaScript Fundamentals - TutorialsPoint Guide",
+                            TopicId = 31,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-12-JavaScript%20Handbook.pdf",
+                            FileSize = 0,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~150 pages",
+                            Name = "JavaScript Handbook - Edu-9",
+                            TopicId = 34,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-13-JavaScript%20for%20Absolute%20Beginners%20(Pepa%20PDF).pdf",
+                            FileSize = 7382,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~80 pages",
+                            Name = "JavaScript for Absolute Beginners - Pepa PDF",
+                            TopicId = 37,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            FileAccessUrl = "https://www.youtube.com/watch?v=8Ze0b2VvwHQ",
+                            FileSize = 0,
+                            FileType = "URL",
+                            Metadata = "Video, ~15 min",
+                            Name = "Getting Started with Programming - Dave Gray Video",
+                            TopicId = 43,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-15-Getting%20Started%20with%20ASP.NET%20Core%20(Tutorialspoint%20PDF).pdf",
+                            FileSize = 250,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~150 pages",
+                            Name = "Getting Started with ASP.NET Core - Tutorialspoint PDF",
+                            TopicId = 45,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-16-Understanding%20MVC%20(TutorialsPoint%20PDF).pdf",
+                            FileSize = 0,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~40 pages",
+                            Name = "Understanding MVC (TutorialsPoint PDF)",
+                            TopicId = 66,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-17-Getting%20Started%20MVC%20Architecture%20(CSU%20Ohio%20PDF).pdf",
+                            FileSize = 200,
+                            FileType = "PDF",
+                            Metadata = "PDF, ~10 pages",
+                            Name = "Getting Started - MVC Architecture (CSU Ohio PDF)",
+                            TopicId = 69,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            FileAccessUrl = "https://www.youtube.com/watch?v=1PAy6d16ADQ",
+                            FileSize = 0,
+                            FileType = "URL",
+                            Metadata = "Video, ~1 hr",
+                            Name = "Working with Data - IBM Data Analyst Course (YouTube video)",
+                            TopicId = 72,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-19-Introduction%20to%20Pandas%20(PDF%20Slides).pdf",
+                            FileSize = 0,
+                            FileType = "PDF",
+                            Metadata = "PPT, ~30 slides",
+                            Name = "Introduction to Pandas (PDF Slides)",
+                            TopicId = 81,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            FileAccessUrl = "https://obsdbfqybmsyxlhkkxhc.storage.supabase.co/v1/object/public/lurnyx-files/resource-materials/2025-07/08/rm-20-Pandas%20Cheat%20Sheet.pdf",
+                            FileSize = 150,
+                            FileType = "PDF",
+                            Metadata = "PDF, 1 page",
+                            Name = "Pandas Cheat Sheet - Quick Reference",
+                            TopicId = 84,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3
                         });
                 });
 
@@ -202,77 +440,407 @@ namespace Lurnyx.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CoverImageUrl = "https://placehold.co/344x242/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-1-What%20is%20Programming.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 2,
-                            Description = "An overview of programming concepts.",
+                            Description = "Understand the purpose and fundamentals of programming, including what it means to give instructions to a computer.",
                             DurationInMinutes = 25,
                             Order = 1,
                             Title = "What is Programming?",
                             TrainingId = 1,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 2,
-                            ViewCount = 0
+                            ViewCount = 87
                         },
                         new
                         {
                             Id = 2,
-                            CoverImageUrl = "https://placehold.co/344x242/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 2,
-                            Description = "Understanding how to store information.",
-                            DurationInMinutes = 45,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-2-Variables%20and%20Data%20Types.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Learn how to store and manipulate data in your programs using different types like integers, strings, and booleans.",
+                            DurationInMinutes = 34,
                             Order = 2,
-                            Title = "Variables and Data Types",
+                            Title = "Variables & Data Types",
                             TrainingId = 1,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 2,
-                            ViewCount = 0
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 140
                         },
                         new
                         {
-                            Id = 3,
-                            CoverImageUrl = "https://placehold.co/344x242/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 2,
-                            Description = "Setting up your development environment.",
-                            DurationInMinutes = 30,
+                            Id = 6,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-6-Classes%20and%20Objects.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Understand the core of object-oriented design by creating and using classes and objects in Java.",
+                            DurationInMinutes = 35,
                             Order = 1,
-                            Title = "Getting Started",
-                            TrainingId = 6,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 2,
-                            ViewCount = 0
+                            Title = "Classes and Objects",
+                            TrainingId = 2,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 93
                         },
                         new
                         {
-                            Id = 4,
-                            CoverImageUrl = "https://placehold.co/344x242/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            Id = 9,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-9-HTML%20Basics.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 2,
-                            Description = "The Model-View-Controller pattern.",
+                            Description = "Learn how to structure web content using semantic HTML tags and attributes.",
+                            DurationInMinutes = 25,
+                            Order = 1,
+                            Title = "HTML Basics",
+                            TrainingId = 3,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 54
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-13-Understanding%20MVC.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Learn the Model-View-Controller pattern and how ASP.NET Core applies it in web development.",
                             DurationInMinutes = 60,
                             Order = 2,
                             Title = "Understanding MVC",
-                            TrainingId = 6,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 2,
-                            ViewCount = 0
+                            TrainingId = 4,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 129
                         },
                         new
                         {
-                            Id = 5,
-                            CoverImageUrl = "https://placehold.co/344x242/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 2,
-                            Description = "Using Entity Framework Core.",
-                            DurationInMinutes = 90,
+                            Id = 17,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-17-Data%20Visualization.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Create meaningful visualizations with matplotlib and seaborn.",
+                            DurationInMinutes = 50,
                             Order = 3,
-                            Title = "Working with Data",
+                            Title = "Data Visualization",
+                            TrainingId = 5,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 200
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-20-State%20Management.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Manage UI state using Provider or Riverpod for scalable app architecture.",
+                            DurationInMinutes = 40,
+                            Order = 3,
+                            Title = "State Management",
                             TrainingId = 6,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 2,
-                            ViewCount = 0
+                            ViewCount = 177
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-22-Model%20Evaluation.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Learn accuracy, precision, recall, and confusion matrix fundamentals.",
+                            DurationInMinutes = 35,
+                            Order = 2,
+                            Title = "Model Evaluation",
+                            TrainingId = 7,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 59
+                        },
+                        new
+                        {
+                            Id = 25,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-25-Joins%20and%20Relationships.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Combine data across tables using inner, outer, and self joins.",
+                            DurationInMinutes = 40,
+                            Order = 2,
+                            Title = "Joins and Relationships",
+                            TrainingId = 8,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 133
+                        },
+                        new
+                        {
+                            Id = 28,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-28-Building%20RESTful%20APIs.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Design scalable web APIs using Express and middleware.",
+                            DurationInMinutes = 45,
+                            Order = 2,
+                            Title = "Building RESTful APIs",
+                            TrainingId = 9,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 104
+                        },
+                        new
+                        {
+                            Id = 31,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-31-Branching%20and%20Merging.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Work with branches, resolve merge conflicts, and understand version history.",
+                            DurationInMinutes = 35,
+                            Order = 2,
+                            Title = "Branching and Merging",
+                            TrainingId = 10,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 167
+                        },
+                        new
+                        {
+                            Id = 34,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-34-React%20State%20and%20Props.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Understand data flow in React using props and manage local state.",
+                            DurationInMinutes = 35,
+                            Order = 2,
+                            Title = "React State and Props",
+                            TrainingId = 11,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 161
+                        },
+                        new
+                        {
+                            Id = 37,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-37-Docker%20Containers.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Understand containerization with Docker and how it simplifies deployment.",
+                            DurationInMinutes = 40,
+                            Order = 2,
+                            Title = "Docker Containers",
+                            TrainingId = 12,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 128
+                        },
+                        new
+                        {
+                            Id = 43,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-43-Authentication%20and%20Encryption.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Learn about password protocols, 2FA, and data encryption methods.",
+                            DurationInMinutes = 35,
+                            Order = 2,
+                            Title = "Authentication and Encryption",
+                            TrainingId = 14,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 128
+                        },
+                        new
+                        {
+                            Id = 45,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-45-AWS%20Core%20Services.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Learn about EC2, S3, and RDS with use case demonstrations.",
+                            DurationInMinutes = 40,
+                            Order = 1,
+                            Title = "AWS Core Services",
+                            TrainingId = 15,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 119
+                        },
+                        new
+                        {
+                            Id = 50,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-50-Deep%20Learning%20Introduction.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Learn the basics of neural networks and deep learning concepts.",
+                            DurationInMinutes = 50,
+                            Order = 3,
+                            Title = "Deep Learning Introduction",
+                            TrainingId = 17,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 120
+                        },
+                        new
+                        {
+                            Id = 53,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-53-App%20Deployment.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Learn how to publish apps to the App Store and Google Play.",
+                            DurationInMinutes = 40,
+                            Order = 3,
+                            Title = "App Deployment",
+                            TrainingId = 18,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 125
+                        },
+                        new
+                        {
+                            Id = 56,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-56-Unsupervised%20Learning.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Explore clustering methods like K-Means and DBSCAN.",
+                            DurationInMinutes = 45,
+                            Order = 3,
+                            Title = "Unsupervised Learning",
+                            TrainingId = 19,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 132
+                        },
+                        new
+                        {
+                            Id = 60,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-60-Sorting%20Algorithms.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Learn bubble, merge, and quick sort with practical coding examples.",
+                            DurationInMinutes = 35,
+                            Order = 1,
+                            Title = "Sorting Algorithms",
+                            TrainingId = 21,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 126
+                        },
+                        new
+                        {
+                            Id = 63,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-63-Normalization%20Rules.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Apply normalization techniques to reduce data redundancy.",
+                            DurationInMinutes = 30,
+                            Order = 1,
+                            Title = "Normalization Rules",
+                            TrainingId = 22,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 109
+                        },
+                        new
+                        {
+                            Id = 66,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-66-Scrum%20Framework.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Understand the roles, ceremonies, and artifacts in Scrum.",
+                            DurationInMinutes = 30,
+                            Order = 1,
+                            Title = "Scrum Framework",
+                            TrainingId = 23,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 110
+                        },
+                        new
+                        {
+                            Id = 69,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-69-OSI%20Model.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Study the 7-layer OSI model and functions of each layer.",
+                            DurationInMinutes = 35,
+                            Order = 1,
+                            Title = "OSI Model",
+                            TrainingId = 24,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 116
+                        },
+                        new
+                        {
+                            Id = 72,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-72-Microcontroller%20Basics.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Get hands-on with devices like Arduino and ESP32.",
+                            DurationInMinutes = 35,
+                            Order = 1,
+                            Title = "Microcontroller Basics",
+                            TrainingId = 25,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 111
+                        },
+                        new
+                        {
+                            Id = 76,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-76-Player%20Input%20and%20Movement.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Implement controls for character movement and actions.",
+                            DurationInMinutes = 40,
+                            Order = 2,
+                            Title = "Player Input and Movement",
+                            TrainingId = 26,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 115
+                        },
+                        new
+                        {
+                            Id = 78,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-78-Qubits%20and%20Superposition.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Understand quantum states and how qubits differ from bits.",
+                            DurationInMinutes = 30,
+                            Order = 1,
+                            Title = "Qubits and Superposition",
+                            TrainingId = 27,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 88
+                        },
+                        new
+                        {
+                            Id = 81,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-81-Smart%20Contract%20Design.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Build reusable and secure smart contracts using Solidity.",
+                            DurationInMinutes = 40,
+                            Order = 1,
+                            Title = "Smart Contract Design",
+                            TrainingId = 28,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 118
+                        },
+                        new
+                        {
+                            Id = 84,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/topic-cover-images/2025-07/07/topic-84-Unity%20XR%20Setup.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Set up Unity XR plugins for AR/VR development.",
+                            DurationInMinutes = 35,
+                            Order = 1,
+                            Title = "Unity XR Setup",
+                            TrainingId = 29,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 108
                         });
                 });
 
@@ -352,92 +920,437 @@ namespace Lurnyx.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CoverImageUrl = "https://placehold.co/600x300/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-1-Programming%20Fundamentals%20with%20Python.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 2,
-                            Description = "Learn the basics of programming.",
+                            Description = "Start your coding journey with Python, one of the most beginner-friendly languages. This course covers basic syntax, data structures, and problem-solving techniques through hands-on exercises. By the end, you'll be able to write simple programs and understand core programming principles.",
                             Difficulty = "BEGINNER",
                             IsFeatured = true,
-                            Title = "Introduction to Programming",
+                            Title = "Programming Fundamentals with Python",
                             TrainingCategoryId = 1,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 2,
-                            ViewCount = 0
+                            ViewCount = 245
                         },
                         new
                         {
                             Id = 2,
-                            CoverImageUrl = "https://placehold.co/600x300/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 2,
-                            Description = "Deep dive into data science techniques.",
-                            Difficulty = "ADVANCED",
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-2-Object-Oriented%20Java%20Programming.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Learn Java by exploring the core principles of object-oriented programming. This course includes classes, inheritance, interfaces, and abstraction through interactive coding examples.",
+                            Difficulty = "INTERMEDIATE",
                             IsFeatured = true,
-                            Title = "Advanced Data Science",
-                            TrainingCategoryId = 2,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 2,
-                            ViewCount = 0
+                            Title = "Object-Oriented Java Programming",
+                            TrainingCategoryId = 1,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 198
                         },
                         new
                         {
                             Id = 3,
-                            CoverImageUrl = "https://placehold.co/600x300/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 2,
-                            Description = "Build modern web applications.",
-                            Difficulty = "INTERMEDIATE",
-                            IsFeatured = false,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-3-Web%20Development%20Essentials.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Discover how to build beautiful and responsive websites using HTML, CSS, and JavaScript. This course guides you through layout techniques, styling, DOM manipulation, and project-based learning.",
+                            Difficulty = "BEGINNER",
+                            IsFeatured = true,
                             Title = "Web Development Essentials",
-                            TrainingCategoryId = 3,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 2,
-                            ViewCount = 0
+                            TrainingCategoryId = 2,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 312
                         },
                         new
                         {
                             Id = 4,
-                            CoverImageUrl = "https://placehold.co/600x300/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-4-Introduction%20to%20ASP.NET%20Core.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 2,
-                            Description = "Create mobile applications for Android and iOS.",
+                            Description = "Build robust web applications using ASP.NET Core and the MVC architecture. This course covers routing, controllers, views, and working with databases through Entity Framework.",
                             Difficulty = "INTERMEDIATE",
                             IsFeatured = true,
-                            Title = "Mobile App Development",
-                            TrainingCategoryId = 4,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            Title = "Introduction to ASP.NET Core",
+                            TrainingCategoryId = 2,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 2,
-                            ViewCount = 0
+                            ViewCount = 175
                         },
                         new
                         {
                             Id = 5,
-                            CoverImageUrl = "https://placehold.co/600x300/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 2,
-                            Description = "Learn the fundamentals of machine learning.",
-                            Difficulty = "BEGINNER",
-                            IsFeatured = false,
-                            Title = "Machine Learning Basics",
-                            TrainingCategoryId = 5,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 2,
-                            ViewCount = 0
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-5-Data%20Analysis%20with%20Python%20&%20Pandas.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Dive into data analysis using Python's powerful libraries like pandas and NumPy. Learn how to manipulate, analyze, and visualize real datasets through practical exercises.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = true,
+                            Title = "Data Analysis with Python & Pandas",
+                            TrainingCategoryId = 7,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 204
                         },
                         new
                         {
                             Id = 6,
-                            CoverImageUrl = "https://placehold.co/600x300/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-6-Mobile%20App%20Development%20with%20Flutter.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Learn how to develop cross-platform mobile applications using Flutter and the Dart programming language. This course covers widget trees, layouts, navigation, and state management through hands-on projects and exercises.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = true,
+                            Title = "Mobile App Development with Flutter",
+                            TrainingCategoryId = 15,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 189
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-7-Machine%20Learning%20Foundations.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 2,
-                            Description = "Build modern web apps with .NET.",
+                            Description = "Gain a beginner-friendly introduction to machine learning. Topics include supervised learning, model training, and evaluation using real-world datasets.",
+                            Difficulty = "BEGINNER",
+                            IsFeatured = false,
+                            Title = "Machine Learning Foundations",
+                            TrainingCategoryId = 7,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 150
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-8-Introduction%20to%20SQL%20&%20Databases.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Explore the fundamentals of database design and querying using SQL. This course walks you through data retrieval, joins, filtering, and table relationships.",
+                            Difficulty = "BEGINNER",
+                            IsFeatured = false,
+                            Title = "Introduction to SQL & Databases",
+                            TrainingCategoryId = 5,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 137
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-9-Introduction%20to%20Node%20js.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Discover how to build scalable back-end applications using Node.js and Express. This course introduces asynchronous programming, RESTful APIs, and database integration with MongoDB.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "Introduction to Node.js",
+                            TrainingCategoryId = 2,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 162
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-10-Git%20&%20Version%20Control%20Essentials.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Master version control using Git and GitHub. Learn how to track changes, manage branches, resolve merge conflicts, and collaborate on codebases.",
+                            Difficulty = "BEGINNER",
+                            IsFeatured = false,
+                            Title = "Git & Version Control Essentials",
+                            TrainingCategoryId = 1,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 221
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-11-Introduction%20to%20Reactjs.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Learn to build dynamic web interfaces with React. This course covers components, props, state, and React Hooks through engaging examples and hands-on labs.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = true,
+                            Title = "Introduction to React.js",
+                            TrainingCategoryId = 2,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 247
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-12-DevOps%20Fundamentals.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Explore the key principles of DevOps and modern software delivery. This course covers CI/CD pipelines, Docker containers, infrastructure as code, and basic deployment practices.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "DevOps Fundamentals",
+                            TrainingCategoryId = 8,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 132
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-13-Fundamentals%20of%20UXUI%20Design.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Understand what makes a product user-friendly and visually appealing. This course introduces UX research, wireframing, design systems, and interactive prototyping using Figma and other tools.",
+                            Difficulty = "BEGINNER",
+                            IsFeatured = false,
+                            Title = "Fundamentals of UX/UI Design",
+                            TrainingCategoryId = 2,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 148
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-14-Cybersecurity%20Basics.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Learn the foundations of cybersecurity and how to protect digital assets. This course covers encryption, common threats, network vulnerabilities, and security best practices.",
+                            Difficulty = "BEGINNER",
+                            IsFeatured = false,
+                            Title = "Cybersecurity Basics",
+                            TrainingCategoryId = 3,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 121
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-15-Cloud%20Computing%20with%20AWS.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Get started with Amazon Web Services (AWS) by learning key services such as EC2, S3, and RDS. This course walks you through deployment, storage, and networking basics using real-world use cases.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "Cloud Computing with AWS",
+                            TrainingCategoryId = 6,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 176
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-16-Introduction%20to%20Programming.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "A beginner's guide to the world of programming. This course explores what programming is, how it works, and its impact on modern computing. Gain foundational knowledge to start writing basic code.",
                             Difficulty = "BEGINNER",
                             IsFeatured = true,
-                            Title = "Introduction to ASP.NET Core",
-                            TrainingCategoryId = 3,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            Title = "Introduction to Programming",
+                            TrainingCategoryId = 1,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 2,
-                            ViewCount = 0
+                            ViewCount = 142
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-17-Advanced%20Data%20Science.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Build upon your data science skills with topics like machine learning pipelines, model tuning, and deep learning. This course is ideal for learners with prior data experience.",
+                            Difficulty = "ADVANCED",
+                            IsFeatured = false,
+                            Title = "Advanced Data Science",
+                            TrainingCategoryId = 7,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 131
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-18-Cross-Platform%20Mobile%20Development.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Learn the fundamentals of developing apps that run across iOS and Android using tools like Flutter and React Native.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "Cross-Platform Mobile Development",
+                            TrainingCategoryId = 15,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 168
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-19-Practical%20Machine%20Learning%20with%20Python.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Apply machine learning principles using Python. Emphasis on hands-on implementation of classification, clustering, and regression techniques using scikit-learn.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "Practical Machine Learning with Python",
+                            TrainingCategoryId = 7,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 156
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-20-Web%20Accessibility%20and%20SEO%20Fundamentals.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Learn how to build inclusive, discoverable websites. This course covers WCAG compliance, screen reader support, semantic HTML, and on-page SEO best practices.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "Web Accessibility and SEO Fundamentals",
+                            TrainingCategoryId = 2,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 128
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-21-Algorithms%20and%20Problem%20Solving.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Strengthen your logical thinking and coding efficiency through foundational algorithms and data structures. This course covers sorting, searching, recursion, and problem-solving strategies commonly used in software engineering. Ideal for those preparing for technical interviews and competitive programming challenges.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "Algorithms and Problem Solving",
+                            TrainingCategoryId = 4,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 110
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-22-Relational%20Database%20Systems.png",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Learn how relational databases manage and store data efficiently. This course introduces schema design, normalization, indexing, and SQL querying techniques. You'll gain practical skills to design, query, and optimize relational databases in real-world applications.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "Relational Database Systems",
+                            TrainingCategoryId = 5,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 98
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-23-Agile%20Software%20Development.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Explore industry-standard software engineering practices that improve development workflows. This course covers Agile methodologies, Scrum, version control using Git, unit testing, and continuous integration pipelines. Perfect for developers aiming to enhance team collaboration and code quality.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "Agile Software Development",
+                            TrainingCategoryId = 8,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 123
+                        },
+                        new
+                        {
+                            Id = 24,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-24-Introduction%20to%20Computer%20Networks.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Understand the principles behind computer networks and how devices communicate over the internet. Topics include network models, IP addressing, protocols like TCP/IP, routing, and basic network troubleshooting. A great starting point for careers in IT and systems administration.",
+                            Difficulty = "BEGINNER",
+                            IsFeatured = false,
+                            Title = "Introduction to Computer Networks",
+                            TrainingCategoryId = 9,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 115
+                        },
+                        new
+                        {
+                            Id = 25,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-25-IoT%20and%20Embedded%20Systems.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Delve into the world of smart devices and real-time embedded computing. Learn about microcontrollers, sensors, and communication protocols used in the Internet of Things (IoT). This course offers hands-on experience in building connected systems for smart environments.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "IoT and Embedded Systems",
+                            TrainingCategoryId = 10,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 89
+                        },
+                        new
+                        {
+                            Id = 26,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-26-Game%20Development%20with%20Unity.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Learn how to create interactive 2D and 3D games using Unity, one of the most popular game engines. This course covers scripting in C#, game physics, animation, and user interface design. Ideal for aspiring game developers who want to bring their ideas to life.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "Game Development with Unity",
+                            TrainingCategoryId = 11,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 142
+                        },
+                        new
+                        {
+                            Id = 27,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-27-Quantum%20Computing%20Basics.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 4,
+                            Description = "Explore the revolutionary concepts behind quantum computing. This course introduces qubits, entanglement, quantum gates, and basic quantum algorithms using tools like Qiskit or Q#. No prior experience in quantum physics is required—just curiosity and a willingness to learn.",
+                            Difficulty = "ADVANCED",
+                            IsFeatured = false,
+                            Title = "Quantum Computing Basics",
+                            TrainingCategoryId = 12,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 4,
+                            ViewCount = 67
+                        },
+                        new
+                        {
+                            Id = 28,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-28-Blockchain%20App%20Development.jpg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Build decentralized applications using blockchain technologies such as Ethereum. Learn how smart contracts work, how to write them using Solidity, and how blockchain networks handle consensus and transactions. Designed for developers interested in Web3 and decentralized platforms.",
+                            Difficulty = "ADVANCED",
+                            IsFeatured = false,
+                            Title = "Blockchain App Development",
+                            TrainingCategoryId = 13,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2,
+                            ViewCount = 103
+                        },
+                        new
+                        {
+                            Id = 29,
+                            CoverImageUrl = "https://obsdbfqybmsyxlhkkxhc.supabase.co/storage/v1/object/public/lurnyx-images/training-cover-images/2025-07/08/training-29-AR%20VR%20Development%20Fundamentals.jpeg",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 3,
+                            Description = "Enter the world of immersive technology through Augmented and Virtual Reality development. This course explores spatial computing, Unity XR toolkit, and user interaction in 3D environments. By the end, you'll be equipped to build engaging AR/VR experiences.",
+                            Difficulty = "INTERMEDIATE",
+                            IsFeatured = false,
+                            Title = "AR/VR Development Fundamentals",
+                            TrainingCategoryId = 14,
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 3,
+                            ViewCount = 95
                         });
                 });
 
@@ -485,9 +1398,6 @@ namespace Lurnyx.Data.Migrations
 
                     b.HasIndex("DeletedBy");
 
-                    b.HasIndex("Name")
-                        .IsUnique();
-
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("TrainingCategory", (string)null);
@@ -496,56 +1406,166 @@ namespace Lurnyx.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CoverImageUrl = "https://placehold.co/600x400/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/55b96c18-6574-41db-b0f4-c2206f814f64.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 2,
-                            Description = "Learn programming languages",
+                            Description = "Master the fundamentals of programming through this comprehensive beginner's course. Learn essential concepts like variables, loops, conditionals, and functions while working with practical examples. Perfect for absolute beginners, this training establishes a solid foundation for all future coding endeavors.",
                             Name = "Programming",
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 2
                         },
                         new
                         {
                             Id = 2,
-                            CoverImageUrl = "https://placehold.co/600x400/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/22bc8ebef610eb881071e1a7007a7a80.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 2,
-                            Description = "Explore data science concepts",
-                            Name = "Data Science",
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            Description = "Explore the core technologies of modern web development, including front-end frameworks, back-end architectures, and database integration. Build responsive, scalable web applications from the ground up.",
+                            Name = "Website Development",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 2
                         },
                         new
                         {
                             Id = 3,
-                            CoverImageUrl = "https://placehold.co/600x400/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/cyber-security-firewall-interface-protection-concept-businesswoman-protecting-herself-from.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 2,
-                            Description = "Build modern web applications",
-                            Name = "Web Development",
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            Description = "Dive into the principles of securing digital systems, networks, and data. Learn about encryption, threat detection, ethical hacking, and best practices for protecting against cyber threats.",
+                            Name = "Cybersecurity",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 2
                         },
                         new
                         {
                             Id = 4,
-                            CoverImageUrl = "https://placehold.co/600x400/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/c7fc020567f7bd15c1ac7dda928dda52.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 2,
-                            Description = "Create mobile applications",
-                            Name = "Mobile Development",
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            Description = "Understand the building blocks of efficient software development. Master arrays, linked lists, trees, sorting, and searching algorithms to optimize performance in your applications.",
+                            Name = "Data Structures & Algorithms",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 2
                         },
                         new
                         {
                             Id = 5,
-                            CoverImageUrl = "https://placehold.co/600x400/png",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/document-management-system-or-dms-setup-by-it-consultant-with-modern-computer-are-searching.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 2,
-                            Description = "Learn machine learning techniques",
-                            Name = "Machine Learning",
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            Description = "Learn to design, implement, and manage relational and NoSQL databases. Explore SQL queries, indexing, transactions, and data modeling for real-world applications.",
+                            Name = "Database Systems",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/360_F_889307264_4Uc7TdNpOOg7kOdd0wpguhtpO5qnida0.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Discover cloud platforms like AWS, Azure, and Google Cloud. Learn to deploy, scale, and manage applications in the cloud while exploring serverless architectures and DevOps practices.",
+                            Name = "Cloud Computing",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/ai-machine-learning-hands-of-robot-and-human-touching-on-big-data-network-connection.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Introduction to artificial intelligence and machine learning concepts. Explore neural networks, data preprocessing, model training, and real-world AI applications.",
+                            Name = "Machine Learning & AI",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/software-engineering-practices-2.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Master industry-standard methodologies like Agile, Scrum, and CI/CD. Learn version control (Git), testing frameworks, and software design patterns for scalable development.",
+                            Name = "Software Engineering Practices",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/depositphotos_24812691-stock-photo-network-cables-in-a-data.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Grasp the fundamentals of computer networks, protocols (TCP/IP), and system administration. Configure routers, troubleshoot connectivity, and understand cloud networking.",
+                            Name = "Networking & Systems",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/embedded-systems-engineering-1800x500-hero.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Explore the intersection of hardware and software in embedded systems. Learn microcontroller programming, sensor integration, and IoT device communication for smart applications.",
+                            Name = "Embedded Systems & IoT",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/360_F_919837931_ArVwtxgniexGWbCO35L4xg1eNw1r1i8K.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Build interactive games using Unity with C# scripting. Cover game physics, 3D modeling integration, multiplayer networking, and performance optimization for PC/mobile platforms.",
+                            Name = "Game Development",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/image.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Explore the future of computing with quantum algorithms. Learn Q#, quantum gates, and hybrid quantum-classical programming using Microsoft's Quantum Development Kit.",
+                            Name = "Quantum Computing Basics",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/3d-rendering-blockchain-technology_23-2151480176.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Develop smart contracts and decentralized apps (DApps) with C# and .NET tools like Nethermind. Understand Ethereum, Solidity integration, and blockchain security principles.",
+                            Name = "Blockchain Development",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/amazed-man-interacting-with-virtual-reality_251859-3802.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Create immersive augmented/virtual reality experiences with C# in Unity or Unreal Engine. Master 3D interaction, spatial mapping, and cross-platform deployment for headsets like HoloLens and Oculus.",
+                            Name = "AR/VR Development",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 2
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CoverImageUrl = "https://qjdzumwjsejtsekslrnj.supabase.co/storage/v1/object/public/lurnyx-images/training-category-images/2025-07/07/mobile-app-development-frameworks%20Banner.webp",
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 2,
+                            Description = "Master cross-platform mobile app development using C# and .NET technologies like Xamarin and .NET MAUI. Learn to build, test, and deploy iOS and Android apps with shared codebases, integrating REST APIs, SQLite databases, and cloud services. Explore UI/UX design principles, performance optimization, and platform-specific features to create scalable, production-ready applications.",
+                            Name = "Mobile Development",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 2
                         });
                 });
@@ -598,52 +1618,6 @@ namespace Lurnyx.Data.Migrations
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("TrainingRating", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Comments = "Excellent course for beginners!",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 4,
-                            Rating = 5,
-                            TrainingId = 1,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 4
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Comments = "Good content, but could use more examples.",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 5,
-                            Rating = 4,
-                            TrainingId = 1,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 5
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Comments = "Very detailed and informative.",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 4,
-                            Rating = 5,
-                            TrainingId = 2,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 4
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Comments = "Great introduction to .NET!",
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 5,
-                            Rating = 5,
-                            TrainingId = 6,
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 5
-                        });
                 });
 
             modelBuilder.Entity("Lurnyx.Data.Models.User", b =>
@@ -705,9 +1679,6 @@ namespace Lurnyx.Data.Migrations
 
                     b.HasIndex("DeletedBy");
 
-                    b.HasIndex("Email")
-                        .IsUnique();
-
                     b.HasIndex("UpdatedBy");
 
                     b.ToTable("User", (string)null);
@@ -716,71 +1687,274 @@ namespace Lurnyx.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 1,
                             Email = "superadmin@lurnyx.com",
-                            FirstName = "Super",
-                            LastName = "Admin",
-                            Password = "$2a$12$YGAnB6p3SSSmX0qP9f0kJe1iy6zHSiVkcVcS7O6vIoGHzg0sJKmcK",
-                            ProfileImageUrl = "https://placehold.co/400x400/png",
+                            FirstName = "SuperAdmin",
+                            LastName = "Account",
+                            Password = "$2a$12$IOWm7ZkShi1EM5rleexr1.Eh/gLbiu06Ot6lO9oHQ8IjrQoJA7QGK",
                             Role = "SUPER_ADMIN",
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 2,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
                             Email = "admin@lurnyx.com",
                             FirstName = "Admin",
-                            LastName = "User",
-                            Password = "$2a$12$zYfYrk0XdNS5N1P6pGt6EeL.AHwJ1w8cXc/Tx3qb4zXkOs1rzec/y",
-                            ProfileImageUrl = "https://placehold.co/400x400/png",
+                            LastName = "Account",
+                            Password = "$2a$12$HJfVf9eWwTImmZ0k7hsiQ.MhDdjb7KCA2C3VGyEOEYCWM4hMUKeDW",
                             Role = "ADMIN",
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 2
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            CreatedBy = 3,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
                             Email = "user@lurnyx.com",
-                            FirstName = "Generic",
-                            LastName = "User",
-                            Password = "$2a$12$6WlpTr/KftpEmDKC/8ZrfORiKaG9dF0W2LGUj1AzhklNe7xEez1Em",
-                            ProfileImageUrl = "https://placehold.co/400x400/png",
+                            FirstName = "User",
+                            LastName = "Account",
+                            Password = "$2a$12$7xqoF4rg6Lr8m4cVOg1Ai.IbBh5EbVsK0TMrM3MupDqDek4ED3H0O",
                             Role = "USER",
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
-                            UpdatedBy = 3
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 1,
-                            Email = "john.doe@lurnyx.com",
-                            FirstName = "John",
-                            LastName = "Doe",
-                            Password = "$2a$12$2OUUt6xPaM30jF7m7z4T2.IKAaOePsS5G5DiciDYWt2RMrlC2a9e6",
-                            ProfileImageUrl = "https://placehold.co/400x400/png",
+                            Email = "michael.t@outlook.com",
+                            FirstName = "Michael",
+                            LastName = "Thompson",
+                            Password = "$2a$12$kEDdNyt1Dha4mFZietvG3OPajEoNm6EAZmnGrgEnZ4DttriYdtsI2",
                             Role = "USER",
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
                         },
                         new
                         {
                             Id = 5,
-                            CreatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             CreatedBy = 1,
-                            Email = "jane.smith@lurnyx.com",
-                            FirstName = "Jane",
-                            LastName = "Smith",
-                            Password = "$2a$12$JTvstgwWvVHBUQcqrFNYf.DZGTos7CBUhKRuRuX0rqbHMitapCq3e",
-                            ProfileImageUrl = "https://placehold.co/400x400/png",
+                            Email = "sarah_martinez@gmail.com",
+                            FirstName = "Sarah",
+                            LastName = "Martinez",
+                            Password = "$2a$12$kfD3c9asrcN.95nWCbxO5.miCSRN/fJ0RJJngFF8gmW1MW2XcXyPK",
                             Role = "USER",
-                            UpdatedAt = new DateTime(2025, 7, 1, 12, 47, 14, 388, DateTimeKind.Utc).AddTicks(3243),
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "davidlee88@yahoo.com",
+                            FirstName = "David",
+                            LastName = "Lee",
+                            Password = "$2a$12$Zh4xMXDkLkDlqFHOxwbH.eOcqUbPa1Y3jpdnDcQR.t6zYMYuD/SEa",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "jessharris@outlook.com",
+                            FirstName = "Jessica",
+                            LastName = "Harris",
+                            Password = "$2a$12$Gg3.nhGdNQlo5SqCDS.XOuksw92N.3N2jv8un4gTN6FVT/yWd97S.",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "dan.nelson@gmail.com",
+                            FirstName = "Daniel",
+                            LastName = "Nelson",
+                            Password = "$2a$12$x1peBEblpx.2OuZyL3REteQZwrQ9CkD7X3xMjp75t3vaUBlkGOzO.",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "olivia.carterwork@yahoo.com",
+                            FirstName = "Olivia",
+                            LastName = "Carter",
+                            Password = "$2a$12$s8ZZMJ1qzjdUW89emKs0puCfMeI2kykzxOwbbBuLyoc5dcvMqFF8S",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "robertbaker@outlook.com",
+                            FirstName = "Robert",
+                            LastName = "Baker",
+                            Password = "$2a$12$tQpm6QKl6RLHRLi8hKqBSuPMcw0.nk7ffKi4SppIjzh0XxxU1FkQG",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "sophia.green2023@gmail.com",
+                            FirstName = "Sophia",
+                            LastName = "Green",
+                            Password = "$2a$12$szyY28g.qfZrN6xi9J9hh.XFf5zI6m04HZ4F6IYfLCmbuXWXUF/oW",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "will.adams@yahoo.com",
+                            FirstName = "William",
+                            LastName = "Adams",
+                            Password = "$2a$12$mQeESdxB/GjdfiLx7TJ0E.EPhTLAmszFooTXGxmpWP2GwHCIf2mOO",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "ava.hall5@outlook.com",
+                            FirstName = "Ava",
+                            LastName = "Hall",
+                            Password = "$2a$12$mgRXduhAoYwZBvpSTzTnC.2n2JNywvjg9kgjcF7htxkFmBCHL.9W2",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "cyoung@gmail.com",
+                            FirstName = "Christopher",
+                            LastName = "Young",
+                            Password = "$2a$12$WRNjlXTI.E7eJi2mokwJD.ynCCybnmPf.MRC98kE8Tg/G7WjIlifC",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "mia_allen@yahoo.com",
+                            FirstName = "Mia",
+                            LastName = "Allen",
+                            Password = "$2a$12$QhJ9eXunFun9ORn6mHq2N.Bib6Ct7Pzx9xop1X1G00.oRX8kGS3qa",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "matthewking@outlook.com",
+                            FirstName = "Matthew",
+                            LastName = "King",
+                            Password = "$2a$12$TMOaVmLZVxCQ4w4sCSu4eu15yTkTZp0h5T5B86NiljZtVIZoZuw5C",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "charlotte.scott@gmail.com",
+                            FirstName = "Charlotte",
+                            LastName = "Scott",
+                            Password = "$2a$12$5Am/G6wh/q2SeBVUXvWmDeAPMpZgtSKg0uFosCZmxIaXzK5wQ7r66",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "andrew_wright@yahoo.com",
+                            FirstName = "Andrew",
+                            LastName = "Wright",
+                            Password = "$2a$12$lhqgc177jcd35cBSk4bAEOjavCY3IgnJrEv.3mBD1cqY4vWgPlA9O",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "amtorres@outlook.com",
+                            FirstName = "Amelia",
+                            LastName = "Torres",
+                            Password = "$2a$12$/1r5UDYYojv3KktrP63IBOsgS2jPXN3int6x6IJbyRXeTI7jIMuwW",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "ethan.nguyen@gmail.com",
+                            FirstName = "Ethan",
+                            LastName = "Nguyen",
+                            Password = "$2a$12$LWF9jhfh07Mxf3dd2tH3vOUW4PseIO9zmotS8y3RHNj8Oo.wiUNFq",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            UpdatedBy = 1
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CreatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = 1,
+                            Email = "harper.evans99@yahoo.com",
+                            FirstName = "Harper",
+                            LastName = "Evans",
+                            Password = "$2a$12$kFOKED5WCgSN7mODbdJJR.Pmj1rJFlaW/ghndTkKgaot4T.bUK4kG",
+                            Role = "USER",
+                            UpdatedAt = new DateTime(2025, 7, 10, 12, 55, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = 1
                         });
                 });

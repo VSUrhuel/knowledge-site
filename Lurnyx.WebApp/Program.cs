@@ -34,9 +34,9 @@ app.MapControllerRoute(
     pattern: "{controller=Account}/{action=Login}");
 
 app.MapControllerRoute(
-    name: "home-views",
-    pattern: "Home/{action}",
-    defaults: new { controller = "Home" });
+    name: "user-views",
+    pattern: "Dashboard/{action}",
+    defaults: new { controller = "Dashboard" });
 
 app.MapControllers();
 app.MapRazorPages();

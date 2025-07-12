@@ -25,24 +25,23 @@ namespace Lurnyx.WebApp
             public AutoMapperProfileConfiguration()
             {
                 // User Mappings
-                CreateMap<UserViewModel, User>()
+                CreateMap<UserDto, User>()
                     .ForMember(dest => dest.Password, opt => opt.Ignore())
                     .ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
                     .ForMember(dest => dest.CreatedAt, opt => opt.Ignore());
-
-                CreateMap<User, UserViewModel>()
+                CreateMap<User, UserDto>()
                     .ForMember(dest => dest.Password, opt => opt.Ignore())
                     .ForMember(dest => dest.ConfirmPassword, opt => opt.Ignore());
 
                 // Training Category Mappings
-                CreateMap<TrainingCategoryViewModel, TrainingCategory>()
+                CreateMap<TrainingCategoryDto, TrainingCategory>()
                     .ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
                     .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
                     .ForMember(dest => dest.CoverImageUrl, opt => opt.Ignore());
-                CreateMap<TrainingCategory, TrainingCategoryViewModel>();
+                CreateMap<TrainingCategory, TrainingCategoryDto>();
 
                 // Training Mappings
-                CreateMap<TrainingViewModel, Training>()
+                CreateMap<TrainingDto, Training>()
                    .ForMember(dest => dest.CoverImageUrl, opt => opt.Ignore())
                    .ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
                    .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
@@ -50,27 +49,35 @@ namespace Lurnyx.WebApp
                    .ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(_ => DateTime.UtcNow))
                    .ForMember(dest => dest.TrainingCategory, opt => opt.Ignore())
                    .ForMember(dest => dest.Topics, opt => opt.Ignore());
-                CreateMap<Training, TrainingViewModel>()
+                CreateMap<Training, TrainingDto>()
                     .ForMember(dest => dest.Author,
                         opt => opt.MapFrom(src => (src.UpdatedByUser != null) ? $"{src.UpdatedByUser.LastName}, {src.UpdatedByUser.FirstName}" : "N/A"))
                     .ForMember(dest => dest.CategoryList, opt => opt.Ignore());
 
                 // Topic Mappings
-                CreateMap<TopicViewModel, Topic>()
+                CreateMap<TopicDto, Topic>()
                     .ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
                     .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-                    .ForMember(dest => dest.CoverImageUrl, opt => opt.Ignore());
-                CreateMap<Topic, TopicViewModel>();
+                    .ForMember(dest => dest.CoverImageUrl, opt => opt.Ignore())
+                    .ForMember(dest => dest.ResourceMaterials, opt => opt.Ignore());
+                CreateMap<Topic, TopicDto>();
 
                 // Resource Material Mappings
-                CreateMap<ResourceMaterial, ResourceMaterialViewModel>().ReverseMap();
+                CreateMap<ResourceMaterial, ResourceMaterialDto>().ReverseMap();
 
                 // Training Rating Mappings
-                CreateMap<TrainingRating, TrainingRatingViewModel>();
-                CreateMap<TrainingRatingViewModel, TrainingRating>()
+                CreateMap<TrainingRating, TrainingRatingDto>();
+                CreateMap<TrainingRatingDto, TrainingRating>()
                     .ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
                     .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
                     .ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(_ => DateTime.UtcNow));
+
+                // UserDashboard Mappings
+                CreateMap<Training, SuggestedTrainingDto>()
+                    .ForMember(dest => dest.Rating, opt => opt.MapFrom(src => src.Ratings != null && src.Ratings.Any() ? src.Ratings.Average(r => r.Rating) : 0.0))
+                    .ForMember(dest => dest.ReviewCount, opt => opt.MapFrom(src => src.Ratings != null ? src.Ratings.Count : 0))
+                    .ForMember(dest => dest.ImageUrl, opt => opt.MapFrom(src => src.CoverImageUrl));
+
             }
         }
     }

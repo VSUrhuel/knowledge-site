@@ -30,21 +30,31 @@ namespace Lurnyx.Data.Repositories
                        .Include(t => t.UpdatedByUser)
                        .AsNoTracking();
         }
-
-        /// <inheritdoc />
-        public async Task<PaginatedList<Topic>> GetPaginatedWithDetailsAsync(int pageNumber, int pageSize)
+        
+        public async Task<PaginatedList<Topic>> GetPaginatedWithDetailsAsync(int pageNumber, int pageSize, string? searchQuery, int? trainingCategoryId, int? trainingId)
         {
             var query = GetQueryWithDetails();
+
+            if (!string.IsNullOrEmpty(searchQuery))
+            {
+                query = query.Where(t => t.Title.Contains(searchQuery));
+            }
+
+            if (trainingCategoryId.HasValue)
+            {
+                query = query.Where(t => t.Training!.TrainingCategoryId == trainingCategoryId.Value);
+            }
+
+            if (trainingId.HasValue)
+            {
+                query = query.Where(t => t.TrainingId == trainingId.Value);
+            }
+
+            query = query.OrderByDescending(tp => tp.UpdatedAt);
+
             return await PaginatedList<Topic>.CreateAsync(query, pageNumber, pageSize);
         }
-
-        /// <inheritdoc />
-        public async Task<List<Topic>> GetAllWithDetailsAsync()
-        {
-            return await GetQueryWithDetails().ToListAsync();
-        }
-
-        /// <inheritdoc />
+        
         public async Task<Topic> GetByIdWithDetailsAsync(int id)
         {
             var topic = await GetQueryWithDetails()
@@ -52,8 +62,7 @@ namespace Lurnyx.Data.Repositories
 
             return topic ?? throw new KeyNotFoundException(Resources.Messages.Errors.TopicDoesNotExist);
         }
-
-        /// <inheritdoc />
+        
         public async Task IncrementViewCountAsync(int topicId, int currentUserId)
         {
             var topic = await base.GetByIdAsync(topicId);

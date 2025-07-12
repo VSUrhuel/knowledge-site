@@ -2,6 +2,7 @@ using Lurnyx.Data.Interfaces;
 using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Data.Models;
 using Microsoft.EntityFrameworkCore;
+using static Lurnyx.Resources.Constants.Enums;
 
 namespace Lurnyx.Data.Repositories
 {
@@ -27,41 +28,34 @@ namespace Lurnyx.Data.Repositories
                        .Include(t => t.Ratings!.Where(rating => rating.DeletedAt == null))
                        .Include(t => t.CreatedByUser)
                        .Include(t => t.UpdatedByUser)
-                       .AsNoTracking(); // Use AsNoTracking for read-only queries to improve performance.
+                       .AsNoTracking();
         }
-
-                /// <inheritdoc />
+        
         public async Task<PaginatedList<Training>> GetPaginatedAndFilteredWithDetailsAsync(
-            int pageNumber, int pageSize, string searchQuery, string ratingFilter, string categoryFilter)
+        int pageNumber, int pageSize, string searchQuery, int? categoryId, int? rating)
         {
             var query = GetQueryWithDetails();
 
-            // Apply filters at the database level
             if (!string.IsNullOrEmpty(searchQuery))
             {
                 query = query.Where(t => t.Title.Contains(searchQuery));
             }
 
-            if (!string.IsNullOrEmpty(ratingFilter) && int.TryParse(ratingFilter, out var minRating))
+            if (categoryId.HasValue)
             {
-                query = query.Where(t => t.Ratings!.Any() && t.Ratings!.Average(r => r.Rating) >= minRating);
+                query = query.Where(t => t.TrainingCategoryId == categoryId.Value);
             }
 
-            if (!string.IsNullOrEmpty(categoryFilter))
+            if (rating.HasValue)
             {
-                query = query.Where(t => t.TrainingCategory != null && t.TrainingCategory.Name == categoryFilter);
+                query = query.Where(t => t.Ratings!.Any() && t.Ratings!.Average(r => r.Rating) >= rating.Value);
             }
+
+            query = query.OrderByDescending(t => t.UpdatedAt);
 
             return await PaginatedList<Training>.CreateAsync(query, pageNumber, pageSize);
         }
-
-        /// <inheritdoc />
-        public async Task<List<Training>> GetAllWithDetailsAsync()
-        {
-            return await GetQueryWithDetails().ToListAsync();
-        }
-
-        /// <inheritdoc />
+        
         public async Task<Training> GetByIdWithDetailsAsync(int id)
         {
             var training = await GetQueryWithDetails()
@@ -69,16 +63,34 @@ namespace Lurnyx.Data.Repositories
 
             return training ?? throw new KeyNotFoundException(Resources.Messages.Errors.TrainingDoesNotExist);
         }
+        
+        public async Task<List<Training>> GetSuggestedTrainingsForUserAsync(int userId, int count)
+        {
+            var committedStatuses = new[]
+            {
+                TrainingProgressStatusValue.ENROLLED,
+                TrainingProgressStatusValue.STARTED,
+                TrainingProgressStatusValue.COMPLETED
+            };
 
-        /// <inheritdoc />
+            var committedTrainingIds = await this.Context.Set<UserTrainingProgress>()
+                                                .Where(p => p.CreatedBy == userId && committedStatuses.Contains(p.Status))
+                                                .Select(p => p.TrainingId)
+                                                .ToListAsync();
+
+            return await GetQueryWithDetails()
+                                .Where(t => !committedTrainingIds.Contains(t.Id))
+                                .OrderByDescending(t => t.Ratings!.Any() ? t.Ratings!.Average(r => r.Rating) : 0)
+                                .ThenByDescending(t => t.ViewCount)
+                                .Take(count)
+                                .ToListAsync();
+        }
+        
         public async Task IncrementViewCountAsync(int trainingId, int currentUserId)
         {
-            // Use 'base' to call the generic repository's GetByIdAsync method.
             var training = await base.GetByIdAsync(trainingId);
             training.ViewCount++;
-            // Use 'base' to call the generic repository's Update method.
             base.Update(training, currentUserId);
         }
-
     }
 }

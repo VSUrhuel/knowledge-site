@@ -13,34 +13,29 @@ namespace Lurnyx.Services.Interfaces
         /// Creates a new training category.
         /// </summary>
         /// <param name="model">The view model containing the new category's data.</param>
-        Task AddTrainingCategoryAsync(TrainingCategoryViewModel model);
+        Task AddTrainingCategoryAsync(TrainingCategoryDto model);
 
         /// <summary>
         /// Retrieves a paginated list of all training categories with their details.
         /// </summary>
         /// <param name="pageNumber">The current page number.</param>
         /// <param name="pageSize">The number of items per page.</param>
+        /// <param name="searchQuery">The search query to filter categories.</param>
         /// <returns>A paginated list of training category view models.</returns>
-        Task<PaginatedList<TrainingCategoryViewModel>> GetPaginatedTrainingCategoriesAsync(int pageNumber, int pageSize);
-
-        /// <summary>
-        /// Retrieves all training categories with their related training and topic counts.
-        /// </summary>
-        /// <returns>A list of training category view models.</returns>
-        Task<List<TrainingCategoryViewModel>> GetAllTrainingCategoriesAsync();
+        Task<PaginatedList<TrainingCategoryDto>> GetPaginatedTrainingCategoriesAsync(int pageNumber, int pageSize, string searchQuery);
 
         /// <summary>
         /// Retrieves a single training category by its ID.
         /// </summary>
         /// <param name="id">The ID of the category to retrieve.</param>
         /// <returns>The training category view model.</returns>
-        Task<TrainingCategoryViewModel> GetTrainingCategoryByIdAsync(int id);
+        Task<TrainingCategoryDto> GetTrainingCategoryByIdAsync(int id);
 
         /// <summary>
         /// Updates an existing training category.
         /// </summary>
         /// <param name="model">The view model containing the updated category data.</param>
-        Task UpdateTrainingCategoryAsync(TrainingCategoryViewModel model);
+        Task UpdateTrainingCategoryAsync(TrainingCategoryDto model);
 
         /// <summary>
         /// Deletes a training category. This unlinks associated trainings before performing a soft delete.

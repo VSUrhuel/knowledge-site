@@ -24,12 +24,10 @@ namespace Lurnyx.Services.Interfaces
         Task<string> UploadFileAsync(IFormFile file, string folder);
 
         /// <summary>
-        /// Uploads multiple files to the configured file storage bucket within a specified folder.
+        /// Deletes an image from storage based on its public URL.
         /// </summary>
-        /// <param name="files">The list of files to upload.</param>
-        /// <param name="folder">The base folder path for the files.</param>
-        /// <returns>A list of public URLs for the uploaded files.</returns>
-        Task<List<string>> UploadFilesAsync(List<IFormFile> files, string folder);
+        /// <param name="imageUrl">The public URL of the image to delete.</param>
+        Task DeleteImageAsync(string imageUrl);
 
         /// <summary>
         /// Deletes a file from storage based on its public URL.

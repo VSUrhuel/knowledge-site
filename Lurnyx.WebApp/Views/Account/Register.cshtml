@@ -1,5 +1,5 @@
 ﻿@using Lurnyx.Services.ServiceModels
-@model UserViewModel
+@model UserDto
 @section styles {
     <link rel="stylesheet" href="~/css/login.css" />
     <link rel="stylesheet" href="~/css/output.css?v=1.0.0" />
@@ -44,43 +44,8 @@
                     Join Our Knowledge Hub
                 </h1>
                 <p class="text-[#022B3A] dark:text-white text-sm lg:text-base font-medium tracking-wider">
-                    Sign up to
-                    access thousands of learning resources
+                    Sign up to access thousands of learning resources
                 </p>
-            </div>
-
-            <!-- Social Buttons -->
-            <div class="flex flex-col gap-3 mb-4">
-                <!-- Google Button -->
-                <button type="button"
-                        class="w-full h-10 border border-[#144557] dark:border-white rounded-md flex gap-3 items-center justify-center relative hover:bg-gray-50 dark:hover:bg-white/10 transition-colors cursor-pointer">
-                    <img src="~/img/Google.svg" alt="Google" class="w-6 h-6 dark:hidden">
-                    <img src="~/img/GoogleDarkmode.svg" class="w-6 h-6 hidden dark:block" alt="Google logo dark">
-                    <span class="text-[#144557] dark:text-white text-sm font-medium tracking-wider">
-                        Continue with
-                        Google
-                    </span>
-                </button>
-
-                <!-- GitHub Button -->
-                <button type="button"
-                        class="w-full h-10 border border-[#144557] dark:border-white rounded-md flex gap-3 items-center justify-center relative hover:bg-gray-50 dark:hover:bg-white/10 transition-colors cursor-pointer">
-                    <img src="~/img/GitHubLogo.svg" alt="GitHub" class="w-6 h-6 dark:hidden">
-                    <img src="~/img/GitHubDarkmode.svg" class="w-6 h-6 hidden dark:block" alt="Github logo dark">
-                    <span class="text-[#144557] dark:text-white text-sm font-medium tracking-wider">
-                        Continue with
-                        Github
-                    </span>
-                </button>
-            </div>
-
-            <!-- Divider -->
-            <div class="relative mb-5 flex items-center justify-center gap-4">
-                <div class="w-full border-t border-[#E1E5F2] dark:border-white/30"></div>
-                <span class="text-[#144557] dark:text-[#f8f8f8] text-xs font-medium tracking-widest whitespace-nowrap">
-                    OR CONTINUE WITH
-                </span>
-                <div class="w-full border-t border-[#E1E5F2] dark:border-white/30"></div>
             </div>
 
             <!-- Register Form -->
@@ -90,8 +55,7 @@
                     <!-- First Name -->
                     <div class="w-full sm:w-1/2">
                         <label class="block text-[#022B3A] dark:text-[#feffff] text-sm font-medium tracking-wider mb-2">
-                            First
-                            Name
+                            First Name
                         </label>
                         <div class="relative">
                             <input type="text" asp-for="FirstName"
@@ -105,8 +69,7 @@
                     <!-- Last Name -->
                     <div class="w-full sm:w-1/2">
                         <label class="block text-[#022B3A] dark:text-[#feffff] text-sm font-medium tracking-wider mb-2">
-                            Last
-                            Name
+                            Last Name
                         </label>
                         <div class="relative">
                             <input type="text" asp-for="LastName"
@@ -164,8 +127,7 @@
                 <!-- Confirm Password -->
                 <div>
                     <label class="block text-[#022B3A] dark:text-[#feffff] text-sm font-medium tracking-wider mb-2">
-                        Confirm
-                        Password
+                        Confirm Password
                     </label>
                     <div class="relative">
                         <input type="password" asp-for="ConfirmPassword"
@@ -204,13 +166,11 @@
                 <!-- Sign In Link -->
                 <div class="text-center">
                     <span class="text-[#144557] dark:text-white text-sm font-medium tracking-wider">
-                        Already have an
-                        account?
+                        Already have an account?
                     </span>
                     <a asp-controller="Account" asp-action="Login"
                        class="text-[#056588] dark:text-[#60ffec] text-sm font-medium tracking-wider ml-1 hover:underline">
-                        Sign
-                        in
+                        Sign in
                     </a>
                 </div>
             </form>
@@ -333,5 +293,6 @@
 
             // Start the carousel
             startCarousel();
-        });    </script>
+        });    
+    </script>
 }
