@@ -75,6 +75,7 @@ namespace Lurnyx.Services.Services
 
             var user = _mapper.Map<User>(model);
             user.Password = PasswordManager.HashPassword(model.Password);
+            user.Role = Enums.UserRole.USER;
 
             await _repository.AddAsync(user, 1); // Temporarily use 1 as creator
             await _unitOfWork.SaveChangesAsync();
