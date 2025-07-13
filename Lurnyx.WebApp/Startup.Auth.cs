@@ -2,12 +2,11 @@
 using Lurnyx.WebApp.Extensions.Configuration;
 using Lurnyx.Resources.Constants;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Mvc.Authorization;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using System.Security.Claims;
-using Lurnyx.Services.Interfaces;
-using Microsoft.AspNetCore.Authentication;
 
 namespace Lurnyx.WebApp
 {
@@ -46,37 +45,6 @@ namespace Lurnyx.WebApp
                 options.AccessDeniedPath = new PathString("/html/Forbidden.html");
                 options.ReturnUrlParameter = "ReturnUrl";
                 options.TicketDataFormat = new CustomJwtDataFormat(SecurityAlgorithms.HmacSha256, _tokenValidationParameters, Configuration, tokenProviderOptionsFactory);
-
-                options.Events = new CookieAuthenticationEvents
-                {
-                    OnValidatePrincipal = async context =>
-                    {
-                        var userService = context.HttpContext.RequestServices.GetRequiredService<IUserService>();
-                        var userIdClaim = context.Principal.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-                        if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
-                        {
-                            context.RejectPrincipal();
-                            await context.HttpContext.SignOutAsync(Const.AuthenticationScheme);
-                            return;
-                        }
-
-                        try
-                        {
-                            var user = await userService.GetUserByIdAsync(userId);
-                            if (user == null || user.DeletedAt > DateTime.MinValue)
-                            {
-                                context.RejectPrincipal();
-                                await context.HttpContext.SignOutAsync(Const.AuthenticationScheme);
-                            }
-                        }
-                        catch (KeyNotFoundException)
-                        {
-                            context.RejectPrincipal();
-                            await context.HttpContext.SignOutAsync(Const.AuthenticationScheme);
-                        }
-                    }
-                };
             });
 
             this._services.AddAuthorization(options =>

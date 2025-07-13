@@ -47,7 +47,7 @@ namespace Lurnyx.WebApp.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading user profile.");
-                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Index", "Dashboard");
             }
         }
@@ -69,7 +69,7 @@ namespace Lurnyx.WebApp.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading user profile for editing.");
-                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -93,7 +93,7 @@ namespace Lurnyx.WebApp.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error updating user profile.");
-                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -115,7 +115,7 @@ namespace Lurnyx.WebApp.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading change photo page.");
-                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -139,7 +139,7 @@ namespace Lurnyx.WebApp.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error changing profile photo.");
-                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(ChangePhoto));
             }
         }
@@ -181,13 +181,13 @@ namespace Lurnyx.WebApp.Controllers
                 else
                 {
                     ModelState.AddModelError(string.Empty, "Invalid current password.");
-                    TempData["ToastError"] = Resources.Messages.Errors.PasswordIncorrect;
+                    TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.PasswordIncorrect;
                 }
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "An error occurred while changing the password.");
-                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
             }
 
             return View(model);
