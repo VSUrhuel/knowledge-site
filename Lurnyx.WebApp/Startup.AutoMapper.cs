@@ -51,7 +51,7 @@ namespace Lurnyx.WebApp
                    .ForMember(dest => dest.Topics, opt => opt.Ignore());
                 CreateMap<Training, TrainingDto>()
                     .ForMember(dest => dest.Author,
-                        opt => opt.MapFrom(src => (src.UpdatedByUser != null) ? $"{src.UpdatedByUser.LastName}, {src.UpdatedByUser.FirstName}" : "N/A"))
+                        opt => opt.MapFrom(src => (src.CreatedByUser != null) ? $"{src.CreatedByUser.LastName}, {src.CreatedByUser.FirstName}" : "N/A"))
                     .ForMember(dest => dest.CategoryList, opt => opt.Ignore());
 
                 // Topic Mappings

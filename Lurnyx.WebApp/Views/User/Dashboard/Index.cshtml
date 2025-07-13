@@ -35,7 +35,7 @@
                 <span class="text-base text-[#6b7280] dark:text-blue-200">@Model.Stats.TotalTrainingsDownloadedChange</span>
             </div>
             <h3 class="text-2xl font-normal text-[#022b3a] dark:text-white mb-1">@Model.Stats.TotalTrainingsDownloaded</h3>
-            <p class="text-base text-[#4b5563] dark:text-blue-200">Total Materials Viewed or Downloaded</p>
+            <p class="text-base text-[#4b5563] dark:text-blue-200">Total Materials Accessed</p>
         </div>
 
         <!-- Trainings Rated -->
@@ -81,8 +81,17 @@
                                 <img src="~/img/dashboard_img/@activity.Icon" alt="@activity.Action" class="w-4 h-5" />
                             </div>
                             <div>
-                                <p class="text-lg font-medium text-[#022b3a] dark:text-white">[Accessed] @activity.Training | @activity.Action</p>
-                                <p class="text-base text-[#6b7280] dark:text-blue-200">@activity.TimeAgo</p>
+                                <div class="flex items-center gap-2">
+                                    <p class="text-lg font-medium text-[#022b3a] dark:text-white"> ACCESSED | @activity.Training</p>
+                                    <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 dark:bg-gray-700 dark:text-gray-200">
+                                        @activity.Action
+                                    </span>
+                                </div>
+                                <p class="text-base text-[#6b7280] dark:text-blue-200">@activity.TimeAgo -
+                                    <span class="font-normal italic text-sm">
+                                        @activity.Badge.ToUpper()
+                                    </span>
+                                </p>
                             </div>
                         </div>
                     }
@@ -275,7 +284,6 @@
         </div>
     </div>
 </div>
-
 @section Scripts {
 <partial name="_ToastError" />
 
