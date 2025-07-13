@@ -138,9 +138,9 @@ namespace Lurnyx.Services.Services
             var recentDownloads = await _userResourceDownloadRepo.GetRecentResourceDownloadsAsync(userId, 5);
             
             var activities = new List<RecentActivityDto>();
-            activities.AddRange(recentTrainingProgress.Select(p => new RecentActivityDto { Action = $"{p.Status}", Training = p.Training?.Title ?? "a training", TimeAgo = GetTimeAgo(p.LastAccessedAt), Icon = "play.svg", Timestamp = p.LastAccessedAt }));
-            activities.AddRange(recentTopicProgress.Select(p => new RecentActivityDto { Action = $"{p.Status}", Training = p.Topic?.Title ?? "a topic", TimeAgo = GetTimeAgo(p.LastAccessedAt), Icon = "completecookie.svg", Timestamp = p.LastAccessedAt }));
-            activities.AddRange(recentDownloads.Select(d => new RecentActivityDto { Action = "VIEWED or DOWNLOADED", Training = d.ResourceMaterial?.Name ?? "a resource", TimeAgo = GetTimeAgo(d.LastDownloadedAt), Icon = "downloadwhite.svg", Timestamp = d.LastDownloadedAt }));
+            activities.AddRange(recentTrainingProgress.Select(p => new RecentActivityDto { Action = $"{p.Status}", Training = p.Training?.Title ?? "a training", TimeAgo = GetTimeAgo(p.LastAccessedAt), Icon = "play.svg", Timestamp = p.LastAccessedAt, Badge = "Training" }));
+            activities.AddRange(recentTopicProgress.Select(p => new RecentActivityDto { Action = $"{p.Status}", Training = p.Topic?.Title ?? "a topic", TimeAgo = GetTimeAgo(p.LastAccessedAt), Icon = "completecookie.svg", Timestamp = p.LastAccessedAt, Badge = "Topic" }));
+            activities.AddRange(recentDownloads.Select(d => new RecentActivityDto { Action = "ACCESSED", Training = d.ResourceMaterial?.Name ?? "a resource", TimeAgo = GetTimeAgo(d.LastDownloadedAt), Icon = "downloadwhite.svg", Timestamp = d.LastDownloadedAt, Badge = "Resource" }));
 
             return activities.OrderByDescending(a => a.Timestamp).Take(5).ToList();
         }

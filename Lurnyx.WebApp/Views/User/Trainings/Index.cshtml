@@ -280,14 +280,7 @@
         }
 
         function clearAllFilters() {
-
-            document.getElementById('searchInput').value = '';
-
-            document.getElementById('ratingFilter').value = '';
-
-            document.getElementById('categoryFilter').value = '';
-
-            document.forms[0].submit();
+            window.location.href = '@Url.Action("Index", "Trainings")';
         }
     </script>
 

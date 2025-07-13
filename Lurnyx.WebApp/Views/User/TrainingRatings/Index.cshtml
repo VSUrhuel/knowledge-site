@@ -269,9 +269,6 @@
     }
 
     function clearAllRatingsFilters() {
-        document.getElementById('ratingsSearchInput').value = '';
-        document.getElementById('ratingsRatingFilter').value = '';
-        document.getElementById('ratingsCategoryFilter').value = '';
-        document.forms[0].submit();
+        window.location.href = '@Url.Action("Index", "TrainingRatings")';
     }
 </script>
