@@ -108,13 +108,13 @@
                 <!-- Completion Rate -->
                 <div class="flex justify-between items-center">
                     <div class="flex-1">
-                        <p class="text-base text-[#022b3a] dark:text-white">Completion Rate</p>
-                        <p class="text-sm text-[#6b7280] dark:text-blue-200">This month</p>
+                        <p class="text-base text-[#022b3a] dark:text-white font-semibold">Learning Progress</p>
+                        <p class="text-sm text-[#6b7280] dark:text-blue-200 italic">How much of your training you've completed so far</p>
                     </div>
                     <div class="text-right flex-1">
                         <p class="text-xl text-[#1f7a8c] dark:text-[#BFDBF7]">@Model.Progress.CompletionRate%</p>
                         <div class="w-full bg-[#f3f4f6] dark:bg-white rounded-full h-2 mt-2">
-                            <div class="bg-[#1f7a8c] dark:bg-[#BFDBF7] h-2 rounded-full" style="width: @Model.Progress.CompletionRate%"></div>
+                            <div class="bg-[#1f7a8c] dark:bg-[#0E495E] h-2 rounded-full" style="width: @Model.Progress.CompletionRate%"></div>
                         </div>
                     </div>
                 </div>
@@ -122,8 +122,8 @@
                 <!-- Study Streak -->
                 <div class="flex justify-between items-center">
                     <div>
-                        <p class="text-base text-[#022b3a] dark:text-white">Study Streak</p>
-                        <p class="text-sm text-[#6b7280] dark:text-blue-200">Consecutive days</p>
+                        <p class="text-base text-[#022b3a] dark:text-white font-semibold">Study Streak</p>
+                        <p class="text-sm text-[#6b7280] dark:text-blue-200 italic">Consecutive days</p>
                     </div>
                     <div class="text-right">
                         <p class="text-xl text-[#1f7a8c] dark:text-[#BFDBF7]">@Model.Progress.StudyStreak</p>
@@ -134,8 +134,8 @@
                 <!-- Average Rating -->
                 <div class="flex justify-between items-center">
                     <div>
-                        <p class="text-base text-[#022b3a] dark:text-white">Average Rating</p>
-                        <p class="text-sm text-[#6b7280] dark:text-blue-200">Given by you</p>
+                        <p class="text-base text-[#022b3a] dark:text-white font-semibold">Average Rating</p>
+                        <p class="text-sm text-[#6b7280] dark:text-blue-200 italic">Given by you</p>
                     </div>
                     <div class="text-right">
                         <p class="text-xl text-[#1f7a8c] dark:text-[#BFDBF7]">@Model.Progress.AverageRating.ToString("0.0")</p>
