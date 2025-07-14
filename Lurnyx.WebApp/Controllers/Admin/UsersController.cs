@@ -1,9 +1,7 @@
-﻿using System.Security.Claims;
-using AutoMapper;
+﻿using AutoMapper;
 using Lurnyx.Resources.Constants;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
-using Lurnyx.WebApp.Authentication;
 using Lurnyx.WebApp.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -15,22 +13,18 @@ namespace Lurnyx.WebApp.Controllers.Admin
     [Route("Admin/[controller]/[action]")]
     public class UsersController : ControllerBase<UsersController>
     {
-        private readonly SignInManager _signInManager;
         private readonly IUserService _userService;
         private readonly IEmailService _emailService;
         /// <summary>
         /// Constructor
         /// </summary>
-        public UsersController(
-                            SignInManager signInManager,
-                            IConfiguration configuration,
-                            ILoggerFactory loggerFactory,
-                            IHttpContextAccessor httpContextAccessor,
-                            IUserService userService,
-                            IEmailService emailService,
-                            IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
+        public UsersController(IHttpContextAccessor httpContextAccessor,
+                              ILoggerFactory loggerFactory,
+                              IEmailService emailService,
+                              IConfiguration configuration,
+                              IUserService userService,
+                              IMapper mapper = null) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
-            _signInManager = signInManager;
             _userService = userService;
             _emailService = emailService;
         }
@@ -268,15 +262,8 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                var currentUserIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 await _userService.DeleteUserAsync(id);
                 TempData["ToastSuccess"] = "User deleted successfully.";
-
-                if (int.TryParse(currentUserIdValue, out int currentUserId) && id == currentUserId)
-                {
-                    await _signInManager.SignOutAsync();
-                    return RedirectToAction("Login", "Account");
-                }
             }
             catch (KeyNotFoundException)
             {
