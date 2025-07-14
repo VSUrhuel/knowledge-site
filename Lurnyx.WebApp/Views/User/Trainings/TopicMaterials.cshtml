@@ -144,7 +144,7 @@
                                                 topicId = Model.Id, 
                                                 trainingId = Model.TrainingId, 
                                                 fileUrl = resource.FileAccessUrl, 
-                                                fileName = resource.Name 
+                                                fileName = $"{resource.Name}.{resource.FileType.ToLower()}" 
                                         })" 
                                     title="Download"
                                     class="resource-link flex-1 border border-[#1F7A8C] dark:border-[#1DE6D0] text-[#1F7A8C] dark:text-[#1DE6D0] rounded-lg font-medium py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors text-center"
