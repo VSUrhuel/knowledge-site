@@ -44,14 +44,17 @@
                     <!-- Topic Header -->
                     <div class="flex items-center justify-between mb-6">
                         <h2 class="text-3xl font-bold text-gray-900 dark:text-white">@Model.Title</h2>
-                        @if (Model.IsCompletedByUser) 
-                        {
-                            <img src="~/img/trainingmaterials_img/green-topic-status-check.svg" alt="Completed" class="h-6 w-6" />
-                        }
-                        else {
-                                        
-                            <img src="~/img/trainingmaterials_img/gray-topic-status-check.svg" alt="Not Completed" class="h-5 w-5" />
-                        }
+                        <!-- This container will be updated by JavaScript -->
+                        <span id="topic-status-check-container">
+                            @if (Model.IsCompletedByUser) 
+                            {
+                                <img src="~/img/trainingmaterials_img/green-topic-status-check.svg" alt="Completed" class="h-6 w-6" />
+                            }
+                            else {
+                                            
+                                <img src="~/img/trainingmaterials_img/gray-topic-status-check.svg" alt="Not Completed" class="h-5 w-5" />
+                            }
+                        </span>
                     </div>
                     
                     <!-- Cover Image Section -->
@@ -110,7 +113,7 @@
                                         </p>
                                     </div>
                                 </div>
-                                <span id="check-container-@resource.Id">
+                                <span id="check-container-@resource.Id" class="resource-status-check">
                                     @if (resource.IsDownloaded)
                                     {
                                         <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />
@@ -126,6 +129,7 @@
                                 <a href="@Url.Action("ViewResource", "Trainings", new { 
                                         resourceId = resource.Id, 
                                         topicId = Model.Id, 
+                                        trainingId = Model.TrainingId,
                                         redirectUrl = resource.FileAccessUrl 
                                 })" 
                                 target="_blank"
@@ -163,20 +167,47 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const resourceLinks = document.querySelectorAll('.resource-link');
+            const topicStatusContainer = document.getElementById('topic-status-check-container');
+            const greenTopicCheckHtml = `<img src="/img/trainingmaterials_img/green-topic-status-check.svg" alt="Completed" class="h-6 w-6" />`;
+            const greenFileCheckHtml = `<img src="/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />`;
 
-            const greenCheckHtml = `<img src="/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />`;
+            function checkIfTopicIsComplete() {
+                const allResourceChecks = document.querySelectorAll('.resource-status-check');
+                if (allResourceChecks.length === 0) return;
+
+                let completedCount = 0;
+                allResourceChecks.forEach(container => {
+                    // Check if the container has the green checkmark image
+                    if (container.querySelector('img[src*="green-file-status-check.svg"]')) {
+                        completedCount++;
+                    }
+                });
+
+                if (completedCount === allResourceChecks.length) {
+                    topicStatusContainer.innerHTML = greenTopicCheckHtml;
+                }
+            }
 
             resourceLinks.forEach(link => {
                 link.addEventListener('click', function () {
                     const resourceId = this.dataset.resourceId;
-                    
                     const checkContainer = document.getElementById('check-container-' + resourceId);
 
                     if (checkContainer) {
-                        checkContainer.innerHTML = greenCheckHtml;
+                         // Only update if it's not already green to prevent re-triggering
+                        if (!checkContainer.querySelector('img[src*="green-file-status-check.svg"]')) {
+                            checkContainer.innerHTML = greenFileCheckHtml;
+                            
+                            // Defer the completion check to allow the DOM to update before reading it.
+                            // A timeout of 0ms is enough to push this check to the end of the event queue.
+                            setTimeout(checkIfTopicIsComplete, 0);
+                        }
                     }
                 });
             });
+
+            // Run the check on initial page load as well
+            checkIfTopicIsComplete();
         });
     </script>
 }

@@ -182,9 +182,10 @@ namespace Lurnyx.Services.Services.Users
         
         public async Task UpdateProgressAfterInteractionAsync(int topicId, int trainingId, bool isTopicExplicitlyCompleted = false)
         {
-            EnsureUserIsAuthenticated(_currentUserId);
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
 
-            var trainingProgress = await _userTrainingProgressRepository.GetTrainingProgressAsync(_currentUserId, trainingId);
+            var trainingProgress = await _userTrainingProgressRepository.GetTrainingProgressAsync(currentUserId, trainingId);
             if (trainingProgress?.Status == TrainingProgressStatusValue.ENROLLED)
             {
                 await RecordTrainingProgressAsync(trainingId, TrainingProgressStatusValue.STARTED);
@@ -192,31 +193,26 @@ namespace Lurnyx.Services.Services.Users
 
             bool isTopicNowCompleted = isTopicExplicitlyCompleted;
 
-            // Rule: If not explicitly completed, check if downloading this material completes the topic.
             if (!isTopicNowCompleted)
             {
                 var topic = await _topicRepository.GetByIdWithDetailsAsync(topicId);
-                var allMaterials = topic.ResourceMaterials;
-                var downloadableCount = allMaterials.Count(r => r.FileType != "URL");
+                var allMaterialIds = topic.ResourceMaterials.Select(r => r.Id).ToHashSet();
 
-                if (downloadableCount > 0)
+                if (allMaterialIds.Any())
                 {
-                    var downloadedResources = await _userResourceDownloadRepository.GetDownloadsForTopicAsync(_currentUserId, topicId);
-                    if (downloadedResources.Count() >= downloadableCount)
+                    var interactedResourceIds = (await _userResourceDownloadRepository.GetDownloadsForTopicAsync(currentUserId, topicId))
+                                                .Select(d => d.ResourceMaterialId).ToHashSet();
+                    
+                    if (allMaterialIds.IsSubsetOf(interactedResourceIds))
                     {
                         isTopicNowCompleted = true;
                     }
                 }
-                else if (allMaterials.Any())
-                {
-                    isTopicNowCompleted = true;
-                }
             }
 
-            // Rule: If the topic is now complete, update its status.
             if (isTopicNowCompleted)
             {
-                var topicProgress = await _userTopicProgressRepository.GetTopicProgressAsync(_currentUserId, topicId);
+                var topicProgress = await _userTopicProgressRepository.GetTopicProgressAsync(currentUserId, topicId);
                 if (topicProgress == null)
                 {
                     await _userTopicProgressRepository.AddAsync(new UserTopicProgress
@@ -224,18 +220,17 @@ namespace Lurnyx.Services.Services.Users
                         TopicId = topicId,
                         Status = TopicProgressStatusValue.COMPLETED,
                         CompletedAt = DateTime.UtcNow
-                    }, _currentUserId);
+                    }, currentUserId);
                 }
                 else if (topicProgress.Status != TopicProgressStatusValue.COMPLETED)
                 {
                     topicProgress.Status = TopicProgressStatusValue.COMPLETED;
                     topicProgress.CompletedAt = DateTime.UtcNow;
-                    _userTopicProgressRepository.Update(topicProgress, _currentUserId);
+                    _userTopicProgressRepository.Update(topicProgress, currentUserId);
                 }
 
                 await _unitOfWork.SaveChangesAsync();
 
-                // Rule: After completing a topic, check if the entire training is now complete.
                 bool isTrainingNowCompleted = await CheckTrainingCompletionAsync(trainingId);
                 if (isTrainingNowCompleted)
                 {
