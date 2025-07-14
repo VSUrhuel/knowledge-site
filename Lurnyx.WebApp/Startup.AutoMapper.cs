@@ -28,7 +28,9 @@ namespace Lurnyx.WebApp
                 CreateMap<UserDto, User>()
                     .ForMember(dest => dest.Password, opt => opt.Ignore())
                     .ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
-                    .ForMember(dest => dest.CreatedAt, opt => opt.Ignore());
+                    .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
+                    .ForMember(dest => dest.DeletedBy, opt => opt.Ignore())
+                    .ForMember(dest => dest.DeletedAt, opt => opt.Ignore());
                 CreateMap<User, UserDto>()
                     .ForMember(dest => dest.Password, opt => opt.Ignore())
                     .ForMember(dest => dest.ConfirmPassword, opt => opt.Ignore());
