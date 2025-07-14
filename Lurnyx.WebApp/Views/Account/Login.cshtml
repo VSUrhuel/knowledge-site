@@ -8,6 +8,8 @@
     ViewData["Title"] = "Login Page";
 }
 
+<partial name="_LoadingScreen" />
+
 <div>
     @Html.AntiForgeryToken()
 </div>
@@ -140,7 +142,10 @@
 @section scripts {
     <partial name="_ToastError" />
     
-    <script>
+    <script type="module">
+
+         import { LoadingScreen } from '/js/loadingScreen.js';
+
         // Password visibility toggle
         document.querySelectorAll('.toggle-password').forEach(button => {
             button.addEventListener('click', function () {
@@ -160,6 +165,11 @@
             });
         });
 
+        // Form submission handler
+        document.getElementById('loginForm').addEventListener('submit', () => {
+                   LoadingScreen.show();
+               });
+               
         // Carousel functionality
         document.addEventListener('DOMContentLoaded', function () {
             const carousel = document.getElementById('carousel-slides');
