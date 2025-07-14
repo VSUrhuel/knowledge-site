@@ -23,7 +23,6 @@ namespace Lurnyx.Services.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
-        private readonly int _currentUserId;
 
         public UserService(
             IUserRepository repository,
@@ -39,7 +38,6 @@ namespace Lurnyx.Services.Services
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
-            _currentUserId = GetCurrentUserId();
         }
 
         #region Helpers
@@ -105,7 +103,7 @@ namespace Lurnyx.Services.Services
 
         public async Task<UserDto> GetCurrentUserDetailsAsync()
         {
-            var user = await _repository.GetByIdAsync(_currentUserId);
+            var user = await _repository.GetByIdAsync(GetCurrentUserId());
             if (user == null)
             {
                 throw new InvalidOperationException(Resources.Messages.Errors.UserDoesNotExist);
