@@ -4,21 +4,17 @@ using Lurnyx.Data.Interfaces.Trainings;
 using Lurnyx.Services.Interfaces.Users;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
-using System.Security.Claims;
 using static Lurnyx.Resources.Constants.Enums;
+using Microsoft.Extensions.Logging;
 
 namespace Lurnyx.Services.Services
 {
     /// <summary>
     /// Implements the service layer for retrieving and composing data for the user dashboard.
     /// </summary>
-    public class UserDashboardService : IUserDashboardService
+    public class UserDashboardService : ServiceBase, IUserDashboardService
     {
         private readonly IMapper _mapper;
-        private readonly IHttpContextAccessor _httpContextAccessor;
-        private readonly int _currentUserId;
-
-        // Repositories
         private readonly IUserTrainingProgressRepository _userTrainingProgressRepo;
         private readonly IUserTopicProgressRepository _userTopicProgressRepo;
         private readonly IUserResourceDownloadRepository _userResourceDownloadRepo;
@@ -32,48 +28,27 @@ namespace Lurnyx.Services.Services
             IUserTopicProgressRepository userTopicProgressRepo,
             IUserResourceDownloadRepository userResourceDownloadRepo,
             ITrainingRepository trainingRepo,
-            ITrainingRatingRepository ratingRepo)
+            ITrainingRatingRepository ratingRepo,
+            ILoggerFactory loggerFactory) : base(httpContextAccessor, loggerFactory)
         {
             _mapper = mapper;
-            _httpContextAccessor = httpContextAccessor;
             _userTrainingProgressRepo = userTrainingProgressRepo;
             _userTopicProgressRepo = userTopicProgressRepo;
             _userResourceDownloadRepo = userResourceDownloadRepo;
             _trainingRepo = trainingRepo;
             _ratingRepo = ratingRepo;
-
-            _currentUserId = GetCurrentUserId();
         }
-
-        #region Generic Helpers
-        private int GetCurrentUserId()
-        {
-            var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
-            {
-                return 0;
-            }
-            return currentUserId;
-        }
-
-        private void EnsureUserIsAuthenticated(int userId)
-        {
-            if (userId == 0)
-            {
-                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-            }
-        }
-        #endregion
 
         #region Read
         public async Task<DashboardDto> GetDashboardDataAsync()
         {
-            EnsureUserIsAuthenticated(_currentUserId);
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
 
-            var stats = await GetStatsAsync(_currentUserId);
-            var progress = await GetLearningProgressAsync(_currentUserId);
-            var recentActivities = await GetRecentActivitiesAsync(_currentUserId);
-            var suggestedTrainings = await GetSuggestedTrainingsAsync(_currentUserId);
+            var stats = await GetStatsAsync(currentUserId);
+            var progress = await GetLearningProgressAsync(currentUserId);
+            var recentActivities = await GetRecentActivitiesAsync(currentUserId);
+            var suggestedTrainings = await GetSuggestedTrainingsAsync(currentUserId);
 
             return new DashboardDto
             {

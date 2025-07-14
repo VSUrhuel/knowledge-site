@@ -8,24 +8,22 @@ using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.Interfaces.Users;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
-using System.Security.Claims;
+using Microsoft.Extensions.Logging;
 
 namespace Lurnyx.Services.Services
 {
     /// <summary>
     /// Service for managing Topics, aligned with the generic repository pattern.
     /// </summary>
-    public class TopicService : ITopicService
+    public class TopicService : ServiceBase, ITopicService
     {
-        #region Fields and Constructor
         private readonly IMapper _mapper;
         private readonly IUnitOfWork _unitOfWork;
         private readonly ITopicRepository _topicRepository;
         private readonly ITrainingRepository _trainingRepository;
-        private readonly IFileStorageService _fileStorageService; 
+        private readonly IFileStorageService _fileStorageService;
         private readonly IResourceMaterialService _resourceMaterialService;
         private readonly IUserResourceDownloadService _userResourceDownloadService;
-        private readonly int _currentUserId;
 
         public TopicService(
             IMapper mapper,
@@ -35,45 +33,24 @@ namespace Lurnyx.Services.Services
             ITrainingRepository trainingRepository,
             IFileStorageService fileStorageService,
             IResourceMaterialService resourceMaterialService,
-            IUserResourceDownloadService userResourceDownloadService) 
+            IUserResourceDownloadService userResourceDownloadService,
+            ILoggerFactory loggerFactory) : base(httpContextAccessor, loggerFactory)
         {
-            _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-            _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
-            _topicRepository = topicRepository ?? throw new ArgumentNullException(nameof(topicRepository));
-            _trainingRepository = trainingRepository ?? throw new ArgumentNullException(nameof(trainingRepository));
-            _fileStorageService = fileStorageService; 
+            _mapper = mapper ;
+            _unitOfWork = unitOfWork;
+            _topicRepository = topicRepository ;
+            _trainingRepository = trainingRepository ;
+            _fileStorageService = fileStorageService;
             _resourceMaterialService = resourceMaterialService;
             _userResourceDownloadService = userResourceDownloadService;
-            _currentUserId = GetCurrentUserId(httpContextAccessor);
         }
-        #endregion
-
-        #region Helpers
-        
-        private void EnsureUserIsAuthenticated()
-        {
-            if (_currentUserId == 0)
-            {
-                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-            }
-        }
-
-        private static int GetCurrentUserId(IHttpContextAccessor httpContextAccessor)
-        {
-            var userIdClaim = httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
-            {
-                return 0;
-            }
-            return currentUserId;
-        }
-        #endregion
 
         #region Create
         
         public async Task AddTopicAsync(TopicDto model)
         {
-            EnsureUserIsAuthenticated();
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
 
             if (await TopicExistsAsync(model.Title, model.TrainingId))
             {
@@ -88,7 +65,7 @@ namespace Lurnyx.Services.Services
                 topic.CoverImageUrl = imageUrl;
             }
 
-            await _topicRepository.AddAsync(topic, _currentUserId);
+            await _topicRepository.AddAsync(topic, currentUserId);
             await _unitOfWork.SaveChangesAsync();
 
             if (model.NewResources != null && model.NewResources.Any())
@@ -181,7 +158,8 @@ namespace Lurnyx.Services.Services
         
         public async Task UpdateTopicAndResourcesAsync(TopicDto model)
         {
-            EnsureUserIsAuthenticated();
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
 
             var topic = await _topicRepository.GetByIdAsync(model.Id);
             if (topic == null)
@@ -197,7 +175,7 @@ namespace Lurnyx.Services.Services
             }
 
             _mapper.Map(model, topic);
-            _topicRepository.Update(topic, _currentUserId);
+            _topicRepository.Update(topic, currentUserId);
 
             var idsToDelete = model.ResourceMaterials?
                                 .Where(r => r.IsMarkedForDeletion)
@@ -245,8 +223,10 @@ namespace Lurnyx.Services.Services
 
          public async Task IncrementViewCountAsync(int topicId)
         {
-            EnsureUserIsAuthenticated();
-            await _topicRepository.IncrementViewCountAsync(topicId, _currentUserId);
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
+
+            await _topicRepository.IncrementViewCountAsync(topicId, currentUserId);
             await _unitOfWork.SaveChangesAsync();
         }
         #endregion
@@ -255,7 +235,9 @@ namespace Lurnyx.Services.Services
         
         public async Task DeleteTopicAsync(int id)
         {
-            EnsureUserIsAuthenticated();
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
+
             var topic = await _topicRepository.GetByIdWithDetailsAsync(id);
             var imageUrlToDelete = topic.CoverImageUrl;
 
@@ -271,7 +253,7 @@ namespace Lurnyx.Services.Services
                 await _resourceMaterialService.DeleteMultipleResourceMaterialsAsync(resourceIdsToDelete);
             }
 
-            await _topicRepository.DeleteAsync(id, _currentUserId);
+            await _topicRepository.DeleteAsync(id, currentUserId);
 
             await _unitOfWork.SaveChangesAsync();
 

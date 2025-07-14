@@ -1,8 +1,5 @@
-﻿using System.IO;
-using Lurnyx.WebApp.Extensions.Configuration;
+﻿using Lurnyx.WebApp.Extensions.Configuration;
 using Lurnyx.Services;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using Serilog;
 using Serilog.Filters;
 using Lurnyx.Data;

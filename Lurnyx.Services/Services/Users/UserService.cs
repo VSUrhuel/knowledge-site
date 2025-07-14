@@ -8,21 +8,20 @@ using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.Manager;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
-using System.Security.Claims;
+using Microsoft.Extensions.Logging;
 
 namespace Lurnyx.Services.Services
 {
     /// <summary>
     /// Service for managing Users, aligned with the generic repository and async patterns.
     /// </summary>
-    public class UserService : IUserService
+    public class UserService : ServiceBase,IUserService
     {
         private readonly IUserRepository _repository;
         private readonly IPasswordResetTokenRepository _tokenRepository;
         private readonly IFileStorageService _fileStorageService;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IHttpContextAccessor _httpContextAccessor;
 
         public UserService(
             IUserRepository repository,
@@ -30,37 +29,15 @@ namespace Lurnyx.Services.Services
             IUnitOfWork unitOfWork,
             IFileStorageService fileStorageService,
             IMapper mapper,
-            IHttpContextAccessor httpContextAccessor)
+            IHttpContextAccessor httpContextAccessor,
+            ILoggerFactory loggerFactory) : base(httpContextAccessor, loggerFactory)
         {
             _repository = repository;
             _tokenRepository = tokenRepository;
             _fileStorageService = fileStorageService;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
-            _httpContextAccessor = httpContextAccessor;
         }
-
-        #region Helpers
-
-        private int GetCurrentUserId()
-        {
-            var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
-            {
-                return 0;
-            }
-            return currentUserId;
-        }
-
-        private void EnsureUserIsAuthenticated(int userId)
-        {
-            if (userId == 0)
-            {
-                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-            }
-        }
-
-        #endregion
 
         #region Create
 
