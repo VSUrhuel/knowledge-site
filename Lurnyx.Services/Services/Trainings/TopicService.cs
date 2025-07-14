@@ -184,21 +184,16 @@ namespace Lurnyx.Services.Services
             EnsureUserIsAuthenticated();
 
             var topic = await _topicRepository.GetByIdAsync(model.Id);
-            var oldImageUrl = topic.CoverImageUrl;
-
             if (topic == null)
             {
                 throw new KeyNotFoundException(Resources.Messages.Errors.TopicDoesNotExist);
             }
-
+            
+            var oldImageUrl = topic.CoverImageUrl;
             if (model.ImageFile != null && model.ImageFile.Length > 0)
             {
-                var imageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TopicCoverImages.GetDescription());
-                topic.CoverImageUrl = imageUrl;
-            }
-            else if (string.IsNullOrEmpty(model.CoverImageUrl) && !string.IsNullOrEmpty(oldImageUrl))
-            {
-                topic.CoverImageUrl = null;
+                var newImageUrl = await _fileStorageService.UploadImageAsync(model.ImageFile, Enums.FolderName.TopicCoverImages.GetDescription());
+                topic.CoverImageUrl = newImageUrl;
             }
 
             _mapper.Map(model, topic);

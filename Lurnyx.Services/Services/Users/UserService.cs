@@ -98,6 +98,8 @@ namespace Lurnyx.Services.Services
 
             var user = _mapper.Map<User>(model);
             user.Password = PasswordManager.HashPassword("defaultpass");
+            user.DeletedBy = null;
+            user.DeletedAt = null;  
 
             await _repository.AddAsync(user, currentUserId);
             await _unitOfWork.SaveChangesAsync();
