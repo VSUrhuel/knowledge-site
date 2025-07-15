@@ -1,6 +1,5 @@
 ﻿@model Lurnyx.Services.ServiceModels.TopicDto
 @{
-    
     ViewData["Title"] = "Lurnyx Training Materials";
 }
 
@@ -100,20 +99,20 @@
                     @foreach (var resource in Model.ResourceMaterials)
                     {
                         <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 hover:shadow-md transition-shadow">
-                            <div class="flex justify-between items-start">
-                                <div class="flex items-center gap-4">
+                            <div class="flex justify-between items-start gap-2">
+                                <div class="flex items-start gap-4 min-w-0">
                                     @{
                                         var icon = GetIconForFileType(resource.FileType);
                                     }
-                                    <img src="~/img/trainingmaterials_img/@icon" alt="@resource.FileType" class="h-10 w-10" />
-                                    <div>
-                                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">@resource.Name</h3>
+                                    <img src="~/img/trainingmaterials_img/@icon" alt="@resource.FileType" class="h-10 w-10 flex-shrink-0" />
+                                    <div class="min-w-0">
+                                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white truncate">@resource.Name</h3>
                                         <p class="text-gray-600 dark:text-gray-400">
                                             @FormatFileSize(resource.FileSize)
                                         </p>
                                     </div>
                                 </div>
-                                <span id="check-container-@resource.Id" class="resource-status-check">
+                                <span id="check-container-@resource.Id" class="resource-status-check flex-shrink-0 ml-2">
                                     @if (resource.IsDownloaded)
                                     {
                                         <img src="~/img/trainingmaterials_img/green-file-status-check.svg" alt="Completed" class="h-5 w-5" />

@@ -263,21 +263,18 @@
             <!-- Star Rating -->
             <div class="flex flex-col items-center gap-4 mb-6">
                 <div class="flex justify-center gap-2" id="starRating">
-                    @if(Model.Training.UserRating.HasExistingRating)
-                    {
+                    @{
+                        // Determine the initial rating to display
+                        var initialRating = Model.Training.UserRating.HasExistingRating
+                        ? Model.Training.UserRating.Rating
+                        : 5;
+
+                        // Ensure rating is at least 1 star
+                        initialRating = Math.Max(1, initialRating);
+
                         @for (int i = 1; i <= 5; i++)
                         {
-                            <svg class="w-10 h-10 @(i <= Model.Training.UserRating.Rating ? "text-yellow-400" : "text-gray-300 dark:text-gray-700") hover:scale-110 transition-transform duration-150 cursor-pointer rating-star"
-                                 data-rating="@i" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                            </svg>
-                        }
-                    }
-                    else
-                    {
-                        @for (int i = 1; i <= 5; i++)
-                        {
-                            <svg class="w-10 h-10 text-yellow-400 hover:scale-110 transition-transform duration-150 cursor-pointer rating-star"
+                            <svg class="w-10 h-10 @(i <= initialRating ? "text-yellow-400" : "text-gray-300 dark:text-gray-700") hover:scale-110 transition-transform duration-150 cursor-pointer rating-star"
                                  data-rating="@i" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                             </svg>
@@ -306,7 +303,7 @@
 
 
 @section scripts {
-<partial name="_ToastError" />
+    <partial name="_ToastError" />
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -317,23 +314,25 @@
 
             // Rating form elements
             const stars = document.querySelectorAll('.rating-star');
-            const ratingText = document.getElementById('ratingText');
             const ratingValue = document.getElementById('ratingValue');
             const reviewComment = document.getElementById('comment');
             const charCount = document.getElementById('charCount');
-            const ratingForm = document.getElementById('ratingForm');
-            const successToast = document.getElementById('successToast');
+            const starRatingContainer = document.getElementById('starRating');
 
-            // Training elements
-            const trainingButton = document.getElementById('trainingButton');
+            // Initialize with server-side rating (default to 5 if no rating exists)
+            const initialRating = @(Model.Training.UserRating.HasExistingRating? Model.Training.UserRating.Rating : 5);
+            let currentRating = Math.max(1, initialRating); // Ensure minimum 1 star
+            ratingValue.value = currentRating;
+
+            // Initialize stars with current rating
+            updateStars(currentRating);
 
             // Star rating interaction
             stars.forEach(star => {
                 star.addEventListener('click', function() {
-                    const rating = parseInt(this.getAttribute('data-rating'));
-                    ratingValue.value = rating;
-                    updateStars(rating);
-                    ratingText.textContent = `You rated this ${rating} star${rating > 1 ? 's' : ''}`;
+                    currentRating = parseInt(this.getAttribute('data-rating'));
+                    ratingValue.value = currentRating;
+                    updateStars(currentRating);
                 });
 
                 star.addEventListener('mouseover', function() {
@@ -342,39 +341,48 @@
                 });
             });
 
-            // Reset stars on mouseout of container
-            document.getElementById('starRating').addEventListener('mouseout', function() {
-                const currentRating = parseInt(ratingValue.value);
-                updateStars(currentRating || 0);
+            // Reset stars to current rating on mouseout
+            starRatingContainer.addEventListener('mouseleave', function() {
+                updateStars(currentRating);
             });
 
             // Character count for comments
-            reviewComment.addEventListener('input', function() {
-                charCount.textContent = `${this.value.length}/500 characters`;
-            });
-
-            // Modal toggle
-            if (rateTrainingButton) {
-                rateTrainingButton.addEventListener('click', () => ratingModal.classList.remove('hidden'));
+            if (reviewComment) {
+                reviewComment.addEventListener('input', function() {
+                    charCount.textContent = `${this.value.length}/500 characters`;
+                });
             }
+
+            // Modal toggle - always show current saved rating
+            if (rateTrainingButton) {
+                rateTrainingButton.addEventListener('click', () => {
+                    // Get fresh rating from server when opening modal
+                    // Make sure to use the same property name as above
+                    const freshRating = @(Model.Training.UserRating.HasExistingRating? Model.Training.UserRating.Rating : 5);
+                    currentRating = Math.max(1, freshRating); // Ensure minimum 1 star
+                    ratingValue.value = currentRating;
+                    updateStars(currentRating);
+                    ratingModal.classList.remove('hidden');
+                });
+            }
+
             closeRatingModal.addEventListener('click', () => {
                 ratingModal.classList.add('hidden');
-                resetRatingForm();
             });
 
             // Close modal when clicking outside
             ratingModal.addEventListener('click', function(e) {
                 if (e.target === ratingModal) {
                     ratingModal.classList.add('hidden');
-                    resetRatingForm();
                 }
             });
 
             function updateStars(rating, persist = true) {
-                stars.forEach((star, index) => {
-                    if (index < rating) {
-                        star.classList.remove('text-gray-300', 'dark:text-gray-700');
+                stars.forEach(star => {
+                    const starValue = parseInt(star.getAttribute('data-rating'));
+                    if (starValue <= rating) {
                         star.classList.add('text-yellow-400');
+                        star.classList.remove('text-gray-300', 'dark:text-gray-700');
                     } else {
                         star.classList.remove('text-yellow-400');
                         star.classList.add('text-gray-300', 'dark:text-gray-700');
@@ -382,16 +390,9 @@
                 });
 
                 if (persist) {
-                    ratingText.textContent = rating
-                        ? `You rated this ${rating} star${rating > 1 ? 's' : ''}`
-                        : 'Tap to rate';
-                } else {
-                    ratingText.textContent = rating
-                        ? `Rate this ${rating} star${rating > 1 ? 's' : ''}`
-                        : 'Tap to rate';
+                    ratingValue.value = rating;
                 }
             }
         });
-
     </script>
 }
