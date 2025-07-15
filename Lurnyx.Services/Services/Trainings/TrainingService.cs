@@ -137,10 +137,21 @@ namespace Lurnyx.Services.Services
             return new SelectList(categories, "Id", "Name", selectedId);
         }
 
-        public async Task<SelectList> GetTrainingsAsSelectListAsync(int? selectedId = null)
+        public async Task<SelectList> GetTrainingsAsSelectListAsync(int? selectedId = null, int? categoryId = null)
         {
             var trainings = await _repository.GetAllAsync();
+             if (categoryId.HasValue)
+            {
+                trainings = trainings.Where(t => t.TrainingCategoryId == categoryId.Value).ToList();
+            }
+            
             return new SelectList(trainings, "Id", "Title", selectedId);
+        }
+
+        public async Task<IEnumerable<TrainingDto>> GetTrainingsByCategoryAsync(int? categoryId)
+        {
+            var trainings = await _repository.GetTrainingsByCategoryAsync(categoryId);
+            return _mapper.Map<IEnumerable<TrainingDto>>(trainings);
         }
 
         #endregion

@@ -264,43 +264,96 @@
 
 @section Scripts {
     <partial name="_ToastError" />
-    <script>
-        function showModal(topicId, topicName, resourceCount, trainingId) {
-            document.getElementById('deleteTopicId').value = topicId;
-            document.getElementById('deleteTrainingId').value = trainingId; // Set trainingId for redirect
-            document.getElementById('modalTopicName').innerText = topicName;
 
-            const resourceWarning = document.getElementById('modalResourceWarning');
-            if (resourceCount > 0) {
-                document.getElementById('modalResourceCount').innerText = resourceCount;
-                resourceWarning.classList.remove('hidden');
-            } else {
-                resourceWarning.classList.add('hidden');
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const categorySelect = document.getElementById('trainingCategoryId');
+            const trainingSelect = document.getElementById('trainingId');
+
+            // Event listener for the Training Category dropdown
+            categorySelect.addEventListener('change', function () {
+                const categoryId = this.value;
+                updateTrainingsDropdown(categoryId);
+            });
+
+            // Event listener for the Training dropdown
+            trainingSelect.addEventListener('change', function () {
+                const trainingId = this.value;
+                if (!trainingId) {
+                    return;
+                }
+                updateCategoryDropdown(trainingId);
+            });
+
+            // Fetches trainings based on the selected category and updates the training dropdown
+            function updateTrainingsDropdown(categoryId) {
+                fetch(`@Url.Action("GetTrainingsForCategory", "Topic")?categoryId=${categoryId}`)
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        return response.json();
+                    })
+                    .then(data => {
+                        // Clear current training options and add the default "All" option
+                        trainingSelect.innerHTML = '<option value="">All Trainings</option>';
+                        // Populate with new options from the API
+                        data.forEach(training => {
+                            const option = document.createElement('option');
+                            option.value = training.id;
+                            option.text = training.title;
+                            trainingSelect.appendChild(option);
+                        });
+                    })
+                    .catch(error => console.error('Error fetching trainings:', error));
             }
 
-            document.getElementById('deleteModal').classList.remove('hidden');
-            document.getElementById('backdropModal').classList.remove('hidden');
-        }
+            // Fetches the category for a selected training and updates the category dropdown
+            function updateCategoryDropdown(trainingId) {
+                fetch(`@Url.Action("GetCategoryForTraining", "Topic")?trainingId=${trainingId}`)
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        return response.json();
+                    })
+                    .then(data => {
+                        // Set the category dropdown to the correct value, or to "" if the training has no category
+                        categorySelect.value = data.categoryId || "";
+                    })
+                    .catch(error => console.error('Error fetching category for training:', error));
+            }
 
-        function hideModal() {
-            document.getElementById('deleteModal').classList.add('hidden');
-            document.getElementById('backdropModal').classList.add('hidden');
-        }
+            window.showModal = function(topicId, topicName, resourceCount, trainingId) {
+                document.getElementById('deleteTopicId').value = topicId;
+                document.getElementById('deleteTrainingId').value = trainingId;
+                document.getElementById('modalTopicName').innerText = topicName;
 
-        document.getElementById('backdropModal').addEventListener('click', hideModal);
+                const resourceWarning = document.getElementById('modalResourceWarning');
+                if (resourceCount > 0) {
+                    document.getElementById('modalResourceCount').innerText = resourceCount;
+                    resourceWarning.classList.remove('hidden');
+                } else {
+                    resourceWarning.classList.add('hidden');
+                }
 
-        function clearSearchBar() {
-            const searchInput = document.getElementById('searchQuery');
-            searchInput.value = '';
-            searchInput.dispatchEvent(new Event('input'));
-        }
+                document.getElementById('deleteModal').classList.remove('hidden');
+                document.getElementById('backdropModal').classList.remove('hidden');
+            }
 
-        function clearAllFilters() {
-            // Get the base URL without query parameters
-            const baseUrl = window.location.origin + '@Url.Action("Index", "Topic")';
+            window.hideModal = function() {
+                document.getElementById('deleteModal').classList.add('hidden');
+                document.getElementById('backdropModal').classList.add('hidden');
+            }
 
-            // Navigate to the clean URL
-            window.location.href = baseUrl;
-        }
+            document.getElementById('backdropModal').addEventListener('click', hideModal);
+
+            window.clearSearchBar = function() {
+                const searchInput = document.getElementById('searchQuery');
+                searchInput.value = '';
+                searchInput.dispatchEvent(new Event('input'));
+            }
+
+            window.clearAllFilters = function() {
+                const baseUrl = window.location.origin + '@Url.Action("Index", "Topic")';
+                window.location.href = baseUrl;
+            }
+        });
     </script>
 }

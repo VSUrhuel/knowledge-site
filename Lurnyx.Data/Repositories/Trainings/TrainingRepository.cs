@@ -85,6 +85,22 @@ namespace Lurnyx.Data.Repositories
                                 .Take(count)
                                 .ToListAsync();
         }
+
+        public async Task<IEnumerable<Training>> GetTrainingsByCategoryAsync(int? categoryId)
+        {
+            var query = this.GetDbSet<Training>()
+                            .Where(t => t.DeletedAt == null);
+
+            if (categoryId.HasValue && categoryId.Value > 0)
+            {
+                query = query.Where(t => t.TrainingCategoryId == categoryId.Value);
+            }
+
+            return await query
+                        .OrderBy(t => t.Title)
+                        .Select(t => new Training { Id = t.Id, Title = t.Title }) 
+                        .ToListAsync();
+        }
         
         public async Task IncrementViewCountAsync(int trainingId, int currentUserId)
         {
