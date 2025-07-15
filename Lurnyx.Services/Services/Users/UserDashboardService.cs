@@ -95,6 +95,8 @@ namespace Lurnyx.Services.Services
             return new LearningProgressDto
             {
                 CompletionRate = completionRate,
+                TotalCompletedTrainings = allProgress.Count(p => p.Status == TrainingProgressStatusValue.COMPLETED),
+                TotalTrainings = allProgress.Count,    
                 StudyStreak = streak,
                 AverageRating = avgRating
             };

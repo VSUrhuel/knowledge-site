@@ -117,14 +117,38 @@
                 <!-- Completion Rate -->
                 <div class="flex justify-between items-center">
                     <div class="flex-1">
-                        <p class="text-base text-[#022b3a] dark:text-white font-semibold">Learning Progress</p>
-                        <p class="text-sm text-[#6b7280] dark:text-blue-200 italic">How much of your training you've completed so far</p>
+                        <p class="text-base text-[#022b3a] dark:text-white font-semibold">Training Progress</p>
+                        <p class="text-sm text-[#6b7280] dark:text-blue-200 italic">Completed Trainings / Enrolled Trainings</p>
                     </div>
                     <div class="text-right flex-1">
                         <p class="text-xl text-[#1f7a8c] dark:text-[#BFDBF7]">@Model.Progress.CompletionRate%</p>
                         <div class="w-full bg-[#f3f4f6] dark:bg-white rounded-full h-2 mt-2">
                             <div class="bg-[#1f7a8c] dark:bg-[#0E495E] h-2 rounded-full" style="width: @Model.Progress.CompletionRate%"></div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Total Completed -->
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-base text-[#022b3a] dark:text-white font-semibold">Total Completed Trainings</p>
+                        <p class="text-sm text-[#6b7280] dark:text-blue-200 italic">Trainings you've completed so far</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xl text-[#1f7a8c] dark:text-[#BFDBF7]">@Model.Progress.TotalCompletedTrainings</p>
+                        <p class="text-sm text-[#6b7280] dark:text-[#BFDBF7]">completed</p>
+                    </div>
+                </div>
+
+                <!-- Total Enrolled -->
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-base text-[#022b3a] dark:text-white font-semibold">Total Enrolled Trainings</p>
+                        <p class="text-sm text-[#6b7280] dark:text-blue-200 italic">Trainings you've enrolled</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xl text-[#1f7a8c] dark:text-[#BFDBF7]">@Model.Progress.TotalTrainings</p>
+                        <p class="text-sm text-[#6b7280] dark:text-[#BFDBF7]">enrolled</p>
                     </div>
                 </div>
 
@@ -139,6 +163,7 @@
                         <p class="text-sm text-[#6b7280] dark:text-[#BFDBF7]">days</p>
                     </div>
                 </div>
+
 
                 <!-- Average Rating -->
                 <div class="flex justify-between items-center">
