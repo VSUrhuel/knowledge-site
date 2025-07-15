@@ -72,7 +72,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
     
                         <div style='background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;'>
                             <p><strong>Email:</strong> {model.Email}</p>
-                            <p><strong>Password:</strong> defaultpass</p>
+                            <p><strong>Password:</strong> @deFaultPass12</p>
                         </div>
     
                         <p>
