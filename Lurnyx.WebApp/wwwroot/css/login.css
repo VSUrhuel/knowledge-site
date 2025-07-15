@@ -80,3 +80,9 @@
 #loadingOverlay {
     transition: opacity 800ms ease; /* Increased from 300ms */
 }
+
+/* Disabled button styles */
+button[type="submit"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
