@@ -14,7 +14,7 @@
          alt="background wave">
 </div>
 
-<div class="min-h-screen container mx-auto px-4 sm:px-6 dark:bg-transparent">
+<div class="container mx-auto px-4 sm:px-6 dark:bg-transparent">
     <!-- Main Content -->
     <main class="p-4 sm:p-6 space-y-6">
         <!-- Enhanced Page Header -->
@@ -39,23 +39,39 @@
                         </svg>
                         Profile Information
                     </h2>
-                    <a asp-controller="Profile" asp-action="Edit"
-                       class="flex items-center bg-[#1F7A8C] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#166575] cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 dark:focus:ring-offset-gray-800">
-                        <img src="~/img/edit-button.svg" class="w-4 h-4 mr-2" alt="Edit icon" />
-                        Edit
-                    </a>
+
+                    <div class="flex flex-row items-center space-x-2">
+                        <a asp-controller="Profile" asp-action="ChangePassword"
+                           class="flex items-center bg-[#1F7A8C] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#166575] cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                            Change Password
+                        </a>
+                        <a asp-controller="Profile" asp-action="Edit"
+                           class="flex items-center bg-[#1F7A8C] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#166575] cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#1F7A8C] focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                            <img src="~/img/edit-button.svg" class="w-4 h-4 mr-2" alt="Edit icon" />
+                            Edit
+                        </a>
+                    </div>
+
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                     <!-- Enhanced Field Display -->
                     <div class="space-y-1">
                         <label class="text-sm font-medium text-gray-700 dark:text-gray-200 flex items-center gap-1">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                            </svg>
-                            Full Name
+                            First Name
                         </label>
                         <div class="w-full mt-1 p-3 border border-gray-200 rounded-md bg-gray-50 text-base text-black dark:text-white dark:bg-gray-800/10 dark:border-white/30 transition-colors duration-200 flex items-center gap-2">
-                            <span>@Model.FirstName @Model.LastName</span>
+                            <span>@Model.FirstName</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-sm font-medium text-gray-700 dark:text-gray-200 flex items-center gap-1">
+                            Last Name
+                        </label>
+                        <div class="w-full mt-1 p-3 border border-gray-200 rounded-md bg-gray-50 text-base text-black dark:text-white dark:bg-gray-800/10 dark:border-white/30 transition-colors duration-200 flex items-center gap-2">
+                            <span>@Model.LastName</span>
                         </div>
                     </div>
                     <div class="space-y-1">
@@ -68,8 +84,7 @@
                         <div class="w-full mt-1 p-3 border border-gray-200 rounded-md bg-gray-50 text-base text-black dark:text-white dark:bg-gray-800/10 dark:border-white/30 transition-colors duration-200 flex items-center gap-2">
                             <span>@Model.Email</span>
                         </div>
-                    </div>
-                    <div class="space-y-1">
+                    </div>                    <div class="space-y-1">
                         <label class="text-sm font-medium text-gray-700 dark:text-gray-200 flex items-center gap-1">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -78,12 +93,6 @@
                         </label>
                         <div class="w-full mt-1 p-3 border border-gray-200 rounded-md bg-gray-50 text-base text-black dark:text-white dark:bg-gray-800/10 dark:border-white/30 transition-colors duration-200 flex items-center gap-2">
                             <span>@Model.Role.ToString().Replace('_', ' ').ToLower()</span>
-                        </div>
-                    </div>
-                    <div class="space-y-1">
-                        <label class="text-sm font-medium text-gray-700 dark:text-gray-200">Password</label>
-                        <div class="w-full mt-1 p-3 border border-gray-200 rounded-md bg-gray-50 text-base text-black dark:text-white dark:bg-gray-800/10 dark:border-white/30 transition-colors duration-200 flex items-center gap-2">
-                            <span>************</span>
                         </div>
                     </div>
                 </div>
