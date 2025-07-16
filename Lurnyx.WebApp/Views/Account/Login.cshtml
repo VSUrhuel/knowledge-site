@@ -8,6 +8,8 @@
     ViewData["Title"] = "Login Page";
 }
 
+<partial name="_LoadingScreen" />
+
 <div>
     @Html.AntiForgeryToken()
 </div>
@@ -28,7 +30,7 @@
     <!-- Login Container -->
     <div class="flex flex-col lg:flex-row border border-[rgba(2,43,58,0.54)] dark:border-[rgba(255,255,255,0.2)] rounded-lg overflow-hidden shadow-lg w-full max-w-[1164px] h-auto min-h-[600px] lg:min-h-[650px]">
         <!-- Left Side: Login Form -->
-        <div class="w-full lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center gap-10 dark:bg-white/10 dark:backdrop-blur">
+        <div class="w-full lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center gap-0 dark:bg-white/10 dark:backdrop-blur">
             <div class="mb-12">
                 <h1 class="text-[#022B3A] dark:text-white text-2xl lg:text-3xl font-semibold">Welcome back</h1>
                 <p class="text-[#022B3A] dark:text-white text-sm lg:text-base font-medium tracking-wider">Sign in to access your account</p>
@@ -140,7 +142,18 @@
 @section scripts {
     <partial name="_ToastError" />
     
-    <script>
+    <script type="module">
+        // Get C# variables from the server
+        const emailRegexPattern = @Html.Raw(Json.Serialize(@"^[^@\s]+@[^@\s]+\.[^@\s]+$")); // Simple email regex
+        const validationMessages = @Html.Raw(Json.Serialize(new {
+            EmailRequired = "Please enter your email address",
+            EmailInvalid = "Please enter a valid email address",
+            PasswordRequired = "Please enter your password",
+            BothRequired = "Please enter both email and password"
+        }));
+
+        import { LoadingScreen } from '/js/loadingScreen.js';
+
         // Password visibility toggle
         document.querySelectorAll('.toggle-password').forEach(button => {
             button.addEventListener('click', function () {
@@ -160,7 +173,60 @@
             });
         });
 
-        // Carousel functionality
+        // Form submission handler with validation
+        document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+            const emailInput = this.querySelector('input[type="email"]');
+            const passwordInput = this.querySelector('input[type="password"]');
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            // Reset error states
+            emailInput.classList.remove('border-red-500');
+            passwordInput.classList.remove('border-red-500');
+            
+            // Validation flags
+            let isValid = true;
+            let errorMessage = '';
+            
+            // Email validation
+            if (!email) {
+                emailInput.classList.add('border-red-500');
+                errorMessage = validationMessages.EmailRequired;
+                isValid = false;
+            } else {
+                const emailRegex = new RegExp(emailRegexPattern);
+                if (!emailRegex.test(email)) {
+                    emailInput.classList.add('border-red-500');
+                    errorMessage = validationMessages.EmailInvalid;
+                    isValid = false;
+                }
+            }
+            
+            // Password validation
+            if (!password) {
+                passwordInput.classList.add('border-red-500');
+                // Only set error message if not already set by email validation
+                if (!errorMessage) errorMessage = validationMessages.PasswordRequired;
+                isValid = false;
+            }
+            
+            // Show error if validation failed
+            if (!isValid) {
+                e.preventDefault();
+                // If both fields are empty, show the combined message
+                if (!email && !password) {
+                    errorMessage = validationMessages.BothRequired;
+                }
+                showToastError(errorMessage);
+                return;
+            }
+            
+              console.log('Form submitted'); // Add this line
+            // Only show loading screen if validation passes
+            LoadingScreen.show();
+        });
+
+        // Carousel functionality (unchanged)
         document.addEventListener('DOMContentLoaded', function () {
             const carousel = document.getElementById('carousel-slides');
             if (!carousel) return;
@@ -170,7 +236,6 @@
             const totalSlides = 3;
             let interval;
 
-            // Theme-aware color update function
             const updateIndicatorColors = () => {
                 const isDark = document.documentElement.classList.contains('dark');
                 const activeColor = isDark ? '#60ffec' : '#488e9d';
@@ -191,12 +256,10 @@
                 updateCarousel();
             }
 
-            // Auto-rotate every 3 seconds
             function startCarousel() {
                 interval = setInterval(nextSlide, 3000);
             }
 
-            // Manual navigation with indicators
             indicators.forEach(dot => {
                 dot.addEventListener('click', function () {
                     clearInterval(interval);
@@ -206,17 +269,15 @@
                 });
             });
 
-            // Initialize with correct colors
             updateIndicatorColors();
 
-            // Watch for theme changes
             const observer = new MutationObserver(updateIndicatorColors);
             observer.observe(document.documentElement, {
                 attributes: true,
                 attributeFilter: ['class']
             });
 
-            // Start the carousel
             startCarousel();
-        });    </script>
+        });
+    </script>
 }

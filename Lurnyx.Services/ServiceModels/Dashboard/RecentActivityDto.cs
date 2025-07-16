@@ -10,6 +10,7 @@ namespace Lurnyx.Services.ServiceModels
         public string Training { get; set; }
         public string TimeAgo { get; set; }
         public string Icon { get; set; }
-        public DateTime Timestamp { get; set; } 
+        public DateTime Timestamp { get; set; }
+        public string Badge { get; set; }
     }
 }

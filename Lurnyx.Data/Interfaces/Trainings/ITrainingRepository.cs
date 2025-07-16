@@ -34,6 +34,13 @@ namespace Lurnyx.Data.Interfaces.Trainings
         /// <param name="count">The number of suggestions to return.</param>
         /// <returns>A list of suggested trainings.</returns>
         Task<List<Training>> GetSuggestedTrainingsForUserAsync(int userId, int count);
+
+        /// <summary>
+        /// Retrieves a list of trainings for a specific category.
+        /// </summary>
+        /// <param name="categoryId">The ID of the category to filter trainings by.</param>
+        /// <returns>An enumerable collection of trainings for the specified category.</returns>
+        Task<IEnumerable<Training>> GetTrainingsByCategoryAsync(int? categoryId);
         
         /// <summary>
         /// Increments the view count for a specific training.

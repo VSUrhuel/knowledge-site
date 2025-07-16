@@ -48,7 +48,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading the create topic form for Training ID {TrainingId}.", trainingId);
-                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 // If the user was trying to create a topic for a specific training, redirect there.
                 if (trainingId > 0)
                 {
@@ -81,7 +81,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error creating topic for Training ID {TrainingId}.", model.TrainingId);
-                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
             }
 
             var errorVm = await _topicService.GetCreateViewModelAsync(model.TrainingId);
@@ -106,14 +106,11 @@ namespace Lurnyx.WebApp.Controllers.Admin
         {
             try
             {
-                // Get the paginated list of topics based on the filter criteria
                 var paginatedTopics = await _topicService.GetPaginatedTopicsAsync(page, Const.HorizontalCardPageSize, searchQuery, trainingCategoryId, trainingId);
 
-                // Populate filter dropdowns
                 ViewData["TrainingCategories"] = await _trainingService.GetTrainingCategoriesAsSelectListAsync(trainingCategoryId);
-                ViewData["Trainings"] = await _trainingService.GetTrainingsAsSelectListAsync(trainingId);
+                ViewData["Trainings"] = await _trainingService.GetTrainingsAsSelectListAsync(trainingId, trainingCategoryId);
                 
-                // Pass search query back to the view to maintain state
                 ViewData["CurrentFilter"] = searchQuery;
 
                 return View(paginatedTopics);
@@ -121,10 +118,49 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading topics index page.");
-                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction("Index", "User");
             }
         }
+
+        /// <summary>
+        /// API endpoint to get a list of trainings for a specific category.
+        /// Used by the cascading filter on the Topic index page.
+        /// </summary>
+        /// <param name="categoryId">The ID of the selected training category.</param>
+        /// <returns>A JSON list of trainings.</returns>
+        [HttpGet]
+        public async Task<IActionResult> GetTrainingsForCategory(int? categoryId)
+        {
+            var filteredTrainings = await _trainingService.GetTrainingsByCategoryAsync(categoryId);
+
+            var result = filteredTrainings.Select(t => new { t.Id, t.Title });
+
+            return Json(result);
+        }
+
+        /// <summary>
+        /// API endpoint to get the category for a specific training.
+        /// Used by the cascading filter on the Topic index page.
+        /// </summary>
+        /// <param name="trainingId">The ID of the selected training.</param>
+        /// <returns>A JSON object containing the category ID.</returns>
+        [HttpGet]
+        public async Task<IActionResult> GetCategoryForTraining(int trainingId)
+        {
+            if (trainingId == 0)
+            {
+                return Json(new { categoryId = "" });
+            }
+
+            var training = await _trainingService.GetTrainingByIdAsync(trainingId);
+            if (training == null)
+            {
+                return NotFound();
+            }
+
+            return Json(new { categoryId = training.TrainingCategoryId });
+        } 
 
         /// <summary>
         /// GET /Admin/Topic/Details/{id}
@@ -147,7 +183,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading topic details for ID {TopicId}", id);
-                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -176,7 +212,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading topic for editing. ID: {TopicId}", id);
-                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -213,7 +249,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error updating topic. ID: {TopicId}", model.Id);
-                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
             }
             
             var errorVm = await _topicService.GetTopicByIdAsync(id);
@@ -248,7 +284,7 @@ namespace Lurnyx.WebApp.Controllers.Admin
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error deleting topic. ID: {TopicId}", id);
-                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.GenericError;
+                TempData["ToastError"] = Resources.Messages.Errors.GenericError;
             }
             return RedirectToAction(nameof(Index));
         }

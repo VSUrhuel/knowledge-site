@@ -50,8 +50,16 @@ namespace Lurnyx.Services.Interfaces
         /// Retrieves all trainings as a SelectList for use in dropdowns.
         /// </summary>
         /// <param name="selectedId">The ID of the training to be pre-selected.</param>
+        /// <param name="categoryId">The ID of the category to filter by.</param>
         /// <returns>A <see cref="SelectList"/> of trainings.</returns>
-        Task<SelectList> GetTrainingsAsSelectListAsync(int? selectedId = null);
+        Task<SelectList> GetTrainingsAsSelectListAsync(int? selectedId = null, int? categoryId = null);
+
+        /// <summary>
+        /// Retrieves a list of trainings filtered by the specified category.
+        /// </summary>
+        /// <param name="categoryId">The ID of the category to filter by.</param>
+        /// <returns>An enumerable list of training view models.</returns>
+        Task<IEnumerable<TrainingDto>> GetTrainingsByCategoryAsync(int? categoryId);
 
         /// <summary>
         /// Updates an existing training.

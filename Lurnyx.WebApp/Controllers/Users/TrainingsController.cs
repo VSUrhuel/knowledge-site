@@ -39,13 +39,13 @@ namespace Lurnyx.WebApp.Controllers.Users
             : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
             _httpClientFactory = httpClientFactory;
-            _userService = userService ?? throw new ArgumentNullException(nameof(userService));
-            _trainingCategoryService = trainingCategoryService ?? throw new ArgumentNullException(nameof(trainingCategoryService));
-            _trainingService = trainingService ?? throw new ArgumentNullException(nameof(trainingService));
-            _topicService = topicService ?? throw new ArgumentNullException(nameof(topicService));
-            _userTopicProgressService = userTopicProgressService ?? throw new ArgumentNullException(nameof(userTopicProgressService));
-            _userTrainingProgressService = userTrainingProgressService ?? throw new ArgumentNullException(nameof(userTrainingProgressService));
-            _userResourceDownloadService = userResourceDownloadService ?? throw new ArgumentNullException(nameof(userResourceDownloadService));
+            _userService = userService;
+            _trainingCategoryService = trainingCategoryService;
+            _trainingService = trainingService;
+            _topicService = topicService;
+            _userTopicProgressService = userTopicProgressService;
+            _userTrainingProgressService = userTrainingProgressService;
+            _userResourceDownloadService = userResourceDownloadService;
         }
 
         /// <summary>
@@ -112,33 +112,44 @@ namespace Lurnyx.WebApp.Controllers.Users
             {
                 await _userTrainingProgressService.IncrementTrainingViewCountAsync(id);
 
-                var training = await _trainingService.GetTrainingByIdAsync(id);
+                var trainingDto = await _trainingService.GetTrainingByIdAsync(id);
                 var (userStatus, isCompleted) = await _userTrainingProgressService.GetUserTrainingStatusInfoAsync(id);
-                
-                if (training.Topics != null)
+
+                if (trainingDto.Topics != null)
                 {
-                    foreach (var topic in training.Topics)
+                    foreach (var topic in trainingDto.Topics)
                     {
                         var topicProgress = await _userTopicProgressService.GetTopicProgressAsync(topic.Id);
                         topic.IsCompletedByUser = topicProgress?.Status == TopicProgressStatusValue.COMPLETED;
                     }
                 }
-                
-                ViewBag.UserStatus = userStatus;
-                ViewBag.HasUserStartedTraining = userStatus == TrainingProgressStatusValue.STARTED;
-                ViewBag.HasUserEnrolledTraining = userStatus == TrainingProgressStatusValue.ENROLLED;
-                ViewBag.HasCompletedTraining = isCompleted;
 
-                if (ViewBag.HasUserEnrolledTraining)
+                if ((userStatus == TrainingProgressStatusValue.ENROLLED || userStatus == TrainingProgressStatusValue.STARTED) && !isCompleted)
                 {
-                    ViewBag.HasCompletedTraining = await _userTrainingProgressService.CheckTrainingCompletionAsync(id);
-                    if (ViewBag.HasCompletedTraining)
+                    isCompleted = await _userTrainingProgressService.CheckTrainingCompletionAsync(id);
+                    if (isCompleted)
                     {
                         await _userTrainingProgressService.MarkTrainingAsCompleteAsync(id);
+                        var (updatedStatus, _) = await _userTrainingProgressService.GetUserTrainingStatusInfoAsync(id);
+                        userStatus = updatedStatus;
                     }
                 }
 
-                return View(training);
+                var progressViewModel = new UserTrainingProgressViewModel
+                {
+                    Status = userStatus,
+                    IsStarted = userStatus == TrainingProgressStatusValue.STARTED,
+                    IsEnrolled = userStatus == TrainingProgressStatusValue.ENROLLED,
+                    IsCompleted = isCompleted || userStatus == TrainingProgressStatusValue.COMPLETED
+                };
+
+                var viewModel = new TrainingProgressDetailViewModel
+                {
+                    Training = trainingDto,
+                    Progress = progressViewModel
+                };
+
+                return View(viewModel);
             }
             catch (Exception ex)
             {

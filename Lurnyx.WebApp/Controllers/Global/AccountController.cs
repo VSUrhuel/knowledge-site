@@ -71,16 +71,17 @@ namespace Lurnyx.WebApp.Controllers
             try
             {
                 await _userService.RegisterUserAsync(model);
+                TempData["ToastSuccess"] = "Registration successful. Login to continue with your account.";
                 return RedirectToAction("Login", "Account");
             }
             catch(InvalidDataException ex)
             {
-                TempData["ErrorMessage"] = ex.Message;
+                TempData["ToastError"] = ex.Message;
             }
             catch(Exception ex)
             {
                 this._logger.LogError(ex, ex.Message);
-                TempData["ErrorMessage"] = Resources.Messages.Errors.ServerError;
+                TempData["ToastError"] = Resources.Messages.Errors.ServerError;
             }
             return View(model);
         }
@@ -226,7 +227,7 @@ namespace Lurnyx.WebApp.Controllers
             ViewBag.LoginView = false;
             if (string.IsNullOrWhiteSpace(token))
             {
-                TempData["ErrorMessage"] = Lurnyx.Resources.Messages.Errors.MissingToken;
+                TempData["ToastError"] = Lurnyx.Resources.Messages.Errors.MissingToken;
                 return RedirectToAction("Login");
             }
 

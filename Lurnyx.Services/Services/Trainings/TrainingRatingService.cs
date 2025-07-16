@@ -5,71 +5,46 @@ using Lurnyx.Data.Models;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
-using System.Security.Claims;
+using Microsoft.Extensions.Logging;
 
 namespace Lurnyx.Services.Services
 {
     /// <summary>
     /// Service for managing Training Ratings, aligned with the generic repository pattern.
     /// </summary>
-    public class TrainingRatingService : ITrainingRatingService
+    public class TrainingRatingService : ServiceBase, ITrainingRatingService
     {
-        #region Fields and Constructor
         private readonly ITrainingRatingRepository _repository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly int _currentUserId;
 
         public TrainingRatingService(
             ITrainingRatingRepository repository,
             IUnitOfWork unitOfWork,
             IMapper mapper,
-            IHttpContextAccessor httpContextAccessor)
+            IHttpContextAccessor httpContextAccessor,
+            ILoggerFactory loggerFactory) : base(httpContextAccessor, loggerFactory)
         {
             _repository = repository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
-            _currentUserId = GetCurrentUserId(httpContextAccessor);
         }
-        #endregion
-
-        #region Helpers
-        private void EnsureUserIsAuthenticated()
-        {
-            if (_currentUserId == 0)
-            {
-                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-            }
-        }
-
-        private static int GetCurrentUserId(IHttpContextAccessor httpContextAccessor)
-        {
-            var userIdClaim = httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
-            {
-                return 0;
-            }
-            return currentUserId;
-        }
-        #endregion
 
         #region Create / Update
 
-        /// <summary>
-        /// Creates a new training rating or updates an existing one for the current user.
-        /// </summary>
         public async Task SubmitRatingAsync(int trainingId, int rating, string comment)
         {
-            EnsureUserIsAuthenticated();
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
 
-            var existingRating = await _repository.FindByUserAndTrainingAsync(_currentUserId, trainingId);
+            var existingRating = await _repository.FindByUserAndTrainingAsync(currentUserId, trainingId);
 
             if (existingRating != null)
             {
                 existingRating.Rating = rating;
                 existingRating.Comments = comment;
 
-                _repository.Update(existingRating, _currentUserId);
+                _repository.Update(existingRating, currentUserId);
             }
             else
             {
@@ -80,7 +55,7 @@ namespace Lurnyx.Services.Services
                     Comments = comment
                 };
 
-                await _repository.AddAsync(newRating, _currentUserId);
+                await _repository.AddAsync(newRating, currentUserId);
             }
 
             await _unitOfWork.SaveChangesAsync();
@@ -92,8 +67,11 @@ namespace Lurnyx.Services.Services
         public async Task<PaginatedList<TrainingRatingDto>> GetPaginatedAndFilteredWithDetailsAsync(
             int pageNumber, int pageSize, string searchQuery, string ratingFilter, string categoryFilter)
         {
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
+
             var paginatedRatings = await _repository.GetPaginatedAndFilteredWithDetailsAsync(
-                pageNumber, pageSize, searchQuery, ratingFilter, categoryFilter, _currentUserId);
+                pageNumber, pageSize, searchQuery, ratingFilter, categoryFilter, currentUserId);
 
             var trainingRatingViewModels = _mapper.Map<List<TrainingRatingDto>>(paginatedRatings.Items);
 
@@ -113,6 +91,9 @@ namespace Lurnyx.Services.Services
 
         public async Task<TrainingRatingSummaryDto> GetRatingSummaryForTrainingAsync(int trainingId)
         {
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
+
             var summary = new TrainingRatingSummaryDto();
 
             var ratings = await _repository.GetAllByTrainingIdAsync(trainingId);
@@ -122,7 +103,7 @@ namespace Lurnyx.Services.Services
                 summary.AverageRating = ratings.Average(r => r.Rating);
                 summary.RatingCount = ratings.Count;
 
-                var userRatingEntity = ratings.FirstOrDefault(r => r.CreatedBy == _currentUserId);
+                var userRatingEntity = ratings.FirstOrDefault(r => r.CreatedBy == currentUserId);
                 if (userRatingEntity != null)
                 {
                     summary.UserRating = _mapper.Map<TrainingRatingDto>(userRatingEntity);
@@ -141,7 +122,8 @@ namespace Lurnyx.Services.Services
 
         public async Task UpdateTrainingRatingAsync(TrainingRatingDto model)
         {
-            EnsureUserIsAuthenticated();
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
 
             var trainingRating = await _repository.GetByIdAsync(model.Id);
 
@@ -150,7 +132,7 @@ namespace Lurnyx.Services.Services
                 throw new KeyNotFoundException(Resources.Messages.Errors.RatingDoesNotExist);
             }
 
-            if (trainingRating.CreatedBy != _currentUserId)
+            if (trainingRating.CreatedBy != currentUserId)
             {
                 throw new UnauthorizedAccessException("You can only update your own ratings.");
             }
@@ -158,24 +140,26 @@ namespace Lurnyx.Services.Services
             trainingRating.Rating = model.Rating;
             trainingRating.Comments = model.Comments;
 
-            _repository.Update(trainingRating, _currentUserId);
+            _repository.Update(trainingRating, currentUserId);
             await _unitOfWork.SaveChangesAsync();
         }
         #endregion
 
         #region Delete
+
         public async Task DeleteTrainingRatingAsync(int id)
         {
-            EnsureUserIsAuthenticated();
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
 
             var ratingToDelete = await _repository.GetByIdAsync(id);
 
-            if (ratingToDelete.CreatedBy != _currentUserId)
+            if (ratingToDelete.CreatedBy != currentUserId)
             {
                 throw new UnauthorizedAccessException("You can only delete your own ratings.");
             }
 
-            await _repository.DeleteAsync(id, _currentUserId);
+            await _repository.DeleteAsync(id, currentUserId);
             await _unitOfWork.SaveChangesAsync();
         }
         

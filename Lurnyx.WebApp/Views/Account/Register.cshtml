@@ -8,6 +8,8 @@
     ViewData["Title"] = "Register Page";
 }
 
+<partial name="_LoadingScreen" />
+
 <!-- Centered Logo + Registration Container -->
 <div class="flex flex-col items-center justify-center min-h-screen bg-white dark:bg-[#022b3a] px-4 transition-colors duration-300 relative overflow-hidden pb-16">
     <!-- Theme Toggle -->
@@ -208,8 +210,12 @@
 </div>
 
 @section scripts {
+    <partial name="_ToastError" />
     <script src="~/js/themeToggle.js" asp-append-version="true"></script>
-    <script>
+    <script type="module">
+
+        import { LoadingScreen } from '/js/loadingScreen.js';
+
         // Password visibility toggle
         document.querySelectorAll('.toggle-password').forEach(button => {
             button.addEventListener('click', function () {
@@ -234,6 +240,11 @@
         if (errorMessage) {
             toastr.error(errorMessage);
         }
+
+        // Form submission handler
+        /*document.getElementById('registerForm').addEventListener('submit', () => {
+                   LoadingScreen.show();
+               });*/
 
         // Carousel functionality
         document.addEventListener('DOMContentLoaded', function () {

@@ -28,7 +28,9 @@ namespace Lurnyx.WebApp
                 CreateMap<UserDto, User>()
                     .ForMember(dest => dest.Password, opt => opt.Ignore())
                     .ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
-                    .ForMember(dest => dest.CreatedAt, opt => opt.Ignore());
+                    .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
+                    .ForMember(dest => dest.DeletedBy, opt => opt.Ignore())
+                    .ForMember(dest => dest.DeletedAt, opt => opt.Ignore());
                 CreateMap<User, UserDto>()
                     .ForMember(dest => dest.Password, opt => opt.Ignore())
                     .ForMember(dest => dest.ConfirmPassword, opt => opt.Ignore());
@@ -51,7 +53,7 @@ namespace Lurnyx.WebApp
                    .ForMember(dest => dest.Topics, opt => opt.Ignore());
                 CreateMap<Training, TrainingDto>()
                     .ForMember(dest => dest.Author,
-                        opt => opt.MapFrom(src => (src.UpdatedByUser != null) ? $"{src.UpdatedByUser.LastName}, {src.UpdatedByUser.FirstName}" : "N/A"))
+                        opt => opt.MapFrom(src => (src.CreatedByUser != null) ? $"{src.CreatedByUser.LastName}, {src.CreatedByUser.FirstName}" : "N/A"))
                     .ForMember(dest => dest.CategoryList, opt => opt.Ignore());
 
                 // Topic Mappings

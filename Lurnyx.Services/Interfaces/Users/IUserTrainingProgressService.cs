@@ -28,8 +28,6 @@ namespace Lurnyx.Services.Interfaces.Users
         /// <param name="trainingId">The ID of the training to mark as complete.</param>
         Task MarkTrainingAsCompleteAsync(int trainingId);
 
-        
-
         /// <summary>
         /// Retrieves the training progress for a specific training by the current user.
         /// </summary>

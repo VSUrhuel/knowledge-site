@@ -8,24 +8,20 @@ using Lurnyx.Services.Helpers;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
-using System.Security.Claims;
+using Microsoft.Extensions.Logging;
 
 namespace Lurnyx.Services.Services
 {
     /// <summary>
     /// Service for managing Resource Materials, including file storage operations.
     /// </summary>
-    public class ResourceMaterialService : IResourceMaterialService
+    public class ResourceMaterialService : ServiceBase, IResourceMaterialService
     {
-
-        #region Fields and Constructor
-
         private readonly IResourceMaterialRepository _repository;
         private readonly ITopicRepository _topicRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IFileStorageService _fileStorageService;
-        private readonly int _currentUserId;
 
         public ResourceMaterialService(
             IResourceMaterialRepository repository,
@@ -33,43 +29,22 @@ namespace Lurnyx.Services.Services
             IUnitOfWork unitOfWork,
             IMapper mapper,
             IHttpContextAccessor httpContextAccessor,
-            IFileStorageService fileStorageService)
+            IFileStorageService fileStorageService,
+            ILoggerFactory loggerFactory) : base(httpContextAccessor, loggerFactory)
         {
             _repository = repository;
             _topicRepository = topicRepository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _fileStorageService = fileStorageService;
-            _currentUserId = GetCurrentUserId(httpContextAccessor);
         }
-        #endregion
-
-        #region Helpers
-
-        private void EnsureUserIsAuthenticated()
-        {
-            if (_currentUserId == 0)
-            {
-                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-            }
-        }
-
-        private static int GetCurrentUserId(IHttpContextAccessor httpContextAccessor)
-        {
-            var userIdClaim = httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
-            {
-                return 0;
-            }
-            return currentUserId;
-        }
-        #endregion
 
         #region Create
 
         public async Task AddMultipleResourceMaterialsAsync(List<ResourceMaterialDto> models)
         {
-            EnsureUserIsAuthenticated();
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
 
             foreach (var model in models)
             {
@@ -88,13 +63,14 @@ namespace Lurnyx.Services.Services
                 material.FileType = Path.GetExtension(model.File.FileName)?.TrimStart('.').ToUpper();
                 material.FileSize = (int)model.File.Length;
 
-                await _repository.AddAsync(material, _currentUserId);
+                await _repository.AddAsync(material, currentUserId);
             }
         }
 
         public async Task AddMultipleResourceUrlsAsync(int topicId, List<ResourceMaterialDto> resources)
         {
-            EnsureUserIsAuthenticated();
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
 
             foreach (var resource in resources)
             {
@@ -109,17 +85,18 @@ namespace Lurnyx.Services.Services
                     Metadata = resource.Metadata,
                     FileSize = null
                 };
-                await _repository.AddAsync(material, _currentUserId);
+                await _repository.AddAsync(material, currentUserId);
             }
         }
 
         #endregion
 
         #region Delete
-        
+
         public async Task DeleteMultipleResourceMaterialsAsync(List<int> ids)
         {
-            EnsureUserIsAuthenticated();
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
 
             foreach (var id in ids)
             {
@@ -130,10 +107,11 @@ namespace Lurnyx.Services.Services
                     {
                         await _fileStorageService.DeleteFileAsync(material.FileAccessUrl);
                     }
-                    await _repository.DeleteAsync(id, _currentUserId);
+                    await _repository.DeleteAsync(id, currentUserId);
                 }
             }
         }
+        
         #endregion
     }
 }

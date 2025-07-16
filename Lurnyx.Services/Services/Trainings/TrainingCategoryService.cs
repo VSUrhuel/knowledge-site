@@ -7,6 +7,7 @@ using Lurnyx.Resources.Helpers;
 using Lurnyx.Services.Interfaces;
 using Lurnyx.Services.ServiceModels;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Logging;
 
 namespace Lurnyx.Services.Services
 {
@@ -14,16 +15,13 @@ namespace Lurnyx.Services.Services
     /// Service for managing Training Categories.
     /// Implements asynchronous operations and leverages the generic repository pattern.
     /// </summary>
-    public class TrainingCategoryService : ITrainingCategoryService
+    public class TrainingCategoryService : ServiceBase, ITrainingCategoryService
     {
-        #region Fields and Constructor
-
         private readonly ITrainingCategoryRepository _repository;
         private readonly ITrainingRepository _trainingRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IFileStorageService _fileStorageService;
-        private readonly int _currentUserId;
 
         public TrainingCategoryService(
             ITrainingCategoryRepository repository,
@@ -31,42 +29,22 @@ namespace Lurnyx.Services.Services
             IUnitOfWork unitOfWork,
             IMapper mapper,
             IHttpContextAccessor httpContextAccessor,
-            IFileStorageService fileStorageService)
+            IFileStorageService fileStorageService,
+            ILoggerFactory loggerFactory) : base(httpContextAccessor, loggerFactory)
         {
             _repository = repository;
             _trainingRepository = trainingRepository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _fileStorageService = fileStorageService;
-
-            var userIdClaim = httpContextAccessor.HttpContext?.User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out var currentUserId))
-            {
-                _currentUserId = 0;
-            }
-            else
-            {
-                _currentUserId = currentUserId;
-            }
         }
-        #endregion
-
-        #region Helpers
-
-        private void EnsureUserIsAuthenticated()
-        {
-            if (_currentUserId == 0)
-            {
-                throw new UnauthorizedAccessException(Resources.Messages.Errors.UserNotAuth);
-            }
-        }
-        #endregion
 
         #region Create
         
         public async Task AddTrainingCategoryAsync(TrainingCategoryDto model)
         {
-            EnsureUserIsAuthenticated();
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
 
             var searchName = model.Name.ToUpper();
             if (await _repository.ExistsAsync(tc => tc.Name.ToUpper() == searchName))
@@ -82,7 +60,7 @@ namespace Lurnyx.Services.Services
                 trainingCategory.CoverImageUrl = imageUrl;
             }
 
-            await _repository.AddAsync(trainingCategory, _currentUserId);
+            await _repository.AddAsync(trainingCategory, currentUserId);
             await _unitOfWork.SaveChangesAsync();
         }
         #endregion
@@ -124,7 +102,9 @@ namespace Lurnyx.Services.Services
         
         public async Task UpdateTrainingCategoryAsync(TrainingCategoryDto model)
         {
-            EnsureUserIsAuthenticated();
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
+
             var trainingCategory = await _repository.GetByIdAsync(model.Id);
 
             if (trainingCategory == null)
@@ -147,7 +127,7 @@ namespace Lurnyx.Services.Services
                 await _fileStorageService.DeleteImageAsync(oldImageUrl);
             }
 
-            _repository.Update(trainingCategory, _currentUserId);
+            _repository.Update(trainingCategory, currentUserId);
             await _unitOfWork.SaveChangesAsync();
         }
         #endregion
@@ -155,7 +135,9 @@ namespace Lurnyx.Services.Services
         #region Delete
         public async Task DeleteTrainingCategoryAsync(int id)
         {
-            EnsureUserIsAuthenticated();
+            var currentUserId = GetCurrentUserId();
+            EnsureUserIsAuthenticated(currentUserId);
+            
             var trainingCategory = await _repository.GetByIdWithDetailsAsync(id);
 
             if (trainingCategory == null)
@@ -169,10 +151,10 @@ namespace Lurnyx.Services.Services
             {
                 training.TrainingCategoryId = null;
                 training.TrainingCategory = null; 
-                _trainingRepository.Update(training, _currentUserId);
+                _trainingRepository.Update(training, currentUserId);
             }
 
-            await _repository.DeleteAsync(id, _currentUserId);
+            await _repository.DeleteAsync(id, currentUserId);
             await _unitOfWork.SaveChangesAsync();
 
             if (!string.IsNullOrEmpty(imageUrlToDelete))

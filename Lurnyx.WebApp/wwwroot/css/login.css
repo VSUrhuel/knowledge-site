@@ -53,3 +53,36 @@
     pointer-events: auto !important;
     z-index: 1000 !important;
 }
+
+/* Pulse-bounce animation */
+@keyframes pulse-bounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05) translateY(-5px);
+    }
+}
+
+/* Increase pulse-bounce duration */
+.animate-pulse-bounce {
+    animation: pulse-bounce 3s ease-in-out infinite; /* Increased from 1.5s */
+}
+
+
+/* Frosted glass effect */
+#loadingOverlay > div:first-child {
+    transition: background-color 300ms ease;
+}
+
+/* Slow down the fade-in */
+#loadingOverlay {
+    transition: opacity 800ms ease; /* Increased from 300ms */
+}
+
+/* Disabled button styles */
+button[type="submit"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
